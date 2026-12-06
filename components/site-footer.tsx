@@ -46,6 +46,16 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
     ],
   },
   {
+    heading: "Legal",
+    links: [
+      { href: ROUTES.PRICING, label: "Pricing" },
+      { href: ROUTES.TERMS, label: "Terms" },
+      { href: ROUTES.PRIVACY, label: "Privacy" },
+      { href: ROUTES.REFUNDS, label: "Refunds" },
+      { href: ROUTES.LICENSE, label: "License" },
+    ],
+  },
+  {
     heading: "Shadcn Labs",
     links: [
       {
@@ -110,7 +120,7 @@ export const SiteFooter = () => {
             ))}
           </div>
         </div>
-        <div className="bg-border grid grid-cols-2 gap-px border-b lg:grid-cols-5">
+        <div className="bg-border grid grid-cols-2 gap-px border-b lg:grid-cols-6">
           <div className="bg-background col-span-2 flex flex-col gap-2 px-4 py-5 md:gap-3 md:p-8 lg:col-span-1">
             <span className="flex items-center gap-2 font-medium">
               <LogoMark className="fill-brand size-5" />
@@ -127,7 +137,7 @@ export const SiteFooter = () => {
           {COLUMNS.map((column) => (
             <div
               key={column.heading}
-              className="bg-background px-4 py-5 md:p-8"
+              className="bg-background px-4 py-5 last:col-span-2 md:p-8 lg:last:col-span-1"
             >
               <h3 className="mb-3 text-sm font-medium md:mb-4">
                 {column.heading}
