@@ -2,6 +2,7 @@
 
 import { useLocation } from "@tanstack/react-router";
 
+import { AccountButton } from "@/components/account-button";
 import { BrandContextMenu } from "@/components/brand-context-menu";
 import { CommandMenu } from "@/components/command-menu";
 import { LabsNav } from "@/components/labs-nav";
@@ -15,11 +16,13 @@ import { SponsorLink } from "@/components/sponsor-link";
 import { Button } from "@/components/ui/button";
 import { LINK } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
+import { PRO_SALES_OPEN } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: ROUTES.DOCS, label: "Docs" },
   { href: ROUTES.DOCS_COMPONENTS, label: "Components" },
+  { href: ROUTES.PRICING, label: "Pricing" },
   { href: ROUTES.SPONSOR, label: "Sponsors" },
 ];
 
@@ -79,6 +82,11 @@ export const SiteHeader = () => {
           <div className={cn(CELL, "px-1")}>
             <SiteSettings />
           </div>
+          {PRO_SALES_OPEN ? (
+            <div className={cn(CELL, "px-1")}>
+              <AccountButton />
+            </div>
+          ) : null}
           <div className={cn(CELL, "px-2")}>
             <SponsorLink />
           </div>
