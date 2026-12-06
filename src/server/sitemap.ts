@@ -47,6 +47,12 @@ export const sitemap = (): SitemapEntry[] => {
       priority: 0.2,
       url: `${SITE.URL}${ROUTES.REFUNDS}`,
     },
+    {
+      changeFrequency: "monthly",
+      lastModified: new Date(),
+      priority: 0.2,
+      url: `${SITE.URL}${ROUTES.PRIVACY}`,
+    },
   ];
 
   const docPages: SitemapEntry[] = source.getPages().map((page) => ({

@@ -22,6 +22,7 @@ import { Route as SiteIndexRouteImport } from './routes/_site.index'
 import { Route as SiteAccountRouteImport } from './routes/_site.account'
 import { Route as SiteLicenseRouteImport } from './routes/_site.license'
 import { Route as SitePricingRouteImport } from './routes/_site.pricing'
+import { Route as SitePrivacyRouteImport } from './routes/_site.privacy'
 import { Route as SiteRefundsRouteImport } from './routes/_site.refunds'
 import { Route as SiteSignInRouteImport } from './routes/_site.sign-in'
 import { Route as SiteSponsorRouteImport } from './routes/_site.sponsor'
@@ -103,6 +104,11 @@ const SiteLicenseRoute = SiteLicenseRouteImport.update({
 const SitePricingRoute = SitePricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SitePrivacyRoute = SitePrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteRefundsRoute = SiteRefundsRouteImport.update({
@@ -211,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/account': typeof SiteAccountRoute
   '/license': typeof SiteLicenseRoute
   '/pricing': typeof SitePricingRoute
+  '/privacy': typeof SitePrivacyRoute
   '/refunds': typeof SiteRefundsRoute
   '/sign-in': typeof SiteSignInRoute
   '/sponsor': typeof SiteSponsorRoute
@@ -242,6 +249,7 @@ export interface FileRoutesByTo {
   '/account': typeof SiteAccountRoute
   '/license': typeof SiteLicenseRoute
   '/pricing': typeof SitePricingRoute
+  '/privacy': typeof SitePrivacyRoute
   '/refunds': typeof SiteRefundsRoute
   '/sign-in': typeof SiteSignInRoute
   '/sponsor': typeof SiteSponsorRoute
@@ -276,6 +284,7 @@ export interface FileRoutesById {
   '/_site/account': typeof SiteAccountRoute
   '/_site/license': typeof SiteLicenseRoute
   '/_site/pricing': typeof SitePricingRoute
+  '/_site/privacy': typeof SitePrivacyRoute
   '/_site/refunds': typeof SiteRefundsRoute
   '/_site/sign-in': typeof SiteSignInRoute
   '/_site/sponsor': typeof SiteSponsorRoute
@@ -311,6 +320,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/license'
     | '/pricing'
+    | '/privacy'
     | '/refunds'
     | '/sign-in'
     | '/sponsor'
@@ -342,6 +352,7 @@ export interface FileRouteTypes {
     | '/account'
     | '/license'
     | '/pricing'
+    | '/privacy'
     | '/refunds'
     | '/sign-in'
     | '/sponsor'
@@ -375,6 +386,7 @@ export interface FileRouteTypes {
     | '/_site/account'
     | '/_site/license'
     | '/_site/pricing'
+    | '/_site/privacy'
     | '/_site/refunds'
     | '/_site/sign-in'
     | '/_site/sponsor'
@@ -513,6 +525,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitePricingRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/privacy': {
+      id: '/_site/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof SitePrivacyRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/refunds': {
       id: '/_site/refunds'
       path: '/refunds'
@@ -646,6 +665,7 @@ interface SiteRouteChildren {
   SiteAccountRoute: typeof SiteAccountRoute
   SiteLicenseRoute: typeof SiteLicenseRoute
   SitePricingRoute: typeof SitePricingRoute
+  SitePrivacyRoute: typeof SitePrivacyRoute
   SiteRefundsRoute: typeof SiteRefundsRoute
   SiteSignInRoute: typeof SiteSignInRoute
   SiteSponsorRoute: typeof SiteSponsorRoute
@@ -659,6 +679,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteAccountRoute: SiteAccountRoute,
   SiteLicenseRoute: SiteLicenseRoute,
   SitePricingRoute: SitePricingRoute,
+  SitePrivacyRoute: SitePrivacyRoute,
   SiteRefundsRoute: SiteRefundsRoute,
   SiteSignInRoute: SiteSignInRoute,
   SiteSponsorRoute: SiteSponsorRoute,

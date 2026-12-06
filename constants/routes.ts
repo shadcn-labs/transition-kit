@@ -22,6 +22,7 @@ export const ROUTES = {
   MCP: "/mcp",
   OPENAPI: "/openapi.json",
   PRICING: "/pricing",
+  PRIVACY: "/privacy",
   REFUNDS: "/refunds",
   REGISTRY: "/r/registry.json",
   ROBOTS: "/robots.txt",
