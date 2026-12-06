@@ -1,4 +1,9 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  redirect,
+  Link,
+  useNavigate,
+} from "@tanstack/react-router";
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 
@@ -13,7 +18,7 @@ import { useAccount } from "@/hooks/use-account";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { authClient } from "@/lib/auth-client";
 import type { ActivePlan } from "@/lib/billing";
-import { PLANS } from "@/lib/plans";
+import { PLANS, PRO_SALES_OPEN } from "@/lib/plans";
 import { PRO_API_KEY_ENV, proRegistryConfig } from "@/lib/pro-install";
 import { createPageMetadata } from "@/seo/metadata";
 
@@ -272,6 +277,11 @@ const AccountPage = () => {
 };
 
 export const Route = createFileRoute("/_site/account")({
+  beforeLoad: () => {
+    if (!PRO_SALES_OPEN) {
+      throw redirect({ to: ROUTES.PRICING });
+    }
+  },
   component: AccountPage,
   head: () => metadata,
   headers: () => ({ "Cache-Control": "private, no-store" }),

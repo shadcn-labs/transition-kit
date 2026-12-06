@@ -16,6 +16,7 @@ import { SponsorLink } from "@/components/sponsor-link";
 import { Button } from "@/components/ui/button";
 import { LINK } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
+import { PRO_SALES_OPEN } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -81,9 +82,11 @@ export const SiteHeader = () => {
           <div className={cn(CELL, "px-1")}>
             <SiteSettings />
           </div>
-          <div className={cn(CELL, "px-1")}>
-            <AccountButton />
-          </div>
+          {PRO_SALES_OPEN ? (
+            <div className={cn(CELL, "px-1")}>
+              <AccountButton />
+            </div>
+          ) : null}
           <div className={cn(CELL, "px-2")}>
             <SponsorLink />
           </div>

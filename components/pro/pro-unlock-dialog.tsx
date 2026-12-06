@@ -14,6 +14,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ROUTES } from "@/constants/routes";
+import { PRO_SALES_OPEN } from "@/lib/plans";
 import { PRO_CATALOG } from "@/registry/pro-catalog";
 
 const FEATURES = [
@@ -59,11 +60,13 @@ export const ProUnlockDialog = ({
         <Button asChild>
           <Link to={ROUTES.PRICING}>See plans</Link>
         </Button>
-        <Button asChild variant="ghost">
-          <Link to={ROUTES.SIGN_IN} search={{ next: ROUTES.ACCOUNT }}>
-            I already have Pro
-          </Link>
-        </Button>
+        {PRO_SALES_OPEN ? (
+          <Button asChild variant="ghost">
+            <Link to={ROUTES.SIGN_IN} search={{ next: ROUTES.ACCOUNT }}>
+              I already have Pro
+            </Link>
+          </Button>
+        ) : null}
       </div>
     </DialogContent>
   </Dialog>

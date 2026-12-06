@@ -20,7 +20,7 @@ import {
   getPlanOffers,
   missingPlanProduct,
 } from "@/lib/billing";
-import { formatUsd, PLANS, TEAM, teamPrice } from "@/lib/plans";
+import { formatUsd, PLANS, PRO_SALES_OPEN, TEAM, teamPrice } from "@/lib/plans";
 import type { PlanOffer, PlanSlug } from "@/lib/plans";
 import { FaqJsonLd } from "@/seo/json-ld";
 import { createPageMetadata } from "@/seo/metadata";
@@ -71,6 +71,9 @@ const FAQ = [
 const loadPricing = createServerFn({ method: "GET" }).handler(async () => {
   const configurationError = getBillingConfigurationError();
   const reason = (slug: PlanSlug) => {
+    if (!PRO_SALES_OPEN) {
+      return "soon";
+    }
     if (configurationError) {
       return "Checkout isn't configured yet.";
     }
@@ -174,6 +177,13 @@ const Cta = ({
   variant?: "default" | "outline";
   children: React.ReactNode;
 }) => {
+  if (unavailable === "soon") {
+    return (
+      <Button type="button" variant={variant} disabled className="w-full">
+        Available soon
+      </Button>
+    );
+  }
   if (pro) {
     return (
       <Button asChild variant="outline" className="w-full">

@@ -1,3 +1,5 @@
+export const PRO_SALES_OPEN = false;
+
 export const TEAM = {
   basePrice: 199,
   defaultSeats: 10,

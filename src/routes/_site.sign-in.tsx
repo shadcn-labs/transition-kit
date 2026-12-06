@@ -1,5 +1,6 @@
 import {
   createFileRoute,
+  redirect,
   useLoaderData,
   useNavigate,
   useSearch,
@@ -19,6 +20,7 @@ import {
   isGoogleSignInEnabled,
 } from "@/lib/auth";
 import { authClient } from "@/lib/auth-client";
+import { PRO_SALES_OPEN } from "@/lib/plans";
 import { createPageMetadata } from "@/seo/metadata";
 
 const metadata = createPageMetadata({
@@ -199,6 +201,11 @@ const SignInPage = () => {
 };
 
 export const Route = createFileRoute("/_site/sign-in")({
+  beforeLoad: () => {
+    if (!PRO_SALES_OPEN) {
+      throw redirect({ to: ROUTES.PRICING });
+    }
+  },
   component: SignInPage,
   head: () => metadata,
   headers: () => ({ "Cache-Control": "private, no-store" }),
