@@ -74,9 +74,10 @@ const PRODUCTS = [
     price: oneTimePrice(3000),
   },
 ];
+const PRICE_DEFAULTS = { discount: 0, discount_bps: 0 };
 const samePrice = (product, spec) =>
-  Object.entries(spec.price).every(
-    ([key, value]) => product.price?.[key] === value
+  Object.entries({ ...PRICE_DEFAULTS, ...spec.price }).every(
+    ([key, value]) => (product.price?.[key] ?? PRICE_DEFAULTS[key]) === value
   );
 const WEBHOOK_EVENTS = [
   "payment.succeeded",
@@ -218,10 +219,19 @@ const ensureBrand = async (dodo) => {
 };
 
 const syncProducts = async (dodo, brand, live, values) => {
+  const configured = new Set(Object.values(readEnv(ENV_FILE)).filter(Boolean));
   const existing = [];
-  for await (const product of dodo.products.list({ archived: false })) {
+  for await (const product of dodo.products.list({
+    archived: false,
+    brand_id: brand.brand_id,
+  })) {
     existing.push(product);
   }
+  existing.sort(
+    (a, b) =>
+      Number(configured.has(b.product_id)) -
+      Number(configured.has(a.product_id))
+  );
   const reusable = new Map();
   for (const item of existing) {
     if (!/^transition-kit pro\b/iu.test(item.name ?? "")) {
@@ -229,10 +239,12 @@ const syncProducts = async (dodo, brand, live, values) => {
     }
     const spec = PRODUCTS.find((entry) => sameName(item.name, entry.name));
     const product = await dodo.products.retrieve(item.product_id);
+    if (product.brand_id !== brand.brand_id) {
+      continue;
+    }
     const keep =
       spec &&
       !reusable.has(spec.key) &&
-      product.brand_id === brand.brand_id &&
       product.tax_category === "digital_products" &&
       samePrice(product, spec);
     if (keep) {
@@ -362,21 +374,29 @@ const setup = async () => {
   const dodo = new DodoPayments({ bearerToken: apiKey, environment });
   log(`transition-kit Dodo setup (${environment}).`);
   const brand = await ensureBrand(dodo);
+  const brandKeyName = privateKey("DODO_BRAND_ID", live);
+  const webhookKeyName = privateKey("DODO_PAYMENTS_WEBHOOK_KEY", live);
+  const webhookIdName = privateKey("DODO_WEBHOOK_ID", live);
+  const previousBrand = readEnv(ENV_FILE)[brandKeyName];
   const values = {
     [apiKeyName]: apiKey,
-    [privateKey("DODO_BRAND_ID", live)]: brand.brand_id,
+    [brandKeyName]: brand.brand_id,
   };
+  if (previousBrand && previousBrand !== brand.brand_id) {
+    values[webhookKeyName] = "";
+    values[webhookIdName] = "";
+    log("Dodo account changed; cleared the previous webhook signing key.");
+  }
   if (!live) {
     values.DODO_PAYMENTS_ENVIRONMENT = "test_mode";
   }
   saveEnv(values);
   await syncProducts(dodo, brand, live, values);
-  const webhookKeyName = privateKey("DODO_PAYMENTS_WEBHOOK_KEY", live);
   if (webhookUrl) {
     const hook = await registerWebhook(dodo, webhookUrl);
     const { secret } = await dodo.webhooks.retrieveSecret(hook.id);
     values[webhookKeyName] = secret;
-    values[privateKey("DODO_WEBHOOK_ID", live)] = hook.id;
+    values[webhookIdName] = hook.id;
     log(
       "transition-kit webhook registered/reused. Signed delivery has not been exercised."
     );
