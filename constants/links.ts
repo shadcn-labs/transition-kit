@@ -15,6 +15,7 @@ export const LINK = {
   PORTFOLIO: `https://github.com/${GITHUB.user}`,
   SHADCN_LABS: "https://shadcn-labs.com",
   SHADCN_MCP_DOCS: "https://ui.shadcn.com/docs/mcp",
+  SHADCN_WEEKLY_LATEST_ISSUE: "https://www.shadcnweekly.com/issue/latest",
   X_SHADCN_LABS: "https://x.com/shadcnlabs",
 } as const;
 
