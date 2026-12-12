@@ -34,65 +34,81 @@ export const NumberFlipDemo = () => {
 
   return (
     <div className="@container w-full max-w-sm">
-      <div className="bg-card text-card-foreground rounded-xl border p-5 shadow-sm">
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-muted-foreground text-sm">Monthly revenue</p>
-          <div
-            role="radiogroup"
-            aria-label="Number format"
-            className="bg-muted inline-flex h-7 rounded-md p-0.5 text-xs"
-          >
-            {(Object.keys(formats) as FormatName[]).map((option) => (
-              <button
-                key={option}
-                type="button"
-                role="radio"
-                aria-checked={mode === option}
-                onClick={() => setMode(option)}
-                className={cn(
-                  "text-muted-foreground cursor-pointer rounded-[5px] px-2 font-medium capitalize outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                  mode === option && "bg-background text-foreground shadow-sm"
-                )}
-              >
-                {option}
-              </button>
-            ))}
+      <div className="border-border/60 bg-muted/50 rounded-[14px] border p-[3px]">
+        <div className="border-border/60 bg-card text-card-foreground rounded-[10px] border shadow-xs p-4">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-muted-foreground text-sm font-medium">
+              Monthly revenue
+            </p>
+            <div
+              role="radiogroup"
+              aria-label="Number format"
+              className="bg-muted inline-flex h-7 rounded-md p-0.5 text-xs dark:bg-background dark:ring-1 dark:ring-border"
+            >
+              {(Object.keys(formats) as FormatName[]).map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === option}
+                  onClick={() => setMode(option)}
+                  className={cn(
+                    "text-muted-foreground cursor-pointer rounded-[5px] px-2 font-medium capitalize outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                    mode === option &&
+                      "bg-background border-border/60 text-foreground border shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:border-transparent dark:bg-accent dark:shadow-none"
+                  )}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-        <NumberFlip
-          value={revenue}
-          format={formats[mode]}
-          stagger
-          className="mt-3 text-4xl font-semibold tracking-tight @sm:text-5xl"
-        />
-        <p className="text-muted-foreground mt-2 text-sm">
           <NumberFlip
-            value={customers}
-            className="text-foreground font-medium"
-          />{" "}
-          paying customers
-        </p>
-      </div>
-      <div className="mt-3 grid grid-cols-3 gap-2">
-        <Button variant="outline" size="sm" onClick={() => change(-249.99)}>
-          <Minus />
-          249.99
-        </Button>
-        <Button variant="outline" size="sm" onClick={() => change(1250)}>
-          <Plus />
-          1,250
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => {
-            setRevenue(round(5000 + Math.random() * 995_000));
-            setCustomers(Math.round(100 + Math.random() * 9900));
-          }}
-        >
-          <Shuffle />
-          Random
-        </Button>
+            value={revenue}
+            format={formats[mode]}
+            stagger
+            className="mt-3 text-4xl font-semibold tracking-tight tabular-nums @sm:text-5xl"
+          />
+          <p className="text-muted-foreground border-border/60 mt-3 border-t pt-3 text-xs">
+            <NumberFlip
+              value={customers}
+              className="text-foreground font-medium"
+            />{" "}
+            paying customers
+          </p>
+        </div>
+        <div className="grid grid-cols-3 gap-1 p-1 pt-1.5">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground hover:text-foreground h-7 rounded-md text-xs"
+            onClick={() => change(-249.99)}
+          >
+            <Minus />
+            249.99
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground hover:text-foreground h-7 rounded-md text-xs"
+            onClick={() => change(1250)}
+          >
+            <Plus />
+            1,250
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-muted-foreground hover:text-foreground h-7 rounded-md text-xs"
+            onClick={() => {
+              setRevenue(round(5000 + Math.random() * 995_000));
+              setCustomers(Math.round(100 + Math.random() * 9900));
+            }}
+          >
+            <Shuffle />
+            Random
+          </Button>
+        </div>
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-export const PRO_SALES_OPEN = false;
+export const PRO_SALES_OPEN = true;
 
 export const TEAM = {
   basePrice: 199,

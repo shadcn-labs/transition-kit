@@ -146,7 +146,7 @@ const ExpandableCardTrigger = ({
             }
           }}
           className={cn(
-            "bg-card text-card-foreground ring-border flex w-full cursor-pointer flex-col gap-3 overflow-hidden rounded-xl p-3 text-left shadow-xs ring-1 transition-[box-shadow,scale] outline-none hover:shadow-md focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] data-[state=open]:invisible",
+            "bg-card text-card-foreground ring-border/60 flex w-full cursor-pointer flex-col gap-3 overflow-hidden rounded-xl p-3 text-left shadow-xs ring-1 transition-[box-shadow,background-color] outline-none hover:ring-border focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] data-[state=open]:invisible",
             className
           )}
           {...props}
@@ -222,7 +222,7 @@ const ExpandableCardContent = ({
             <div
               data-slot="expandable-card-content"
               className={cn(
-                "bg-card text-card-foreground ring-border relative flex max-h-full w-full max-w-lg flex-col gap-4 overflow-y-auto rounded-xl p-4 shadow-2xl ring-1",
+                "bg-card text-card-foreground ring-border/60 relative flex max-h-full w-full max-w-lg flex-col gap-4 overflow-y-auto rounded-xl p-4 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)] ring-1",
                 className
               )}
               {...props}
@@ -230,7 +230,7 @@ const ExpandableCardContent = ({
               {children}
               <ExpandableCardClose
                 aria-label="Close"
-                className="bg-background/80 text-foreground hover:bg-background focus-visible:ring-ring/50 absolute top-6 right-6 inline-flex size-8 cursor-pointer items-center justify-center rounded-full shadow-sm backdrop-blur outline-none focus-visible:ring-[3px]"
+                className="bg-background/80 text-foreground hover:bg-background focus-visible:ring-ring/50 absolute top-6 right-6 inline-flex size-8 cursor-pointer items-center justify-center rounded-md backdrop-blur outline-none focus-visible:ring-[3px]"
               >
                 <XIcon className="size-4" />
               </ExpandableCardClose>

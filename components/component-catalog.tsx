@@ -16,6 +16,7 @@ import { DynamicIslandDemo } from "@/examples/ui/dynamic-island-demo";
 import { ExpandableCardDemo } from "@/examples/ui/expandable-card-demo";
 import { ExpandingSearchDemo } from "@/examples/ui/expanding-search-demo";
 import { FilterGridDemo } from "@/examples/ui/filter-grid-demo";
+import { HeartButtonDemo } from "@/examples/ui/heart-button-demo";
 import { KanbanBoardDemo } from "@/examples/ui/kanban-board-demo";
 import { LayoutSwitcherDemo } from "@/examples/ui/layout-switcher-demo";
 import { MorphingModalDemo } from "@/examples/ui/morphing-modal-demo";
@@ -106,6 +107,7 @@ const SECTIONS = {
       name: "number-flip",
     },
     { Demo: StatusButtonDemo, hint: "Press the button", name: "status-button" },
+    { Demo: HeartButtonDemo, hint: "Like the post", name: "heart-button" },
     { Demo: TextMorphDemo, hint: "Change the word", name: "text-morph" },
     {
       Demo: AddToCartDemo,

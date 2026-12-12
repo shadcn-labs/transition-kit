@@ -49,10 +49,10 @@ export const PaginationDemo = () => {
   return (
     <div
       ref={ref}
-      className="bg-card text-card-foreground flex w-full max-w-md flex-col gap-4 overflow-hidden rounded-xl border p-3 sm:p-4"
+      className="border-border/60 bg-muted/50 rounded-[14px] border p-[3px] flex w-full max-w-md flex-col overflow-hidden"
     >
-      <div className="flex items-baseline justify-between">
-        <p className="text-sm font-semibold">Articles</p>
+      <div className="flex items-baseline justify-between px-3 py-2">
+        <p className="text-sm font-medium">Articles</p>
         <p className="text-muted-foreground text-xs tabular-nums">
           Page {page} of {TOTAL}
         </p>
@@ -63,14 +63,11 @@ export const PaginationDemo = () => {
         enter={slide}
         exit={slide}
       >
-        <ul className="grid gap-2">
+        <ul className="border-border/60 bg-card text-card-foreground rounded-[10px] border shadow-xs divide-border/60 divide-y overflow-hidden">
           {Array.from({ length: PER_PAGE }, (_, index) => {
             const number = (page - 1) * PER_PAGE + index;
             return (
-              <li
-                key={number}
-                className="bg-muted/50 flex items-center gap-3 rounded-lg px-3 py-2.5"
-              >
+              <li key={number} className="flex h-11 items-center gap-3 px-3">
                 <span className="text-muted-foreground w-6 font-mono text-xs tabular-nums">
                   {String(number + 1).padStart(2, "0")}
                 </span>
@@ -88,7 +85,7 @@ export const PaginationDemo = () => {
         onPageChange={setPage}
         size={narrow ? "sm" : "md"}
         siblings={narrow ? 0 : 1}
-        className="mx-auto"
+        className="mx-auto py-2"
       />
     </div>
   );

@@ -73,7 +73,7 @@ export const ThemeModeSwitch = ({
       aria-label="Theme"
       data-slot="theme-mode-switch"
       className={cn(
-        "border-border bg-background inline-flex items-center gap-0.5 rounded-full border p-0.5",
+        "border-border/60 bg-background inline-flex items-center gap-0.5 rounded-lg border p-0.5",
         className
       )}
       onKeyDown={handleKeyDown}
@@ -97,7 +97,7 @@ export const ThemeModeSwitch = ({
             tabIndex={focusable ? 0 : -1}
             data-slot="theme-mode-switch-option"
             data-state={checked ? "checked" : "unchecked"}
-            className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 data-[state=checked]:bg-muted data-[state=checked]:text-foreground inline-flex size-7 cursor-pointer items-center justify-center rounded-full transition-[color,background-color,box-shadow] outline-none focus-visible:ring-[3px] [&_svg]:pointer-events-none [&_svg]:size-4"
+            className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 data-[state=checked]:bg-muted data-[state=checked]:text-foreground inline-flex size-7 cursor-pointer items-center justify-center rounded-md transition-[color,background-color,box-shadow] outline-none focus-visible:ring-[3px] [&_svg]:pointer-events-none [&_svg]:size-4"
             onClick={(event) => setTheme(value, { origin: event, transition })}
           >
             <Icon aria-hidden="true" />

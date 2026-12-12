@@ -264,14 +264,14 @@ const StackNavigator = ({
         data-slot="stack-navigator"
         onKeyDown={handleKeyDown}
         className={cn(
-          "bg-card text-card-foreground relative flex h-96 w-full flex-col overflow-hidden rounded-xl border text-sm",
+          "bg-card text-card-foreground relative flex h-96 w-full flex-col overflow-hidden rounded-xl border border-border/60 text-sm",
           className
         )}
         {...props}
       >
         <header
           data-slot="stack-header"
-          className="@container/stack-header grid h-12 shrink-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 border-b px-2"
+          className="@container/stack-header grid h-12 shrink-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 border-b border-border/60 px-2"
         >
           <div className="flex min-w-0 justify-start">
             {previous ? (

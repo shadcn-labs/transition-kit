@@ -49,7 +49,7 @@ export const LayoutSwitcherDemo = () => (
   <LayoutSwitcher className="h-[24rem] w-full max-w-xl @lg:h-[20rem]">
     <div className="flex items-center justify-between">
       <div>
-        <p className="text-sm font-medium">Team</p>
+        <p className="text-base font-medium">Team</p>
         <p className="text-muted-foreground text-xs">
           {members.length} members
         </p>

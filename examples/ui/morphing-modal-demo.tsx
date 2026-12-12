@@ -76,7 +76,7 @@ export const MorphingModalDemo = () => {
         }
       }}
     >
-      <MorphingModalTrigger className="bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-ring/50 h-9 cursor-pointer rounded-md px-4 text-sm font-medium outline-none transition-colors focus-visible:ring-[3px]">
+      <MorphingModalTrigger className="bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-ring/50 h-8 cursor-pointer rounded-lg px-3 text-sm font-medium outline-none transition-colors focus-visible:ring-[3px]">
         Share project
       </MorphingModalTrigger>
       <MorphingModalContent aria-label="Share project">
@@ -94,9 +94,9 @@ export const MorphingModalDemo = () => {
                   key={action.view}
                   type="button"
                   onClick={() => go(action.view)}
-                  className="hover:bg-accent focus-visible:ring-ring/50 flex cursor-pointer items-center gap-3 rounded-lg p-2.5 text-left outline-none focus-visible:ring-[3px] [&_svg]:size-4"
+                  className="hover:bg-muted/60 focus-visible:ring-ring/50 flex cursor-pointer items-center gap-3 rounded-lg p-2 text-left outline-none focus-visible:ring-[3px] [&_svg]:size-4"
                 >
-                  <span className="bg-muted flex size-9 items-center justify-center rounded-md">
+                  <span className="bg-muted border-background flex size-9 items-center justify-center rounded-[10px] border-2 shadow-[0_1px_3px_rgb(0_0_0/0.14)]">
                     {action.icon}
                   </span>
                   <span className="grid">
@@ -133,7 +133,7 @@ export const MorphingModalDemo = () => {
           <MorphingModalView id="link">
             {back}
             <MorphingModalTitle>Copy link</MorphingModalTitle>
-            <div className="bg-muted text-muted-foreground truncate rounded-md px-3 py-2 font-mono text-xs">
+            <div className="border-border/60 bg-muted/50 text-muted-foreground truncate rounded-lg border px-2.5 py-1.5 font-mono text-xs">
               https://example.com/p/launch-plan
             </div>
           </MorphingModalView>
@@ -149,9 +149,9 @@ export const MorphingModalDemo = () => {
               type="email"
               placeholder="name@company.com"
               aria-label="Recipient email"
-              className="border-input focus-visible:ring-ring/50 h-9 rounded-md border bg-transparent px-3 text-sm outline-none focus-visible:ring-[3px]"
+              className="border-border/60 focus-visible:ring-ring/50 h-8 rounded-lg border bg-transparent px-2.5 text-sm outline-none focus-visible:ring-[3px]"
             />
-            <Button className="w-full">Send copy</Button>
+            <Button className="h-8 w-full rounded-lg">Send copy</Button>
           </MorphingModalView>
         ) : null}
       </MorphingModalContent>

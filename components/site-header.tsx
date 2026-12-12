@@ -73,9 +73,11 @@ export const SiteHeader = () => {
         <MainNav items={navItems} className="hidden lg:flex" />
 
         <div className="ml-auto flex items-stretch">
-          <div className={cn(CELL, "hidden px-2 md:flex")}>
-            <CommandMenu navItems={navItems} tree={tree} />
-          </div>
+          {isHome ? null : (
+            <div className={cn(CELL, "hidden px-2 md:flex")}>
+              <CommandMenu navItems={navItems} tree={tree} />
+            </div>
+          )}
           <div className={cn(CELL, "hidden px-1 sm:flex")}>
             <NavItemGithub />
           </div>

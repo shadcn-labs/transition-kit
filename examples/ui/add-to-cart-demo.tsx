@@ -57,7 +57,7 @@ const ProductCard = ({ product }: { product: Product }) => {
   const imageRef = React.useRef<HTMLDivElement>(null);
   // A row on narrow screens, a card once three fit side by side.
   return (
-    <div className="bg-card text-card-foreground flex items-center gap-3 rounded-xl border p-2 @lg:flex-col @lg:items-stretch @lg:p-3">
+    <div className="bg-card text-card-foreground border-border/60 flex items-center gap-3 rounded-xl border p-2 @lg:flex-col @lg:items-stretch @lg:p-3">
       <div
         ref={imageRef}
         className="size-14 shrink-0 overflow-hidden rounded-lg @lg:aspect-[4/3] @lg:size-auto"

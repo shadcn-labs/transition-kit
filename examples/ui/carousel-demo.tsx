@@ -52,7 +52,7 @@ export const CarouselDemo = () => (
         {places.map((place, index) => (
           <CarouselItem
             key={place.title}
-            className="bg-card text-card-foreground border"
+            className="bg-card text-card-foreground border-border/60 border"
           >
             <div
               aria-hidden

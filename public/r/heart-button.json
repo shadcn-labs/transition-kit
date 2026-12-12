@@ -1,0 +1,112 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heart-button",
+  "title": "Heart Button",
+  "description": "A like button whose fill blooms from the heart with a burst of sparks, while the count rolls up; unliking drains the fill and rolls it back.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://transition-kit.space/r/ui-transition.json"
+  ],
+  "files": [
+    {
+      "path": ".registry-build/registry/ui/heart-button.tsx",
+      "content": "\"use client\";\n\nimport { HeartIcon } from \"lucide-react\";\nimport * as React from \"react\";\nimport { addTransitionType, startTransition, ViewTransition } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { tk, useTransitionNames } from \"@/components/transitions/ui-transition\";\n\nconst SPARKS = Array.from({ length: 8 }, (_, index) => {\n  const angle = (index * Math.PI) / 4 - Math.PI / 2;\n  const far = index % 2 === 0;\n  const distance = far ? 15 : 11;\n  return {\n    \"--delay\": far ? \"0ms\" : \"40ms\",\n    \"--size\": far ? \"4px\" : \"3px\",\n    \"--x\": `${(Math.cos(angle) * distance).toFixed(2)}px`,\n    \"--y\": `${(Math.sin(angle) * distance).toFixed(2)}px`,\n  } as React.CSSProperties;\n});\n\nconst defaultFormat = new Intl.NumberFormat(\"en-US\").format;\n\ntype HeartButtonProps = Omit<React.ComponentProps<\"button\">, \"children\"> & {\n  pressed?: boolean;\n  defaultPressed?: boolean;\n  onPressedChange?: (pressed: boolean) => void;\n  count?: number;\n  defaultCount?: number;\n  formatCount?: (count: number) => string;\n  label?: string;\n};\n\nconst HeartButton = ({\n  pressed: pressedProp,\n  defaultPressed = false,\n  onPressedChange,\n  count: countProp,\n  defaultCount,\n  formatCount = defaultFormat,\n  label = \"Like\",\n  className,\n  onClick,\n  \"aria-label\": ariaLabel,\n  ...props\n}: HeartButtonProps) => {\n  const [uncontrolledPressed, setUncontrolledPressed] =\n    React.useState(defaultPressed);\n  const [uncontrolledCount, setUncontrolledCount] =\n    React.useState(defaultCount);\n  const pressed = pressedProp ?? uncontrolledPressed;\n  const count = countProp ?? uncontrolledCount;\n  const [before, setBefore] = React.useState(count);\n  const [burst, setBurst] = React.useState(0);\n  const pressedRef = React.useRef(pressed);\n  const countRef = React.useRef(count);\n  const names = useTransitionNames();\n  const on = names(\"on\");\n  const off = names(\"off\");\n\n  React.useLayoutEffect(() => {\n    pressedRef.current = pressed;\n    countRef.current = count;\n  }, [pressed, count]);\n\n  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {\n    onClick?.(event);\n    if (event.defaultPrevented) {\n      return;\n    }\n    const next = !pressedRef.current;\n    const from = countRef.current;\n    pressedRef.current = next;\n    if (countProp === undefined && from !== undefined) {\n      countRef.current = Math.max(0, from + (next ? 1 : -1));\n    }\n    if (next) {\n      setBurst((value) => value + 1);\n    }\n    startTransition(() => {\n      addTransitionType(next ? on : off);\n      setBefore(from);\n      setUncontrolledPressed(next);\n      setUncontrolledCount(countRef.current);\n      onPressedChange?.(next);\n    });\n  };\n\n  const text = count === undefined ? \"\" : formatCount(count);\n  const previous = before === undefined ? \"\" : formatCount(before);\n  const chars = [...text];\n  const changedPlaces = chars\n    .map((_, index) => chars.length - 1 - index)\n    .filter((place) => previous.at(-1 - place) !== text.at(-1 - place))\n    .toSorted((a, b) => a - b);\n  const settle = {\n    [off]: tk(\"tk-morph\"),\n    [on]: tk(\"tk-morph\"),\n    default: \"none\",\n  };\n\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"heart-button\"\n      data-state={pressed ? \"on\" : \"off\"}\n      aria-pressed={pressed}\n      aria-label={ariaLabel ?? (text ? `${label}, ${text}` : label)}\n      onClick={handleClick}\n      className={cn(\n        \"text-muted-foreground hover:bg-muted hover:text-foreground inline-flex h-8 min-w-8 shrink-0 cursor-pointer touch-manipulation items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm font-medium whitespace-nowrap tabular-nums transition-[background-color,scale] duration-150 ease-out outline-none select-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50 data-[state=on]:text-rose-500 data-[state=on]:hover:text-rose-500 motion-reduce:active:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n        !text && \"px-0\",\n        className\n      )}\n      {...props}\n    >\n      <span data-slot=\"heart-button-icon\" className=\"relative inline-flex\">\n        <ViewTransition\n          default=\"none\"\n          update={{\n            [off]: tk(\"tk-heart-button-drain\"),\n            [on]: tk(\"tk-heart-button-fill\"),\n            default: \"none\",\n          }}\n        >\n          <span className=\"inline-flex\">\n            <HeartIcon className={cn(pressed && \"fill-current\")} />\n          </span>\n        </ViewTransition>\n        {burst > 0 ? (\n          <span\n            key={burst}\n            aria-hidden\n            data-slot=\"heart-button-burst\"\n            className=\"tk-heart-button-burst pointer-events-none absolute inset-0\"\n          >\n            <span className=\"tk-heart-button-ring\" />\n            {SPARKS.map((style, index) => (\n              <span\n                key={index}\n                className=\"tk-heart-button-spark\"\n                style={style}\n              />\n            ))}\n          </span>\n        ) : null}\n      </span>\n      {text ? (\n        <span\n          aria-hidden\n          data-slot=\"heart-button-count\"\n          className=\"inline-flex\"\n        >\n          {chars.map((char, index) => {\n            const place = chars.length - 1 - index;\n            const rank = changedPlaces.indexOf(place);\n            const roll = (direction: \"tk-up\" | \"tk-down\") =>\n              tk(\n                \"tk-roll\",\n                direction,\n                \"tk-clip\",\n                rank > 0 && `tk-delay-${Math.min(rank, 8)}`\n              );\n            const rolls = {\n              [off]: roll(\"tk-down\"),\n              [on]: roll(\"tk-up\"),\n              default: \"none\",\n            };\n            return (\n              <ViewTransition\n                key={place}\n                default=\"none\"\n                update={rank === -1 ? settle : rolls}\n                enter={rolls}\n                exit={rolls}\n              >\n                <span className=\"inline-block\">{char}</span>\n              </ViewTransition>\n            );\n          })}\n        </span>\n      ) : null}\n    </button>\n  );\n};\n\nexport { HeartButton };\nexport type { HeartButtonProps };\n",
+      "type": "registry:component",
+      "target": "components/transitions/heart-button.tsx"
+    }
+  ],
+  "css": {
+    "::view-transition-old(.tk-heart-button-fill), ::view-transition-new(.tk-heart-button-fill), ::view-transition-old(.tk-heart-button-drain), ::view-transition-new(.tk-heart-button-drain)": {
+      "mix-blend-mode": "normal"
+    },
+    "::view-transition-old(.tk-heart-button-fill)": {
+      "animation": "var(--tk-ui-exit) var(--tk-ui-ease-out) both tk-heart-button-shrink"
+    },
+    "::view-transition-new(.tk-heart-button-fill)": {
+      "animation": "var(--tk-ui-move) var(--tk-ui-spring) both tk-heart-button-fill"
+    },
+    "::view-transition-old(.tk-heart-button-drain)": {
+      "animation": "calc(var(--tk-ui-exit) * 1.4) var(--tk-ui-ease-out) both tk-heart-button-drain"
+    },
+    "::view-transition-new(.tk-heart-button-drain)": {
+      "animation": "none"
+    },
+    ".tk-heart-button-ring": {
+      "position": "absolute",
+      "inset": "0",
+      "border": "1.5px solid currentColor",
+      "border-radius": "9999px",
+      "animation": "calc(var(--tk-ui-slow) * 0.8) var(--tk-ui-ease-out) both tk-heart-button-ring"
+    },
+    ".tk-heart-button-spark": {
+      "position": "absolute",
+      "top": "50%",
+      "left": "50%",
+      "width": "var(--size)",
+      "height": "var(--size)",
+      "margin": "calc(var(--size) / -2)",
+      "border-radius": "9999px",
+      "background": "currentColor",
+      "animation": "calc(var(--tk-ui-slow) * 0.8) var(--tk-ui-ease-out) var(--delay) both tk-heart-button-spark"
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      ".tk-heart-button-burst": {
+        "display": "none"
+      }
+    },
+    "@keyframes tk-heart-button-shrink": {
+      "to": {
+        "opacity": "0",
+        "scale": "0.7"
+      }
+    },
+    "@keyframes tk-heart-button-fill": {
+      "from": {
+        "clip-path": "circle(0% at 50% 55%)",
+        "scale": "0.7"
+      },
+      "to": {
+        "clip-path": "circle(80% at 50% 55%)"
+      }
+    },
+    "@keyframes tk-heart-button-drain": {
+      "from": {
+        "clip-path": "circle(80% at 50% 55%)"
+      },
+      "to": {
+        "clip-path": "circle(0% at 50% 55%)"
+      }
+    },
+    "@keyframes tk-heart-button-ring": {
+      "from": {
+        "opacity": "0.8",
+        "scale": "0.3"
+      },
+      "to": {
+        "opacity": "0",
+        "scale": "1.9"
+      }
+    },
+    "@keyframes tk-heart-button-spark": {
+      "from": {
+        "opacity": "0",
+        "translate": "0 0",
+        "scale": "0.4"
+      },
+      "30%": {
+        "opacity": "1"
+      },
+      "to": {
+        "opacity": "0",
+        "translate": "var(--x) var(--y)",
+        "scale": "0"
+      }
+    }
+  },
+  "categories": [
+    "ui"
+  ],
+  "type": "registry:component"
+}

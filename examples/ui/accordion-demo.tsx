@@ -35,16 +35,26 @@ const faqs = [
 export const AccordionDemo = () => (
   // Fixed height with the list at the top, so opening an answer never
   // re-centres the preview or pushes anything outside the accordion.
-  <div className="h-80 w-full max-w-md">
-    <Accordion type="single" collapsible defaultValue="cancel">
-      {faqs.map((faq) => (
-        <AccordionItem key={faq.value} value={faq.value}>
-          <AccordionTrigger>{faq.question}</AccordionTrigger>
-          <AccordionContent className="text-muted-foreground leading-relaxed">
-            {faq.answer}
-          </AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
+  <div className="h-96 w-full max-w-md">
+    <div className="border-border/60 bg-muted/50 rounded-[14px] border p-[3px]">
+      <p className="px-3 py-2 text-xs font-medium text-muted-foreground">
+        Billing FAQ
+      </p>
+      <Accordion
+        type="single"
+        collapsible
+        defaultValue="cancel"
+        className="border-border/60 bg-card text-card-foreground rounded-[10px] border shadow-xs px-4"
+      >
+        {faqs.map((faq) => (
+          <AccordionItem key={faq.value} value={faq.value}>
+            <AccordionTrigger>{faq.question}</AccordionTrigger>
+            <AccordionContent className="text-muted-foreground leading-relaxed">
+              {faq.answer}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </div>
   </div>
 );

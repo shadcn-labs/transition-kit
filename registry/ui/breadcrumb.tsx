@@ -99,7 +99,7 @@ const Breadcrumb = ({
                     type="button"
                     aria-label={`Show ${hiddenIds.size} more`}
                     onClick={expand}
-                    className="hover:bg-accent hover:text-foreground focus-visible:ring-ring/50 flex h-6 cursor-pointer items-center rounded-md px-1.5 outline-none transition-colors focus-visible:ring-[3px]"
+                    className="hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 flex h-6 cursor-pointer items-center rounded-md px-1.5 outline-none transition-colors focus-visible:ring-[3px]"
                   >
                     …
                   </button>

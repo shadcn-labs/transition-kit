@@ -56,7 +56,7 @@ const sameItems = <T,>(a: T[], b: T[]) =>
   a.length === b.length && a.every((item, index) => item === b[index]);
 
 const buttonBase =
-  "inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md px-4 text-sm font-medium whitespace-nowrap transition-colors outline-none has-[>svg]:px-3 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+  "inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors outline-none has-[>svg]:px-2.5 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 
 /** The step viewport's slide, in the direction the wizard moves. */
 const slideStep = (direction: Direction) =>
@@ -172,7 +172,7 @@ const StepWizard = ({
           data-slot="step-wizard"
           data-step={step}
           className={cn(
-            "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border p-6 shadow-sm",
+            "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border border-border/60 p-6",
             className
           )}
           {...props}
@@ -270,7 +270,7 @@ const StepWizardIndicator = ({
                             "bg-primary text-primary-foreground group-hover/step:bg-primary/85",
                           state === "current" && "text-primary-foreground",
                           state === "upcoming" &&
-                            "bg-background text-muted-foreground border"
+                            "bg-background text-muted-foreground border border-border"
                         )}
                       >
                         {state === "complete" ? (
@@ -438,7 +438,7 @@ const StepWizardPrevious = ({
         }}
         className={cn(
           buttonBase,
-          "bg-background hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 border shadow-xs",
+          "bg-background hover:bg-muted dark:bg-input/30 dark:border-input dark:hover:bg-input/50 border border-border",
           className
         )}
         {...props}
@@ -477,7 +477,7 @@ const StepWizardNext = ({
         }}
         className={cn(
           buttonBase,
-          "bg-primary text-primary-foreground hover:bg-primary/90 aria-disabled:hover:bg-primary shadow-xs",
+          "bg-primary text-primary-foreground hover:bg-primary/90 aria-disabled:hover:bg-primary",
           className
         )}
         {...props}

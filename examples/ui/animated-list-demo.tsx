@@ -3,8 +3,10 @@
 import {
   ArrowDownWideNarrow,
   Bug,
+  CheckCheck,
   CreditCard,
   GitPullRequest,
+  Inbox,
   MessageSquare,
   Plus,
   Rocket,
@@ -25,7 +27,6 @@ import {
 interface Notification {
   id: number;
   icon: LucideIcon;
-  tone: string;
   title: string;
   detail: string;
   /** Minutes ago. */
@@ -37,37 +38,31 @@ const templates: Omit<Notification, "id" | "age">[] = [
     detail: "feat: keyboard shortcuts for the editor",
     icon: GitPullRequest,
     title: "Maya opened a pull request",
-    tone: "bg-muted text-muted-foreground",
   },
   {
     detail: "Production is live at v2.14.0",
     icon: Rocket,
     title: "Deploy finished",
-    tone: "bg-muted text-muted-foreground",
   },
   {
     detail: "“Can we ship this behind a flag?”",
     icon: MessageSquare,
     title: "Jonas replied in #design",
-    tone: "bg-muted text-muted-foreground",
   },
   {
     detail: "TypeError in checkout/summary.tsx",
     icon: Bug,
     title: "New issue in production",
-    tone: "bg-muted text-muted-foreground",
   },
   {
     detail: "Invoice #1042 for $240.00",
     icon: CreditCard,
     title: "Payment received",
-    tone: "bg-muted text-muted-foreground",
   },
   {
     detail: "Priya joined the Acme workspace",
     icon: UserPlus,
     title: "New team member",
-    tone: "bg-muted text-muted-foreground",
   },
 ];
 
@@ -120,23 +115,37 @@ export const AnimatedListDemo = () => {
   };
 
   return (
-    <div className="@container flex w-full max-w-md flex-col gap-3">
-      <div className="flex items-center gap-2">
-        <p className="mr-auto text-sm font-medium">
-          Inbox{" "}
-          <span className="text-muted-foreground tabular-nums">
+    <div className="@container border-border/60 bg-muted/50 flex w-full max-w-md flex-col rounded-[14px] border p-[3px]">
+      <div className="flex items-center gap-1.5 py-1.5 pr-1 pl-3">
+        <p className="mr-auto flex items-center gap-2 text-sm font-medium">
+          Inbox
+          <span className="border-border/60 bg-background text-muted-foreground grid h-5 min-w-6 place-items-center rounded-md border px-1.5 text-xs font-normal tabular-nums dark:border-transparent dark:bg-white/[0.07]">
             {items.length}
           </span>
         </p>
-        <Button size="sm" variant="outline" onClick={shuffle}>
+        <Button
+          size="sm"
+          variant="ghost"
+          className="text-muted-foreground hover:text-foreground h-7 rounded-md px-2 text-xs"
+          onClick={shuffle}
+        >
           <Shuffle />
           <span className="sr-only @sm:not-sr-only">Shuffle</span>
         </Button>
-        <Button size="sm" variant="outline" onClick={sortByTime}>
+        <Button
+          size="sm"
+          variant="ghost"
+          className="text-muted-foreground hover:text-foreground h-7 rounded-md px-2 text-xs"
+          onClick={sortByTime}
+        >
           <ArrowDownWideNarrow />
           <span className="sr-only @sm:not-sr-only">Sort</span>
         </Button>
-        <Button size="sm" onClick={addNotification}>
+        <Button
+          size="sm"
+          className="h-7 rounded-md px-2.5 text-xs"
+          onClick={addNotification}
+        >
           <Plus />
           Add
         </Button>
@@ -144,14 +153,15 @@ export const AnimatedListDemo = () => {
       <div className="relative">
         <AnimatedList
           aria-label="Notifications"
-          className="bg-muted/40 h-72 overflow-y-auto overscroll-contain rounded-xl border p-2"
+          className="h-72 overflow-y-auto overscroll-contain [scrollbar-width:thin]"
         >
           {items.map((item) => (
             <AnimatedListItem key={item.id} id={item.id} className="pr-1.5">
-              <span
-                className={`grid size-8 shrink-0 place-items-center rounded-md ${item.tone}`}
-              >
-                <item.icon aria-hidden className="size-4" />
+              <span className="bg-muted border-background grid size-8 shrink-0 place-items-center rounded-lg border-2 shadow-[0_1px_3px_rgb(0_0_0/0.14)]">
+                <item.icon
+                  aria-hidden
+                  className="text-muted-foreground size-4"
+                />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{item.title}</span>
@@ -159,7 +169,7 @@ export const AnimatedListDemo = () => {
                   {item.detail}
                 </span>
               </span>
-              <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
+              <span className="text-muted-foreground shrink-0 font-mono text-[0.7rem] tabular-nums">
                 {formatAge(item.age)}
               </span>
               <Button
@@ -178,10 +188,36 @@ export const AnimatedListDemo = () => {
           ))}
         </AnimatedList>
         {items.length === 0 ? (
-          <p className="text-muted-foreground pointer-events-none absolute inset-0 grid place-items-center text-sm">
-            You&apos;re all caught up.
-          </p>
+          <div className="pointer-events-none absolute inset-0 grid place-items-center">
+            <div className="flex flex-col items-center gap-2 text-center">
+              <span className="border-border/60 bg-background grid size-10 place-items-center rounded-lg border">
+                <Inbox aria-hidden className="text-muted-foreground size-5" />
+              </span>
+              <p className="text-sm font-medium">You&apos;re all caught up</p>
+              <p className="text-muted-foreground text-xs">
+                New notifications will show up here.
+              </p>
+            </div>
+          </div>
         ) : null}
+      </div>
+      <div className="flex items-center justify-between gap-3 py-1.5 pr-1 pl-3">
+        <p className="text-muted-foreground text-xs">
+          {items.length === 0 ? "Nothing new" : `${items.length} unread`}
+        </p>
+        <Button
+          size="sm"
+          variant="ghost"
+          disabled={items.length === 0}
+          className="text-muted-foreground hover:text-foreground h-7 rounded-md px-2 text-xs"
+          onClick={() => {
+            set([]);
+            setAnnouncement("All notifications marked as read");
+          }}
+        >
+          <CheckCheck />
+          Mark all as read
+        </Button>
       </div>
       <p role="status" className="sr-only">
         {announcement}

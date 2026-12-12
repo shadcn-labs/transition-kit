@@ -146,7 +146,7 @@ const ProductGalleryMedia = ({
   );
 
 const controlClass =
-  "bg-background/90 text-foreground absolute top-1/2 inline-flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border shadow-sm outline-none transition-colors hover:bg-background focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:size-4";
+  "bg-background/90 text-foreground absolute top-1/2 inline-flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border border-border/60 outline-none backdrop-blur transition-colors hover:bg-background focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:size-4";
 
 const ProductGalleryMain = ({
   controls = true,

@@ -107,7 +107,7 @@ const Avatar = ({ chat, className }: { chat: Chat; className: string }) => (
 const Inbox = () => {
   const { push } = useStack();
   return (
-    <ul className="divide-y">
+    <ul className="divide-border/60 divide-y">
       {chats.map((chat) => (
         <li key={chat.id}>
           <button
@@ -166,18 +166,21 @@ const Conversation = ({ chat }: { chat: Chat }) => {
           )
         )}
       </div>
-      <form onSubmit={send} className="flex items-center gap-2 border-t p-2">
+      <form
+        onSubmit={send}
+        className="border-border/60 flex items-center gap-2 border-t p-2"
+      >
         <input
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           placeholder="Message"
           aria-label={`Message ${chat.name}`}
-          className="bg-muted placeholder:text-muted-foreground focus-visible:ring-ring/50 h-8 min-w-0 flex-1 rounded-full px-3 outline-none focus-visible:ring-[3px]"
+          className="bg-muted placeholder:text-muted-foreground focus-visible:ring-ring/50 h-8 min-w-0 flex-1 rounded-lg px-2.5 outline-none focus-visible:ring-[3px]"
         />
         <button
           type="submit"
           aria-label="Send"
-          className="bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-ring/50 grid size-8 shrink-0 cursor-pointer place-items-center rounded-full outline-none focus-visible:ring-[3px]"
+          className="bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-ring/50 grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg outline-none focus-visible:ring-[3px]"
         >
           <SendHorizontal className="size-4" />
         </button>
@@ -225,7 +228,7 @@ const Contact = ({ chat }: { chat: Chat }) => {
         <button
           type="button"
           onClick={pop}
-          className="bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-ring/50 inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-md font-medium outline-none focus-visible:ring-[3px]"
+          className="bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-ring/50 inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg font-medium outline-none focus-visible:ring-[3px]"
         >
           <MessageCircle aria-hidden className="size-4" />
           Message
@@ -233,7 +236,7 @@ const Contact = ({ chat }: { chat: Chat }) => {
         <button
           type="button"
           onClick={popToRoot}
-          className="hover:bg-muted focus-visible:ring-ring/50 inline-flex h-8 cursor-pointer items-center justify-center rounded-md border font-medium outline-none focus-visible:ring-[3px]"
+          className="hover:bg-muted focus-visible:ring-ring/50 inline-flex h-8 cursor-pointer items-center justify-center rounded-lg border border-border font-medium outline-none focus-visible:ring-[3px]"
         >
           All messages
         </button>

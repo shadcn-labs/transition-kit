@@ -263,7 +263,7 @@ const SortableTable = <Row extends { id: RowId }>({
             placeholder={searchPlaceholder}
             autoComplete="off"
             onChange={(event) => changeQuery(event.target.value)}
-            className="pl-8"
+            className="border-border/60 h-8 rounded-lg pl-8 shadow-none"
           />
         </div>
       ) : null}
@@ -296,7 +296,7 @@ const SortableTable = <Row extends { id: RowId }>({
                     aria-sort={ariaSort(direction)}
                     data-slot="sortable-table-head"
                     className={cn(
-                      "text-muted-foreground h-9 border-b px-2 align-middle font-medium whitespace-nowrap",
+                      "text-muted-foreground h-10 border-b border-border/60 px-2 align-middle font-normal whitespace-nowrap",
                       alignClass[align],
                       column.className
                     )}
@@ -310,7 +310,7 @@ const SortableTable = <Row extends { id: RowId }>({
                         data-state={direction ?? "none"}
                         onClick={() => changeSort(column.key)}
                         className={cn(
-                          "group/sort hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring/50 data-[state=asc]:text-foreground data-[state=desc]:text-foreground -mx-2 inline-flex h-8 max-w-[calc(100%+1rem)] cursor-pointer items-center gap-1.5 rounded-md px-2 font-medium transition-colors outline-none focus-visible:ring-[3px]",
+                          "group/sort hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 data-[state=asc]:text-foreground data-[state=desc]:text-foreground -mx-2 inline-flex h-8 max-w-[calc(100%+1rem)] cursor-pointer items-center gap-1.5 rounded-md px-2 font-medium transition-colors outline-none focus-visible:ring-[3px]",
                           align === "right" && "flex-row-reverse"
                         )}
                       >
@@ -343,7 +343,7 @@ const SortableTable = <Row extends { id: RowId }>({
                       key={column.key}
                       data-slot="sortable-table-cell"
                       className={cn(
-                        "group-hover/row:bg-muted/50 h-9 truncate border-b px-2 align-middle tabular-nums transition-colors group-last/row:border-b-0",
+                        "group-hover/row:bg-muted/40 h-11 truncate border-b border-border/40 px-2 align-middle tabular-nums transition-colors group-last/row:border-b-0",
                         alignClass[column.align ?? "left"],
                         column.className
                       )}

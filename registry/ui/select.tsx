@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronsUpDown } from "lucide-react";
+import { ChevronsUpDown } from "lucide-react";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -231,7 +231,7 @@ const Select = ({
           show();
         }
       }}
-      className="bg-popover text-popover-foreground ring-border hover:bg-accent focus-visible:ring-ring/50 flex h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 text-sm shadow-xs ring-1 outline-none transition-colors focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:invisible [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+      className="bg-popover text-popover-foreground ring-border/60 hover:bg-muted/60 focus-visible:ring-ring/50 flex h-8 w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 text-sm ring-1 outline-none transition-colors focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:invisible [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
     >
       {selected && !open ? (
         <React.ViewTransition
@@ -301,7 +301,7 @@ const Select = ({
                 toggle(false);
               }
             }}
-            className="bg-popover text-popover-foreground ring-border absolute start-0 top-0 z-50 flex max-h-72 w-full min-w-max flex-col overflow-y-auto rounded-lg p-1 text-sm shadow-lg ring-1 outline-none"
+            className="bg-popover text-popover-foreground ring-border/60 absolute start-0 top-0 z-50 flex max-h-72 w-full min-w-max flex-col overflow-y-auto rounded-lg p-1 text-sm shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)] ring-1 outline-none"
           >
             {options.map((option, index) => {
               const isSelected = option.value === value;
@@ -324,7 +324,7 @@ const Select = ({
                       toggle(false, option.value);
                     }
                   }}
-                  className="data-[active]:bg-accent data-[active]:text-accent-foreground flex h-8 cursor-pointer items-center justify-between gap-3 rounded-md px-2 select-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+                  className="data-[active]:bg-muted/60 aria-selected:bg-muted aria-selected:font-medium flex h-8 cursor-pointer items-center justify-between gap-3 rounded-md px-2 select-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
                 >
                   {index === active ? (
                     <React.ViewTransition
@@ -343,9 +343,6 @@ const Select = ({
                       <span className="truncate">{option.label}</span>
                     </span>
                   )}
-                  {isSelected ? (
-                    <Check className="text-foreground" aria-hidden />
-                  ) : null}
                 </div>
               );
             })}

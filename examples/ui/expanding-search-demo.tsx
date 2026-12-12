@@ -11,15 +11,30 @@ export const ExpandingSearchDemo = () => {
 
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
-      <div className="bg-card flex h-14 items-center gap-2 rounded-xl border px-4">
-        <span className="mr-auto text-sm font-semibold">Acme</span>
-        <ExpandingSearch
-          placeholder="Search docs…"
-          onSubmit={(value) => setSubmitted(value)}
-        />
-        <Button size="icon" variant="ghost" aria-label="Notifications">
-          <BellIcon />
-        </Button>
+      <div className="border-border/60 bg-muted/50 rounded-[14px] border p-[3px]">
+        <div className="border-border/60 bg-card text-card-foreground rounded-[10px] border shadow-xs flex h-12 items-center gap-1.5 pr-2 pl-3">
+          <span className="mr-auto flex items-center gap-2 text-[15px] font-medium">
+            <span
+              aria-hidden
+              className="bg-primary text-primary-foreground grid size-6 place-items-center rounded-md text-xs font-semibold"
+            >
+              A
+            </span>
+            Acme
+          </span>
+          <ExpandingSearch
+            placeholder="Search docs…"
+            onSubmit={(value) => setSubmitted(value)}
+          />
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label="Notifications"
+            className="text-muted-foreground hover:text-foreground size-8 rounded-md"
+          >
+            <BellIcon />
+          </Button>
+        </div>
       </div>
       <p
         role="status"

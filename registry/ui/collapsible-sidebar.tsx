@@ -175,7 +175,7 @@ const CollapsibleSidebarTrigger = ({
         }
       }}
       className={cn(
-        "text-muted-foreground hover:text-foreground relative inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "text-muted-foreground hover:text-foreground relative inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
         className
       )}
       {...props}
@@ -233,7 +233,7 @@ const CollapsibleSidebarItem = ({
         }
       }}
       className={cn(
-        "text-muted-foreground hover:text-foreground data-[state=active]:text-foreground relative flex h-9 w-full shrink-0 cursor-pointer items-center gap-3 rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "text-muted-foreground hover:text-foreground data-[state=active]:text-foreground relative flex h-8 w-full shrink-0 cursor-pointer items-center gap-3 rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
         className
       )}
       {...props}
@@ -248,7 +248,7 @@ const CollapsibleSidebarItem = ({
           <span
             aria-hidden
             data-slot="collapsible-sidebar-indicator"
-            className="bg-background dark:bg-input/40 absolute inset-0 rounded-md shadow-sm"
+            className="bg-background border-border/60 dark:bg-accent absolute inset-0 rounded-md border dark:border-transparent"
           />
         </ViewTransition>
       ) : null}
