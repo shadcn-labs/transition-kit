@@ -64,10 +64,11 @@ const tasks = [
 ];
 
 const tagClassName: Record<string, string> = {
-  Bug: "bg-muted text-muted-foreground",
-  Design: "bg-muted text-muted-foreground",
-  Docs: "bg-muted text-muted-foreground",
-  Feature: "bg-muted text-muted-foreground",
+  Bug: "border-rose-500/15 bg-rose-500/10 text-rose-800 dark:text-rose-300",
+  Design:
+    "border-violet-500/15 bg-violet-500/10 text-violet-800 dark:text-violet-300",
+  Docs: "border-border bg-background text-foreground",
+  Feature: "border-sky-500/15 bg-sky-500/10 text-sky-800 dark:text-sky-300",
 };
 
 export const KanbanBoardDemo = () => (
@@ -85,7 +86,7 @@ export const KanbanBoardDemo = () => (
               <p className="leading-snug font-medium">{task.title}</p>
               <div className="flex items-center gap-1.5">
                 <span
-                  className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${tagClassName[task.tag]}`}
+                  className={`inline-flex h-5 items-center rounded-md border px-1.5 text-xs font-medium ${tagClassName[task.tag]}`}
                 >
                   {task.tag}
                 </span>

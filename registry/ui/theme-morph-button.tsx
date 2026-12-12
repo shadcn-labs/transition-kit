@@ -45,7 +45,7 @@ export const ThemeMorphButton = ({
       data-slot="theme-morph-button"
       aria-label={label}
       className={cn(
-        "text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring/50 dark:hover:bg-accent/50 inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md transition-[color,background-color,box-shadow] outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50",
+        "text-foreground hover:bg-muted focus-visible:ring-ring/50 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md transition-[color,background-color,box-shadow] outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50",
         className
       )}
       onClick={(event) => {

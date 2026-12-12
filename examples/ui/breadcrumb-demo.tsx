@@ -80,50 +80,59 @@ export const BreadcrumbDemo = () => {
   };
 
   return (
-    <div className="bg-card text-card-foreground flex w-full max-w-md flex-col gap-3 overflow-hidden rounded-xl border p-4">
-      <Breadcrumb
-        maxItems={3}
-        items={trail.map((node, index) => ({
-          icon: index === 0 ? <HardDrive /> : undefined,
-          id: ["root", ...path.slice(0, index)].join("/"),
-          label: node.name,
-        }))}
-        onNavigate={(_, index) => setPath((current) => current.slice(0, index))}
-      />
-      <React.ViewTransition
-        key={path.join("/")}
-        default="none"
-        enter={slide}
-        exit={slide}
-      >
-        <ul className="grid min-h-40 content-start gap-1">
-          {folder.children?.map((child) => (
-            <li key={child.name}>
-              {child.children ? (
-                <button
-                  type="button"
-                  onClick={() => open(child.name)}
-                  className="hover:bg-accent focus-visible:ring-ring/50 flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-sm outline-none focus-visible:ring-[3px]"
-                >
-                  <Folder
-                    className="text-muted-foreground size-4"
-                    aria-hidden
-                  />
-                  {child.name}
-                  <span className="text-muted-foreground ms-auto text-xs tabular-nums">
-                    {child.children.length}
+    <div className="border-border/60 bg-muted/50 rounded-[14px] border p-[3px] flex w-full max-w-md flex-col overflow-hidden">
+      <div className="px-2.5 py-1.5">
+        <Breadcrumb
+          maxItems={3}
+          items={trail.map((node, index) => ({
+            icon: index === 0 ? <HardDrive /> : undefined,
+            id: ["root", ...path.slice(0, index)].join("/"),
+            label: node.name,
+          }))}
+          onNavigate={(_, index) =>
+            setPath((current) => current.slice(0, index))
+          }
+        />
+      </div>
+      <div className="border-border/60 bg-card text-card-foreground rounded-[10px] border shadow-xs overflow-hidden p-1.5">
+        <React.ViewTransition
+          key={path.join("/")}
+          default="none"
+          enter={slide}
+          exit={slide}
+        >
+          <ul className="grid min-h-44 content-start gap-px">
+            {folder.children?.map((child) => (
+              <li key={child.name}>
+                {child.children ? (
+                  <button
+                    type="button"
+                    onClick={() => open(child.name)}
+                    className="hover:bg-muted/60 focus-visible:ring-ring/50 flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 text-left text-sm outline-none focus-visible:ring-[3px]"
+                  >
+                    <Folder
+                      className="text-muted-foreground size-4"
+                      aria-hidden
+                    />
+                    {child.name}
+                    <span className="border-border/60 bg-background text-muted-foreground ms-auto grid h-5 min-w-6 place-items-center rounded-md border px-1.5 text-xs tabular-nums dark:border-transparent dark:bg-white/[0.07]">
+                      {child.children.length}
+                    </span>
+                  </button>
+                ) : (
+                  <span className="flex h-8 items-center gap-2.5 px-2 text-sm">
+                    <FileText
+                      className="text-muted-foreground size-4"
+                      aria-hidden
+                    />
+                    {child.name}
                   </span>
-                </button>
-              ) : (
-                <span className="text-muted-foreground flex items-center gap-2.5 px-2 py-1.5 text-sm">
-                  <FileText className="size-4" aria-hidden />
-                  {child.name}
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </React.ViewTransition>
+                )}
+              </li>
+            ))}
+          </ul>
+        </React.ViewTransition>
+      </div>
     </div>
   );
 };

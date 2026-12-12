@@ -190,7 +190,7 @@ const MorphingModalContent = ({
           }
         }}
         className={cn(
-          "bg-popover text-popover-foreground m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border p-0 shadow-xl backdrop:bg-black/40",
+          "bg-popover text-popover-foreground m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-xl border border-border/60 p-0 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)] backdrop:bg-black/40",
           className
         )}
         {...props}
@@ -203,7 +203,7 @@ const MorphingModalContent = ({
               aria-label="Close"
               data-slot="morphing-modal-close"
               onClick={() => setOpen(false)}
-              className="text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-ring/50 absolute end-3 top-3 flex size-8 cursor-pointer items-center justify-center rounded-md outline-none transition-colors focus-visible:ring-[3px] [&_svg]:size-4"
+              className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 absolute end-3 top-3 flex size-8 cursor-pointer items-center justify-center rounded-md outline-none transition-colors focus-visible:ring-[3px] [&_svg]:size-4"
             >
               <X aria-hidden />
             </button>

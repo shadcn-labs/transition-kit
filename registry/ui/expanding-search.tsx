@@ -121,7 +121,7 @@ const ExpandingSearch = ({
       data-slot="expanding-search"
       data-state={open ? "open" : "closed"}
       className={cn(
-        "text-foreground relative isolate inline-flex h-9 max-w-full shrink-0 items-center overflow-hidden rounded-[var(--tk-ui-expanding-search-radius,9999px)] has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50",
+        "text-foreground relative isolate inline-flex h-8 max-w-full shrink-0 items-center overflow-hidden rounded-[var(--tk-ui-expanding-search-radius,0.5rem)] has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50",
         open ? "w-64 gap-2 pr-1 pl-3" : "w-9",
         className
       )}
@@ -200,7 +200,7 @@ const ExpandingSearch = ({
               setValue("");
               setOpen(false);
             }}
-            className="text-muted-foreground hover:text-foreground relative inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors outline-none [&_svg]:size-4"
+            className="text-muted-foreground hover:text-foreground relative inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors outline-none [&_svg]:size-4"
           >
             <XIcon aria-hidden />
           </button>

@@ -20,6 +20,8 @@ const Controls = () => {
   return (
     <div className="flex gap-2">
       <Button
+        size="sm"
+        className="h-8 rounded-lg"
         onClick={() =>
           toast(messages[Math.floor(Math.random() * messages.length)])
         }
@@ -28,6 +30,8 @@ const Controls = () => {
       </Button>
       <Button
         variant="outline"
+        size="sm"
+        className="h-8 rounded-lg shadow-none"
         disabled={toasts.length === 0}
         onClick={() => dismiss()}
       >

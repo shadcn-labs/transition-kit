@@ -42,6 +42,7 @@ export const StepWizardDemo = () => {
               value={workspace}
               placeholder="Acme Inc."
               onChange={(event) => setWorkspace(event.target.value)}
+              className="border-border/60 h-8 rounded-lg px-2.5 font-normal shadow-none"
             />
           </label>
         </StepWizardStep>
@@ -63,8 +64,9 @@ export const StepWizardDemo = () => {
                 aria-checked={plan === item.id}
                 onClick={() => setPlan(item.id)}
                 className={cn(
-                  "hover:bg-accent focus-visible:ring-ring/50 flex cursor-pointer flex-col items-start gap-0.5 rounded-lg border p-3 text-left text-sm transition-colors outline-none focus-visible:ring-[3px]",
-                  plan === item.id && "border-primary ring-primary/20 ring-2"
+                  "hover:bg-muted/60 focus-visible:ring-ring/50 border-border/60 flex cursor-pointer flex-col items-start gap-0.5 rounded-[10px] border p-3 text-left text-sm transition-colors outline-none focus-visible:ring-[3px]",
+                  plan === item.id &&
+                    "ring-primary/80 border-transparent ring-2"
                 )}
               >
                 <span className="font-medium">{item.name}</span>
@@ -86,6 +88,7 @@ export const StepWizardDemo = () => {
               value={invites}
               placeholder="ava@acme.com, marcus@acme.com"
               onChange={(event) => setInvites(event.target.value)}
+              className="border-border/60 h-8 rounded-lg px-2.5 font-normal shadow-none"
             />
           </label>
         </StepWizardStep>
@@ -94,7 +97,7 @@ export const StepWizardDemo = () => {
           <StepWizardDescription>
             Check the details before creating the workspace.
           </StepWizardDescription>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-lg border p-3 text-sm">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-[10px] border border-border/60 bg-muted/30 p-3 text-sm">
             <dt className="text-muted-foreground">Workspace</dt>
             <dd className="truncate font-medium">{workspace || "—"}</dd>
             <dt className="text-muted-foreground">Plan</dt>

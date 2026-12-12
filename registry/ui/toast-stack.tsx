@@ -155,7 +155,7 @@ const ToastItem = ({ id, title, description, action, duration }: ToastData) => {
     >
       <li
         data-slot="toast"
-        className="bg-popover text-popover-foreground relative flex items-start gap-3 rounded-lg border p-4 pr-10 text-sm shadow-lg"
+        className="bg-popover text-popover-foreground relative flex items-start gap-3 rounded-xl border border-border/60 p-4 pr-10 text-sm shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)]"
       >
         <div className="grid min-w-0 flex-1 gap-0.5">
           <p data-slot="toast-title" className="font-medium">

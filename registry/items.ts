@@ -505,6 +505,16 @@ export const items: ItemSource[] = [
     title: "Status Button",
   },
   {
+    css: "registry/ui/heart-button.css",
+    description:
+      "A like button whose fill blooms from the heart with a burst of sparks, while the count rolls up; unliking drains the fill and rolls it back.",
+    files: ["registry/ui/heart-button.tsx"],
+    group: "ui",
+    kind: "component",
+    name: "heart-button",
+    title: "Heart Button",
+  },
+  {
     description:
       "Changed digits roll up when the number grows and down when it shrinks. Separators and unchanged digits stay put.",
     files: ["registry/ui/number-flip.tsx"],

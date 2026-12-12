@@ -33,18 +33,18 @@ const activeSectionHref = (pathname: string) =>
     .toSorted((a, b) => b.length - a.length)[0];
 
 const MENU_BUTTON_CLS =
-  "relative h-[30px] w-fit overflow-visible text-[0.8rem] text-muted-foreground font-normal hover:bg-transparent hover:text-foreground active:bg-transparent after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:bg-transparent data-[active=true]:font-medium data-[active=true]:text-foreground";
+  "relative h-8 w-full overflow-visible rounded-md px-2.5 text-sm font-normal text-muted-foreground transition-colors duration-150 ease-out hover:bg-muted/60 hover:text-foreground active:bg-muted/60 motion-reduce:transition-none data-[active=true]:bg-transparent data-[active=true]:font-medium data-[active=true]:text-foreground";
 const GROUP_LABEL_CLS =
-  "text-muted-foreground h-auto px-2 text-[0.68rem] font-medium tracking-widest uppercase";
+  "text-muted-foreground h-7 justify-between px-2.5 text-xs font-medium";
 
-const MENU_CLS = "mt-1 ml-2 border-l pl-2";
+const MENU_CLS = "gap-px";
 
-/** Glides to the clicked link: globals.css names it during `nav-sidebar` navigations. */
+/** Glides to the clicked row: globals.css names it during `nav-sidebar` navigations. */
 const ActiveIndicator = ({ kind }: { kind: "page" | "section" }) => (
   <span
     aria-hidden="true"
     data-sidebar-indicator={kind}
-    className="bg-brand absolute top-1.5 bottom-1.5 -left-[9.5px] w-0.5 rounded-full"
+    className="bg-muted absolute inset-0 -z-10 rounded-md"
   />
 );
 
@@ -61,13 +61,16 @@ const SidebarMenuItemLink = ({
 }) => (
   <SidebarMenuItem>
     <SidebarMenuButton asChild className={MENU_BUTTON_CLS} isActive={isActive}>
-      <Link to={href} viewTransition={{ types: ["nav-sidebar"] }}>
-        <span className="absolute inset-0 flex w-(--sidebar-menu-width) bg-transparent" />
+      <Link
+        to={href}
+        viewTransition={{ types: ["nav-sidebar"] }}
+        className="isolate"
+      >
         {isActive && <ActiveIndicator kind={kind} />}
-        {children}
+        <span className="truncate">{children}</span>
         {PAGES_NEW.has(href) && (
-          <span className="bg-brand/15 text-brand-text rounded-full px-1.5 text-[0.65rem] leading-4 font-medium">
-            new
+          <span className="bg-brand/10 text-brand-text ml-auto rounded-full px-1.5 text-[0.65rem] leading-4 font-medium">
+            New
           </span>
         )}
       </Link>
@@ -90,7 +93,12 @@ const SidebarPageGroup = ({
 
   return (
     <SidebarGroup>
-      <SidebarGroupLabel className={GROUP_LABEL_CLS}>{label}</SidebarGroupLabel>
+      <SidebarGroupLabel className={GROUP_LABEL_CLS}>
+        {label}
+        <span className="text-muted-foreground/70 font-normal tabular-nums">
+          {pages.length}
+        </span>
+      </SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu className={MENU_CLS}>
           {pages.map((page) => (
@@ -118,12 +126,12 @@ export const DocsSidebar = ({
 
   return (
     <Sidebar
-      className="text-sidebar-foreground sticky top-(--header-height) z-30 hidden h-[calc(100svh-var(--header-height))] w-full flex-col overscroll-none bg-transparent [--sidebar-menu-width:--spacing(48)] lg:flex"
+      className="text-sidebar-foreground sticky top-(--header-height) z-30 hidden h-[calc(100svh-var(--header-height))] w-full flex-col overscroll-none bg-transparent lg:flex"
       collapsible="none"
       {...props}
     >
       <ScrollFade className="flex-1">
-        <SidebarContent className="flex-none overflow-visible px-3 py-4">
+        <SidebarContent className="flex-none gap-4 overflow-visible px-3 py-5">
           <SidebarGroup>
             <SidebarGroupLabel className={GROUP_LABEL_CLS}>
               Sections

@@ -156,7 +156,7 @@ const SegmentedControl = ({
         data-disabled={disabled ? "" : undefined}
         onKeyDown={handleKeyDown}
         className={cn(
-          "bg-muted text-muted-foreground inline-flex w-fit items-stretch rounded-lg p-[3px] data-[disabled]:opacity-50",
+          "bg-muted text-muted-foreground inline-flex w-fit items-stretch rounded-lg p-0.5 data-[disabled]:opacity-50 dark:bg-background dark:ring-1 dark:ring-border",
           rootSizes[size],
           className
         )}
@@ -232,7 +232,7 @@ const SegmentedControlItem = ({
           <span
             aria-hidden
             data-slot="segmented-control-thumb"
-            className="bg-background dark:bg-input/30 dark:ring-input absolute inset-0 rounded-md shadow-sm dark:ring-1"
+            className="bg-background border border-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:border-transparent dark:bg-accent dark:shadow-none absolute inset-0 rounded-md"
           />
         </React.ViewTransition>
       ) : null}

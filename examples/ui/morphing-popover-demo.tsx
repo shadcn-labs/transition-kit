@@ -67,10 +67,10 @@ export const MorphingPopoverDemo = () => (
             aria-label="Your feedback"
             placeholder="What could be better?"
             rows={4}
-            className="border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 dark:bg-input/30 w-full resize-none rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-[3px]"
+            className="border-border/60 placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 dark:bg-input/30 w-full resize-none rounded-lg border bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-[3px]"
           />
           <div className="flex justify-end gap-2">
-            <MorphingPopoverClose className="hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring/50 inline-flex h-8 cursor-pointer items-center rounded-md px-3 text-sm font-medium outline-none focus-visible:ring-[3px]">
+            <MorphingPopoverClose className="hover:bg-muted focus-visible:ring-ring/50 inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-sm font-medium outline-none focus-visible:ring-[3px]">
               Cancel
             </MorphingPopoverClose>
             <SendFeedback />
@@ -97,7 +97,7 @@ export const MorphingPopoverDemo = () => (
             aria-label="Link"
             readOnly
             value="https://acme.dev/q3-roadmap"
-            className="h-9 text-xs"
+            className="h-8 rounded-lg text-xs"
           />
           <CopyLink />
         </div>

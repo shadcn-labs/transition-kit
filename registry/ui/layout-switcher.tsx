@@ -160,7 +160,7 @@ const LayoutSwitcherToggle = ({
       data-slot="layout-switcher-toggle"
       onKeyDown={handleKeyDown}
       className={cn(
-        "bg-muted text-muted-foreground inline-flex h-8 w-fit items-center rounded-lg p-[3px]",
+        "bg-muted text-muted-foreground inline-flex h-8 w-fit items-center rounded-lg p-0.5 dark:bg-background dark:ring-1 dark:ring-border",
         className
       )}
       {...props}
@@ -191,7 +191,7 @@ const LayoutSwitcherToggle = ({
                 <span
                   aria-hidden
                   data-slot="layout-switcher-indicator"
-                  className="bg-background dark:bg-input/30 dark:ring-input absolute inset-0 rounded-md shadow-sm dark:ring-1"
+                  className="bg-background border border-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:border-transparent dark:bg-accent dark:shadow-none absolute inset-0 rounded-md"
                 />
               </React.ViewTransition>
             ) : null}
@@ -251,7 +251,7 @@ const LayoutSwitcherItem = ({
           data-slot="layout-switcher-item"
           data-layout={layout}
           className={cn(
-            "bg-card text-card-foreground flex min-w-0 rounded-xl border",
+            "bg-card text-card-foreground flex min-w-0 rounded-xl border border-border/60",
             layout === "grid"
               ? "flex-col items-start gap-3 p-4"
               : "flex-row items-center gap-3 px-3 py-2.5",

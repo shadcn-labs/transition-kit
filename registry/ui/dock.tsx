@@ -143,7 +143,7 @@ const Dock = ({
         data-slot="dock"
         onKeyDown={handleKeyDown}
         className={cn(
-          "bg-background/80 supports-[backdrop-filter]:bg-background/60 inline-flex w-fit items-center gap-1 rounded-full border p-1.5 shadow-lg backdrop-blur",
+          "bg-background/80 supports-[backdrop-filter]:bg-background/60 inline-flex w-fit items-center gap-1 rounded-xl border border-border/60 p-1 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)] backdrop-blur",
           className
         )}
         {...props}
@@ -189,7 +189,7 @@ const DockItem = ({
           }
         }}
         className={cn(
-          "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 data-[state=active]:text-primary-foreground relative flex h-10 min-w-10 cursor-pointer items-center justify-center gap-2 rounded-full px-2.5 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+          "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 data-[state=active]:text-primary-foreground relative flex h-9 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-lg px-2.5 text-sm font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
           active && "pe-4",
           className
         )}
@@ -204,7 +204,7 @@ const DockItem = ({
             <span
               aria-hidden
               data-slot="dock-pill"
-              className="bg-primary absolute inset-0 rounded-full"
+              className="bg-primary absolute inset-0 rounded-lg"
             />
           </React.ViewTransition>
         ) : null}

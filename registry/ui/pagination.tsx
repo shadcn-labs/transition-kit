@@ -101,7 +101,7 @@ const Pagination = ({
   };
 
   const arrow =
-    "text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring/50 inline-flex cursor-pointer items-center justify-center rounded-md outline-none transition-colors focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4";
+    "text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 inline-flex cursor-pointer items-center justify-center rounded-md outline-none transition-colors focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4";
 
   return (
     <nav
@@ -180,7 +180,7 @@ const Pagination = ({
                       <span
                         aria-hidden
                         data-slot="pagination-pill"
-                        className="bg-primary absolute inset-0 rounded-md shadow-sm"
+                        className="bg-primary absolute inset-0 rounded-md"
                       />
                     </React.ViewTransition>
                   ) : null}

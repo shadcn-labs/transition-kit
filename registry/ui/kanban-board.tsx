@@ -647,7 +647,7 @@ const KanbanColumn = <T extends KanbanCardData>({
         </h3>
         <span
           data-slot="kanban-column-count"
-          className="bg-background text-muted-foreground inline-flex h-5 min-w-5 items-center justify-center rounded-full border px-1.5 text-xs font-medium tabular-nums"
+          className="bg-background text-muted-foreground border-border/60 inline-flex h-5 min-w-6 items-center justify-center rounded-md border px-1.5 text-xs tabular-nums dark:border-transparent dark:bg-white/[0.07]"
         >
           <React.ViewTransition
             default="none"
@@ -739,7 +739,7 @@ const KanbanCard = ({
           kanban.onDragEnd();
         }}
         className={cn(
-          "group/kanban-card bg-card text-card-foreground relative cursor-grab rounded-lg border p-3 text-sm shadow-xs transition-[opacity,box-shadow] select-none active:cursor-grabbing has-[[data-kanban-focus=card]:focus-visible]:border-ring has-[[data-kanban-focus=card]:focus-visible]:ring-[3px] has-[[data-kanban-focus=card]:focus-visible]:ring-ring/50 data-[state=dragging]:opacity-40 data-[state=lifted]:border-primary data-[state=lifted]:shadow-lg data-[state=lifted]:ring-2 data-[state=lifted]:ring-primary/30",
+          "group/kanban-card bg-card text-card-foreground relative cursor-grab rounded-[10px] border border-border/60 p-3 text-sm shadow-xs transition-[opacity,box-shadow] select-none active:cursor-grabbing has-[[data-kanban-focus=card]:focus-visible]:border-ring has-[[data-kanban-focus=card]:focus-visible]:ring-[3px] has-[[data-kanban-focus=card]:focus-visible]:ring-ring/50 data-[state=dragging]:opacity-40 data-[state=lifted]:border-primary data-[state=lifted]:shadow-lg data-[state=lifted]:ring-2 data-[state=lifted]:ring-primary/30",
           className
         )}
         {...props}
@@ -772,7 +772,7 @@ const KanbanCardActions = ({
   const prev = kanban.columns[index - 1];
   const next = kanban.columns[index + 1];
   const buttonClassName =
-    "text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring/50 inline-flex size-6 cursor-pointer items-center justify-center rounded-md outline-none focus-visible:ring-[3px] disabled:invisible [&_svg]:size-3.5";
+    "text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 inline-flex size-6 cursor-pointer items-center justify-center rounded-md outline-none focus-visible:ring-[3px] disabled:invisible [&_svg]:size-3.5";
 
   return (
     <div

@@ -208,7 +208,10 @@ const AccordionItem = ({
           data-state={isOpen ? "open" : "closed"}
           data-disabled={disabled ? "" : undefined}
           // The divider sits on top of each item so it travels with the item below.
-          className={cn("border-t first:border-t-0", className)}
+          className={cn(
+            "border-t border-border/60 first:border-t-0",
+            className
+          )}
           {...props}
         />
       </React.ViewTransition>
@@ -271,7 +274,7 @@ const AccordionTrigger = ({
         }}
         onKeyDown={handleKeyDown}
         className={cn(
-          "flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180",
+          "flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium outline-none transition-colors hover:text-foreground/80 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180",
           className
         )}
         {...props}

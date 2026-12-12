@@ -88,7 +88,7 @@ const AnimatedList = ({
               ),
             };
           }}
-          className={cn("flex flex-col gap-2 outline-none", className)}
+          className={cn("flex flex-col gap-1.5 outline-none", className)}
           {...props}
         />
       </React.ViewTransition>
@@ -122,7 +122,7 @@ const AnimatedListItem = ({
       <li
         data-slot="animated-list-item"
         className={cn(
-          "bg-card text-card-foreground flex items-center gap-3 rounded-lg border px-3 py-2.5 text-sm",
+          "bg-card text-card-foreground flex items-center gap-3 rounded-[10px] border border-border/60 px-3 py-2.5 text-sm shadow-xs",
           className
         )}
         {...props}
