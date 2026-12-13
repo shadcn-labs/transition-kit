@@ -1,0 +1,231 @@
+---
+title: How to Build Animated Tabs in shadcn/ui
+seoTitle: "Animated Tabs in shadcn/ui: Sliding Indicator in React"
+description: Build shadcn/ui tabs where the active pill glides to the selected tab and the panel slides in the direction you moved. Uses React's <ViewTransition>, with full keyboard support and no animation library.
+date: "2026-12-13"
+author: Abdullah Mukadam
+---
+
+import { TabsDemo } from "@/examples/ui/tabs-demo";
+
+shadcn/ui's Tabs switch instantly: the highlight jumps from one trigger to the next and the panel swaps in place. Animated tabs feel more connected. The active pill **glides** to the tab you picked, and the panel **slides** in from the side you moved toward, so users can tell where they went.
+
+<ComponentPreview name="tabs">
+  <TabsDemo />
+</ComponentPreview>
+
+This guide covers both ways to get there:
+
+1. Install ready-made animated tabs with the shadcn CLI
+2. Build a sliding indicator yourself with React's `<ViewTransition>`
+3. Make the panel slide in the right direction
+4. Keep it accessible
+
+## Prerequisites
+
+- React and React DOM **19.3** or later
+- A project with shadcn/ui and Tailwind CSS
+- A browser with the View Transitions API (Chrome and Edge 125+, Safari 18.2+, Firefox 144+). Other browsers switch tabs instantly, with no errors.
+
+## Option 1: Install animated tabs
+
+Add the [transition-kit registry](/docs/registry) to `components.json`, then install [Tabs](/docs/components/tabs):
+
+<InstallCommand name="tabs" />
+
+The API mirrors shadcn's Tabs, so switching is mostly a change of import path:
+
+```tsx
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/transitions/tabs";
+
+export const AccountTabs = () => (
+  <Tabs defaultValue="account">
+    <TabsList>
+      <TabsTrigger value="account">Account</TabsTrigger>
+      <TabsTrigger value="password">Password</TabsTrigger>
+    </TabsList>
+    <TabsContent value="account">Account settings.</TabsContent>
+    <TabsContent value="password">Change your password.</TabsContent>
+  </Tabs>
+);
+```
+
+It supports controlled use with `value` and `onValueChange`, and an underline style with `variant="underline"`. Arrow keys, Home and End move between tabs.
+
+If that's all you need, you're done. The rest of this guide shows how it works, so you can build your own or change it.
+
+## Option 2: Build the sliding indicator yourself
+
+The trick is a **shared element transition**. Render the pill only inside the active trigger and give it a `name`. When the active tab changes inside a Transition, React sees the named pill unmount from one trigger and mount in another, and the browser animates it between the two positions.
+
+```tsx title="components/pill-tabs.tsx"
+"use client";
+
+import { startTransition, useId, useState, ViewTransition } from "react";
+
+const TABS = ["Overview", "Activity", "Settings"];
+
+export const PillTabs = () => {
+  const [active, setActive] = useState(TABS[0]);
+  const pill = `pill-${useId().replaceAll(":", "")}`;
+
+  const select = (tab: string) => {
+    if (tab === active) {
+      return;
+    }
+    startTransition(() => setActive(tab));
+  };
+
+  return (
+    <div role="tablist" className="bg-muted inline-flex rounded-lg p-0.5">
+      {TABS.map((tab) => (
+        <button
+          key={tab}
+          type="button"
+          role="tab"
+          aria-selected={tab === active}
+          onClick={() => select(tab)}
+          className="relative rounded-md px-3 py-1.5 text-sm font-medium"
+        >
+          {tab === active && (
+            <ViewTransition name={pill} share="tab-pill">
+              <span className="bg-background absolute inset-0 rounded-md shadow-sm" />
+            </ViewTransition>
+          )}
+          <span className="relative">{tab}</span>
+        </button>
+      ))}
+    </div>
+  );
+};
+```
+
+Three details make it work:
+
+- **`startTransition`.** React only animates updates that run as a Transition. A plain `setActive(tab)` would switch instantly.
+- **A unique `name`.** Names are global on the page. Building it from `useId()` means two tab lists never pair up with each other.
+- **The early return.** Clicking the active tab would otherwise start an empty transition.
+
+Then style the shared element's group. It animates position and size from the old pill to the new one:
+
+```css title="globals.css"
+::view-transition-group(.tab-pill) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+```
+
+### Keep the labels on top
+
+During the animation the pill is a snapshot drawn above the page, so it can briefly cover the labels. transition-kit fixes this by giving each label its own snapshot that changes on every selection, which lets React paint the labels above the moving pill. If you build your own, the simplest version is to keep the animation short.
+
+## Make the panel slide the right way
+
+A panel that always slides from the right feels wrong when you move left. You can't compute the direction from state for the exiting panel: it keeps the props from its last render. Use **transition types** instead.
+
+```tsx
+import { addTransitionType, startTransition, ViewTransition } from "react";
+
+const select = (tab: string) => {
+  if (tab === active) {
+    return;
+  }
+  const forward = TABS.indexOf(tab) > TABS.indexOf(active);
+  startTransition(() => {
+    addTransitionType(forward ? "forward" : "back");
+    setActive(tab);
+  });
+};
+
+<ViewTransition
+  key={active}
+  default="none"
+  enter={{ forward: "panel-from-right", back: "panel-from-left" }}
+  exit={{ forward: "panel-to-left", back: "panel-to-right" }}
+>
+  <div role="tabpanel">{panels[active]}</div>
+</ViewTransition>;
+```
+
+Changing the `key` makes the old panel exit and the new one enter, and both read the same type. Each class is one keyframe:
+
+```css
+::view-transition-new(.panel-from-right) {
+  animation: panel-in 250ms ease-out both;
+  --from: 16px;
+}
+
+::view-transition-new(.panel-from-left) {
+  animation: panel-in 250ms ease-out both;
+  --from: -16px;
+}
+
+::view-transition-old(.panel-to-left) {
+  animation: panel-out 200ms ease-in both;
+  --to: -16px;
+}
+
+::view-transition-old(.panel-to-right) {
+  animation: panel-out 200ms ease-in both;
+  --to: 16px;
+}
+
+@keyframes panel-in {
+  from {
+    transform: translateX(var(--from));
+    opacity: 0;
+  }
+}
+
+@keyframes panel-out {
+  to {
+    transform: translateX(var(--to));
+    opacity: 0;
+  }
+}
+```
+
+The [React `<ViewTransition>` guide](/blog/react-viewtransition) explains these props and types in more depth.
+
+## Keep it accessible
+
+Animation shouldn't cost accessibility. A complete tabs component needs:
+
+- `role="tablist"`, `role="tab"` and `role="tabpanel"`, with `aria-selected`, `aria-controls` and matching `id`s
+- A roving `tabIndex`: only the active tab is in the tab order
+- Arrow keys to move between tabs, plus Home and End
+- Visible focus rings
+- Less motion for users who set `prefers-reduced-motion`
+
+transition-kit's Tabs handle all of these, so the animation is the only thing that changes.
+
+## More animated controls
+
+The same pattern powers other components in [transition-kit](/docs/components): a [Segmented Control](/docs/components/segmented-control) with a sliding thumb, [Pagination](/docs/components/pagination) with a gliding current-page pill, and a [Dock](/docs/components/dock) whose active item widens. If you're replacing an animation library, read [shadcn animations without Framer Motion](/blog/shadcn-animations-without-framer-motion).
+
+## FAQ
+
+### Can I use these tabs with Radix?
+
+transition-kit's Tabs are their own implementation with the same parts and props as shadcn's Radix-based Tabs, so they drop in without Radix. The sliding indicator technique also works inside Radix Tabs: render the named pill inside the active `TabsTrigger` and change the value inside `startTransition`.
+
+### Why does my tab indicator jump instead of slide?
+
+Usually the update isn't a Transition. Wrap the state change in `startTransition`. Also check that only one pill is mounted at a time and that its `name` is unique.
+
+### Does this need Framer Motion?
+
+No. The animation runs on the browser's View Transitions API, coordinated by React, with CSS you own.
+
+### How do I change the animation speed?
+
+Change `animation-duration` on `::view-transition-group(.tab-pill)`. For transition-kit components, set the `--tk-ui-*` CSS variables described in the docs.
+
+### Do animated tabs work on mobile?
+
+Yes, in any mobile browser with the View Transitions API, including Safari on iOS 18.2 and later.

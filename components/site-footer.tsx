@@ -32,6 +32,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { href: ROUTES.DOCS, label: "Documentation" },
       { href: ROUTES.DOCS_INSTALLATION, label: "Installation" },
       { href: ROUTES.DOCS_REGISTRY, label: "Registry" },
+      { href: ROUTES.BLOG, label: "Blog" },
       { href: ROUTES.DOCS_CHANGELOG, label: "Changelog" },
       { external: true, href: ROUTES.LLMS, label: "llms.txt" },
     ],
@@ -60,7 +61,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
     links: [
       {
         external: true,
-        href: "https://editorcn.vercel.app",
+        href: LINK.EDITORCN,
         label: "editorcn",
       },
       { external: true, href: "https://pdfcn.dev", label: "pdfcn" },

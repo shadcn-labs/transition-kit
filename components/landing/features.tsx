@@ -13,8 +13,8 @@ const FEATURES = [
   {
     Icon: ZapIcon,
     description:
-      "Runs on the browser's View Transitions API, coordinated by React. No animation library.",
-    title: "Native",
+      "Forward and back are transition types, so every slide, push and roll knows which way to go.",
+    title: "Directional",
   },
   {
     Icon: SparklesIcon,

@@ -1,0 +1,210 @@
+---
+title: How to Add an Animated Dark Mode Toggle to shadcn/ui
+seoTitle: "Animated Dark Mode Toggle for shadcn/ui and React"
+description: Add a dark mode toggle to a shadcn/ui app that reveals the new theme with a circle, wipe or ripple from where the user clicked. Built on React's <ViewTransition>, no animation library.
+date: "2026-12-13"
+author: Abdullah Mukadam
+---
+
+import { ThemeTransitionDemo } from "@/examples/theme/theme-transition-demo";
+
+The default shadcn/ui dark mode setup flips every color at once. It works, but the change is abrupt, and on a large screen the whole page flashes from white to black.
+
+This guide replaces that flip with an **animated theme transition**: the new theme spreads out as a circle from the button the user clicked, or wipes, ripples or blinds across the screen. It uses [transition-kit](/docs)'s [theme transition](/docs/components/theme-transition), which is built on React's `<ViewTransition>` and installed with the shadcn CLI.
+
+<ComponentPreview name="theme-transition">
+  <ThemeTransitionDemo transition="circle-reveal" />
+</ComponentPreview>
+
+In this guide you'll:
+
+1. Install the theme transition and a style
+2. Add the provider and the no-flash script
+3. Build a toggle that animates from the click point
+4. Swap in a ready-made toggle button or switch
+5. Change the style and timing
+
+## Prerequisites
+
+- React and React DOM **19.3** or later
+- A project with shadcn/ui and Tailwind CSS. If you don't have one yet, run `npx shadcn@latest init`.
+- shadcn's `.dark` class strategy, which is the default. Your `globals.css` should already have a `.dark { ... }` block of color variables.
+- The transition-kit registry in `components.json`:
+
+```json title="components.json"
+{
+  "registries": {
+    "@transition-kit": "https://transition-kit.space/r/{name}.json"
+  }
+}
+```
+
+## Step 1: Install the theme transition
+
+Install a style. The core comes with it:
+
+<InstallCommand name="theme/circle-reveal" />
+
+This adds `components/transitions/theme-transition.tsx`, the provider and hook, and appends the Circle Reveal CSS to your global stylesheet. The code is now yours to read and change.
+
+## Step 2: Add the provider and the script
+
+`ThemeTransitionProvider` owns the theme state, stores it in `localStorage`, follows the system preference and animates every change. `ThemeTransitionScript` runs before React hydrates and sets the right class on `<html>`, so a dark-mode user never sees a white flash on load.
+
+In Next.js, put both in the root layout:
+
+```tsx title="app/layout.tsx"
+import {
+  ThemeTransitionProvider,
+  ThemeTransitionScript,
+} from "@/components/transitions/theme-transition";
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeTransitionScript />
+      </head>
+      <body>
+        <ThemeTransitionProvider transition="circle-reveal">
+          {children}
+        </ThemeTransitionProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+`suppressHydrationWarning` is needed because the script changes the `<html>` class before React hydrates. The [theme transition docs](/docs/components/theme-transition) show the same setup for TanStack Start and Vite.
+
+If you already use `next-themes`, remove its provider. Both would try to own the `dark` class.
+
+<Callout>
+  The provider must wrap everything the user sees. Its element is what gets
+  snapshotted, so anything outside it changes color without the animation.
+</Callout>
+
+## Step 3: Build a toggle that animates from the click
+
+`useThemeTransition` returns the current theme and functions to change it. Pass the click event as `origin` and the reveal starts under the pointer:
+
+```tsx title="components/mode-toggle.tsx"
+"use client";
+
+import { MoonIcon, SunIcon } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { useThemeTransition } from "@/components/transitions/theme-transition";
+
+export const ModeToggle = () => {
+  const { resolvedTheme, toggleTheme } = useThemeTransition();
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      aria-label="Toggle theme"
+      onClick={(event) => toggleTheme({ origin: event })}
+    >
+      {resolvedTheme === "dark" ? <SunIcon /> : <MoonIcon />}
+    </Button>
+  );
+};
+```
+
+To start from an element instead, pass the element: `toggleTheme({ origin: buttonRef.current })` reveals from its centre. Keyboard users get the same effect, because the button is the origin.
+
+For a light, dark and system menu, call `setTheme`:
+
+```tsx
+setTheme("system", { origin: event });
+```
+
+### How it works
+
+Under the hood, `setTheme` writes the origin and the distance to the farthest corner as CSS variables, then runs `startTransition` with `addTransitionType("theme-transition")`. The provider's `<ViewTransition>` only responds to that type, so a theme change animates and nothing else does. The style is a single `clip-path` keyframe:
+
+```css
+::view-transition-new(.tk-theme-circle-reveal) {
+  animation: tk-theme-circle-reveal var(--tk-theme-duration, 1000ms)
+    var(--tk-theme-easing, ease-in-out) both;
+}
+
+@keyframes tk-theme-circle-reveal {
+  from {
+    clip-path: circle(0 at var(--tk-x) var(--tk-y));
+  }
+  to {
+    clip-path: circle(var(--tk-r) at var(--tk-x) var(--tk-y));
+  }
+}
+```
+
+If you want the full background on React's API, read the [React `<ViewTransition>` guide](/blog/react-viewtransition).
+
+## Step 4: Use a ready-made toggle
+
+If you'd rather not build the control, four are ready to install:
+
+- [Theme Toggle Button](/docs/components/theme-toggle-button): a sun and moon icon button
+- [Theme Toggle Switch](/docs/components/theme-toggle-switch): a switch that flips between light and dark
+- [Theme Mode Switch](/docs/components/theme-mode-switch): a light, dark and system segmented control
+- [Theme Morph Button](/docs/components/theme-morph-button): an icon button whose sun and moon morph while the theme changes
+
+<InstallCommand name="theme-toggle-button" />
+
+```tsx
+import { ThemeToggleButton } from "@/components/transitions/theme-toggle-button";
+
+<ThemeToggleButton />;
+```
+
+## Step 5: Change the style and the timing
+
+There are [19 theme styles](/docs/components/theme-transition), from Circle Blur and Diagonal Wipe to Ripple Reveal and Venetian Blinds. Install another one and pass its slug:
+
+<InstallCommand name="theme/diagonal-wipe" />
+
+```tsx
+<ThemeTransitionProvider transition="diagonal-wipe">
+```
+
+You can also use a different style for one change only:
+
+```tsx
+setTheme("dark", { transition: "ripple-reveal", origin: event });
+```
+
+To change the timing everywhere, set `duration` (in milliseconds) and `easing` on the provider:
+
+```tsx
+<ThemeTransitionProvider transition="circle-reveal" duration={600} easing="ease-out">
+```
+
+Users with `prefers-reduced-motion` get an instant switch. The core CSS handles it, so you don't have to.
+
+## FAQ
+
+### Does this work with next-themes?
+
+Use one or the other. `ThemeTransitionProvider` replaces `next-themes`: it stores the theme, follows the system setting, syncs across tabs and sets the `dark` class. Running both makes them fight over the class.
+
+### Will my site flash the wrong theme on load?
+
+No, as long as `ThemeTransitionScript` is in the `<head>`. It sets the class before the page paints, the same way `next-themes` does.
+
+### What happens in browsers without view transitions?
+
+The theme still changes, instantly and without errors. The animation is an enhancement on top.
+
+### Can I animate from the center of the screen instead of the click?
+
+Yes. Call `toggleTheme()` without an `origin` and the reveal starts from the viewport centre.
+
+### Do I need Framer Motion for this?
+
+No. The animation is plain CSS run by the browser's View Transitions API, coordinated by React. There's no animation library to install.

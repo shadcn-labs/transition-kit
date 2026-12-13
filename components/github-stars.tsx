@@ -31,18 +31,24 @@ export const GitHubStars = ({
           target="_blank"
         >
           <GithubIcon className="-translate-y-px" />
-          <span className="text-muted-foreground text-xs tabular-nums">
-            {new Intl.NumberFormat("en-US", {
-              compactDisplay: "short",
-              notation: "compact",
-            })
-              .format(stargazersCount)
-              .toLowerCase()}
-          </span>
+          {stargazersCount > 0 ? (
+            <span className="text-muted-foreground text-xs tabular-nums">
+              {new Intl.NumberFormat("en-US", {
+                compactDisplay: "short",
+                notation: "compact",
+              })
+                .format(stargazersCount)
+                .toLowerCase()}
+            </span>
+          ) : (
+            <span className="sr-only">GitHub</span>
+          )}
         </a>
       </TooltipTrigger>
       <TooltipContent>
-        {new Intl.NumberFormat("en-US").format(stargazersCount)} stars
+        {stargazersCount > 0
+          ? `${new Intl.NumberFormat("en-US").format(stargazersCount)} stars`
+          : "Star on GitHub"}
       </TooltipContent>
     </Tooltip>
   );

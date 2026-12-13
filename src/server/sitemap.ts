@@ -1,5 +1,6 @@
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
+import { getBlogPosts } from "@/lib/blog";
 import { source } from "@/lib/source";
 
 interface SitemapEntry {
@@ -62,7 +63,25 @@ export const sitemap = (): SitemapEntry[] => {
     url: `${SITE.URL}${page.url}`,
   }));
 
-  return [...staticPages, ...docPages];
+  const posts = getBlogPosts();
+  const blogPages: SitemapEntry[] = [
+    {
+      changeFrequency: "weekly",
+      lastModified: posts[0] ? new Date(posts[0].data.date) : new Date(),
+      priority: 0.7,
+      url: `${SITE.URL}${ROUTES.BLOG}`,
+    },
+    ...posts.map(
+      (post): SitemapEntry => ({
+        changeFrequency: "monthly",
+        lastModified: new Date(post.data.updated ?? post.data.date),
+        priority: 0.8,
+        url: `${SITE.URL}${post.url}`,
+      })
+    ),
+  ];
+
+  return [...staticPages, ...blogPages, ...docPages];
 };
 
 const escapeXml = (value: string) =>

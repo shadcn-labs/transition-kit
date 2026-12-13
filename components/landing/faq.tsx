@@ -11,7 +11,7 @@ import { FaqJsonLd } from "@/seo/json-ld";
 const FAQS = [
   {
     answer:
-      "transition-kit is an open-source shadcn registry of theme, page and UI transitions for React. Each one is a small component or a few lines of CSS that the shadcn CLI copies into your project, so you own the code.",
+      "transition-kit is an open-source shadcn registry of animated React components, theme transitions and page transitions, all built on React's <ViewTransition>. It ships 29 UI components, 19 theme styles and 18 page styles. The shadcn CLI copies each one into your project, so you own the code.",
     question: "What is transition-kit?",
   },
   {
@@ -36,8 +36,13 @@ const FAQS = [
   },
   {
     answer:
-      "Yes. transition-kit is MIT licensed and maintained by Shadcn Labs. Every component is free, and sponsorships keep it that way.",
+      "Yes. Every free component, theme and page transition is MIT licensed and maintained by Shadcn Labs. transition-kit Pro adds premium components under a license that also covers commercial and client work.",
     question: "Is it free to use in commercial projects?",
+  },
+  {
+    answer:
+      "Pro is a set of premium components built on the same cores. Each one has a free live preview in the docs; a Pro, Lifetime or Team license gives you the source, installed with the shadcn CLI using your API key.",
+    question: "What is transition-kit Pro?",
   },
 ] as const;
 
@@ -47,7 +52,7 @@ export const Faq = () => (
     <div className="grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:divide-x">
       <div className="border-b px-4 py-12 md:border-b-0 md:px-8 md:py-14">
         <div className="flex flex-col gap-4 md:sticky md:top-[calc(var(--header-height)+3.5rem)]">
-          <h2 className="text-3xl font-normal tracking-tight text-balance sm:text-4xl lg:text-5xl">
+          <h2 className="text-2xl font-normal tracking-tight text-balance sm:text-3xl lg:text-4xl">
             Before you install.
           </h2>
           <p className="text-muted-foreground text-sm leading-relaxed sm:text-base">

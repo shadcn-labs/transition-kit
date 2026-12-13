@@ -3,6 +3,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import type { Root as PageTreeRoot } from "fumadocs-core/page-tree";
 
+import { DocsEditorcnCard } from "@/components/docs-editorcn-card";
 import { ScrollFade } from "@/components/scroll-fade";
 import {
   Sidebar,
@@ -161,6 +162,7 @@ export const DocsSidebar = ({
           ))}
         </SidebarContent>
       </ScrollFade>
+      <DocsEditorcnCard className="shrink-0 border-t" />
     </Sidebar>
   );
 };

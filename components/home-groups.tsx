@@ -6,29 +6,34 @@ import { items } from "@/registry/items";
 import type { ItemGroup } from "@/registry/items";
 
 const count = (group: ItemGroup) =>
-  items.filter((item) => item.group === group && item.kind !== "core").length;
+  items.filter(
+    (item) =>
+      item.group === group &&
+      item.kind !== "core" &&
+      !(group === "ui" && item.name.startsWith("theme-"))
+  ).length;
 
 const GROUPS = [
   {
     description:
+      "Tabs, selects, docks, modals and boards whose parts glide, morph and slide between states.",
+    group: "ui",
+    label: "UI components",
+    path: ROUTES.DOCS_COMPONENTS.slice(ROUTES.DOCS.length + 1),
+  },
+  {
+    description:
       "Light to dark with a reveal, wipe or ripple from wherever the user clicked.",
     group: "theme",
-    label: "Theme",
+    label: "Theme transitions",
     path: "components/theme-transition",
   },
   {
     description:
       "Route changes that slide, fold or flip, with forward and back built in.",
     group: "page",
-    label: "Page",
+    label: "Page transitions",
     path: "components/page-transition",
-  },
-  {
-    description:
-      "Tabs, cards, lists and boards whose parts glide between states.",
-    group: "ui",
-    label: "UI",
-    path: ROUTES.DOCS_COMPONENTS.slice(ROUTES.DOCS.length + 1),
   },
 ] as const;
 
@@ -47,7 +52,7 @@ export const HomeGroups = () => (
             {count(group)}
           </span>
           <span className="flex items-center gap-1.5 text-sm font-medium">
-            {label} transitions
+            {label}
             <ArrowRightIcon
               className="text-muted-foreground size-3.5 transition-transform group-hover:translate-x-0.5"
               aria-hidden="true"

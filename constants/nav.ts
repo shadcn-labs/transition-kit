@@ -20,7 +20,7 @@ export const LABS_REGISTRIES = [
   { href: "https://agentcn.run", name: "agentcn" },
   { href: "https://mcpcn.dev", name: "mcpcn" },
   { href: "https://pdfcn.dev", name: "pdfcn" },
-  { href: "https://editorcn.vercel.app", name: "editorcn" },
+  { href: "https://www.rtecn.space", name: "editorcn" },
   { href: "https://shadercn.run", name: "shadercn" },
   { href: "https://mdxcn.dev", name: "mdxcn" },
   { href: "https://snapcn.dev", name: "snapcn" },

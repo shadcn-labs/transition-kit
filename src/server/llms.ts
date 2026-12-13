@@ -9,6 +9,7 @@ import {
   REGISTRY_NAMESPACE,
 } from "@/lib/agent-discovery/registry-items";
 import { requestOrigin } from "@/lib/agent-discovery/request-origin";
+import { getBlogPosts } from "@/lib/blog";
 import { homeContentRoute } from "@/lib/docs";
 import { source } from "@/lib/source";
 
@@ -37,6 +38,15 @@ ${ITEM_GROUPS.map(
 
 ${itemsMarkdown(base, group)}`
 ).join("\n\n")}
+
+## Blog
+
+${getBlogPosts()
+  .map(
+    (post) =>
+      `- [${post.data.title}](${base}${post.url}): ${post.data.description ?? ""}`
+  )
+  .join("\n")}
 
 ## Registry
 
