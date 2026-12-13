@@ -7,6 +7,7 @@ import { useMemo } from "react";
 import { SiteDataProvider } from "@/components/site-data";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SubscribePrompt } from "@/components/subscribe-prompt";
 import { WebMcpTools } from "@/components/web-mcp-tools";
 import { AGENT_DOCS_DIRECTIVE_TEXT } from "@/lib/agent-discovery/directive";
 import { getStargazerCount } from "@/lib/github";
@@ -52,6 +53,7 @@ const SiteLayout = () => {
           <Outlet />
         </main>
         <SiteFooter />
+        <SubscribePrompt />
       </div>
     </SiteDataProvider>
   );

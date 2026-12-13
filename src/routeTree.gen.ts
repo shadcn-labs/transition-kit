@@ -32,6 +32,7 @@ import { Route as ApiCheckoutRouteImport } from './routes/api.checkout'
 import { Route as ApiMeRouteImport } from './routes/api.me'
 import { Route as ApiPortalRouteImport } from './routes/api.portal'
 import { Route as ApiStatusRouteImport } from './routes/api.status'
+import { Route as ApiSubscribeRouteImport } from './routes/api.subscribe'
 import { Route as LlmsDotmdContentDotmdRouteImport } from './routes/llms[.]md.content[.]md'
 import { Route as RNameRouteImport } from './routes/r.$name'
 import { Route as DotwellKnownAgentSkillsIndexDotjsonRouteImport } from './routes/[.]well-known.agent-skills.index[.]json'
@@ -158,6 +159,11 @@ const ApiStatusRoute = ApiStatusRouteImport.update({
   path: '/api/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSubscribeRoute = ApiSubscribeRouteImport.update({
+  id: '/api/subscribe',
+  path: '/api/subscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LlmsDotmdContentDotmdRoute = LlmsDotmdContentDotmdRouteImport.update({
   id: '/llms.md/content.md',
   path: '/llms.md/content.md',
@@ -239,6 +245,7 @@ export interface FileRoutesByFullPath {
   '/api/me': typeof ApiMeRoute
   '/api/portal': typeof ApiPortalRoute
   '/api/status': typeof ApiStatusRoute
+  '/api/subscribe': typeof ApiSubscribeRoute
   '/llms.md/content.md': typeof LlmsDotmdContentDotmdRoute
   '/r/$name': typeof RNameRoute
   '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
@@ -273,6 +280,7 @@ export interface FileRoutesByTo {
   '/api/me': typeof ApiMeRoute
   '/api/portal': typeof ApiPortalRoute
   '/api/status': typeof ApiStatusRoute
+  '/api/subscribe': typeof ApiSubscribeRoute
   '/llms.md/content.md': typeof LlmsDotmdContentDotmdRoute
   '/r/$name': typeof RNameRoute
   '/': typeof SiteIndexRoute
@@ -310,6 +318,7 @@ export interface FileRoutesById {
   '/api/me': typeof ApiMeRoute
   '/api/portal': typeof ApiPortalRoute
   '/api/status': typeof ApiStatusRoute
+  '/api/subscribe': typeof ApiSubscribeRoute
   '/llms.md/content.md': typeof LlmsDotmdContentDotmdRoute
   '/r/$name': typeof RNameRoute
   '/_site/': typeof SiteIndexRoute
@@ -348,6 +357,7 @@ export interface FileRouteTypes {
     | '/api/me'
     | '/api/portal'
     | '/api/status'
+    | '/api/subscribe'
     | '/llms.md/content.md'
     | '/r/$name'
     | '/.well-known/agent-skills/index.json'
@@ -382,6 +392,7 @@ export interface FileRouteTypes {
     | '/api/me'
     | '/api/portal'
     | '/api/status'
+    | '/api/subscribe'
     | '/llms.md/content.md'
     | '/r/$name'
     | '/'
@@ -418,6 +429,7 @@ export interface FileRouteTypes {
     | '/api/me'
     | '/api/portal'
     | '/api/status'
+    | '/api/subscribe'
     | '/llms.md/content.md'
     | '/r/$name'
     | '/_site/'
@@ -447,6 +459,7 @@ export interface RootRouteChildren {
   ApiMeRoute: typeof ApiMeRoute
   ApiPortalRoute: typeof ApiPortalRoute
   ApiStatusRoute: typeof ApiStatusRoute
+  ApiSubscribeRoute: typeof ApiSubscribeRoute
   LlmsDotmdContentDotmdRoute: typeof LlmsDotmdContentDotmdRoute
   RNameRoute: typeof RNameRoute
   DotwellKnownAgentSkillsIndexDotjsonRoute: typeof DotwellKnownAgentSkillsIndexDotjsonRoute
@@ -619,6 +632,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/subscribe': {
+      id: '/api/subscribe'
+      path: '/api/subscribe'
+      fullPath: '/api/subscribe'
+      preLoaderRoute: typeof ApiSubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/llms.md/content.md': {
       id: '/llms.md/content.md'
       path: '/llms.md/content.md'
@@ -748,6 +768,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiMeRoute: ApiMeRoute,
   ApiPortalRoute: ApiPortalRoute,
   ApiStatusRoute: ApiStatusRoute,
+  ApiSubscribeRoute: ApiSubscribeRoute,
   LlmsDotmdContentDotmdRoute: LlmsDotmdContentDotmdRoute,
   RNameRoute: RNameRoute,
   DotwellKnownAgentSkillsIndexDotjsonRoute:
