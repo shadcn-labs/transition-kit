@@ -36,6 +36,8 @@ import { Route as LlmsDotmdContentDotmdRouteImport } from './routes/llms[.]md.co
 import { Route as RNameRouteImport } from './routes/r.$name'
 import { Route as DotwellKnownAgentSkillsIndexDotjsonRouteImport } from './routes/[.]well-known.agent-skills.index[.]json'
 import { Route as DotwellKnownAgentSkillsSiteSkillDotmdRouteImport } from './routes/[.]well-known.agent-skills.site-skill[.]md'
+import { Route as SiteBlogIndexRouteImport } from './routes/_site.blog.index'
+import { Route as SiteBlogSlugRouteImport } from './routes/_site.blog.$slug'
 import { Route as SiteCheckoutReturnRouteImport } from './routes/_site.checkout.return'
 import { Route as SiteDocsSplatRouteImport } from './routes/_site.docs.$'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
@@ -178,6 +180,16 @@ const DotwellKnownAgentSkillsSiteSkillDotmdRoute =
     path: '/.well-known/agent-skills/site-skill.md',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SiteBlogIndexRoute = SiteBlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteBlogSlugRoute = SiteBlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteCheckoutReturnRoute = SiteCheckoutReturnRouteImport.update({
   id: '/checkout/return',
   path: '/checkout/return',
@@ -231,11 +243,13 @@ export interface FileRoutesByFullPath {
   '/r/$name': typeof RNameRoute
   '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   '/.well-known/agent-skills/site-skill.md': typeof DotwellKnownAgentSkillsSiteSkillDotmdRoute
+  '/blog/$slug': typeof SiteBlogSlugRoute
   '/checkout/return': typeof SiteCheckoutReturnRoute
   '/docs/$': typeof SiteDocsSplatRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/webhooks/dodo': typeof ApiWebhooksDodoRoute
   '/llms.md/docs/$': typeof LlmsDotmdDocsSplatRoute
+  '/blog/': typeof SiteBlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/llms-full.txt': typeof LlmsFullDottxtRoute
@@ -264,11 +278,13 @@ export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
   '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   '/.well-known/agent-skills/site-skill.md': typeof DotwellKnownAgentSkillsSiteSkillDotmdRoute
+  '/blog/$slug': typeof SiteBlogSlugRoute
   '/checkout/return': typeof SiteCheckoutReturnRoute
   '/docs/$': typeof SiteDocsSplatRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/webhooks/dodo': typeof ApiWebhooksDodoRoute
   '/llms.md/docs/$': typeof LlmsDotmdDocsSplatRoute
+  '/blog': typeof SiteBlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -299,11 +315,13 @@ export interface FileRoutesById {
   '/_site/': typeof SiteIndexRoute
   '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   '/.well-known/agent-skills/site-skill.md': typeof DotwellKnownAgentSkillsSiteSkillDotmdRoute
+  '/_site/blog/$slug': typeof SiteBlogSlugRoute
   '/_site/checkout/return': typeof SiteCheckoutReturnRoute
   '/_site/docs/$': typeof SiteDocsSplatRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/webhooks/dodo': typeof ApiWebhooksDodoRoute
   '/llms.md/docs/$': typeof LlmsDotmdDocsSplatRoute
+  '/_site/blog/': typeof SiteBlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -334,11 +352,13 @@ export interface FileRouteTypes {
     | '/r/$name'
     | '/.well-known/agent-skills/index.json'
     | '/.well-known/agent-skills/site-skill.md'
+    | '/blog/$slug'
     | '/checkout/return'
     | '/docs/$'
     | '/api/auth/$'
     | '/api/webhooks/dodo'
     | '/llms.md/docs/$'
+    | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/llms-full.txt'
@@ -367,11 +387,13 @@ export interface FileRouteTypes {
     | '/'
     | '/.well-known/agent-skills/index.json'
     | '/.well-known/agent-skills/site-skill.md'
+    | '/blog/$slug'
     | '/checkout/return'
     | '/docs/$'
     | '/api/auth/$'
     | '/api/webhooks/dodo'
     | '/llms.md/docs/$'
+    | '/blog'
   id:
     | '__root__'
     | '/_site'
@@ -401,11 +423,13 @@ export interface FileRouteTypes {
     | '/_site/'
     | '/.well-known/agent-skills/index.json'
     | '/.well-known/agent-skills/site-skill.md'
+    | '/_site/blog/$slug'
     | '/_site/checkout/return'
     | '/_site/docs/$'
     | '/api/auth/$'
     | '/api/webhooks/dodo'
     | '/llms.md/docs/$'
+    | '/_site/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -623,6 +647,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotwellKnownAgentSkillsSiteSkillDotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_site/blog/': {
+      id: '/_site/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof SiteBlogIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/blog/$slug': {
+      id: '/_site/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof SiteBlogSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/checkout/return': {
       id: '/_site/checkout/return'
       path: '/checkout/return'
@@ -671,8 +709,10 @@ interface SiteRouteChildren {
   SiteSponsorRoute: typeof SiteSponsorRoute
   SiteTermsRoute: typeof SiteTermsRoute
   SiteIndexRoute: typeof SiteIndexRoute
+  SiteBlogSlugRoute: typeof SiteBlogSlugRoute
   SiteCheckoutReturnRoute: typeof SiteCheckoutReturnRoute
   SiteDocsSplatRoute: typeof SiteDocsSplatRoute
+  SiteBlogIndexRoute: typeof SiteBlogIndexRoute
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
@@ -685,8 +725,10 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteSponsorRoute: SiteSponsorRoute,
   SiteTermsRoute: SiteTermsRoute,
   SiteIndexRoute: SiteIndexRoute,
+  SiteBlogSlugRoute: SiteBlogSlugRoute,
   SiteCheckoutReturnRoute: SiteCheckoutReturnRoute,
   SiteDocsSplatRoute: SiteDocsSplatRoute,
+  SiteBlogIndexRoute: SiteBlogIndexRoute,
 }
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)

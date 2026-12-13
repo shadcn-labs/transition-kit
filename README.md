@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="./public/og-image.webp" alt="transition-kit banner" />
+  <img src="./public/og-image.jpg" alt="transition-kit banner" />
 </p>
 
 <h1 align="center">transition-kit</h1>
 
 <p align="center">
-  Free & open-source theme, page and UI transitions for React.<br/>
-  Built on React 19.3 <code>&lt;ViewTransition&gt;</code> and <code>addTransitionType</code>, distributed with <a href="https://ui.shadcn.com/">shadcn/ui</a>.
+  Animated React components, theme transitions and page transitions, built on React 19.3 <code>&lt;ViewTransition&gt;</code>.<br/>
+  Installed with the <a href="https://ui.shadcn.com/">shadcn</a> CLI. No animation library.
 </p>
 
 <p align="center">
@@ -18,9 +18,10 @@
 
 <p align="center">
   <a href="https://transition-kit.space/docs">Get Started</a> ·
-  <a href="https://transition-kit.space/docs/components/theme">Theme</a> ·
-  <a href="https://transition-kit.space/docs/components/page">Page</a> ·
-  <a href="https://transition-kit.space/docs/components/ui">UI</a>
+  <a href="https://transition-kit.space/docs/components">Components</a> ·
+  <a href="https://transition-kit.space/docs/components/theme-transition">Theme</a> ·
+  <a href="https://transition-kit.space/docs/components/page-transition">Page</a> ·
+  <a href="https://transition-kit.space/pricing">Pro</a>
 </p>
 
 ## Features
@@ -28,28 +29,38 @@
 - ⚛️ **React-native transitions** — Driven by `<ViewTransition>`, `startTransition`, and `addTransitionType`; no manual `document.startViewTransition`
 - 🌗 **Theme transitions** — Animate light/dark switches from the click point, a control, or the viewport centre
 - 🧭 **Page transitions** — Animate route changes, with reversed animations for back navigation
-- 🧩 **UI components** — Tabs, carousels, lists, kanban boards and more whose state changes glide, morph and slide
+- 🧩 **29 UI components** — Tabs, selects, docks, modals, carousels, kanban boards and more whose state changes glide, morph and slide
 - 🎨 **Pure CSS styles** — Every style is a small CSS file you own; tune duration and easing with CSS variables
 - 📦 **shadcn/ui compatible** — Install the core and any style with the shadcn CLI
+- ♿ **Accessible** — Keyboard support, correct ARIA and `prefers-reduced-motion` handled by the core
 - 🛟 **Graceful fallback** — Browsers without view transitions switch instantly
 
 ## Components
 
-### Theme
+Browse every item with a live preview at [transition-kit.space/docs/components](https://transition-kit.space/docs/components).
+
+### UI components (29)
+
+- **Controls:** Tabs, Segmented Control, Pagination, Number Flip, Status Button, Heart Button, Text Morph, Add to Cart
+- **Morphs:** Dynamic Island, Morphing Popover, Select, Morphing Modal, Expanding Search, Avatar Group, Expandable Card
+- **Navigation:** Stack Navigator, Step Wizard, Breadcrumb, Dock, Accordion, Carousel, Collapsible Sidebar
+- **Collections:** Animated List, Filter Grid, Layout Switcher, Sortable Table, Kanban Board, Product Gallery, Toast Stack
+- **Theme switches:** Theme Toggle Button, Theme Toggle Switch, Theme Mode Switch, Theme Morph Button
+- **Core:** UI Transition (`tk()`, `useTransitionNames`, `FORWARD`/`BACK` transition types and the composable `tk-*` View Transition Classes)
+
+### Theme transitions (19 styles)
 
 - **Core:** Theme Transition (`ThemeTransitionProvider`, `useThemeTransition`, `ThemeTransitionScript`)
-- **Controls (4):** Theme Toggle Button, Theme Toggle Switch, Theme Switcher, Animated Theme Toggler
-- **Styles (19):** Circle Reveal, Circle Blur, Polygon Reveal, Star Reveal, Heart Reveal, Diagonal Wipe, Checkerboard Reveal, Ripple Reveal, Venetian Blinds, Spiral Reveal, Wave Reveal, Clock Wipe, GIF Frog, GIF Penguin, GIF Cat, GIF Michael Jackson, GIF Deadpool, GIF Chika, GIF Hakari Dance
+- **Styles:** Circle Reveal, Circle Blur, Polygon Reveal, Star Reveal, Heart Reveal, Diagonal Wipe, Checkerboard Reveal, Ripple Reveal, Venetian Blinds, Spiral Reveal, Wave Reveal, Clock Wipe, GIF Frog, GIF Penguin, GIF Cat, GIF Michael Jackson, GIF Deadpool, GIF Chika, GIF Hakari Dance
 
-### Page
+### Page transitions (18 styles)
 
 - **Core:** Page Transition (`PageTransition`, `navigateWithTransition`)
-- **Styles (18):** Fade, Slide, Scale, Flip, Blur, Rotate, Zoom, Curtain, Cube, Skew Slide, Page Curl, Accordion, Doorway, Book Flip, Roll, Fold, Glitch, Iris Wipe
+- **Styles:** Fade, Slide, Scale, Flip, Blur, Rotate, Zoom, Curtain, Cube, Skew Slide, Page Curl, Accordion, Doorway, Book Flip, Roll, Fold, Glitch, Iris Wipe
 
-### UI
+### Pro
 
-- **Core:** UI Transition (`tk()`, `useTransitionNames`, `FORWARD`/`BACK` transition types, and the composable `tk-*` View Transition Classes)
-- **Components (17):** Tabs, Segmented Control, Accordion, Carousel, Stack Navigator, Step Wizard, Dynamic Island, Status Button, Number Flip, Add to Cart, Morphing Popover, Product Gallery, Layout Switcher, Animated List, Filter Grid, Sortable Table, Kanban Board
+[transition-kit Pro](https://transition-kit.space/pricing) adds premium components on the same cores. Every Pro component has a free live preview in the docs; a license gives you the source, installed with the shadcn CLI using your API key.
 
 ## Quick start
 
@@ -67,7 +78,7 @@ Add the registry to your `components.json`:
 
 ### Theme transitions
 
-Install a style (it pulls in the `theme/theme-transition` core):
+Install a style (it pulls in the `theme-transition` core):
 
 ```bash
 npx shadcn@latest add @transition-kit/theme/circle-reveal
@@ -129,10 +140,10 @@ navigateWithTransition(() => history.back(), { direction: "back" });
 
 ### UI components
 
-Install a component (it pulls in the `ui/ui-transition` core and any shadcn primitives it uses):
+Install a component (it pulls in the `ui-transition` core and any shadcn primitives it uses):
 
 ```bash
-npx shadcn@latest add @transition-kit/ui/tabs
+npx shadcn@latest add @transition-kit/tabs
 ```
 
 Use it like any shadcn component; no provider is needed:
@@ -155,7 +166,7 @@ import {
 </Tabs>;
 ```
 
-See the [docs](https://transition-kit.space/docs) for every style, the controls, the UI components, and customization options.
+See the [docs](https://transition-kit.space/docs) for every component, style and customization option.
 
 ## Browser support
 
@@ -202,7 +213,7 @@ Please do not open public issues for security vulnerabilities. Follow [SECURITY.
 
 ## License
 
-[MIT](LICENSE)
+The code in this repository is [MIT](LICENSE). Pro components are covered by the [Pro license](https://transition-kit.space/license).
 
 ## Credits
 

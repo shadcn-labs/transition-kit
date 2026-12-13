@@ -1,0 +1,154 @@
+---
+title: "shadcn Animations Without Framer Motion: View Transitions vs Motion"
+seoTitle: "shadcn Animations Without Framer Motion (View Transitions)"
+description: Compare React View Transitions with Motion (Framer Motion) for animating shadcn/ui components. What each does best, what they cost, and when you can drop the animation library.
+date: "2026-12-13"
+author: Abdullah Mukadam
+---
+
+import { ExpandableCardDemo } from "@/examples/ui/expandable-card-demo";
+
+For years, animating a shadcn/ui component meant adding [Motion](https://motion.dev) (formerly Framer Motion): `AnimatePresence` for enter and exit, `layout` for size changes, `layoutId` for shared elements.
+
+React 19.3 changes that. Its `<ViewTransition>` component hands those same jobs to the browser's View Transitions API, and the animations are written in plain CSS. The card below grows into a dialog and folds back with no animation library on the page.
+
+<ComponentPreview name="expandable-card">
+  <ExpandableCardDemo />
+</ComponentPreview>
+
+This post compares the two honestly. Motion is still the right tool for some jobs. For many of the animations shadcn apps actually need, it no longer has to be.
+
+## The short version
+
+| You want to animate…                           | View Transitions | Motion            |
+| ---------------------------------------------- | ---------------- | ----------------- |
+| Elements entering and leaving                  | Yes              | Yes               |
+| Size and position changes (layout)             | Yes              | Yes               |
+| One element moving between two places (shared) | Yes              | Yes (`layoutId`)  |
+| Whole-page changes: theme switch, route change | Yes              | Hard              |
+| Drag, pan and swipe gestures                   | No               | Yes               |
+| Springs that react to velocity, interruptions  | Limited          | Yes               |
+| Scroll-linked animation                        | No               | Yes               |
+| Extra JavaScript runtime                       | None             | Yes               |
+| React version                                  | 19.3+            | Older React works |
+
+## What View Transitions do well
+
+### No runtime, CSS you own
+
+The browser takes snapshots and animates them on its own. Your animation is a `@keyframes` rule and a class name. There's no animation runtime in your bundle, and changing the timing means editing a stylesheet, which fits the shadcn idea of owning your code.
+
+### Layout and shared elements across the tree
+
+Motion's `layoutId` measures both elements in JavaScript and animates between them. With `<ViewTransition name="...">`, React and the browser pair the two elements by name, wherever they are in the tree, and the browser animates position and size from snapshots. That's how a tab's [active pill](/docs/components/tabs) glides, or a [Dynamic Island](/docs/components/dynamic-island) springs between shapes.
+
+### Whole-page transitions
+
+A theme switch changes every color on the page at once. With Motion you'd need to animate a mask over a duplicate of the page. With View Transitions, the old and new page are snapshots, and a `clip-path` reveals one over the other. That's the whole idea behind an [animated dark mode toggle](/blog/shadcn-dark-mode-toggle). The same goes for [route changes](/blog/react-page-transitions).
+
+### State stays simple
+
+You don't keep exiting elements mounted. React removes them immediately and the browser animates the snapshot of what was there. No `AnimatePresence`, no `exit` props to wire through, no `mode="wait"`.
+
+## What Motion still does better
+
+Be honest about the gaps before you remove a dependency:
+
+- **Gestures.** Drag, pan, swipe-to-dismiss and anything that follows the pointer live in JavaScript. View Transitions animate between two states. They don't track a finger.
+- **Physics.** Motion's springs keep velocity when an animation is interrupted. A View Transition can use a spring-shaped `linear()` easing, but a new transition replaces the running one rather than blending into it.
+- **Scroll-linked effects.** Parallax and progress tied to scroll belong to Motion, or to CSS scroll-driven animations.
+- **Interaction during the animation.** A View Transition shows snapshots, so the page isn't interactive for those few hundred milliseconds. Keep durations short.
+- **Older React and browsers.** View Transitions need React 19.3 and a supporting browser. Without support, updates still happen, just without animation.
+
+## The same component, both ways
+
+An animated tab indicator is the classic example.
+
+With Motion, both pills share a `layoutId`:
+
+```tsx
+import { motion } from "motion/react";
+
+{
+  tabs.map((tab) => (
+    <button key={tab} type="button" onClick={() => setActive(tab)}>
+      {tab === active && (
+        <motion.span layoutId="pill" className="absolute inset-0 rounded-md" />
+      )}
+      {tab}
+    </button>
+  ));
+}
+```
+
+With View Transitions, the pill has a `name` and the update runs as a Transition:
+
+```tsx
+import { startTransition, ViewTransition } from "react";
+
+{
+  tabs.map((tab) => (
+    <button
+      key={tab}
+      type="button"
+      onClick={() => startTransition(() => setActive(tab))}
+    >
+      {tab === active && (
+        <ViewTransition name="pill" share="pill">
+          <span className="absolute inset-0 rounded-md" />
+        </ViewTransition>
+      )}
+      {tab}
+    </button>
+  ));
+}
+```
+
+```css
+::view-transition-group(.pill) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+```
+
+The code is about the same length. The difference is where the work happens: in a JavaScript runtime that measures the DOM, or in the browser's compositor. The [animated tabs guide](/blog/shadcn-animated-tabs) builds this out into a full component.
+
+## When to drop Motion
+
+You can probably remove Motion if your animations are mostly:
+
+- Dialogs, popovers, menus and toasts appearing and disappearing
+- Tabs, segmented controls and accordions
+- Lists that add, remove and reorder items
+- Cards expanding into detail views
+- Theme switches and page transitions
+
+Keep it if your product depends on drag and drop with physics, gesture-driven sheets, or scroll-linked storytelling. The two also coexist fine: use View Transitions for state changes and Motion for gestures.
+
+## Get the components
+
+[transition-kit](/docs/components) has 29 shadcn components built this way, including [Tabs](/docs/components/tabs), [Morphing Modal](/docs/components/morphing-modal), [Expandable Card](/docs/components/expandable-card), [Animated List](/docs/components/animated-list) and [Kanban Board](/docs/components/kanban-board). Each installs with the shadcn CLI:
+
+<InstallCommand name="expandable-card" />
+
+## FAQ
+
+### Is Framer Motion the same as Motion?
+
+Yes. Framer Motion was renamed Motion and is now imported from `motion/react`. The API is largely the same.
+
+### Are View Transitions faster than Framer Motion?
+
+They run in the browser instead of in your JavaScript, and they add no runtime to your bundle. For enter, exit and layout animations that usually means less main-thread work. For gestures, Motion is the tool that can do the job at all.
+
+### Can I use View Transitions and Motion in the same app?
+
+Yes. Use View Transitions for state changes and Motion for gestures and scroll effects. Avoid animating the same element with both at once.
+
+### Do View Transitions work with Tailwind CSS?
+
+Yes. You style the `::view-transition-*` pseudo-elements in your global stylesheet, next to your Tailwind setup. Components keep their Tailwind classes.
+
+### Which browsers support View Transitions?
+
+Chrome and Edge 125+, Safari 18.2+ and Firefox 144+ support what these components use. Other browsers update instantly without animation.

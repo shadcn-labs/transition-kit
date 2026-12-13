@@ -7,11 +7,15 @@ import { Faq } from "@/components/landing/faq";
 import { Features } from "@/components/landing/features";
 import { Hero } from "@/components/landing/hero";
 import { Install } from "@/components/landing/install";
+import { Pro } from "@/components/landing/pro";
 import { SectionDivider } from "@/components/landing/section-divider";
 import { PageTransition } from "@/components/page-transition";
 import { ROUTES } from "@/constants/routes";
+import { PRO_SALES_OPEN } from "@/lib/plans";
 import { BreadcrumbJsonLd } from "@/seo/json-ld";
 import { homepageMetadata } from "@/seo/metadata";
+
+const Rule = () => <div aria-hidden="true" className="border-t" />;
 
 const IndexPage = () => (
   <>
@@ -21,15 +25,21 @@ const IndexPage = () => (
     </PageTransition>
     <SectionDivider />
     <BuiltOn />
-    <SectionDivider />
-    <Install />
-    <SectionDivider />
-    <HomeGallery />
-    <SectionDivider />
+    <Rule />
     <HomeGroups />
     <SectionDivider />
-    <Features />
+    <HomeGallery />
+    <Rule />
+    <Install />
     <SectionDivider />
+    <Features />
+    {PRO_SALES_OPEN ? (
+      <>
+        <Rule />
+        <Pro />
+      </>
+    ) : null}
+    <Rule />
     <Faq />
     <SectionDivider />
   </>

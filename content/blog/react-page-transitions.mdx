@@ -1,0 +1,223 @@
+---
+title: "Page Transitions in React: Next.js, React Router and TanStack Router"
+seoTitle: "React Page Transitions with View Transitions (2026 Guide)"
+description: Animate route changes in React with the View Transitions API. Slide, fade or flip between pages in Next.js, React Router and TanStack Router, with a reversed animation for the back button.
+date: "2026-12-13"
+author: Abdullah Mukadam
+---
+
+import { PageTransitionDemo } from "@/examples/page/page-transition-demo";
+
+Single-page apps swap routes instantly. That is fast, but it can be disorienting: the content changes under the user with no hint of where they went or how to get back.
+
+A page transition fixes that. The old page slides, fades or folds away while the new one comes in, and going back plays the animation in reverse. In 2026 you don't need an animation library for this. The browser's [View Transitions API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) does the animating and React 19.3's `<ViewTransition>` decides when.
+
+<ComponentPreview bare name="page-transition">
+  <PageTransitionDemo transition="slide" />
+</ComponentPreview>
+
+This guide shows how to add page transitions to the three most common React routers, using [transition-kit](/docs)'s [page transition](/docs/components/page-transition):
+
+1. How a React page transition works
+2. Next.js App Router
+3. React Router
+4. TanStack Router and TanStack Start
+5. Back navigation and choosing a style
+
+## How a React page transition works
+
+Two things have to be true for React to animate a route change:
+
+1. **The navigation runs as a Transition.** React only animates updates inside `startTransition`, `useDeferredValue` or a Suspense reveal.
+2. **The page is wrapped in a keyed `<ViewTransition>`.** When the key changes, React treats it as one page leaving and another arriving, so it runs the `exit` animation on the old snapshot and `enter` on the new one.
+
+transition-kit's `PageTransition` component is that keyed boundary, plus CSS for 18 styles:
+
+```tsx
+<PageTransition id={pathname} transition="slide">
+  {children}
+</PageTransition>
+```
+
+Install the core and a style with the shadcn CLI. Add the [transition-kit registry](/docs/registry) to `components.json` first:
+
+<InstallCommand name="page/slide" />
+
+The [React `<ViewTransition>` guide](/blog/react-viewtransition) covers the underlying API if you want to build this yourself.
+
+## Next.js App Router
+
+Next.js already runs navigations as Transitions, so all you need is the boundary. Make a small client component that reads the pathname:
+
+```tsx title="components/page-transitions.tsx"
+"use client";
+
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+
+import { PageTransition } from "@/components/transitions/page-transition";
+
+export const PageTransitions = ({ children }: { children: ReactNode }) => {
+  const pathname = usePathname();
+
+  return (
+    <PageTransition id={pathname} transition="slide" className="bg-background">
+      {children}
+    </PageTransition>
+  );
+};
+```
+
+Wrap the routed content in the root layout. Keep headers and navigation outside it so they stay still while the page moves:
+
+```tsx title="app/layout.tsx"
+import { PageTransitions } from "@/components/page-transitions";
+import { SiteHeader } from "@/components/site-header";
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>
+        <SiteHeader />
+        <PageTransitions>{children}</PageTransitions>
+      </body>
+    </html>
+  );
+}
+```
+
+Give the boundary a background (`bg-background` above). The snapshot is an image of the element, and a transparent page lets the other one show through mid-animation.
+
+## React Router
+
+With React Router, key the boundary by `useLocation().pathname` in the layout that renders the `<Outlet />`:
+
+```tsx title="app/layout.tsx"
+import { Outlet, useLocation } from "react-router";
+
+import { PageTransition } from "@/components/transitions/page-transition";
+
+export const Layout = () => {
+  const { pathname } = useLocation();
+
+  return (
+    <PageTransition id={pathname} transition="slide" className="bg-background">
+      <Outlet />
+    </PageTransition>
+  );
+};
+```
+
+For programmatic navigation, wrap the call in `navigateWithTransition`, which runs it inside `startTransition`:
+
+```tsx
+import { useNavigate } from "react-router";
+
+import { navigateWithTransition } from "@/components/transitions/page-transition";
+
+const navigate = useNavigate();
+
+navigateWithTransition(() => navigate("/settings"));
+```
+
+Don't also turn on React Router's own `viewTransition` prop for the same links. It calls `document.startViewTransition` directly, and two view transitions for one navigation compete.
+
+## TanStack Router and TanStack Start
+
+TanStack Router commits navigations through `useSyncExternalStore`, which React can't run as a Transition. A `<ViewTransition>` around the outlet won't fire on navigation.
+
+Use the router's own view transition support instead. `Link` and `navigate` accept a `viewTransition` option, and you can tag the navigation with types:
+
+```tsx
+<Link to="/docs" viewTransition={{ types: ["nav-forward"] }}>
+  Docs
+</Link>
+```
+
+Then name the element you want to animate, only while one of your types is active, and style it:
+
+```css title="globals.css"
+html:active-view-transition-type(nav-forward, nav-back) {
+  [data-slot="page"] {
+    view-transition-name: page;
+  }
+}
+
+html:active-view-transition-type(nav-forward)::view-transition-old(page) {
+  animation: 200ms ease-in both slide-out-left;
+}
+
+html:active-view-transition-type(nav-forward)::view-transition-new(page) {
+  animation: 300ms ease-out both slide-in-right;
+}
+
+@keyframes slide-out-left {
+  to {
+    transform: translateX(-60px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+}
+```
+
+Scoping the name to your navigation types matters if you also use React view transitions elsewhere, such as an [animated theme toggle](/blog/shadcn-dark-mode-toggle). Otherwise every transition on the page would pick up the `page` name. This is exactly how the transition-kit docs site animates its own navigation.
+
+For state that isn't a route, like tabs or a wizard inside a TanStack page, `PageTransition` and `navigateWithTransition` work as usual because you control the `setState`.
+
+## Animate the back button in reverse
+
+Going back should look like going back. Pass `direction: "back"` and directional styles like Slide, Cube or Book Flip play in reverse:
+
+```tsx
+navigateWithTransition(() => navigate(-1), { direction: "back" });
+```
+
+This adds the `page-back` transition type, so both the exiting and entering page agree on the direction. In Next.js, pass the same type to the router's own API:
+
+```tsx
+<Link href="/" transitionTypes={["page-back"]}>
+  Back
+</Link>
+```
+
+## Choose a style
+
+There are [18 page styles](/docs/components/page-transition): Fade, Slide, Scale, Flip, Blur, Rotate, Zoom, Curtain, Cube, Skew Slide, Page Curl, Accordion, Doorway, Book Flip, Roll, Fold, Glitch and Iris Wipe. Each is one small CSS file. A few rules of thumb:
+
+- **Fade** or **Blur** for content sites and docs, where navigation is frequent
+- **Slide** for apps with a clear hierarchy and a back button
+- **Cube**, **Book Flip** or **Page Curl** for portfolios and storytelling, where the transition is part of the experience
+
+Keep durations short, 250 to 400ms, for anything users navigate often. Set `duration` on `PageTransition` to override a style's timing.
+
+## FAQ
+
+### Do React page transitions need Framer Motion?
+
+No. The animation runs on the browser's View Transitions API and React coordinates it. Framer Motion's `AnimatePresence` is still an option, but it needs a JavaScript runtime and has to keep the old page mounted itself.
+
+### Why doesn't my page transition run in TanStack Router?
+
+TanStack Router commits navigations through `useSyncExternalStore`, which React can't animate with `<ViewTransition>`. Use the router's `viewTransition` option on `Link` or `navigate`, as shown above.
+
+### Does the scroll position jump during the transition?
+
+Each snapshot is taken at the current scroll position, and transition-kit pivots 3D styles around the centre of the viewport, not the middle of a long page, so the animation stays where the user is looking.
+
+### What about browsers without view transitions?
+
+Navigation works normally and the new page appears instantly. Nothing breaks.
+
+### Can I use different transitions for different routes?
+
+Yes. `transition` is a prop, so compute it from the route: a slide inside a section and a fade between sections, for example.

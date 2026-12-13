@@ -1,6 +1,7 @@
 import { GITHUB, LINK } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
+import { PLANS } from "@/lib/plans";
 
 const AUTHOR = {
   "@type": "Person",
@@ -51,12 +52,23 @@ export const SoftwareSourceCodeJsonLd = () => (
       license: LINK.LICENSE,
       maintainer: PUBLISHER,
       name: SITE.NAME,
-      offers: {
-        "@type": "Offer",
-        availability: "https://schema.org/InStock",
-        price: "0",
-        priceCurrency: "USD",
-      },
+      offers: [
+        {
+          "@type": "Offer",
+          availability: "https://schema.org/InStock",
+          name: "Free",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        ...PLANS.filter((plan) => plan.slug !== "team").map((plan) => ({
+          "@type": "Offer",
+          availability: "https://schema.org/InStock",
+          name: `${SITE.NAME} ${plan.name}`,
+          price: plan.price.replace("$", ""),
+          priceCurrency: "USD",
+          url: `${SITE.URL}${ROUTES.PRICING}`,
+        })),
+      ],
       programmingLanguage: ["TypeScript", "CSS"],
       publisher: PUBLISHER,
       runtimePlatform: "React 19.3",
@@ -84,6 +96,39 @@ export const BreadcrumbJsonLd = ({
         name: item.name,
         position: index + 1,
       })),
+    }}
+  />
+);
+
+export const BlogPostingJsonLd = ({
+  author,
+  date,
+  description,
+  path,
+  title,
+  updated,
+}: {
+  author: string;
+  date: string;
+  description?: string;
+  path: string;
+  title: string;
+  updated?: string;
+}) => (
+  <JsonLdScript
+    data={{
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      author: { "@type": "Person", name: author, url: LINK.PORTFOLIO },
+      dateModified: updated ?? date,
+      datePublished: date,
+      description,
+      headline: title,
+      image: SITE.OG_IMAGE,
+      inLanguage: "en-US",
+      mainEntityOfPage: `${SITE.URL}${path}`,
+      publisher: PUBLISHER,
+      url: `${SITE.URL}${path}`,
     }}
   />
 );

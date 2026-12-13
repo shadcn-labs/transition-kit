@@ -43,11 +43,9 @@ export const BuiltOn = ({ className }: { className?: string }) => (
   >
     <p className="text-muted-foreground flex items-center px-4 py-4 text-sm sm:py-5 md:px-8">
       <span>
-        No animation library. Just{" "}
-        <span className="text-foreground font-medium">
-          React and the platform
-        </span>
-        .
+        Drops into any{" "}
+        <span className="text-foreground font-medium">shadcn project</span> on
+        React 19.3.
       </span>
     </p>
     <ul className="grid grid-cols-5 divide-x">
@@ -56,8 +54,8 @@ export const BuiltOn = ({ className }: { className?: string }) => (
           key={label}
           className="group hover:bg-muted/40 flex flex-col items-center justify-center gap-2 px-1 py-4 text-center transition-colors sm:py-5"
         >
-          <Icon className="text-muted-foreground group-hover:text-brand size-5 transition-colors" />
-          <span className="text-muted-foreground group-hover:text-foreground sr-only text-[0.7rem] leading-tight transition-colors sm:not-sr-only">
+          <Icon className="text-muted-foreground group-hover:text-brand size-5 shrink-0 transition-colors" />
+          <span className="text-muted-foreground group-hover:text-foreground sr-only text-xs leading-tight transition-colors sm:not-sr-only">
             {label}
           </span>
         </li>

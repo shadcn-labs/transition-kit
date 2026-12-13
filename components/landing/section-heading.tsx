@@ -20,11 +20,11 @@ export const SectionHeading = ({
       className
     )}
   >
-    <h2 className="px-4 pt-10 pb-3 text-3xl font-normal tracking-tight text-balance sm:text-4xl md:px-8 md:py-14 lg:text-5xl">
+    <h2 className="px-4 pt-10 pb-3 text-2xl font-normal tracking-tight text-balance sm:text-3xl md:px-8 md:py-10 lg:text-4xl">
       {title}
     </h2>
     {description && (
-      <p className="text-muted-foreground flex items-end px-4 pb-10 text-sm leading-relaxed text-balance sm:text-base md:px-8 md:py-14">
+      <p className="text-muted-foreground flex items-end px-4 pb-10 text-sm leading-relaxed text-balance sm:text-base md:px-8 md:py-10">
         {description}
       </p>
     )}

@@ -1,0 +1,214 @@
+---
+title: "React <ViewTransition>: A Practical Guide"
+seoTitle: "React ViewTransition Guide: Animate React 19.3 Updates"
+description: Learn how React's <ViewTransition> component works. Animate enter, exit, update and shared elements, add direction with addTransitionType, and style everything with plain CSS.
+date: "2026-12-13"
+author: Abdullah Mukadam
+---
+
+import { TabsDemo } from "@/examples/ui/tabs-demo";
+
+React 19.3 ships [`<ViewTransition>`](https://react.dev/reference/react/ViewTransition), a component that animates React updates with the browser's [View Transitions API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API). You mark which parts of the tree should animate, React snapshots them before and after an update, and the browser cross-fades or morphs between the two.
+
+There is no animation library and no manual `document.startViewTransition` call. React decides when a transition runs and what goes into it.
+
+<ComponentPreview name="tabs">
+  <TabsDemo />
+</ComponentPreview>
+
+The tabs above are one example: the pill glides between triggers and the panel slides in the direction you moved, all with `<ViewTransition>` and a few lines of CSS.
+
+In this guide you'll learn:
+
+1. Which updates trigger a view transition
+2. The four kinds of animation: enter, exit, update and share
+3. How to style them with View Transition Classes
+4. How to add direction with `addTransitionType`
+5. The mistakes that make a transition silently do nothing
+
+## Prerequisites
+
+- React and React DOM **19.3** or later
+- A browser with the View Transitions API. Chrome and Edge 125+, Safari 18.2+ and Firefox 144+ support the `view-transition-class` property this guide relies on. Other browsers apply the update instantly, with no errors.
+
+```bash
+npm install react@latest react-dom@latest
+```
+
+## What triggers a view transition
+
+`<ViewTransition>` only animates updates that React runs as a **Transition**. That means one of:
+
+- `startTransition(() => setState(...))`
+- `useDeferredValue`
+- A `<Suspense>` boundary revealing its content
+
+A plain `setState` in a click handler is a synchronous update, so nothing animates. This is the most common reason a first attempt "does nothing":
+
+```tsx
+// Does not animate
+onClick={() => setOpen(true)}
+
+// Animates
+onClick={() => startTransition(() => setOpen(true))}
+```
+
+Updates forced with `flushSync` never animate either.
+
+## The four kinds of animation
+
+Wrap the element you want to animate. Put `<ViewTransition>` directly around a DOM element, not around a component that renders a fragment:
+
+```tsx
+import { ViewTransition } from "react";
+
+<ViewTransition>
+  <div className="card">...</div>
+</ViewTransition>;
+```
+
+React then picks one of four animations for each boundary, depending on what happened to it during the Transition:
+
+| Prop     | Runs when                                                                                             |
+| -------- | ----------------------------------------------------------------------------------------------------- |
+| `enter`  | The `<ViewTransition>` is inserted                                                                    |
+| `exit`   | The `<ViewTransition>` is removed                                                                     |
+| `update` | Something inside it changed, or its size or position changed                                          |
+| `share`  | A named `<ViewTransition>` is removed and another with the same `name` is inserted in the same update |
+
+Each prop takes `"auto"` (the browser's default cross-fade), `"none"` (no animation) or a class name you style in CSS. `default` sets the value for any prop you leave out, so `default="none"` is a good starting point: only what you opt into animates.
+
+```tsx
+<ViewTransition default="none" enter="slide-in" exit="slide-out">
+  <Toast />
+</ViewTransition>
+```
+
+## Style animations with View Transition Classes
+
+The string you pass to a prop becomes a [View Transition Class](https://developer.mozilla.org/en-US/docs/Web/CSS/view-transition-class). Target it with the view transition pseudo-elements:
+
+- `::view-transition-old(.name)` is the snapshot before the update
+- `::view-transition-new(.name)` is the snapshot after it
+- `::view-transition-group(.name)` moves and resizes between the two
+
+```css title="globals.css"
+::view-transition-new(.slide-in) {
+  animation: slide-in 250ms ease-out both;
+}
+
+::view-transition-old(.slide-out) {
+  animation: slide-out 200ms ease-in both;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out {
+  to {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+}
+```
+
+You can pass several classes separated by spaces and combine them, which is how [transition-kit](/docs/components)'s `tk-*` classes work: `tk-slide tk-forward` is a slide that moves forward.
+
+## Shared elements: move one thing between two places
+
+A shared element transition morphs one element into another, like a tab's active pill moving to the tab you clicked. Give both a `name` and render the element in **exactly one place at a time**:
+
+```tsx
+{
+  tabs.map((tab) => (
+    <button key={tab} type="button" onClick={() => select(tab)}>
+      {tab === active && (
+        <ViewTransition name="active-pill" share="pill">
+          <span className="pill" />
+        </ViewTransition>
+      )}
+      {tab}
+    </button>
+  ));
+}
+```
+
+When `active` changes inside a Transition, the old pill unmounts and the new one mounts with the same name, so React runs `share` and the browser animates the group from the old position and size to the new one:
+
+```css
+::view-transition-group(.pill) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+```
+
+Names must be unique on the page. If a component can render twice, build the name from `useId()` so two instances never pair up. transition-kit's `useTransitionNames()` does this for you.
+
+## Add direction with addTransitionType
+
+A carousel should slide left when you go forward and right when you go back. The tempting fix is a class computed from state, but it breaks: an exiting element keeps the props from its last render, so it can't know the new direction.
+
+React's answer is **transition types**. Tag the Transition with `addTransitionType`, then map types to classes:
+
+```tsx
+import { addTransitionType, startTransition, ViewTransition } from "react";
+
+const go = (next: number) => {
+  startTransition(() => {
+    addTransitionType(next > index ? "forward" : "back");
+    setIndex(next);
+  });
+};
+
+<ViewTransition
+  key={index}
+  default="none"
+  enter={{ forward: "slide-from-right", back: "slide-from-left" }}
+  exit={{ forward: "slide-to-left", back: "slide-to-right" }}
+>
+  <Slide index={index} />
+</ViewTransition>;
+```
+
+Changing the `key` makes the old slide exit and the new one enter. Both read the same transition type, so they always agree on direction. Types are also available in CSS through `:active-view-transition-type(forward)`, if you prefer to keep direction there.
+
+## Common mistakes
+
+- **The update isn't a Transition.** Wrap it in `startTransition`. Router navigations are only animated if the router commits them as Transitions.
+- **`<ViewTransition>` wraps a component, not an element.** Place it directly around the DOM element so React knows what to snapshot.
+- **Calling `document.startViewTransition` yourself.** It competes with React's own transition. Let React own it.
+- **Duplicate names.** Two mounted boundaries with the same `name` break the shared transition.
+- **No-op updates.** Selecting the tab that is already active still starts a Transition. Return early when nothing changes.
+- **Forgetting reduced motion.** Wrap long or travelling animations in `@media (prefers-reduced-motion: no-preference)`, or shorten them for users who ask for less motion.
+
+## Skip the setup with transition-kit
+
+[transition-kit](/docs) is a shadcn registry built on exactly these APIs. It has a [theme transition](/docs/components/theme-transition) for dark mode, a [page transition](/docs/components/page-transition) for route changes and 29 animated components, from [Tabs](/docs/components/tabs) to a [Kanban Board](/docs/components/kanban-board). Each one installs with a single command and lands in your project as code you own:
+
+<InstallCommand name="tabs" />
+
+## FAQ
+
+### Is React's ViewTransition stable?
+
+`<ViewTransition>` and `addTransitionType` are part of React 19.3. Earlier versions only had them in canary and experimental builds under the `unstable_` prefix.
+
+### Does ViewTransition work in every browser?
+
+It works wherever the View Transitions API is available. Browsers without it apply the update immediately, so users still get the new state, just without the animation.
+
+### Can I use ViewTransition with Next.js?
+
+Yes. Next.js runs navigations as Transitions, so a `<ViewTransition>` around page content animates route changes. Interactive components need `"use client"`.
+
+### Do I still need Framer Motion?
+
+For enter, exit, layout and shared element animations, often not. Motion is still the better tool for gestures, drag, springs that react to velocity and scroll-linked effects. See [shadcn animations without Framer Motion](/blog/shadcn-animations-without-framer-motion) for a full comparison.
+
+### Why does my ViewTransition not animate?
+
+Check that the update runs inside `startTransition`, that `<ViewTransition>` wraps a DOM element directly, and that something inside it actually changed. Then check the browser supports the API.

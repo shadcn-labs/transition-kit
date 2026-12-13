@@ -5,6 +5,7 @@ export const ROUTES = {
   API_CATALOG: "/.well-known/api-catalog",
   API_ME: "/api/me",
   API_STATUS: "/api/status",
+  BLOG: "/blog",
   CHECKOUT_RETURN: "/checkout/return",
   DOCS: "/docs",
   DOCS_CHANGELOG: "/docs/changelog",

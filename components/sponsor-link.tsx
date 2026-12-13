@@ -5,7 +5,7 @@ import { useCallback, useRef } from "react";
 
 import type { HeartHandshakeIconHandle } from "@/components/animated-icons/heart-handshake";
 import { HeartHandshakeIcon } from "@/components/animated-icons/heart-handshake";
-import { BRAND_BUTTON } from "@/components/landing/button-styles";
+import { NEUTRAL_BUTTON } from "@/components/landing/button-styles";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
@@ -26,7 +26,8 @@ export const SponsorLink = () => {
       asChild
       size="sm"
       sound="click"
-      className={cn("max-sm:size-8", BRAND_BUTTON)}
+      variant="secondary"
+      className={cn("max-sm:size-8", NEUTRAL_BUTTON)}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >

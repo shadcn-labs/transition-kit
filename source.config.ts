@@ -48,3 +48,21 @@ export const docs = defineDocs({
     schema: metaSchema,
   },
 });
+
+export const blog = defineDocs({
+  dir: "content/blog",
+  docs: {
+    postprocess: {
+      includeProcessedMarkdown: true,
+    },
+    schema: frontmatterSchema.extend({
+      author: z.string().default("Abdullah Mukadam"),
+      date: z.string(),
+      seoTitle: z.string().optional(),
+      updated: z.string().optional(),
+    }),
+  },
+  meta: {
+    schema: metaSchema,
+  },
+});
