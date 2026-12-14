@@ -16,7 +16,7 @@ export const SITE = {
     TWITTER: "@shadcnlabs",
   },
   DESCRIPTION: {
-    LONG: "Animated React components for shadcn/ui, in two libraries: View Transition components, theme transitions and page transitions built on React 19.3's <ViewTransition>, and gesture-driven Motion components with springs, drag and swipe. Installed with the shadcn CLI.",
+    LONG: "Animated React components for shadcn/ui, in two libraries: View Transition components, theme transitions and page transitions built on React 19.3's <ViewTransition>, and a Motion component library built with Motion (formerly Framer Motion). Installed with the shadcn CLI.",
     SHORT: "Animated React components for shadcn: View Transitions and Motion",
   },
   KEYWORDS: [
@@ -46,8 +46,8 @@ export const SITE = {
     "shadcn motion",
     "motion.dev",
     "react spring animation",
-    "react drag gestures",
-    "swipe gestures react",
+    "motion react components",
+    "framer motion shadcn",
     "magnetic button",
     "tilt card",
   ] as const,

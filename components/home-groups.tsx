@@ -37,7 +37,7 @@ const GROUPS = [
   },
   {
     description:
-      "Drag, swipe and hover effects on springs, built with Motion for gestures that follow your finger.",
+      "A second library of animated components built with Motion, with Pro components and blocks on the way.",
     group: "motion",
     label: "Motion components",
     path: ROUTES.DOCS_MOTION.slice(ROUTES.DOCS.length + 1),

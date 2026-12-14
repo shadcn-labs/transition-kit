@@ -116,7 +116,7 @@ Interactive components (tabs, carousel, kanban board, ...) in `registry/ui/<name
 
 ### Motion
 
-A second library alongside the View Transition components, for gesture- and pointer-driven animation, built with `motion/react`. The docs sidebar and mobile nav switch between the two with `DocsLibrarySwitcher` (`/docs/components` vs `/docs/motion`). Motion components have no core: each file is self-contained, wraps itself in `<MotionConfig reducedMotion="user">` (and checks `useReducedMotion` for pointer-driven motion values), and follows the same shadcn conventions. The View Transition rules below (`startTransition`, no animation library) apply to `ui`, `theme` and `page` only.
+A second, full component library alongside the View Transition components, built with `motion/react`: free components now, with Pro components and blocks to follow. The docs sidebar and mobile nav switch between the two with `DocsLibrarySwitcher` (`/docs/components` vs `/docs/motion`). Motion components have no core: each file is self-contained, wraps itself in `<MotionConfig reducedMotion="user">` (and checks `useReducedMotion` for pointer-driven motion values), and follows the same shadcn conventions. The View Transition rules below (`startTransition`, no animation library) apply to `ui`, `theme` and `page` only.
 
 ## Rules
 

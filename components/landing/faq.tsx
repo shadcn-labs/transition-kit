@@ -11,7 +11,7 @@ import { FaqJsonLd } from "@/seo/json-ld";
 const FAQS = [
   {
     answer:
-      "transition-kit is an open-source shadcn registry of animated React components in two libraries. View Transition components, theme transitions and page transitions are built on React's <ViewTransition>; Motion components are built with Motion (formerly Framer Motion) for drag, swipe and pointer-driven effects. The shadcn CLI copies each one into your project, so you own the code.",
+      "transition-kit is an open-source shadcn registry of animated React components in two libraries. View Transition components, theme transitions and page transitions are built on React's <ViewTransition>; the Motion library is a second set of components built with Motion (formerly Framer Motion), with Pro components and blocks on the way. The shadcn CLI copies each one into your project, so you own the code.",
     question: "What is transition-kit?",
   },
   {
@@ -26,7 +26,7 @@ const FAQS = [
   },
   {
     answer:
-      "Use View Transition components for state changes the browser can animate on its own: tabs, modals, lists, theme switches and route changes. Use Motion components when the animation follows a gesture or the pointer: drags, swipes, flings and hover effects running on springs. Both install the same way and mix freely.",
+      "Pick the one that fits your stack. View Transition components need React 19.3 and add no animation library. Motion components are built with motion/react, so they suit projects that already use Motion or want springs, gestures and layout animation. Both install the same way and mix freely.",
     question: "View Transitions or Motion: which should I use?",
   },
   {

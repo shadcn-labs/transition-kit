@@ -7,7 +7,7 @@
 <p align="center">
   Animated React components for shadcn/ui, in two libraries:<br/>
   View Transition components, theme and page transitions built on React 19.3 <code>&lt;ViewTransition&gt;</code>,<br/>
-  and gesture-driven Motion components. Installed with the <a href="https://ui.shadcn.com/">shadcn</a> CLI.
+  and a Motion component library built with Motion. Installed with the <a href="https://ui.shadcn.com/">shadcn</a> CLI.
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 - 🌗 **Theme transitions** — Animate light/dark switches from the click point, a control, or the viewport centre
 - 🧭 **Page transitions** — Animate route changes, with reversed animations for back navigation
 - 🧩 **29 UI components** — Tabs, selects, docks, modals, carousels, kanban boards and more whose state changes glide, morph and slide
-- 🌀 **12 Motion components** — Magnetic buttons, tilt cards, swipe decks, sortable lists, bottom sheets and more, built with [Motion](https://motion.dev) for drag, swipe and pointer-driven animation on springs
+- 🌀 **Motion library** — A second component library built with [Motion](https://motion.dev) (formerly Framer Motion): 12 components today, including magnetic buttons, tilt cards, swipe decks, sortable lists and bottom sheets, with Pro components and blocks on the way
 - 🎨 **Pure CSS styles** — Every theme and page style is a small CSS file you own; tune duration and easing with CSS variables
 - 📦 **shadcn/ui compatible** — Install the core and any style with the shadcn CLI
 - ♿ **Accessible** — Keyboard support, correct ARIA and `prefers-reduced-motion` handled by the core and by every Motion component
@@ -42,7 +42,7 @@
 
 Browse every item with a live preview: View Transition components at [transition-kit.space/docs/components](https://transition-kit.space/docs/components) and Motion components at [transition-kit.space/docs/motion](https://transition-kit.space/docs/motion).
 
-Reach for **View Transition** components when a state change should animate (tabs, modals, lists, theme switches, route changes). Reach for **Motion** components when the animation follows a gesture or the pointer (drags, swipes, flings, hover).
+Pick the library that fits your stack. **View Transition** components need React 19.3 and no animation library. **Motion** components are built with `motion/react`, for projects that already use Motion or want springs, gestures and layout animation. Both install the same way and mix freely.
 
 ### UI components (29)
 

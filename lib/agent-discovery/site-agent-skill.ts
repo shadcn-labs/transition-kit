@@ -62,7 +62,7 @@ Source: ${LINK.GITHUB}
 
 ## Motion components
 
-Use these when the animation follows a gesture or the pointer (drag, swipe, fling, hover); use the View Transition components for state changes.
+A second component library built with \`motion/react\`. Use it in projects that already use Motion or need springs, gestures and layout animation; use the View Transition components for zero-runtime animation on React 19.3.
 
 1. Install a component: \`${installCommand("motion/magnetic-button")}\`
 2. Import it from \`@/components/motion/<slug>\`, e.g. \`import { MagneticButton } from "@/components/motion/magnetic-button"\`. Each file is self-contained and respects reduced motion without a provider.
