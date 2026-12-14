@@ -198,7 +198,7 @@ const AccountPage = () => {
         <div className="container mx-auto grid w-full max-w-2xl gap-6 py-12">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="grid gap-1">
-              <h1 className="text-3xl font-bold tracking-tight">Account</h1>
+              <h1 className="text-3xl font-semibold tracking-tight">Account</h1>
               <p className="text-muted-foreground text-sm">{account.email}</p>
             </div>
             <Button

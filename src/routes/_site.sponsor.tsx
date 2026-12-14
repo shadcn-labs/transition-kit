@@ -30,7 +30,7 @@ const SponsorPage = () => {
     <PageTransition>
       <section className="container-wrapper relative">
         <div className="container max-w-2xl flex flex-col items-center gap-4 py-16 text-center md:py-20 lg:py-24">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl from-foreground via-foreground to-foreground/65 bg-linear-to-b bg-clip-text text-transparent">
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl from-foreground via-foreground to-foreground/65 bg-linear-to-b bg-clip-text text-transparent">
             Support the project
           </h1>
           <p className="text-base text-muted-foreground text-balance">
@@ -223,7 +223,7 @@ const SponsorPage = () => {
       <section className="container-wrapper relative">
         <div className="container flex flex-col items-center gap-4 py-16 md:py-20 lg:py-24">
           <div className="flex flex-col items-center gap-2 text-center">
-            <h2 className="text-lg font-bold tracking-tight">
+            <h2 className="text-lg font-semibold tracking-tight">
               Want to back the project?
             </h2>
             <p className="max-w-sm text-sm text-muted-foreground">

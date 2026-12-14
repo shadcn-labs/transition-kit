@@ -61,8 +61,8 @@ export const SITE = {
 };
 
 export const META_THEME_COLORS = {
-  dark: "#171612",
-  light: "#f5f4ef",
+  dark: "#09090b",
+  light: "#ffffff",
 };
 
 export const UTM_PARAMS = {
