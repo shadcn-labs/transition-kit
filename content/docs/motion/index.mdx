@@ -1,0 +1,37 @@
+---
+title: Motion Components
+seoTitle: "Motion Components for React and shadcn/ui"
+description: "Animated React components built with Motion (formerly Framer Motion): spring physics, drag gestures and pointer-driven effects, installed with the shadcn CLI."
+---
+
+import { MotionCatalogSection } from "@/components/motion-catalog";
+
+These components are built with [Motion](https://motion.dev), the animation library formerly known as Framer Motion. Reach for them when the animation follows a gesture or the pointer: drags, swipes, flings and hover effects that run frame by frame on springs. For state changes that the browser can animate on its own, use the [View Transition components](/docs/components).
+
+Each one installs to `components/motion/` and needs nothing but `motion` and React. Every component respects the user's reduced-motion setting without a provider.
+
+<InstallCommand name="motion/magnetic-button" />
+
+## Gestures
+
+Drag, swipe and fling, with physics that carry your velocity.
+
+<MotionCatalogSection section="gestures" />
+
+## Inputs
+
+Pick and adjust values with controls that feel physical.
+
+<MotionCatalogSection section="inputs" />
+
+## Micro-interactions
+
+Small reactions to the pointer that make a page feel alive.
+
+<MotionCatalogSection section="micro-interactions" />
+
+## Navigation
+
+Move between views and surfaces that follow your finger.
+
+<MotionCatalogSection section="navigation" />

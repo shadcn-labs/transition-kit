@@ -23,7 +23,7 @@ pnpm dev
 
 This starts the TanStack Start (Vite) dev server with the documentation site at [http://localhost:3000](http://localhost:3000). Docs pages live in `content/docs/` (Fumadocs MDX).
 
-Read [AGENTS.md](./AGENTS.md) before touching registry code: it describes the theme, page and UI cores, the CSS class names, and the geometry variables every style must use. Registry code is built on React's `<ViewTransition>`, `startTransition`, and `addTransitionType`; never call `document.startViewTransition` directly.
+Read [AGENTS.md](./AGENTS.md) before touching registry code: it describes the theme, page and UI cores, the CSS class names, and the geometry variables every style must use. Registry code is built on React's `<ViewTransition>`, `startTransition`, and `addTransitionType`; never call `document.startViewTransition` directly. Motion components in `registry/motion/` are the exception to the no-animation-library rule: they are built with `motion/react`, are self-contained, and respect reduced motion.
 
 ## Building
 

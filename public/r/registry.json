@@ -3118,6 +3118,236 @@
       "categories": [
         "ui"
       ]
+    },
+    {
+      "name": "motion/magnetic-button",
+      "type": "registry:component",
+      "title": "Magnetic Button",
+      "description": "A button that leans toward the pointer as it comes near and springs back to rest when it leaves.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/magnetic-button.tsx",
+          "target": "components/motion/magnetic-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/tilt-card",
+      "type": "registry:component",
+      "title": "Tilt Card",
+      "description": "A card that tilts in 3D under the pointer, with a glare that follows the light and a spring back to flat.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/tilt-card.tsx",
+          "target": "components/motion/tilt-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/expandable-tabs",
+      "type": "registry:component",
+      "title": "Expandable Tabs",
+      "description": "Icon tabs where the active one stretches open to show its label while the highlight glides across.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/expandable-tabs.tsx",
+          "target": "components/motion/expandable-tabs.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/sortable-list",
+      "type": "registry:component",
+      "title": "Sortable List",
+      "description": "Drag rows to reorder them. The picked row lifts, its neighbours spring out of the way and it settles into the gap.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/sortable-list.tsx",
+          "target": "components/motion/sortable-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/swipe-deck",
+      "type": "registry:component",
+      "title": "Swipe Deck",
+      "description": "A stack of cards you fling left or right. The top card follows your finger and the next one rises to take its place.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/swipe-deck.tsx",
+          "target": "components/motion/swipe-deck.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/bloom-menu",
+      "type": "registry:component",
+      "title": "Bloom Menu",
+      "description": "A round button that blooms into an arc of actions, each one springing out in turn.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/bloom-menu.tsx",
+          "target": "components/motion/bloom-menu.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/snap-sheet",
+      "type": "registry:component",
+      "title": "Snap Sheet",
+      "description": "A bottom sheet you drag between resting heights. The backdrop dims with the drag and a flick down dismisses it.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/snap-sheet.tsx",
+          "target": "components/motion/snap-sheet.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/swipe-actions",
+      "type": "registry:component",
+      "title": "Swipe Actions",
+      "description": "A row that slides aside to reveal actions. They stretch with your finger, and a full swipe runs the last one.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/swipe-actions.tsx",
+          "target": "components/motion/swipe-actions.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/pull-to-refresh",
+      "type": "registry:component",
+      "title": "Pull to Refresh",
+      "description": "Pull a list down past its top to refresh. An arc draws itself as you pull, pops when it's ready and spins while it loads.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/pull-to-refresh.tsx",
+          "target": "components/motion/pull-to-refresh.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/wheel-picker",
+      "type": "registry:component",
+      "title": "Wheel Picker",
+      "description": "A 3D scroll wheel for picking a value. Flick it and it coasts, then settles exactly on an option.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/wheel-picker.tsx",
+          "target": "components/motion/wheel-picker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/hold-button",
+      "type": "registry:component",
+      "title": "Hold Button",
+      "description": "A button you press and hold to confirm. A filled copy of the label wipes across, and letting go early springs it back.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/hold-button.tsx",
+          "target": "components/motion/hold-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/elastic-slider",
+      "type": "registry:component",
+      "title": "Elastic Slider",
+      "description": "A slider whose track stretches like a rubber band when you drag past either end, then snaps back.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/elastic-slider.tsx",
+          "target": "components/motion/elastic-slider.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
     }
   ],
   "name": "transition-kit"

@@ -31,7 +31,8 @@ Source: ${LINK.GITHUB}
 
 ## Requirements
 
-- React 19.3 or newer (\`<ViewTransition>\`, \`startTransition\`, \`addTransitionType\`).
+- View Transition items (UI components, theme and page transitions): React 19.3 or newer (\`<ViewTransition>\`, \`startTransition\`, \`addTransitionType\`).
+- Motion items (\`motion/<slug>\`): React 19 and the \`motion\` package, installed as a dependency by the shadcn CLI.
 - A project initialised with the shadcn CLI (\`npx shadcn@latest init\`) and Tailwind CSS.
 
 ## Registry
@@ -39,7 +40,7 @@ Source: ${LINK.GITHUB}
 - Namespace: \`${REGISTRY_NAMESPACE}\` resolves to \`${SITE.URL}/r/{name}.json\`.
 - Add it to \`components.json\` with \`npx shadcn@latest registry add ${SITE.REGISTRY_NAMESPACE}\`, or install by URL: \`npx shadcn@latest add ${SITE.REGISTRY}/theme-transition.json\`.
 - Registry index: ${SITE.URL}${ROUTES.REGISTRY}
-- Item names mirror the docs URLs: bare slugs for UI components and cores (\`tabs\`), \`theme/<slug>\` or \`page/<slug>\` for styles.
+- Item names mirror the docs URLs: bare slugs for UI components and cores (\`tabs\`), \`theme/<slug>\` or \`page/<slug>\` for styles, \`motion/<slug>\` for Motion components.
 
 ## Theme transitions
 
@@ -59,6 +60,13 @@ Source: ${LINK.GITHUB}
 2. Import it from \`@/components/transitions/<slug>\`, e.g. \`import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/transitions/tabs"\`. Its state changes animate through React's \`<ViewTransition>\`; no provider is needed.
 3. Build your own with \`tk()\`, \`useTransitionNames\` and the \`FORWARD\`/\`BACK\` transition types from \`@/components/transitions/ui-transition\`.
 
+## Motion components
+
+Use these when the animation follows a gesture or the pointer (drag, swipe, fling, hover); use the View Transition components for state changes.
+
+1. Install a component: \`${installCommand("motion/magnetic-button")}\`
+2. Import it from \`@/components/motion/<slug>\`, e.g. \`import { MagneticButton } from "@/components/motion/magnetic-button"\`. Each file is self-contained and respects reduced motion without a provider.
+
 ## Items
 
 ${itemList}
@@ -66,7 +74,8 @@ ${itemList}
 ## Docs
 
 - Installation: ${SITE.URL}${ROUTES.DOCS_INSTALLATION}
-- Components: ${SITE.URL}${ROUTES.DOCS_COMPONENTS}
+- View Transition components: ${SITE.URL}${ROUTES.DOCS_COMPONENTS}
+- Motion components: ${SITE.URL}${ROUTES.DOCS_MOTION}
 - LLM index: ${SITE.URL}${ROUTES.LLMS}
 
 ## MCP

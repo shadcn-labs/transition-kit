@@ -1,0 +1,96 @@
+---
+title: "Bloom Menu"
+seoTitle: "Radial Bloom Menu Component for React"
+description: "A round button that blooms into an arc of actions, each one springing out in turn. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { BloomMenuDemo } from "@/examples/motion/bloom-menu-demo";
+
+<ComponentPreview
+  name="motion/bloom-menu"
+  src="examples/motion/bloom-menu-demo.tsx"
+>
+  <BloomMenuDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/bloom-menu" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/bloom-menu.tsx"
+  title="components/motion/bloom-menu.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { BloomMenu } from "@/components/motion/bloom-menu";
+```
+
+```tsx
+<BloomMenu
+  label="Add attachment"
+  items={[
+    { label: "Photo", icon: <ImageIcon />, onSelect: addPhoto },
+    { label: "Document", icon: <FileTextIcon />, onSelect: addDocument },
+    { label: "Link", icon: <LinkIcon />, onSelect: addLink },
+  ]}
+/>
+```
+
+The items spread evenly along an arc around the trigger. Angles are in degrees, with `0` pointing right and `-90` pointing up, so a menu in a bottom-right corner can bloom up and to the left:
+
+```tsx
+<BloomMenu items={items} startAngle={-180} endAngle={-90} radius={96} />
+```
+
+The menu closes on Escape, a click outside or a picked item, and returns focus to the trigger. Arrow keys move between items.
+
+## API Reference
+
+### BloomMenu
+
+| Prop           | Type                           | Default     | Description                                            |
+| -------------- | ------------------------------ | ----------- | ------------------------------------------------------ |
+| `items`        | `{ label, icon, onSelect? }[]` | -           | The actions, in arc order. `label` names each button.  |
+| `label`        | `string`                       | `"Actions"` | Accessible name of the trigger and the menu.           |
+| `radius`       | `number`                       | `84`        | Distance in px from the trigger's centre to each item. |
+| `startAngle`   | `number`                       | `-180`      | Arc start in degrees.                                  |
+| `endAngle`     | `number`                       | `0`         | Arc end in degrees.                                    |
+| `open`         | `boolean`                      | -           | Controlled open state.                                 |
+| `defaultOpen`  | `boolean`                      | `false`     | Initial open state when uncontrolled.                  |
+| `onOpenChange` | `(open: boolean) => void`      | -           | Called when the menu opens or closes.                  |
+
+All other props are passed to the root `<div>`.

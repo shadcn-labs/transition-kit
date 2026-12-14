@@ -1,0 +1,81 @@
+---
+title: "Pull to Refresh"
+seoTitle: "Pull to Refresh Component for React"
+description: "Pull a list past its top to refresh: an arc draws itself as you pull, pops when it's ready and spins while it loads. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { PullToRefreshDemo } from "@/examples/motion/pull-to-refresh-demo";
+
+<ComponentPreview
+  name="motion/pull-to-refresh"
+  src="examples/motion/pull-to-refresh-demo.tsx"
+>
+  <PullToRefreshDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/pull-to-refresh" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/pull-to-refresh.tsx"
+  title="components/motion/pull-to-refresh.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PullToRefresh } from "@/components/motion/pull-to-refresh";
+```
+
+```tsx
+<PullToRefresh className="h-[60vh]" onRefresh={() => refetchPosts()}>
+  <PostList />
+</PullToRefresh>
+```
+
+The component is the scroll container: give it a height and put the list inside. A pull only starts when the list is scrolled to the top, and it gets heavier the further you go. Release past `threshold` to refresh: the content holds open while the promise from `onRefresh` runs, then springs back.
+
+It works with touch and with a mouse drag. Pulling is a gesture shortcut, so keep a refresh button or another way to reload for keyboard and screen reader users; the component marks itself `aria-busy` and announces when it refreshes.
+
+## API Reference
+
+### PullToRefresh
+
+| Prop        | Type                             | Default | Description                                                               |
+| ----------- | -------------------------------- | ------- | ------------------------------------------------------------------------- |
+| `onRefresh` | `() => Promise<unknown> \| void` | -       | Runs on release past the threshold. The indicator spins until it settles. |
+| `threshold` | `number`                         | `72`    | Pull distance in px that arms a refresh.                                  |
+
+All other props are passed to the scroll container `<div>`.

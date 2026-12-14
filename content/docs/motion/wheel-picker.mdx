@@ -1,0 +1,103 @@
+---
+title: "Wheel Picker"
+seoTitle: "3D Wheel Picker Component for React"
+description: "A 3D scroll wheel for picking a value: flick it and it coasts, then settles exactly on an option. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { WheelPickerDemo } from "@/examples/motion/wheel-picker-demo";
+
+<ComponentPreview
+  name="motion/wheel-picker"
+  src="examples/motion/wheel-picker-demo.tsx"
+>
+  <WheelPickerDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/wheel-picker" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/wheel-picker.tsx"
+  title="components/motion/wheel-picker.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { WheelPicker } from "@/components/motion/wheel-picker";
+```
+
+```tsx
+const [hour, setHour] = React.useState("7");
+
+<WheelPicker
+  aria-label="Hour"
+  options={["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]}
+  value={hour}
+  onValueChange={setHour}
+/>;
+```
+
+Drag or flick the wheel and it carries on with your momentum, always coming to rest on an option. Tap a row to jump to it, or use the mouse wheel one notch at a time. Put several side by side for a time or date picker.
+
+Pass objects when the label differs from the value:
+
+```tsx
+<WheelPicker
+  aria-label="Size"
+  options={[
+    { value: "s", label: "Small" },
+    { value: "m", label: "Medium" },
+    { value: "l", label: "Large" },
+  ]}
+/>
+```
+
+The wheel is a spin button: focus it and use the arrow keys, Page Up and Page Down, Home and End. Screen readers hear the selected label.
+
+## API Reference
+
+### WheelPicker
+
+| Prop            | Type                             | Default      | Description                                   |
+| --------------- | -------------------------------- | ------------ | --------------------------------------------- |
+| `options`       | `(string \| { value, label })[]` | -            | The choices, top to bottom.                   |
+| `value`         | `string`                         | -            | Controlled selected value.                    |
+| `defaultValue`  | `string`                         | first option | Initial value when uncontrolled.              |
+| `onValueChange` | `(value: string) => void`        | -            | Called when the wheel settles on a new value. |
+| `itemHeight`    | `number`                         | `36`         | Height of one row in px.                      |
+| `visibleCount`  | `number`                         | `5`          | Rows visible at once; keep it odd.            |
+
+All other props are passed to the root `<div>`. Give it an `aria-label`.

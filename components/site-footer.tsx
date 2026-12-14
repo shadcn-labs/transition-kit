@@ -24,6 +24,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { href: ROUTES.DOCS_THEME, label: "Theme transitions" },
       { href: ROUTES.DOCS_PAGE, label: "Page transitions" },
       { href: ROUTES.DOCS_COMPONENTS, label: "UI components" },
+      { href: ROUTES.DOCS_MOTION, label: "Motion components" },
     ],
   },
   {
@@ -131,8 +132,8 @@ export const SiteFooter = () => {
               {SITE.DESCRIPTION.SHORT}. Built on React&apos;s{" "}
               <code className="font-mono text-[0.85em]">
                 &lt;ViewTransition&gt;
-              </code>
-              .
+              </code>{" "}
+              and Motion.
             </p>
           </div>
           {COLUMNS.map((column) => (

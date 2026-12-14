@@ -4,13 +4,14 @@
  *
  * Item names mirror the docs URLs: bare slugs for UI components and cores
  * (`tabs`, installed as `@transition-kit/tabs`), `theme/<slug>` and
- * `page/<slug>` for styles.
+ * `page/<slug>` for styles, `motion/<slug>` for Motion components (docs at
+ * /docs/motion/<slug>, installed to components/motion/).
  * - core: the React 19.3 <ViewTransition> wrapper for the group.
  * - style: one CSS file (registry/<group>/styles/<slug>.css), merged into the
  *   user's global CSS by the shadcn CLI. Depends on the group's core.
  * - component: a ready-made control built on the core.
  */
-export type ItemGroup = "theme" | "page" | "ui";
+export type ItemGroup = "theme" | "page" | "ui" | "motion";
 export type ItemKind = "core" | "style" | "component";
 
 export interface ItemSource {
@@ -88,6 +89,20 @@ const uiToggle = (
   kind: "component",
   name: slug,
   omitGroupCore: true,
+  title,
+});
+
+const motionComponent = (
+  slug: string,
+  title: string,
+  description: string
+): ItemSource => ({
+  description,
+  files: [`registry/motion/${slug}.tsx`],
+  group: "motion",
+  isNew: true,
+  kind: "component",
+  name: `motion/${slug}`,
   title,
 });
 
@@ -654,6 +669,66 @@ export const items: ItemSource[] = [
     name: "collapsible-sidebar",
     title: "Collapsible Sidebar",
   },
+  motionComponent(
+    "magnetic-button",
+    "Magnetic Button",
+    "A button that leans toward the pointer as it comes near and springs back to rest when it leaves."
+  ),
+  motionComponent(
+    "tilt-card",
+    "Tilt Card",
+    "A card that tilts in 3D under the pointer, with a glare that follows the light and a spring back to flat."
+  ),
+  motionComponent(
+    "expandable-tabs",
+    "Expandable Tabs",
+    "Icon tabs where the active one stretches open to show its label while the highlight glides across."
+  ),
+  motionComponent(
+    "sortable-list",
+    "Sortable List",
+    "Drag rows to reorder them. The picked row lifts, its neighbours spring out of the way and it settles into the gap."
+  ),
+  motionComponent(
+    "swipe-deck",
+    "Swipe Deck",
+    "A stack of cards you fling left or right. The top card follows your finger and the next one rises to take its place."
+  ),
+  motionComponent(
+    "bloom-menu",
+    "Bloom Menu",
+    "A round button that blooms into an arc of actions, each one springing out in turn."
+  ),
+  motionComponent(
+    "snap-sheet",
+    "Snap Sheet",
+    "A bottom sheet you drag between resting heights. The backdrop dims with the drag and a flick down dismisses it."
+  ),
+  motionComponent(
+    "swipe-actions",
+    "Swipe Actions",
+    "A row that slides aside to reveal actions. They stretch with your finger, and a full swipe runs the last one."
+  ),
+  motionComponent(
+    "pull-to-refresh",
+    "Pull to Refresh",
+    "Pull a list down past its top to refresh. An arc draws itself as you pull, pops when it's ready and spins while it loads."
+  ),
+  motionComponent(
+    "wheel-picker",
+    "Wheel Picker",
+    "A 3D scroll wheel for picking a value. Flick it and it coasts, then settles exactly on an option."
+  ),
+  motionComponent(
+    "hold-button",
+    "Hold Button",
+    "A button you press and hold to confirm. A filled copy of the label wipes across, and letting go early springs it back."
+  ),
+  motionComponent(
+    "elastic-slider",
+    "Elastic Slider",
+    "A slider whose track stretches like a rubber band when you drag past either end, then snaps back."
+  ),
 ];
 
 export const getItem = (name: string) =>

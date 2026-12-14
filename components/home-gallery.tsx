@@ -13,7 +13,7 @@ import { SegmentedControlDemo } from "@/examples/ui/segmented-control-demo";
 import { StackNavigatorDemo } from "@/examples/ui/stack-navigator-demo";
 import { StatusButtonDemo } from "@/examples/ui/status-button-demo";
 import { TextMorphDemo } from "@/examples/ui/text-morph-demo";
-import { docsPathForItem } from "@/lib/docs";
+import { docsSplatForItem } from "@/lib/docs";
 import { cn } from "@/lib/utils";
 import { getItem } from "@/registry/items";
 
@@ -53,7 +53,7 @@ export const HomeGallery = () => (
               </div>
               <Link
                 to="/docs/$"
-                params={{ _splat: `components/${docsPathForItem(name)}` }}
+                params={{ _splat: docsSplatForItem(name) }}
                 viewTransition={{ types: ["nav-forward"] }}
                 className="group hover:bg-muted/40 focus-visible:ring-ring/50 flex items-center justify-between gap-3 border-t px-4 py-3 text-sm transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-inset"
               >

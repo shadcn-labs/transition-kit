@@ -1,0 +1,18 @@
+{
+  "title": "Motion",
+  "pages": [
+    "index",
+    "bloom-menu",
+    "elastic-slider",
+    "expandable-tabs",
+    "hold-button",
+    "magnetic-button",
+    "pull-to-refresh",
+    "snap-sheet",
+    "sortable-list",
+    "swipe-actions",
+    "swipe-deck",
+    "tilt-card",
+    "wheel-picker"
+  ]
+}

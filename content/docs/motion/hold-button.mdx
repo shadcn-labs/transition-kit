@@ -1,0 +1,101 @@
+---
+title: "Hold Button"
+seoTitle: "Hold to Confirm Button Component for React"
+description: "A button you press and hold to confirm: a filled copy of the label wipes across, and letting go early springs it back. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { HoldButtonDemo } from "@/examples/motion/hold-button-demo";
+
+<ComponentPreview
+  name="motion/hold-button"
+  src="examples/motion/hold-button-demo.tsx"
+>
+  <HoldButtonDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/hold-button" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/hold-button.tsx"
+  title="components/motion/hold-button.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { HoldButton } from "@/components/motion/hold-button";
+```
+
+```tsx
+<HoldButton variant="destructive" onComplete={deleteProject}>
+  Hold to delete
+</HoldButton>
+```
+
+Use it for actions you don't want to happen by accident, without a confirmation dialog. Holding the button wipes a filled copy of the label across it, so the text stays readable over the edge of the fill. Let go early and the fill springs back.
+
+When the hold completes, `onComplete` runs and the label changes to `completedChildren`. After `resetAfter` ms the button is ready again; pass `false` to keep it done.
+
+```tsx
+<HoldButton
+  holdDuration={800}
+  completedChildren={
+    <>
+      <CheckIcon />
+      Published
+    </>
+  }
+  onComplete={publish}
+>
+  Hold to publish
+</HoldButton>
+```
+
+Holding Space or Enter works the same as holding the pointer, and screen readers hear when the action is confirmed. The fill is the progress itself, so it runs even with reduced motion.
+
+## API Reference
+
+### HoldButton
+
+| Prop                | Type                         | Default     | Description                                         |
+| ------------------- | ---------------------------- | ----------- | --------------------------------------------------- |
+| `holdDuration`      | `number`                     | `1200`      | How long to hold, in ms.                            |
+| `onComplete`        | `() => void`                 | -           | Called once the hold completes.                     |
+| `completedChildren` | `ReactNode`                  | `"Done"`    | Shown once the hold completes.                      |
+| `resetAfter`        | `number \| false`            | `2000`      | Ms before the button resets; `false` keeps it done. |
+| `variant`           | `"default" \| "destructive"` | `"default"` | Colour of the button and its fill.                  |
+
+All other props are passed to the underlying `motion.button`.

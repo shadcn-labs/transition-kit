@@ -18,22 +18,24 @@ pnpm test:e2e         # Playwright: no page wider than 360/768/1280px; needs pnp
 
 ## Layout
 
-| Path                                    | Holds                                                                                                                                                                                |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `registry/items.ts`                     | Item catalog. `registry.json` is generated from it; never edit `registry.json` by hand.                                                                                              |
-| `registry/theme/theme-transition.tsx`   | Theme core: `ThemeTransitionProvider`, `useThemeTransition`, `ThemeTransitionScript`.                                                                                                |
-| `registry/theme/theme-transition.css`   | Rules shared by every theme style.                                                                                                                                                   |
-| `registry/theme/<component>.tsx`        | Ready-made theme controls built on the core.                                                                                                                                         |
-| `registry/theme/styles/<slug>.css`      | One theme style. Shipped as the item's `css`.                                                                                                                                        |
-| `registry/page/page-transition.tsx`     | Page core: `PageTransition`, `navigateWithTransition`.                                                                                                                               |
-| `registry/page/page-transition.css`     | Rules shared by every page style.                                                                                                                                                    |
-| `registry/page/styles/<slug>.css`       | One page style. Shipped as the item's `css`.                                                                                                                                         |
-| `registry/ui/ui-transition.ts`          | UI core: `tk()`, `useTransitionNames`, `FORWARD`/`BACK` transition types.                                                                                                            |
-| `registry/ui/ui-transition.css`         | The composable `tk-*` View Transition Classes and `--tk-ui-*` settings.                                                                                                              |
-| `registry/ui/<name>.tsx` / `.css`       | One UI component, plus optional component CSS shipped as the item's `css`.                                                                                                           |
-| `examples/<group>/*.tsx`                | Docs demos rendered by `<ComponentPreview>`; UI demos are `examples/ui/<slug>-demo.tsx`, exporting `<Slug>Demo`; `components/home-gallery.tsx` picks which ones the home page shows. |
-| `content/docs/components/<group>/*.mdx` | One docs page per item; list it in that folder's `meta.json`.                                                                                                                        |
-| `components/component-catalog.tsx`      | Components index (`/docs/components`). Its `SECTIONS` must list every `group: "ui", kind: "component"` item once; `pnpm registry:build` fails otherwise.                             |
+| Path                                    | Holds                                                                                                                                                                                   |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `registry/items.ts`                     | Item catalog. `registry.json` is generated from it; never edit `registry.json` by hand.                                                                                                 |
+| `registry/theme/theme-transition.tsx`   | Theme core: `ThemeTransitionProvider`, `useThemeTransition`, `ThemeTransitionScript`.                                                                                                   |
+| `registry/theme/theme-transition.css`   | Rules shared by every theme style.                                                                                                                                                      |
+| `registry/theme/<component>.tsx`        | Ready-made theme controls built on the core.                                                                                                                                            |
+| `registry/theme/styles/<slug>.css`      | One theme style. Shipped as the item's `css`.                                                                                                                                           |
+| `registry/page/page-transition.tsx`     | Page core: `PageTransition`, `navigateWithTransition`.                                                                                                                                  |
+| `registry/page/page-transition.css`     | Rules shared by every page style.                                                                                                                                                       |
+| `registry/page/styles/<slug>.css`       | One page style. Shipped as the item's `css`.                                                                                                                                            |
+| `registry/ui/ui-transition.ts`          | UI core: `tk()`, `useTransitionNames`, `FORWARD`/`BACK` transition types.                                                                                                               |
+| `registry/ui/ui-transition.css`         | The composable `tk-*` View Transition Classes and `--tk-ui-*` settings.                                                                                                                 |
+| `registry/ui/<name>.tsx` / `.css`       | One UI component, plus optional component CSS shipped as the item's `css`.                                                                                                              |
+| `examples/<group>/*.tsx`                | Docs demos rendered by `<ComponentPreview>`; UI demos are `examples/ui/<slug>-demo.tsx`, exporting `<Slug>Demo`; `components/home-gallery.tsx` picks which ones the home page shows.    |
+| `content/docs/components/<group>/*.mdx` | One docs page per item; list it in that folder's `meta.json`.                                                                                                                           |
+| `components/component-catalog.tsx`      | Components index (`/docs/components`). Its `SECTIONS` must list every `group: "ui", kind: "component"` item once; `pnpm registry:build` fails otherwise.                                |
+| `registry/motion/<name>.tsx`            | One Motion component (`group: "motion"`, item `motion/<name>`), installed to `components/motion/`, docs at `content/docs/motion/<name>.mdx`, demo at `examples/motion/<name>-demo.tsx`. |
+| `components/motion-catalog.tsx`         | Motion index (`/docs/motion`). Its `SECTIONS` must list every `group: "motion"` component once; `pnpm registry:build` fails otherwise.                                                  |
 
 Items are named like their docs URLs: bare slugs for UI components and cores (`tabs`), `theme/<slug>` or `page/<slug>` for styles. They install as `@transition-kit/<name>`. Cores and components install to `components/transitions/`. `scripts/build-registry.ts` rewrites `@/registry/<group>/x` imports to `@/components/transitions/x` and turns imports into `registryDependencies`: the group core (unless the item sets `omitGroupCore`, e.g. the theme toggles, which live in `ui` but depend on the `theme` core) and any other item imported, plus shadcn primitives for `@/components/ui/<name>`.
 
@@ -111,6 +113,10 @@ Interactive components (tabs, carousel, kanban board, ...) in `registry/ui/<name
 - Shared elements (an element that moves between two places, e.g. the active tab pill) use `name={names("pill")}` from `useTransitionNames()` and `share={tk("tk-morph")}`, rendered in exactly one place at a time.
 - Direction comes from transition types, not state-derived classes (an exiting element keeps its previous render's props): `addTransitionType(FORWARD)` inside the `startTransition`, and class maps like `enter={{ [FORWARD]: tk("tk-slide", "tk-forward"), [BACK]: tk("tk-slide", "tk-back"), default: "none" }}`.
 - Guard no-op updates (selecting the active tab must not start a transition).
+
+### Motion
+
+A second library alongside the View Transition components, for gesture- and pointer-driven animation, built with `motion/react`. The docs sidebar and mobile nav switch between the two with `DocsLibrarySwitcher` (`/docs/components` vs `/docs/motion`). Motion components have no core: each file is self-contained, wraps itself in `<MotionConfig reducedMotion="user">` (and checks `useReducedMotion` for pointer-driven motion values), and follows the same shadcn conventions. The View Transition rules below (`startTransition`, no animation library) apply to `ui`, `theme` and `page` only.
 
 ## Rules
 

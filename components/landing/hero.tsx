@@ -19,7 +19,8 @@ export const Hero = () => (
         <p className="rise text-muted-foreground max-w-2xl text-base leading-relaxed text-balance [--i:2] sm:text-lg">
           Animated components, theme and page transitions built on React&apos;s{" "}
           <code className="font-mono text-[0.9em]">&lt;ViewTransition&gt;</code>
-          . Install each one with a single shadcn command.
+          , plus gesture-driven Motion components. Install each one with a
+          single shadcn command.
         </p>
 
         <HomeCtas className="rise mt-2 w-full max-w-xs flex-col gap-2 [--i:3] *:w-full sm:max-w-none sm:flex-row sm:gap-4 sm:*:w-auto" />

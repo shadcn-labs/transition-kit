@@ -72,6 +72,7 @@ export const SoftwareSourceCodeJsonLd = () => (
       programmingLanguage: ["TypeScript", "CSS"],
       publisher: PUBLISHER,
       runtimePlatform: "React 19.3",
+      softwareRequirements: ["React 19.3", "Motion 12"],
       url: SITE.URL,
     }}
   />

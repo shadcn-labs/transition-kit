@@ -35,8 +35,8 @@ const BlogIndexPage = () => {
             Blog
           </h1>
           <p className="text-muted-foreground mt-3 max-w-xl text-sm leading-relaxed sm:text-base">
-            Guides to React view transitions, animated shadcn/ui components and
-            theme and page transitions.
+            Guides to React view transitions, Motion, animated shadcn/ui
+            components and theme and page transitions.
           </p>
         </header>
         <ul className="divide-y">
@@ -81,7 +81,7 @@ export const Route = createFileRoute("/_site/blog/")({
   head: () =>
     createPageMetadata({
       description:
-        "Guides to React's <ViewTransition>, animated shadcn/ui components, dark mode toggles and page transitions, from the transition-kit team.",
+        "Guides to React's <ViewTransition>, Motion, animated shadcn/ui components, dark mode toggles and page transitions, from the transition-kit team.",
       path: ROUTES.BLOG,
       title: "Blog",
     }),

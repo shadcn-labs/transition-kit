@@ -11,6 +11,18 @@ export const EXCLUDED_SECTIONS = new Set(["installation", "(root)"]);
 export const isComponentsFolder = (folder: PageTreeFolder) =>
   folder.$id === "components" || folder.name === "Components";
 
+export const isMotionFolder = (folder: PageTreeFolder) =>
+  folder.$id === "motion";
+
+/** The two component libraries the docs switch between. */
+export type DocsLibrary = "view-transitions" | "motion";
+
+export const docsLibraryForPath = (pathname: string): DocsLibrary =>
+  pathname === ROUTES.DOCS_MOTION ||
+  pathname.startsWith(`${ROUTES.DOCS_MOTION}/`)
+    ? "motion"
+    : "view-transitions";
+
 const TITLE_OVERRIDES: Record<string, string> = {
   "page-transition": "Page Transitions",
   "theme-transition": "Theme Transitions",
@@ -19,6 +31,7 @@ const TITLE_OVERRIDES: Record<string, string> = {
 /**
  * Docs URL path (under `/docs/components`) for a registry item: UI items live
  * directly under components, theme and page items nest under their core page.
+ * Motion items live under `/docs/motion` instead; use `docsSplatForItem`.
  */
 export const docsPathForItem = (name: string) => {
   if (name.startsWith("ui/")) {
@@ -33,6 +46,13 @@ export const docsPathForItem = (name: string) => {
   return name;
 };
 
+/** Docs URL for a registry item, without the leading `/docs/`. */
+export const docsSplatForItem = (name: string) =>
+  name.startsWith("motion/") ? name : `components/${docsPathForItem(name)}`;
+
+export const docsUrlForItem = (name: string) =>
+  `${ROUTES.DOCS}/${docsSplatForItem(name)}`;
+
 export const formatTitleFromSlug = (slug: string): string =>
   TITLE_OVERRIDES[slug] ?? formatLabelFromSlug(slug);
 
@@ -46,6 +66,6 @@ export const docsContentRoute = `${ROUTES.LLMS_MD}${ROUTES.DOCS}`;
 export const NEW_DOCS_URLS: ReadonlySet<string> = new Set([
   ...items
     .filter((item) => item.isNew)
-    .map((item) => `${ROUTES.DOCS_COMPONENTS}/${docsPathForItem(item.name)}`),
+    .map((item) => docsUrlForItem(item.name)),
   ROUTES.DOCS_CHANGELOG,
 ]);
