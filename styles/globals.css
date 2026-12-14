@@ -98,7 +98,7 @@
   --code: var(--card);
   --code-foreground: var(--surface-foreground);
   --code-highlight: #f4f4f5;
-  --code-number: #a1a1aa;
+  --code-number: #64646e;
   --selection: #18181b;
   --selection-foreground: #fafafa;
   --brand: #f06292;
@@ -146,7 +146,7 @@
   --code: var(--card);
   --code-foreground: var(--surface-foreground);
   --code-highlight: #27272a;
-  --code-number: #71717a;
+  --code-number: #a1a1aa;
   --selection: #fafafa;
   --selection-foreground: #18181b;
   --brand: #f06292;

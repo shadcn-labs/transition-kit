@@ -89,11 +89,23 @@ const HoldButton = ({
   const resetTimer = React.useRef(0);
   const styles = VARIANTS[variant];
 
+  const disabledRef = React.useRef(disabled);
+  const onCompleteRef = React.useRef(onComplete);
+  React.useEffect(() => {
+    disabledRef.current = disabled;
+    onCompleteRef.current = onComplete;
+  }, [disabled, onComplete]);
+
   React.useEffect(() => () => window.clearTimeout(resetTimer.current), []);
 
   const complete = () => {
+    if (disabledRef.current) {
+      setStatus("idle");
+      progress.set(0);
+      return;
+    }
     setStatus("done");
-    onComplete?.();
+    onCompleteRef.current?.();
     if (resetAfter !== false) {
       resetTimer.current = window.setTimeout(() => {
         setStatus("idle");
@@ -108,8 +120,9 @@ const HoldButton = ({
     }
     setStatus("holding");
     animation.current?.stop();
+    progress.set(0);
     animation.current = animate(progress, 1, {
-      duration: ((1 - progress.get()) * holdDuration) / 1000,
+      duration: holdDuration / 1000,
       ease: "linear",
       onComplete: complete,
     });
@@ -123,6 +136,14 @@ const HoldButton = ({
     setStatus("idle");
     animation.current = animate(progress, 0, SPRING);
   };
+
+  React.useEffect(() => {
+    if (disabled && status === "holding") {
+      animation.current?.stop();
+      setStatus("idle");
+      animation.current = animate(progress, 0, SPRING);
+    }
+  }, [disabled, progress, status]);
 
   return (
     <MotionConfig reducedMotion="user" transition={SPRING}>

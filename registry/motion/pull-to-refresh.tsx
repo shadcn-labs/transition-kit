@@ -27,9 +27,21 @@ const PullToRefresh = ({
   threshold = 72,
   className,
   children,
+  ref,
   ...props
 }: PullToRefreshProps) => {
   const scrollRef = React.useRef<HTMLDivElement>(null);
+  const setRefs = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      scrollRef.current = node;
+      if (typeof ref === "function") {
+        ref(node);
+      } else if (ref) {
+        ref.current = node;
+      }
+    },
+    [ref]
+  );
   const onRefreshRef = React.useRef(onRefresh);
   React.useEffect(() => {
     onRefreshRef.current = onRefresh;
@@ -145,7 +157,7 @@ const PullToRefresh = ({
 
   return (
     <div
-      ref={scrollRef}
+      ref={setRefs}
       data-slot="pull-to-refresh"
       data-state={refreshing ? "refreshing" : "idle"}
       aria-busy={refreshing}

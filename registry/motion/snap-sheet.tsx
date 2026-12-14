@@ -19,6 +19,23 @@ const SPRING = { bounce: 0.12, duration: 0.5, type: "spring" } as const;
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+let scrollLocks = 0;
+let lockedOverflow = "";
+
+const lockScroll = () => {
+  if (scrollLocks === 0) {
+    lockedOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+  }
+  scrollLocks += 1;
+  return () => {
+    scrollLocks -= 1;
+    if (scrollLocks === 0) {
+      document.body.style.overflow = lockedOverflow;
+    }
+  };
+};
+
 const subscribeNoop = () => () => {
   // nothing to unsubscribe: only the server and client snapshots differ
 };
@@ -71,13 +88,12 @@ const SnapSheetPanel = ({
 
   React.useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
+    const unlockScroll = lockScroll();
     sheetRef.current?.focus();
     const onResize = () => setViewport(window.innerHeight);
     window.addEventListener("resize", onResize);
     return () => {
-      document.body.style.overflow = overflow;
+      unlockScroll();
       window.removeEventListener("resize", onResize);
       previous?.focus();
     };
@@ -128,7 +144,11 @@ const SnapSheetPanel = ({
       event.preventDefault();
       return;
     }
-    if (event.shiftKey && document.activeElement === first) {
+    if (
+      event.shiftKey &&
+      (document.activeElement === first ||
+        document.activeElement === sheetRef.current)
+    ) {
       event.preventDefault();
       last.focus();
     } else if (!event.shiftKey && document.activeElement === last) {

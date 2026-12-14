@@ -125,7 +125,11 @@ const SwipeActions = ({
     run(action);
   };
 
-  const onDragEnd = (_: PointerEvent, info: PanInfo) => {
+  const onDragEnd = (event: PointerEvent, info: PanInfo) => {
+    if (event.type === "pointercancel") {
+      settle(0);
+      return;
+    }
     if (armed) {
       void commit();
       return;
