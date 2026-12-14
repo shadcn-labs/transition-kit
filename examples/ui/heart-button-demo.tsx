@@ -14,9 +14,11 @@ export const HeartButtonDemo = () => (
     <div className="border-border/60 bg-card text-card-foreground rounded-[10px] border shadow-xs overflow-hidden">
       <div className="space-y-3 p-4">
         <div className="flex items-center gap-3">
-          <span
-            aria-hidden
-            className="size-9 shrink-0 rounded-full bg-[conic-gradient(at_30%_30%,var(--color-chart-1),var(--color-chart-2),var(--color-chart-3),var(--color-chart-1))]"
+          <img
+            src="/images/people/mira.webp"
+            alt=""
+            draggable={false}
+            className="bg-muted size-9 shrink-0 rounded-full object-cover"
           />
           <div className="min-w-0">
             <p className="truncate text-sm font-medium">Mira Okafor</p>

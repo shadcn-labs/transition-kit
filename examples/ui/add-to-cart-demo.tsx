@@ -1,6 +1,5 @@
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
 import {
   AddToCartButton,
   CartButton,
@@ -10,47 +9,34 @@ import {
 
 const products = [
   {
-    art: "from-neutral-200 via-neutral-300 to-neutral-400",
-    id: "lamp",
-    name: "Aurora Lamp",
-    price: 89,
-    shape: <circle cx="50" cy="44" r="20" />,
-  },
-  {
-    art: "from-neutral-200 via-neutral-300 to-neutral-400",
-    id: "notebook",
-    name: "Field Notebook",
+    id: "slow-water",
+    image: "/images/motion/cover-tide.webp",
+    name: "Slow Water print",
     price: 24,
-    shape: <rect x="32" y="22" width="36" height="46" rx="4" />,
   },
   {
-    art: "from-neutral-200 via-neutral-300 to-neutral-400",
-    id: "mug",
-    name: "Ceramic Mug",
+    id: "afterglow",
+    image: "/images/motion/cover-orb.webp",
+    name: "Afterglow print",
     price: 32,
-    shape: (
-      <path d="M30 30h34v26a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12Zm34 6h4a8 8 0 0 1 0 16h-4" />
-    ),
+  },
+  {
+    id: "violet-hour",
+    image: "/images/motion/cover-bloom.webp",
+    name: "Violet Hour print",
+    price: 28,
   },
 ];
 
 type Product = (typeof products)[number];
 
 const ProductArt = ({ product }: { product: Product }) => (
-  <div
-    className={cn(
-      "flex size-full items-center justify-center bg-gradient-to-br",
-      product.art
-    )}
-  >
-    <svg
-      viewBox="0 0 100 90"
-      aria-hidden
-      className="h-3/5 fill-white/60 stroke-white/80 stroke-2"
-    >
-      {product.shape}
-    </svg>
-  </div>
+  <img
+    src={product.image}
+    alt=""
+    draggable={false}
+    className="bg-muted size-full object-cover select-none"
+  />
 );
 
 const ProductCard = ({ product }: { product: Product }) => {

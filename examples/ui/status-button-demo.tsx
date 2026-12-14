@@ -26,9 +26,11 @@ export const StatusButtonDemo = () => {
     <div className="@container w-full max-w-md space-y-3">
       <div className="border-border/60 bg-muted/50 rounded-[14px] border p-[3px]">
         <div className="border-border/60 bg-card text-card-foreground flex items-center gap-3 rounded-[10px] border p-4 shadow-xs">
-          <span
-            aria-hidden
-            className="size-10 shrink-0 rounded-full bg-[conic-gradient(at_30%_30%,var(--color-chart-1),var(--color-chart-2),var(--color-chart-3),var(--color-chart-1))]"
+          <img
+            src="/images/people/ava.webp"
+            alt=""
+            draggable={false}
+            className="bg-muted size-10 shrink-0 rounded-full object-cover"
           />
           <div className="grid min-w-0 flex-1 gap-1.5">
             <label

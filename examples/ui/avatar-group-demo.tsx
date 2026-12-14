@@ -5,14 +5,12 @@ import * as React from "react";
 import { AvatarGroup } from "@/registry/ui/avatar-group";
 
 const team = [
-  { name: "Ada Lovelace" },
-  { name: "Grace Hopper" },
-  { name: "Alan Turing" },
-  { name: "Katherine Johnson" },
-  { name: "Linus Torvalds" },
-  { name: "Margaret Hamilton" },
-  { name: "Dennis Ritchie" },
-  { name: "Barbara Liskov" },
+  { name: "Ava Chen", src: "/images/people/ava.webp" },
+  { name: "Marcus Reid", src: "/images/people/marcus.webp" },
+  { name: "Priya Patel", src: "/images/people/priya.webp" },
+  { name: "Diego Alvarez", src: "/images/people/diego.webp" },
+  { name: "Mira Okafor", src: "/images/people/mira.webp" },
+  { name: "Tom Becker", src: "/images/people/tom.webp" },
 ];
 
 export const AvatarGroupDemo = () => {

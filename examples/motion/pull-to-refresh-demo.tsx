@@ -4,7 +4,14 @@ import { useState } from "react";
 
 import { PullToRefresh } from "@/registry/motion/pull-to-refresh";
 
-const authors = ["Mira", "Theo", "Noor", "Jun", "Ada", "Sol", "Iris", "Kai"];
+const authors = [
+  { avatar: "/images/people/mira.webp", name: "Mira" },
+  { avatar: "/images/people/marcus.webp", name: "Marcus" },
+  { avatar: "/images/people/priya.webp", name: "Priya" },
+  { avatar: "/images/people/diego.webp", name: "Diego" },
+  { avatar: "/images/people/ava.webp", name: "Ava" },
+  { avatar: "/images/people/tom.webp", name: "Tom" },
+];
 const notes = [
   "shipped a fix for the flaky upload test",
   "commented on the pricing page",
@@ -14,19 +21,10 @@ const notes = [
   "closed 3 issues",
 ];
 
-const AVATAR_HUES = [
-  "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
-  "bg-sky-500/15 text-sky-700 dark:text-sky-400",
-  "bg-violet-500/15 text-violet-700 dark:text-violet-400",
-  "bg-amber-500/15 text-amber-700 dark:text-amber-400",
-  "bg-rose-500/15 text-rose-700 dark:text-rose-400",
-];
-
 const INITIAL = 8;
 
 const makePost = (seed: number) => ({
   author: authors[seed % authors.length],
-  hue: AVATAR_HUES[seed % AVATAR_HUES.length],
   id: seed,
   note: notes[seed % notes.length],
   time: seed >= INITIAL ? "now" : `${(INITIAL - seed) * 7}m`,
@@ -64,13 +62,14 @@ export const PullToRefreshDemo = () => {
           <ul className="divide-border/40 divide-y">
             {posts.map((post) => (
               <li key={post.id} className="flex items-start gap-3 px-3 py-2.5">
-                <span
-                  className={`flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-medium ${post.hue}`}
-                >
-                  {post.author[0]}
-                </span>
+                <img
+                  src={post.author.avatar}
+                  alt=""
+                  draggable={false}
+                  className="bg-muted size-7 shrink-0 rounded-full object-cover select-none"
+                />
                 <p className="min-w-0 flex-1 text-sm leading-snug">
-                  <span className="font-medium">{post.author}</span>{" "}
+                  <span className="font-medium">{post.author.name}</span>{" "}
                   <span className="text-muted-foreground">{post.note}</span>
                 </p>
                 {post.time === "now" ? (

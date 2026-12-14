@@ -14,13 +14,15 @@ import { SwipeActions } from "@/registry/motion/swipe-actions";
 
 const initialMessages = [
   {
-    from: "Ana Ruiz",
+    avatar: "/images/people/priya.webp",
+    from: "Priya Patel",
     id: "ana",
     preview: "The launch post is ready for a read",
     time: "2m",
     unread: true,
   },
   {
+    avatar: undefined,
     from: "Build bot",
     id: "build",
     preview: "Deploy #482 finished in 1m 12s",
@@ -28,40 +30,22 @@ const initialMessages = [
     unread: true,
   },
   {
-    from: "Kenji Sato",
+    avatar: "/images/people/diego.webp",
+    from: "Diego Alvarez",
     id: "kenji",
     preview: "Can we move standup to 10:30?",
     time: "1h",
     unread: false,
   },
   {
-    from: "Lena Ford",
+    avatar: "/images/people/mira.webp",
+    from: "Mira Okafor",
     id: "lena",
     preview: "Invoice for November attached",
     time: "3h",
     unread: false,
   },
 ];
-
-const AVATAR_HUES = [
-  "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
-  "bg-sky-500/15 text-sky-700 dark:text-sky-400",
-  "bg-violet-500/15 text-violet-700 dark:text-violet-400",
-  "bg-amber-500/15 text-amber-700 dark:text-amber-400",
-  "bg-rose-500/15 text-rose-700 dark:text-rose-400",
-];
-
-const avatarHue = (name: string) =>
-  AVATAR_HUES[
-    [...name].reduce((sum, char) => sum + (char.codePointAt(0) ?? 0), 0) %
-      AVATAR_HUES.length
-  ];
-
-const initials = (name: string) =>
-  name
-    .split(" ")
-    .map((part) => part[0])
-    .join("");
 
 export const SwipeActionsDemo = () => {
   const [messages, setMessages] = useState(initialMessages);
@@ -122,11 +106,18 @@ export const SwipeActionsDemo = () => {
                   actionWidth={64}
                 >
                   <div className="flex items-center gap-3 px-3 py-3">
-                    <span
-                      className={`flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-medium ${avatarHue(message.from)}`}
-                    >
-                      {initials(message.from)}
-                    </span>
+                    {message.avatar ? (
+                      <img
+                        src={message.avatar}
+                        alt=""
+                        draggable={false}
+                        className="bg-muted size-8 shrink-0 rounded-full object-cover select-none"
+                      />
+                    ) : (
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sky-500/15 text-xs font-medium text-sky-700 dark:text-sky-400">
+                        CI
+                      </span>
+                    )}
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-1.5 text-sm">
                         <span
