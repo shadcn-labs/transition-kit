@@ -3348,6 +3348,26 @@
       "categories": [
         "motion"
       ]
+    },
+    {
+      "name": "motion/search-modal",
+      "type": "registry:component",
+      "title": "Search Modal",
+      "description": "A search palette with category filters and grouped results. Filters and results animate as you type, and the arrow keys move through the rows.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/search-modal.tsx",
+          "target": "components/motion/search-modal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
     }
   ],
   "name": "transition-kit"

@@ -5,6 +5,7 @@ import type { Root as PageTreeRoot } from "fumadocs-core/page-tree";
 
 import { DocsEditorcnCard } from "@/components/docs-editorcn-card";
 import { DocsLibrarySwitcher } from "@/components/docs-library-switcher";
+import { ProBadge } from "@/components/pro-badge";
 import { ScrollFade } from "@/components/scroll-fade";
 import {
   Sidebar,
@@ -18,7 +19,7 @@ import {
 } from "@/components/ui/sidebar";
 import { sectionsForLibrary } from "@/constants/nav";
 import { ROUTES } from "@/constants/routes";
-import { docsLibraryForPath, NEW_DOCS_URLS } from "@/lib/docs";
+import { docsLibraryForPath, NEW_DOCS_URLS, PRO_DOCS_URLS } from "@/lib/docs";
 import type { DocsLibrary } from "@/lib/docs";
 import { getTreeGroups } from "@/lib/page-tree";
 
@@ -72,7 +73,8 @@ const SidebarMenuItemLink = ({
       >
         {isActive && <ActiveIndicator kind={kind} />}
         <span className="truncate">{children}</span>
-        {PAGES_NEW.has(href) && (
+        {PRO_DOCS_URLS.has(href) && <ProBadge className="ml-auto" />}
+        {PAGES_NEW.has(href) && !PRO_DOCS_URLS.has(href) && (
           <span className="bg-brand/10 text-brand-text ml-auto rounded-full px-1.5 text-[0.65rem] leading-4 font-medium">
             New
           </span>

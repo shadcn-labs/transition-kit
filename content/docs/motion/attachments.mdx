@@ -1,0 +1,138 @@
+---
+title: "Attachments"
+seoTitle: "Attachments and File Upload Component for React"
+description: "A drop zone and attachment list for files, links, photos, voice notes and people. An outline marches while you drag, uploads show live progress, the waveform scrubs and removed items fold away. A React component built with Motion, installed with the shadcn CLI."
+---
+
+<ProPreview name="motion/attachments" />
+
+## Installation
+
+<ProInstall name="motion/attachments" title="Attachments" />
+
+## Usage
+
+```tsx
+import {
+  AttachmentAction,
+  AttachmentAdd,
+  AttachmentAudio,
+  AttachmentChip,
+  AttachmentChips,
+  AttachmentDropzone,
+  AttachmentGallery,
+  AttachmentImage,
+  AttachmentItem,
+  AttachmentList,
+  formatBytes,
+} from "@/components/motion/attachments";
+```
+
+The parts are separate, so use only the ones you need. You keep the attachments in state; every list animates what you add and remove, so give each child a stable `key`.
+
+```tsx
+<AttachmentDropzone maxSize={500 * 1024 * 1024} onFiles={addFiles} />
+
+<AttachmentList label="Attachments" summary="32.6 MB">
+  {files.map((file) => (
+    <AttachmentItem
+      key={file.id}
+      icon={<PaperclipIcon />}
+      name={file.name}
+      meta={formatBytes(file.size)}
+      progress={file.progress}
+      action={
+        <AttachmentAction href={file.url} aria-label={`Download ${file.name}`}>
+          <DownloadIcon />
+        </AttachmentAction>
+      }
+      onRemove={() => remove(file.id)}
+    />
+  ))}
+  <AttachmentAudio key="voice" src="/note.mp3" duration={48} />
+</AttachmentList>
+
+<AttachmentGallery aria-label="Photos">
+  {photos.map((photo) => (
+    <AttachmentImage key={photo.id} src={photo.src} alt={photo.alt} size={photo.size} />
+  ))}
+  <AttachmentAdd key="add" onFiles={addPhotos} />
+</AttachmentGallery>
+
+<AttachmentChips aria-label="Shared with">
+  <AttachmentChip key="ava" label="Ava" avatar="/ava.webp" onRemove={() => {}} />
+</AttachmentChips>
+```
+
+While `progress` is below 100 a row shows a progress bar and the percentage under its name; when it reaches 100 the icon turns into a check for a moment, the size comes back and the action pops in. The remove button asks once: the first press turns it into a "Remove" pill, the second removes the row. Files over `maxSize`, or outside `accept`, go to `onReject` and the drop zone shakes.
+
+## API Reference
+
+### AttachmentDropzone
+
+| Prop          | Type                      | Default                | Description                                                 |
+| ------------- | ------------------------- | ---------------------- | ----------------------------------------------------------- |
+| `onFiles`     | `(files: File[]) => void` | -                      | Called with dropped or picked files.                        |
+| `onReject`    | `(files: File[]) => void` | -                      | Called with files that were too large or of the wrong type. |
+| `accept`      | `string`                  | -                      | Same format as the `accept` input attribute.                |
+| `maxSize`     | `number`                  | -                      | Largest file, in bytes.                                     |
+| `multiple`    | `boolean`                 | `true`                 | Accept more than one file.                                  |
+| `title`       | `ReactNode`               | `"Drop files here or"` | Main line, followed by a "browse" link.                     |
+| `description` | `ReactNode`               | from `maxSize`         | Second line.                                                |
+
+### AttachmentList
+
+| Prop      | Type        | Default         | Description                                   |
+| --------- | ----------- | --------------- | --------------------------------------------- |
+| `label`   | `ReactNode` | `"Attachments"` | Header text, shown with a live count.         |
+| `summary` | `ReactNode` | -               | Shown at the end of the header, e.g. a total. |
+
+### AttachmentItem
+
+| Prop       | Type         | Default | Description                                             |
+| ---------- | ------------ | ------- | ------------------------------------------------------- |
+| `name`     | `string`     | -       | File name or URL.                                       |
+| `icon`     | `ReactNode`  | -       | Leading icon.                                           |
+| `meta`     | `ReactNode`  | -       | Text before the action, such as the size.               |
+| `action`   | `ReactNode`  | -       | An `AttachmentAction`: a link with `href`, or a button. |
+| `progress` | `number`     | -       | Upload progress from 0 to 100.                          |
+| `onRemove` | `() => void` | -       | Shows the remove button.                                |
+
+### AttachmentAudio
+
+| Prop       | Type         | Default        | Description                                                  |
+| ---------- | ------------ | -------------- | ------------------------------------------------------------ |
+| `duration` | `number`     | -              | Length in seconds; replaced by the file's own once it loads. |
+| `src`      | `string`     | -              | Audio file to play.                                          |
+| `peaks`    | `number[]`   | a sample shape | Bar heights from 0 to 1.                                     |
+| `label`    | `string`     | `"Voice note"` | Used in the button and slider labels.                        |
+| `onRemove` | `() => void` | -              | Shows the remove button.                                     |
+
+Drag across the waveform to scrub, or focus it and use the arrow keys.
+
+### AttachmentImage
+
+| Prop             | Type         | Default | Description                        |
+| ---------------- | ------------ | ------- | ---------------------------------- |
+| `src`            | `string`     | -       | Image URL.                         |
+| `alt`            | `string`     | -       | Alt text, also used in labels.     |
+| `size`           | `number`     | -       | Size in bytes, shown on the photo. |
+| `progress`       | `number`     | -       | Upload progress, drawn as a ring.  |
+| `imageClassName` | `string`     | -       | Classes for the `img`.             |
+| `onRemove`       | `() => void` | -       | Shows the remove badge.            |
+
+### AttachmentAdd
+
+| Prop      | Type                      | Default        | Description               |
+| --------- | ------------------------- | -------------- | ------------------------- |
+| `onFiles` | `(files: File[]) => void` | -              | Called with picked files. |
+| `accept`  | `string`                  | `"image/*"`    | Accepted types.           |
+| `label`   | `string`                  | `"Add images"` | Accessible name.          |
+
+### AttachmentChip
+
+| Prop       | Type         | Default | Description               |
+| ---------- | ------------ | ------- | ------------------------- |
+| `label`    | `string`     | -       | Chip text.                |
+| `avatar`   | `string`     | -       | Image URL for the avatar. |
+| `onRemove` | `() => void` | -       | Shows the remove button.  |

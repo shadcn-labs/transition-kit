@@ -114,8 +114,12 @@ const download = async () => {
   const items = manifest.items ?? [];
   const proNames = new Set(items.map((item) => item.name));
   const toLocalImports = (source) =>
-    source.replaceAll(/@\/registry\/ui\/(?<name>[\w-]+)/gu, (match, name) =>
-      proNames.has(name) ? `@/registry/pro/ui/${name}` : match
+    source.replaceAll(
+      /@\/registry\/(?<group>ui|motion)\/(?<slug>[\w-]+)/gu,
+      (match, group, slug) =>
+        proNames.has(group === "ui" ? slug : `${group}/${slug}`)
+          ? `@/registry/pro/${group}/${slug}`
+          : match
     );
   const files = [];
   const demos = [];
@@ -137,6 +141,8 @@ const download = async () => {
     if (demo) {
       files.push({ content: toLocalImports(demo), target: demoPath });
       const exportName = `${item.name
+        .split("/")
+        .at(-1)
         .split("-")
         .map((part) => part[0].toUpperCase() + part.slice(1))
         .join("")}Demo`;
