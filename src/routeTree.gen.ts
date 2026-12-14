@@ -44,6 +44,7 @@ import { Route as SiteDocsSplatRouteImport } from './routes/_site.docs.$'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
 import { Route as ApiWebhooksDodoRouteImport } from './routes/api.webhooks.dodo'
 import { Route as LlmsDotmdDocsSplatRouteImport } from './routes/llms[.]md.docs.$'
+import { Route as RMotionNameRouteImport } from './routes/r.motion.$name'
 
 const SiteRoute = SiteRouteImport.update({
   id: '/_site',
@@ -221,6 +222,11 @@ const LlmsDotmdDocsSplatRoute = LlmsDotmdDocsSplatRouteImport.update({
   path: '/llms.md/docs/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RMotionNameRoute = RMotionNameRouteImport.update({
+  id: '/r/motion/$name',
+  path: '/r/motion/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
@@ -256,6 +262,7 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/webhooks/dodo': typeof ApiWebhooksDodoRoute
   '/llms.md/docs/$': typeof LlmsDotmdDocsSplatRoute
+  '/r/motion/$name': typeof RMotionNameRoute
   '/blog/': typeof SiteBlogIndexRoute
 }
 export interface FileRoutesByTo {
@@ -292,6 +299,7 @@ export interface FileRoutesByTo {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/webhooks/dodo': typeof ApiWebhooksDodoRoute
   '/llms.md/docs/$': typeof LlmsDotmdDocsSplatRoute
+  '/r/motion/$name': typeof RMotionNameRoute
   '/blog': typeof SiteBlogIndexRoute
 }
 export interface FileRoutesById {
@@ -330,6 +338,7 @@ export interface FileRoutesById {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/webhooks/dodo': typeof ApiWebhooksDodoRoute
   '/llms.md/docs/$': typeof LlmsDotmdDocsSplatRoute
+  '/r/motion/$name': typeof RMotionNameRoute
   '/_site/blog/': typeof SiteBlogIndexRoute
 }
 export interface FileRouteTypes {
@@ -368,6 +377,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/webhooks/dodo'
     | '/llms.md/docs/$'
+    | '/r/motion/$name'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -404,6 +414,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/webhooks/dodo'
     | '/llms.md/docs/$'
+    | '/r/motion/$name'
     | '/blog'
   id:
     | '__root__'
@@ -441,6 +452,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/webhooks/dodo'
     | '/llms.md/docs/$'
+    | '/r/motion/$name'
     | '/_site/blog/'
   fileRoutesById: FileRoutesById
 }
@@ -467,6 +479,7 @@ export interface RootRouteChildren {
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiWebhooksDodoRoute: typeof ApiWebhooksDodoRoute
   LlmsDotmdDocsSplatRoute: typeof LlmsDotmdDocsSplatRoute
+  RMotionNameRoute: typeof RMotionNameRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -716,6 +729,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LlmsDotmdDocsSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/r/motion/$name': {
+      id: '/r/motion/$name'
+      path: '/r/motion/$name'
+      fullPath: '/r/motion/$name'
+      preLoaderRoute: typeof RMotionNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -778,6 +798,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiWebhooksDodoRoute: ApiWebhooksDodoRoute,
   LlmsDotmdDocsSplatRoute: LlmsDotmdDocsSplatRoute,
+  RMotionNameRoute: RMotionNameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

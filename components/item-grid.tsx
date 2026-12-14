@@ -4,12 +4,16 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRightIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { ProBadge } from "@/components/pro-badge";
 import { docsSplatForItem } from "@/lib/docs";
 import { cn } from "@/lib/utils";
 import { items } from "@/registry/items";
 import type { ItemGroup, ItemKind, ItemSource } from "@/registry/items";
 
-type CardItem = Pick<ItemSource, "name" | "title" | "description" | "isNew">;
+type CardItem = Pick<ItemSource, "name" | "title" | "description"> & {
+  isNew?: boolean;
+  pro?: boolean;
+};
 
 const docsLink = (name: string) => ({
   params: { _splat: docsSplatForItem(name) },
@@ -89,7 +93,8 @@ export const ItemCard = ({
         <span className="flex min-w-0 flex-col gap-1">
           <span className="text-foreground flex items-center gap-2 text-sm font-medium">
             {item.title}
-            {item.isNew && (
+            {item.pro && <ProBadge />}
+            {item.isNew && !item.pro && (
               <span className="text-muted-foreground text-xs font-normal">
                 New
               </span>

@@ -729,6 +729,11 @@ export const items: ItemSource[] = [
     "Elastic Slider",
     "A slider whose track stretches like a rubber band when you drag past either end, then snaps back."
   ),
+  motionComponent(
+    "search-modal",
+    "Search Modal",
+    "A search palette with category filters and grouped results. Filters and results animate as you type, and the arrow keys move through the rows."
+  ),
 ];
 
 export const getItem = (name: string) =>

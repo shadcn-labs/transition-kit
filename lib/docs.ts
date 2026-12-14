@@ -2,6 +2,7 @@ import type { PageTreeFolder } from "@/lib/page-tree";
 
 import { ROUTES } from "../constants/routes";
 import { items } from "../registry/items";
+import { PRO_CATALOG } from "../registry/pro-catalog";
 import { formatLabelFromSlug } from "./utils";
 
 export const DOCS_DIR = `content${ROUTES.DOCS}`;
@@ -69,3 +70,8 @@ export const NEW_DOCS_URLS: ReadonlySet<string> = new Set([
     .map((item) => docsUrlForItem(item.name)),
   ROUTES.DOCS_CHANGELOG,
 ]);
+
+/** Docs URLs of Pro components, marked with a Pro badge in navigation. */
+export const PRO_DOCS_URLS: ReadonlySet<string> = new Set(
+  PRO_CATALOG.map((item) => docsUrlForItem(item.name))
+);

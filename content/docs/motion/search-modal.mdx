@@ -1,0 +1,170 @@
+---
+title: "Search Modal"
+seoTitle: "Search Modal Component for React"
+description: "A search palette with category filters and grouped results. Filters and results animate as you type, and the arrow keys move through the rows. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { SearchModalDemo } from "@/examples/motion/search-modal-demo";
+
+<ComponentPreview
+  name="motion/search-modal"
+  src="examples/motion/search-modal-demo.tsx"
+>
+  <SearchModalDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/search-modal" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/search-modal.tsx"
+  title="components/motion/search-modal.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  SearchModal,
+  SearchModalBadge,
+  SearchModalEmpty,
+  SearchModalFooter,
+  SearchModalFilters,
+  SearchModalGroup,
+  SearchModalInput,
+  SearchModalItem,
+  SearchModalList,
+  SearchModalResults,
+} from "@/components/motion/search-modal";
+```
+
+You own the query and the filtering: render the groups and items that match, and the modal animates whatever changes.
+
+```tsx
+const [open, setOpen] = React.useState(false);
+const [query, setQuery] = React.useState("");
+const [filter, setFilter] = React.useState("all");
+
+<SearchModal
+  open={open}
+  onOpenChange={setOpen}
+  query={query}
+  onQueryChange={setQuery}
+>
+  <SearchModalInput />
+  <SearchModalResults>
+    <SearchModalFilters
+      filters={[
+        { value: "all", label: "All" },
+        { value: "people", label: "People", icon: <UsersIcon />, count: 5 },
+      ]}
+      value={filter}
+      onValueChange={setFilter}
+    />
+    <SearchModalList>
+      <SearchModalGroup key="people" heading="People">
+        <SearchModalItem
+          key="ava"
+          value="ava"
+          title="Ava Chen"
+          media={<img src="/ava.webp" alt="" />}
+          badge={<SearchModalBadge tone="success">Active</SearchModalBadge>}
+          description={["ava@lumen.studio", "Admin"]}
+          onSelect={() => openProfile("ava")}
+        />
+      </SearchModalGroup>
+    </SearchModalList>
+  </SearchModalResults>
+  <SearchModalFooter count={12} />
+</SearchModal>;
+```
+
+The arrow keys move the highlight, Enter opens the highlighted row and Escape closes the modal. The part of each title that matches the query is marked. Give every group and item a `key` so it can animate out when it stops matching.
+
+## API Reference
+
+### SearchModal
+
+| Prop            | Type                      | Default    | Description                                             |
+| --------------- | ------------------------- | ---------- | ------------------------------------------------------- |
+| `open`          | `boolean`                 | -          | Whether the modal is shown.                             |
+| `onOpenChange`  | `(open: boolean) => void` | -          | Called on Escape, the close button and backdrop clicks. |
+| `query`         | `string`                  | -          | The search text.                                        |
+| `onQueryChange` | `(query: string) => void` | -          | Called as the user types.                               |
+| `label`         | `string`                  | `"Search"` | Accessible name of the dialog.                          |
+
+### SearchModalInput
+
+The search bar. Its children are extra buttons placed before the close button; use `SearchModalButton` for them. Other props go to the `input`.
+
+### SearchModalFilters
+
+| Prop            | Type                                           | Default | Description                                               |
+| --------------- | ---------------------------------------------- | ------- | --------------------------------------------------------- |
+| `filters`       | `{ value, label, icon?, count?, disabled? }[]` | -       | The filter chips. A chip with a `count` of 0 is disabled. |
+| `value`         | `string`                                       | -       | The active filter.                                        |
+| `onValueChange` | `(value: string) => void`                      | -       | Called when another chip is picked.                       |
+| `collapsed`     | `boolean`                                      | `false` | Folds the chip row away.                                  |
+
+### SearchModalGroup
+
+| Prop      | Type        | Default | Description            |
+| --------- | ----------- | ------- | ---------------------- |
+| `heading` | `ReactNode` | -       | Label above the group. |
+
+### SearchModalItem
+
+| Prop          | Type                       | Default | Description                                                       |
+| ------------- | -------------------------- | ------- | ----------------------------------------------------------------- |
+| `value`       | `string`                   | -       | Unique id of the row.                                             |
+| `title`       | `string`                   | -       | Main text; the part matching the query is marked.                 |
+| `media`       | `ReactNode`                | -       | A 40px tile: an image or an icon.                                 |
+| `badge`       | `ReactNode`                | -       | Shown after the title, e.g. a `SearchModalBadge`.                 |
+| `description` | `ReactNode \| ReactNode[]` | -       | Line under the title; an array is joined with dots.               |
+| `actions`     | `ReactNode`                | -       | `SearchModalItemAction` buttons shown on the highlighted row.     |
+| `trailing`    | `ReactNode`                | -       | Shown at the end of the row until it is highlighted, e.g. a time. |
+| `onSelect`    | `() => void`               | -       | Called on click or Enter.                                         |
+
+### SearchModalBadge
+
+| Prop   | Type                                            | Default     | Description     |
+| ------ | ----------------------------------------------- | ----------- | --------------- |
+| `tone` | `"neutral" \| "success" \| "amber" \| "danger"` | `"neutral"` | The badge tint. |
+
+### SearchModalFooter
+
+The strip under the results with the arrow-key and Enter hints. Pass `count` to show a result count that rolls as it changes; children go at the right end.
+
+`SearchModalEmpty` is the message shown when nothing matches, under an icon tile; render it inside `SearchModalList` with a `key`. Each group heading shows how many rows it holds in a count chip.

@@ -5,6 +5,7 @@ import type { Root as PageTreeRoot } from "fumadocs-core/page-tree";
 import { useCallback, useMemo, useState } from "react";
 
 import { DocsLibrarySwitcher } from "@/components/docs-library-switcher";
+import { ProBadge } from "@/components/pro-badge";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -14,7 +15,7 @@ import {
 import { sectionsForLibrary } from "@/constants/nav";
 import { ROUTES } from "@/constants/routes";
 import { useFeedback } from "@/hooks/use-feedback";
-import { docsLibraryForPath, NEW_DOCS_URLS } from "@/lib/docs";
+import { docsLibraryForPath, NEW_DOCS_URLS, PRO_DOCS_URLS } from "@/lib/docs";
 import { getTreeGroups } from "@/lib/page-tree";
 import { cn } from "@/lib/utils";
 
@@ -45,7 +46,8 @@ const MobileLink = ({
       {...props}
     >
       {children}
-      {NEW_DOCS_URLS.has(href) && (
+      {PRO_DOCS_URLS.has(href) && <ProBadge className="ml-2 align-middle" />}
+      {NEW_DOCS_URLS.has(href) && !PRO_DOCS_URLS.has(href) && (
         <span
           className="ml-2 inline-block size-2 rounded-full bg-foreground"
           title="New"

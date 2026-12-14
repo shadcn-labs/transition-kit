@@ -202,7 +202,7 @@ const SECTIONS = {
 
 export type CatalogSectionId = keyof typeof SECTIONS;
 
-const useSeen = () => {
+export const useSeen = () => {
   const ref = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
 
