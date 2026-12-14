@@ -5,8 +5,9 @@
 <h1 align="center">transition-kit</h1>
 
 <p align="center">
-  Animated React components, theme transitions and page transitions, built on React 19.3 <code>&lt;ViewTransition&gt;</code>.<br/>
-  Installed with the <a href="https://ui.shadcn.com/">shadcn</a> CLI. No animation library.
+  Animated React components for shadcn/ui, in two libraries:<br/>
+  View Transition components, theme and page transitions built on React 19.3 <code>&lt;ViewTransition&gt;</code>,<br/>
+  and a Motion component library built with Motion. Installed with the <a href="https://ui.shadcn.com/">shadcn</a> CLI.
 </p>
 
 <p align="center">
@@ -21,6 +22,7 @@
   <a href="https://transition-kit.space/docs/components">Components</a> ·
   <a href="https://transition-kit.space/docs/components/theme-transition">Theme</a> ·
   <a href="https://transition-kit.space/docs/components/page-transition">Page</a> ·
+  <a href="https://transition-kit.space/docs/motion">Motion</a> ·
   <a href="https://transition-kit.space/pricing">Pro</a>
 </p>
 
@@ -30,14 +32,17 @@
 - 🌗 **Theme transitions** — Animate light/dark switches from the click point, a control, or the viewport centre
 - 🧭 **Page transitions** — Animate route changes, with reversed animations for back navigation
 - 🧩 **29 UI components** — Tabs, selects, docks, modals, carousels, kanban boards and more whose state changes glide, morph and slide
-- 🎨 **Pure CSS styles** — Every style is a small CSS file you own; tune duration and easing with CSS variables
+- 🌀 **Motion library** — A second component library built with [Motion](https://motion.dev) (formerly Framer Motion): 12 components today, including magnetic buttons, tilt cards, swipe decks, sortable lists and bottom sheets, with Pro components and blocks on the way
+- 🎨 **Pure CSS styles** — Every theme and page style is a small CSS file you own; tune duration and easing with CSS variables
 - 📦 **shadcn/ui compatible** — Install the core and any style with the shadcn CLI
-- ♿ **Accessible** — Keyboard support, correct ARIA and `prefers-reduced-motion` handled by the core
+- ♿ **Accessible** — Keyboard support, correct ARIA and `prefers-reduced-motion` handled by the core and by every Motion component
 - 🛟 **Graceful fallback** — Browsers without view transitions switch instantly
 
 ## Components
 
-Browse every item with a live preview at [transition-kit.space/docs/components](https://transition-kit.space/docs/components).
+Browse every item with a live preview: View Transition components at [transition-kit.space/docs/components](https://transition-kit.space/docs/components) and Motion components at [transition-kit.space/docs/motion](https://transition-kit.space/docs/motion).
+
+Pick the library that fits your stack. **View Transition** components need React 19.3 and no animation library. **Motion** components are built with `motion/react`, for projects that already use Motion or want springs, gestures and layout animation. Both install the same way and mix freely.
 
 ### UI components (29)
 
@@ -58,13 +63,20 @@ Browse every item with a live preview at [transition-kit.space/docs/components](
 - **Core:** Page Transition (`PageTransition`, `navigateWithTransition`)
 - **Styles:** Fade, Slide, Scale, Flip, Blur, Rotate, Zoom, Curtain, Cube, Skew Slide, Page Curl, Accordion, Doorway, Book Flip, Roll, Fold, Glitch, Iris Wipe
 
+### Motion components (12)
+
+- **Gestures:** Sortable List, Swipe Deck, Swipe Actions, Pull to Refresh
+- **Inputs:** Wheel Picker, Elastic Slider
+- **Micro-interactions:** Magnetic Button, Tilt Card, Bloom Menu, Hold Button
+- **Navigation:** Expandable Tabs, Snap Sheet
+
 ### Pro
 
 [transition-kit Pro](https://transition-kit.space/pricing) adds premium components on the same cores. Every Pro component has a free live preview in the docs; a license gives you the source, installed with the shadcn CLI using your API key.
 
 ## Quick start
 
-transition-kit requires `react` and `react-dom` 19.3 or later.
+The View Transition components, theme and page transitions require `react` and `react-dom` 19.3 or later. Motion components work on React 19 and need `motion`, which the shadcn CLI installs for you.
 
 Add the registry to your `components.json`:
 
@@ -166,11 +178,27 @@ import {
 </Tabs>;
 ```
 
+### Motion components
+
+Install a component (the CLI adds the `motion` package):
+
+```bash
+npx shadcn@latest add @transition-kit/motion/magnetic-button
+```
+
+Each one is a single self-contained file in `components/motion/`; no provider is needed:
+
+```tsx
+import { MagneticButton } from "@/components/motion/magnetic-button";
+
+<MagneticButton>Hover me</MagneticButton>;
+```
+
 See the [docs](https://transition-kit.space/docs) for every component, style and customization option.
 
 ## Browser support
 
-Styles rely on the View Transition API and `view-transition-class`:
+View Transition components and styles rely on the View Transition API and `view-transition-class`:
 
 | Browser       | Version |
 | ------------- | ------- |
@@ -178,7 +206,7 @@ Styles rely on the View Transition API and `view-transition-class`:
 | Safari        | 18.2+   |
 | Firefox       | 144+    |
 
-In other browsers, React applies the update without an animation, so themes, pages and components switch instantly.
+In other browsers, React applies the update without an animation, so themes, pages and components switch instantly. Motion components work in every modern browser.
 
 ## Development
 
@@ -197,7 +225,7 @@ pnpm deploy          # build and deploy to Cloudflare Workers
 
 Before the first `pnpm test:e2e`, download the browser it runs in with `pnpm exec playwright install chromium`. On Linux, use `pnpm exec playwright install --with-deps chromium` to also install the system libraries Chromium needs.
 
-The site is built with TanStack Start, Vite, and Fumadocs and deployed to Cloudflare Workers. Registry source lives in `registry/`; [AGENTS.md](./AGENTS.md) documents the architecture.
+The site is built with TanStack Start, Vite, and Fumadocs and deployed to Cloudflare Workers. Registry source lives in `registry/` (`registry/motion/` for Motion components); [AGENTS.md](./AGENTS.md) documents the architecture.
 
 ## Community
 

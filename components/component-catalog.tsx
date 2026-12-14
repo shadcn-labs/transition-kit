@@ -40,7 +40,7 @@ import { ToastStackDemo } from "@/examples/ui/toast-stack-demo";
 import { cn } from "@/lib/utils";
 import { getItem, items } from "@/registry/items";
 
-interface Entry {
+export interface Entry {
   name: string;
   Demo: ComponentType;
   hint: string;
@@ -227,7 +227,7 @@ const useSeen = () => {
   return [ref, seen] as const;
 };
 
-const DemoCard = ({ name, Demo, hint, wide }: Entry) => {
+export const DemoCard = ({ name, Demo, hint, wide }: Entry) => {
   const item = getItem(name);
   const [ref, seen] = useSeen();
   if (!item) {

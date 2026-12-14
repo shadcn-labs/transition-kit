@@ -6,7 +6,7 @@ description: "Install transition-kit components from the registry with the shadc
 
 ## Prerequisites
 
-transition-kit needs **React 19.3** or later for `<ViewTransition>` and `addTransitionType`.
+The View Transition components, theme transitions and page transitions need **React 19.3** or later for `<ViewTransition>` and `addTransitionType`. [Motion components](/docs/motion) work on React 19 and need the `motion` package, which the shadcn CLI installs with them.
 
 ```bash
 npm install react@19.3 react-dom@19.3
@@ -62,4 +62,6 @@ Pick what you need. Each command installs the component and pulls in its core au
 
 <InstallCommand name="tabs" />
 
-Setup — wrapping your app, toggling the theme, navigating — lives on each component's page: [Theme Transition](/docs/components/theme-transition), [Page Transition](/docs/components/page-transition), or any [component](/docs/components).
+<InstallCommand name="motion/magnetic-button" />
+
+Setup — wrapping your app, toggling the theme, navigating — lives on each component's page: [Theme Transition](/docs/components/theme-transition), [Page Transition](/docs/components/page-transition), or any [component](/docs/components). Motion components need no setup: see the [Motion components](/docs/motion).

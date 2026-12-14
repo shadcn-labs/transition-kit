@@ -1,10 +1,13 @@
 ---
 title: "Introduction"
-seoTitle: "shadcn View Transition Components for React"
-description: "Animated React components, theme transitions and page transitions built on React's <ViewTransition>. Installed with the shadcn CLI, no animation library."
+seoTitle: "Animated shadcn Components for React: View Transitions and Motion"
+description: "Animated React components for shadcn/ui: View Transition components, theme and page transitions built on React's <ViewTransition>, plus a Motion component library. Installed with the shadcn CLI."
 ---
 
-**transition-kit** is a shadcn registry of animated React components, theme transitions and page transitions. Built on React 19.3's [`<ViewTransition>`](https://react.dev/reference/react/ViewTransition), `startTransition` and `addTransitionType`, and designed to work seamlessly with the [shadcn CLI](https://ui.shadcn.com).
+**transition-kit** is a shadcn registry of animated React components in two libraries, designed to work seamlessly with the [shadcn CLI](https://ui.shadcn.com):
+
+- **View Transitions**: UI components, theme transitions and page transitions built on React 19.3's [`<ViewTransition>`](https://react.dev/reference/react/ViewTransition), `startTransition` and `addTransitionType`. No animation library.
+- **Motion**: a component library built with [Motion](https://motion.dev) (formerly Framer Motion), with springs, gestures and layout animation. Pro components and blocks are on the way.
 
 ## Philosophy
 
@@ -12,11 +15,15 @@ transition-kit follows the shadcn model for motion: copy-paste code you own, wit
 
 View transitions are often wired up by hand — `document.startViewTransition` calls scattered across event handlers, racing the framework's own rendering. transition-kit takes a different approach. **React owns the transition**: every state change runs inside `startTransition`, tagged with `addTransitionType`, and React decides what to snapshot and when. There is no animation library and no runtime beyond React itself.
 
+The Motion library takes the same copy-paste approach with [Motion](https://motion.dev) as its engine, for projects that already use it or need what only JavaScript animation can do, like springs that carry velocity and drag. Each Motion component is a single self-contained file that respects reduced motion without a provider.
+
 Each transition is a few lines of plain CSS or a copy-paste component. The shadcn CLI adds it to your project, where you can tweak timing, easing and keyframes like any other stylesheet.
 
 ## What's inside
 
 Browse [Components](/docs/components) to find your transition — animated theme toggles, page transitions and interactive components (tabs, carousel, kanban board and more). Installing any of them pulls in its core automatically.
+
+Browse [Motion](/docs/motion) for the Motion library: magnetic buttons, tilt cards, swipe decks, sortable lists, bottom sheets, wheel pickers and more. Switch between the two libraries from the top of the docs sidebar.
 
 ## Features
 
@@ -24,7 +31,12 @@ Browse [Components](/docs/components) to find your transition — animated theme
   <FeatureCard
     icon={ZapIcon}
     title="Native"
-    description="Runs on the browser's View Transitions API, coordinated by React. No animation library."
+    description="View Transition components run on the browser's View Transitions API, coordinated by React. No animation library."
+  />
+  <FeatureCard
+    icon={OrbitIcon}
+    title="Two libraries"
+    description="Pick View Transitions or Motion per project. Both install with the shadcn CLI and mix freely."
   />
   <FeatureCard
     icon={SparklesIcon}
@@ -60,4 +72,5 @@ import {
   Code2Icon,
   ClipboardCopyIcon,
   BlocksIcon,
+  OrbitIcon,
 } from "lucide-react";

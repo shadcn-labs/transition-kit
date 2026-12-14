@@ -148,12 +148,15 @@ export const DynamicIslandDemo = () => {
             state="call"
             className="flex w-[min(18rem,100cqw)] items-center gap-3 p-2.5"
           >
-            <span className="bg-background/15 grid size-10 shrink-0 place-items-center rounded-full text-xs font-semibold">
-              MJ
-            </span>
+            <img
+              src="/images/people/priya.webp"
+              alt=""
+              draggable={false}
+              className="size-10 shrink-0 rounded-full object-cover select-none"
+            />
             <div className="min-w-0 flex-1 leading-tight">
               <p className="text-background/60 text-xs">mobile</p>
-              <p className="truncate text-sm font-medium">Maya Jones</p>
+              <p className="truncate text-sm font-medium">Priya Patel</p>
             </div>
             <CallActions />
           </DynamicIslandContent>
@@ -163,15 +166,15 @@ export const DynamicIslandDemo = () => {
             className="w-[min(20rem,100cqw)] px-5 pt-5 pb-4"
           >
             <div className="flex items-center gap-3.5">
-              <span
-                aria-hidden
-                className="size-14 shrink-0 rounded-xl bg-[linear-gradient(135deg,#a3a3a3,#6b6b6b_55%,#3a3a3a)]"
+              <img
+                src="/images/motion/cover-dusk.webp"
+                alt=""
+                draggable={false}
+                className="size-14 shrink-0 rounded-xl object-cover select-none"
               />
               <div className="min-w-0 flex-1 leading-tight">
-                <p className="truncate font-semibold">Entropy</p>
-                <p className="text-background/60 truncate text-sm">
-                  Beach Bunny
-                </p>
+                <p className="truncate font-semibold">Night Drive</p>
+                <p className="text-background/60 truncate text-sm">Nadia Oro</p>
               </div>
               <AudioLines aria-hidden className="text-background/70 size-6" />
             </div>

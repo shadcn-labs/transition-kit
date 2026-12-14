@@ -299,7 +299,7 @@ const PricingPage = () => {
       <section className="container-wrapper">
         <div className="container mx-auto flex flex-col gap-12 py-12 md:py-16">
           <div className="mx-auto grid max-w-2xl gap-4 text-center">
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
               Pricing
             </h1>
             <p className="text-muted-foreground text-base text-balance">

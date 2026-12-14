@@ -1,3 +1,5 @@
+import { OrbitIcon } from "lucide-react";
+
 import { CssIcon, ShadcnIcon, TsIcon } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +32,7 @@ const TailwindIcon = ({ className }: { className?: string }) => (
 const STACK = [
   { Icon: ReactIcon, label: "React 19.3" },
   { Icon: CssIcon, label: "View Transitions" },
+  { Icon: OrbitIcon, label: "Motion" },
   { Icon: ShadcnIcon, label: "shadcn" },
   { Icon: TailwindIcon, label: "Tailwind" },
   { Icon: TsIcon, label: "TypeScript" },
@@ -48,7 +51,7 @@ export const BuiltOn = ({ className }: { className?: string }) => (
         React 19.3.
       </span>
     </p>
-    <ul className="grid grid-cols-5 divide-x">
+    <ul className="grid grid-cols-6 divide-x">
       {STACK.map(({ Icon, label }) => (
         <li
           key={label}

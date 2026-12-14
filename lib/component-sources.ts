@@ -53,12 +53,14 @@ export const mergeComponentSources = (
   return { code, highlightedCode, language: first.language };
 };
 
-/** Shows registry sources as installed: `@/registry/<group>/x` → `@/components/transitions/x`. */
+/** Shows registry sources as installed: `@/registry/<group>/x` → `@/components/transitions/x` (`@/components/motion/x` for Motion). */
 export const toInstalledImports = (code: string) =>
-  code.replaceAll(
-    /@\/registry\/(?:theme|page|ui)\//g,
-    "@/components/transitions/"
-  );
+  code
+    .replaceAll(
+      /@\/registry\/(?:theme|page|ui)\//g,
+      "@/components/transitions/"
+    )
+    .replaceAll("@/registry/motion/", "@/components/motion/");
 
 export const componentSourceKey = ({
   name,

@@ -2,10 +2,10 @@
  * Generates registry.json from registry/items.ts; `shadcn build` then turns it
  * into public/r/<name>.json.
  *
- * - Cores and components ship their .ts/.tsx to components/transitions/. Their
- *   `@/registry/<group>/<file>` imports are rewritten to
- *   `@/components/transitions/<file>` in copies under .registry-build/, which
- *   is what `shadcn build` reads.
+ * - Cores and components ship their .ts/.tsx to components/transitions/
+ *   (Motion components to components/motion/). Their
+ *   `@/registry/<group>/<file>` imports are rewritten to the install target in
+ *   copies under .registry-build/, which is what `shadcn build` reads.
  * - CSS lives in real .css files and is converted to the shadcn `css` object,
  *   which the CLI merges into the user's global stylesheet.
  * - Styles and components depend on their group's core (unless the item opts
@@ -13,9 +13,9 @@
  *   are built on the `theme` core), and on every other item they import, through absolute URLs, so `shadcn add` pulls them in
  *   from any registry setup. `@/components/ui/<name>` imports depend on the
  *   shadcn primitive `<name>`.
- * - Fails first, writing nothing, if the components index (`SECTIONS` in
- *   components/component-catalog.tsx) doesn't list every `group: "ui",
- *   kind: "component"` item exactly once.
+ * - Fails first, writing nothing, if a components index (`SECTIONS` in
+ *   components/component-catalog.tsx for `ui`, components/motion-catalog.tsx
+ *   for `motion`) doesn't list every component of its group exactly once.
  */
 import {
   existsSync,
@@ -38,7 +38,12 @@ import type { ItemGroup, ItemSource } from "../registry/items.ts";
 const root = path.resolve(import.meta.dirname, "..");
 const BUILD_DIR = ".registry-build";
 const OUTPUT_DIR = "public/r";
-const TARGET_DIR = "components/transitions";
+const TARGET_DIRS: Record<ItemGroup, string> = {
+  motion: "components/motion",
+  page: "components/transitions",
+  theme: "components/transitions",
+  ui: "components/transitions",
+};
 /** Provided by the user's React 19.3 app, never installed by the CLI. */
 const PEER_PACKAGES: Record<string, true> = { react: true, "react-dom": true };
 
@@ -99,12 +104,12 @@ const toCssObject = (
   return result;
 };
 
-/** Every shipped source file → the item shipping it and its install target, e.g. registry/theme/x.tsx → components/transitions/x.tsx. */
+/** Every shipped source file → the item shipping it and its install target, e.g. registry/theme/x.tsx → components/transitions/x.tsx, registry/motion/x.tsx → components/motion/x.tsx. */
 const shipped = new Map<string, { item: ItemSource; target: string }>(
   items.flatMap((item) =>
     item.files.map((file): [string, { item: ItemSource; target: string }] => [
       file,
-      { item, target: `${TARGET_DIR}/${path.basename(file)}` },
+      { item, target: `${TARGET_DIRS[item.group]}/${path.basename(file)}` },
     ])
   )
 );
@@ -183,31 +188,26 @@ const buildFile = (
   writeFileSync(path.join(root, built), content);
   return {
     path: built.replaceAll(path.sep, "/"),
-    target: shipped.get(file)?.target ?? `${TARGET_DIR}/${path.basename(file)}`,
+    target:
+      shipped.get(file)?.target ??
+      `${TARGET_DIRS[owner.group]}/${path.basename(file)}`,
     type: "registry:component" as const,
   };
 };
 
-const coreOf = (group: ItemGroup) => {
-  const core = items.find(
-    (item) => item.group === group && item.kind === "core"
-  );
-  if (!core) {
-    throw new Error(`build-registry: no core item for group "${group}"`);
-  }
-  return core;
-};
+/** Groups without a core (Motion) ship self-contained components. */
+const coreOf = (group: ItemGroup) =>
+  items.find((item) => item.group === group && item.kind === "core");
 
 const toRegistryItem = (item: ItemSource): RegistryItem => {
   // Every style and component needs a core: its group's core by default, or —
   // for components built on another group's core — the core they import, which
   // `buildFile` adds from their `@/registry/...` imports.
+  const core = coreOf(item.group);
   const dependencies: ItemDependencies = {
     packages: new Set(),
     registry: new Set(
-      item.kind === "core" || item.omitGroupCore
-        ? []
-        : [itemUrl(coreOf(item.group))]
+      item.kind === "core" || item.omitGroupCore || !core ? [] : [itemUrl(core)]
     ),
   };
   const files = item.files.map((file) => buildFile(item, file, dependencies));
@@ -240,7 +240,10 @@ const toRegistryItem = (item: ItemSource): RegistryItem => {
   };
 };
 
-const CATALOG_FILE = "components/component-catalog.tsx";
+const CATALOGS: { file: string; group: ItemGroup }[] = [
+  { file: "components/component-catalog.tsx", group: "ui" },
+  { file: "components/motion-catalog.tsx", group: "motion" },
+];
 
 /** Strips the parentheses, `as` and `satisfies` that leave a value unchanged at runtime. */
 const unwrap = (node: ts.Expression): ts.Expression =>
@@ -251,16 +254,16 @@ const unwrap = (node: ts.Expression): ts.Expression =>
     : node;
 
 /**
- * `name` of every entry in `SECTIONS`, the components index in CATALOG_FILE.
+ * `name` of every entry in `SECTIONS`, the components index in `file`.
  * Parsed with the TypeScript compiler, so only real string literals count;
  * comments and other strings are ignored. Anything the check can't read
  * statically, such as a spread or computed key that could set an entry's
  * `name`, fails the build instead of being skipped.
  */
-const catalogNames = (): string[] => {
+const catalogNames = (file: string): string[] => {
   const source = ts.createSourceFile(
-    CATALOG_FILE,
-    readSource(CATALOG_FILE),
+    file,
+    readSource(file),
     ts.ScriptTarget.Latest,
     false,
     ts.ScriptKind.TSX
@@ -269,7 +272,7 @@ const catalogNames = (): string[] => {
     const at = node
       ? `line ${source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1}: `
       : "";
-    return new Error(`build-registry: ${CATALOG_FILE}: ${at}${reason}`);
+    return new Error(`build-registry: ${file}: ${at}${reason}`);
   };
 
   const entryName = (element: ts.Expression) => {
@@ -334,15 +337,22 @@ const quoted = (names: Iterable<string>) =>
   [...names].map((name) => `"${name}"`).join(", ");
 
 /**
- * Fails the build, before any output is touched, when the components index
- * drifts from the registry: a UI component missing from SECTIONS, listed
- * twice, or listed but not a UI component in registry/items.ts.
+ * Fails the build, before any output is touched, when a components index
+ * drifts from the registry: a component of its group missing from SECTIONS,
+ * listed twice, or listed but not a component of that group in
+ * registry/items.ts.
  */
-const assertCatalogMatchesRegistry = () => {
-  const listed = catalogNames();
+const assertCatalogMatchesRegistry = ({
+  file,
+  group,
+}: {
+  file: string;
+  group: ItemGroup;
+}) => {
+  const listed = catalogNames(file);
   const components = new Set(
     items
-      .filter((item) => item.group === "ui" && item.kind === "component")
+      .filter((item) => item.group === group && item.kind === "component")
       .map((item) => item.name)
   );
 
@@ -360,18 +370,20 @@ const assertCatalogMatchesRegistry = () => {
   const unknown = new Set(listed.filter((name) => !components.has(name)));
   if (unknown.size > 0) {
     problems.push(
-      `in SECTIONS but not a UI component in registry/items.ts: ${quoted(unknown)}`
+      `in SECTIONS but not a ${group} component in registry/items.ts: ${quoted(unknown)}`
     );
   }
 
   if (problems.length > 0) {
     throw new Error(
-      `build-registry: the components index (${CATALOG_FILE}) is out of sync with registry/items.ts:\n  - ${problems.join("\n  - ")}`
+      `build-registry: the components index (${file}) is out of sync with registry/items.ts:\n  - ${problems.join("\n  - ")}`
     );
   }
 };
 
-assertCatalogMatchesRegistry();
+for (const catalog of CATALOGS) {
+  assertCatalogMatchesRegistry(catalog);
+}
 
 rmSync(path.join(root, BUILD_DIR), { force: true, recursive: true });
 const registry: Registry & { $schema: string } = {

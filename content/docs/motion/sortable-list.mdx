@@ -1,0 +1,99 @@
+---
+title: "Sortable List"
+seoTitle: "Drag and Drop Sortable List for React"
+description: "Drag rows to reorder them: the picked row lifts, its neighbours spring out of the way and it settles into the gap. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { SortableListDemo } from "@/examples/motion/sortable-list-demo";
+
+<ComponentPreview
+  name="motion/sortable-list"
+  src="examples/motion/sortable-list-demo.tsx"
+>
+  <SortableListDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/sortable-list" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/sortable-list.tsx"
+  title="components/motion/sortable-list.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  SortableList,
+  SortableListHandle,
+  SortableListItem,
+} from "@/components/motion/sortable-list";
+```
+
+```tsx
+const [tasks, setTasks] = React.useState(initialTasks);
+
+<SortableList values={tasks} onReorder={setTasks}>
+  {tasks.map((task) => (
+    <SortableListItem key={task.id} value={task} label={task.title}>
+      <SortableListHandle />
+      {task.title}
+    </SortableListItem>
+  ))}
+</SortableList>;
+```
+
+Rows drag only from their handle, so the rest of the row stays free for buttons and text selection. Focus a handle and use the arrow keys, Home or End to move a row; the new position is announced to screen readers.
+
+## API Reference
+
+### SortableList
+
+| Prop        | Type                    | Default | Description                |
+| ----------- | ----------------------- | ------- | -------------------------- |
+| `values`    | `T[]`                   | -       | The items, in order.       |
+| `onReorder` | `(values: T[]) => void` | -       | Called with the new order. |
+
+### SortableListItem
+
+| Prop    | Type     | Default  | Description                                         |
+| ------- | -------- | -------- | --------------------------------------------------- |
+| `value` | `T`      | -        | The item from `values` this row shows.              |
+| `label` | `string` | `"item"` | Name read out by the handle and when the row moves. |
+
+### SortableListHandle
+
+A `<button>` that starts the drag and moves the row with the keyboard. Renders a grip icon unless you pass children.

@@ -35,18 +35,25 @@ const GROUPS = [
     label: "Page transitions",
     path: "components/page-transition",
   },
+  {
+    description:
+      "A second library of animated components built with Motion, with Pro components and blocks on the way.",
+    group: "motion",
+    label: "Motion components",
+    path: ROUTES.DOCS_MOTION.slice(ROUTES.DOCS.length + 1),
+  },
 ] as const;
 
 export const HomeGroups = () => (
   <section className="rail">
-    <div className="grid divide-y md:grid-cols-3 md:divide-x md:divide-y-0">
+    <div className="grid md:grid-cols-2 lg:grid-cols-4">
       {GROUPS.map(({ description, group, label, path }) => (
         <Link
           key={group}
           to="/docs/$"
           params={{ _splat: path }}
           viewTransition={{ types: ["nav-forward"] }}
-          className="group hover:bg-muted/40 focus-visible:ring-ring/50 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 px-4 py-5 transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-inset md:flex md:flex-col md:gap-3 md:p-8"
+          className="group hover:bg-muted/40 border-b last:border-b-0 md:odd:border-r md:nth-3:border-b-0 lg:border-r lg:border-b-0 lg:last:border-r-0 focus-visible:ring-ring/50 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 px-4 py-5 transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-inset md:flex md:flex-col md:gap-3 md:p-8"
         >
           <span className="text-brand text-glow row-span-2 text-4xl font-normal tracking-tight tabular-nums md:text-5xl">
             {count(group)}

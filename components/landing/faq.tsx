@@ -11,22 +11,27 @@ import { FaqJsonLd } from "@/seo/json-ld";
 const FAQS = [
   {
     answer:
-      "transition-kit is an open-source shadcn registry of animated React components, theme transitions and page transitions, all built on React's <ViewTransition>. It ships 29 UI components, 19 theme styles and 18 page styles. The shadcn CLI copies each one into your project, so you own the code.",
+      "transition-kit is an open-source shadcn registry of animated React components in two libraries. View Transition components, theme transitions and page transitions are built on React's <ViewTransition>; the Motion library is a second set of components built with Motion (formerly Framer Motion), with Pro components and blocks on the way. The shadcn CLI copies each one into your project, so you own the code.",
     question: "What is transition-kit?",
   },
   {
     answer:
-      "React 19.3 or newer. Every transition is built on React's <ViewTransition>, startTransition and addTransitionType, so React decides what to snapshot and when.",
+      "The View Transition components and the theme and page transitions need React 19.3 or newer: they are built on React's <ViewTransition>, startTransition and addTransitionType, so React decides what to snapshot and when. Motion components work on React 19.",
     question: "Which React version do I need?",
   },
   {
     answer:
-      "No. Transitions run on the browser's View Transitions API, coordinated by React. There is no animation library and no runtime beyond React itself.",
+      "Not for the View Transition components: they run on the browser's View Transitions API, coordinated by React, with no runtime beyond React itself. Motion components use the motion package, which the shadcn CLI installs for you.",
     question: "Do I need an animation library?",
   },
   {
     answer:
-      "Add the @transition-kit registry to components.json, then run npx shadcn@latest add @transition-kit/<name>. Cores and components install to components/transitions/, and each style's CSS is merged into your global stylesheet.",
+      "Pick the one that fits your stack. View Transition components need React 19.3 and add no animation library. Motion components are built with motion/react, so they suit projects that already use Motion or want springs, gestures and layout animation. Both install the same way and mix freely.",
+    question: "View Transitions or Motion: which should I use?",
+  },
+  {
+    answer:
+      "Add the @transition-kit registry to components.json, then run npx shadcn@latest add @transition-kit/<name>. View Transition cores and components install to components/transitions/, Motion components to components/motion/, and each style's CSS is merged into your global stylesheet.",
     question: "How do I install a transition?",
   },
   {
@@ -56,8 +61,8 @@ export const Faq = () => (
             Before you install.
           </h2>
           <p className="text-muted-foreground text-sm leading-relaxed sm:text-base">
-            Answers to common questions about transition-kit and React view
-            transitions.
+            Answers to common questions about transition-kit, React view
+            transitions and Motion.
           </p>
         </div>
       </div>

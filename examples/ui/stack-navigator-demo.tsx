@@ -13,8 +13,7 @@ import type { StackParams } from "@/registry/ui/stack-navigator";
 interface Chat {
   id: string;
   name: string;
-  initials: string;
-  gradient: string;
+  avatar: string;
   time: string;
   phone: string;
   email: string;
@@ -23,10 +22,9 @@ interface Chat {
 
 const chats: Chat[] = [
   {
+    avatar: "/images/people/ava.webp",
     email: "ava@northwind.dev",
-    gradient: "from-neutral-400 to-neutral-300",
     id: "ava",
-    initials: "AC",
     messages: [
       { from: "them", text: "Did the staging deploy go out?" },
       { from: "me", text: "Yes, about ten minutes ago." },
@@ -37,10 +35,9 @@ const chats: Chat[] = [
     time: "9:41",
   },
   {
+    avatar: "/images/people/marcus.webp",
     email: "marcus@northwind.dev",
-    gradient: "from-neutral-400 to-neutral-400",
     id: "marcus",
-    initials: "MO",
     messages: [
       { from: "me", text: "Lunch on Thursday?" },
       { from: "them", text: "Can't, I'm at the offsite. Friday works." },
@@ -51,10 +48,9 @@ const chats: Chat[] = [
     time: "Yesterday",
   },
   {
+    avatar: "/images/people/mira.webp",
     email: "lena@northwind.dev",
-    gradient: "from-neutral-400 to-neutral-300",
     id: "lena",
-    initials: "LV",
     messages: [
       { from: "them", text: "The new onboarding copy is in Figma." },
       { from: "me", text: "Reading it now, looks great so far." },
@@ -64,10 +60,9 @@ const chats: Chat[] = [
     time: "Mon",
   },
   {
+    avatar: "/images/people/priya.webp",
     email: "priya@northwind.dev",
-    gradient: "from-neutral-400 to-neutral-300",
     id: "priya",
-    initials: "PS",
     messages: [
       { from: "them", text: "Invoice for September attached." },
       { from: "me", text: "Thanks, paid it this morning." },
@@ -77,10 +72,9 @@ const chats: Chat[] = [
     time: "Sun",
   },
   {
+    avatar: "/images/people/tom.webp",
     email: "tom@northwind.dev",
-    gradient: "from-neutral-400 to-neutral-300",
     id: "tom",
-    initials: "TB",
     messages: [{ from: "them", text: "Board game night at mine, 7pm?" }],
     name: "Tom Becker",
     phone: "+1 312 555 0103",
@@ -96,12 +90,12 @@ const chatById = (id: string) =>
   chats.find((chat) => chat.id === id) ?? chats[0];
 
 const Avatar = ({ chat, className }: { chat: Chat; className: string }) => (
-  <span
-    aria-hidden
-    className={`grid shrink-0 place-items-center rounded-full bg-linear-to-br font-semibold text-white ${chat.gradient} ${className}`}
-  >
-    {chat.initials}
-  </span>
+  <img
+    src={chat.avatar}
+    alt=""
+    draggable={false}
+    className={`bg-muted shrink-0 rounded-full object-cover ${className}`}
+  />
 );
 
 const Inbox = () => {

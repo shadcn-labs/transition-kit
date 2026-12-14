@@ -34,7 +34,7 @@ const docsIndex = async (origin: string) => {
 ${await documentationIndex(base)}
 
 ${ITEM_GROUPS.map(
-  ({ group, title }) => `## ${title} Transitions
+  ({ group, title }) => `## ${title}
 
 ${itemsMarkdown(base, group)}`
 ).join("\n\n")}
@@ -52,7 +52,8 @@ ${getBlogPosts()
 
 - Namespace: \`${REGISTRY_NAMESPACE}\` resolves to \`${base}/r/{name}.json\`
 - [Registry index](${base}${ROUTES.REGISTRY})
-- Requires React 19.3 (\`<ViewTransition>\`, \`addTransitionType\`)
+- View Transition items require React 19.3 (\`<ViewTransition>\`, \`addTransitionType\`)
+- Motion items (\`motion/<slug>\`) require \`motion\` and install to \`components/motion/\`
 
 ## Machine-readable Resources
 

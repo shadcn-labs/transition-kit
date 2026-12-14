@@ -1,0 +1,86 @@
+---
+title: "Tilt Card"
+seoTitle: "3D Tilt Card Component for React"
+description: "A card that tilts in 3D under the pointer, with a glare that follows the light and a spring back to flat. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { TiltCardDemo } from "@/examples/motion/tilt-card-demo";
+
+<ComponentPreview
+  name="motion/tilt-card"
+  src="examples/motion/tilt-card-demo.tsx"
+>
+  <TiltCardDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/tilt-card" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/tilt-card.tsx"
+  title="components/motion/tilt-card.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { TiltCard } from "@/components/motion/tilt-card";
+```
+
+```tsx
+<TiltCard className="w-72">
+  <div className="p-6">Your content</div>
+</TiltCard>
+```
+
+The outer element sets the perspective; the inner surface carries the card styles and tilts. Turn off the glare, or tone the tilt down for large cards:
+
+```tsx
+<TiltCard maxTilt={6} glare={false} hoverScale={1}>
+  ...
+</TiltCard>
+```
+
+## API Reference
+
+### TiltCard
+
+| Prop         | Type      | Default | Description                                           |
+| ------------ | --------- | ------- | ----------------------------------------------------- |
+| `maxTilt`    | `number`  | `12`    | Largest tilt in degrees, reached at the card's edges. |
+| `glare`      | `boolean` | `true`  | Show a glare that follows the pointer.                |
+| `hoverScale` | `number`  | `1.02`  | Scale while the pointer is over the card.             |
+
+All other props are passed to the outer `<div>`.

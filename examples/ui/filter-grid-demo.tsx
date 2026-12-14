@@ -11,79 +11,79 @@ interface Project {
   id: string;
   title: string;
   tags: string[];
-  art: string;
+  image: string;
 }
 
 const projects: Project[] = [
   {
-    art: "linear-gradient(135deg, #939393, #727272)",
     id: "brand",
+    image: "/images/motion/cover-tide.webp",
     tags: ["Design"],
     title: "Brand refresh",
   },
   {
-    art: "linear-gradient(135deg, #afafaf, #7b7b7b)",
     id: "api",
+    image: "/images/motion/coast-aerial.webp",
     tags: ["Engineering"],
     title: "Public API v2",
   },
   {
-    art: "linear-gradient(135deg, #c1c1c1, #898989)",
     id: "pricing",
+    image: "/images/motion/cover-orb.webp",
     tags: ["Product"],
     title: "Pricing page",
   },
   {
-    art: "linear-gradient(135deg, #adadad, #767676)",
     id: "icons",
+    image: "/images/motion/coast-harbour.webp",
     tags: ["Design"],
     title: "Icon set",
   },
   {
-    art: "linear-gradient(135deg, #919191, #414141)",
     id: "sync",
+    image: "/images/motion/cover-bloom.webp",
     tags: ["Engineering"],
     title: "Offline sync",
   },
   {
-    art: "linear-gradient(135deg, #909090, #4a4a4a)",
     id: "onboarding",
+    image: "/images/motion/coast-huts.webp",
     tags: ["Product", "Design"],
     title: "Onboarding flow",
   },
   {
-    art: "linear-gradient(135deg, #cbcbcb, #7f7f7f)",
     id: "tokens",
+    image: "/images/motion/cover-dusk.webp",
     tags: ["Design", "Engineering"],
     title: "Design tokens",
   },
   {
-    art: "linear-gradient(135deg, #a5a5a5, #6f6f6f)",
     id: "search",
+    image: "/images/motion/coast-white.webp",
     tags: ["Engineering"],
     title: "Search index",
   },
   {
-    art: "linear-gradient(135deg, #c9c9c9, #b0b0b0)",
     id: "roadmap",
+    image: "/images/motion/pass.webp",
     tags: ["Product"],
     title: "Q3 roadmap",
   },
   {
-    art: "linear-gradient(135deg, #999999, #717171)",
     id: "motion",
+    image: "/images/motion/coast-sunset.webp",
     tags: ["Design"],
     title: "Motion guide",
   },
   {
-    art: "linear-gradient(135deg, #afafaf, #6d6d6d)",
     id: "ci",
+    image: "/images/motion/cover-tide.webp",
     tags: ["Engineering"],
     title: "Faster CI",
   },
   {
-    art: "linear-gradient(135deg, #c3c3c3, #535353)",
     id: "interviews",
+    image: "/images/motion/coast-aerial.webp",
     tags: ["Product"],
     title: "User interviews",
   },
@@ -111,17 +111,12 @@ export const FilterGridDemo = () => (
       {(project) => (
         <article
           className="relative flex h-20 flex-col justify-end overflow-hidden rounded-lg p-2.5 text-white"
-          style={{ background: project.art }}
+          style={{
+            backgroundImage: `linear-gradient(to top, rgb(0 0 0 / 0.65), rgb(0 0 0 / 0.1)), url(${project.image})`,
+            backgroundPosition: "center",
+            backgroundSize: "cover",
+          }}
         >
-          <svg
-            aria-hidden
-            viewBox="0 0 100 60"
-            className="absolute inset-0 size-full opacity-40"
-            preserveAspectRatio="xMidYMid slice"
-          >
-            <circle cx="82" cy="10" r="22" fill="white" fillOpacity="0.35" />
-            <circle cx="70" cy="48" r="10" fill="white" fillOpacity="0.25" />
-          </svg>
           <h3 className="relative truncate text-sm leading-tight font-semibold">
             {project.title}
           </h3>

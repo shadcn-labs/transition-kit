@@ -4,37 +4,39 @@ import type { ComponentType } from "react";
 
 import { SectionHeading } from "@/components/landing/section-heading";
 import { ROUTES } from "@/constants/routes";
+import { MagneticButtonDemo } from "@/examples/motion/magnetic-button-demo";
+import { SortableListDemo } from "@/examples/motion/sortable-list-demo";
+import { SwipeActionsDemo } from "@/examples/motion/swipe-actions-demo";
+import { SwipeDeckDemo } from "@/examples/motion/swipe-deck-demo";
+import { TiltCardDemo } from "@/examples/motion/tilt-card-demo";
+import { WheelPickerDemo } from "@/examples/motion/wheel-picker-demo";
 import { AddToCartDemo } from "@/examples/ui/add-to-cart-demo";
-import { ExpandableCardDemo } from "@/examples/ui/expandable-card-demo";
 import { KanbanBoardDemo } from "@/examples/ui/kanban-board-demo";
 import { NumberFlipDemo } from "@/examples/ui/number-flip-demo";
-import { PaginationDemo } from "@/examples/ui/pagination-demo";
-import { SegmentedControlDemo } from "@/examples/ui/segmented-control-demo";
-import { StackNavigatorDemo } from "@/examples/ui/stack-navigator-demo";
-import { StatusButtonDemo } from "@/examples/ui/status-button-demo";
 import { TextMorphDemo } from "@/examples/ui/text-morph-demo";
-import { docsPathForItem } from "@/lib/docs";
+import { docsSplatForItem } from "@/lib/docs";
 import { cn } from "@/lib/utils";
 import { getItem } from "@/registry/items";
 
 /** Live demos on the home page. `wide` tiles span two columns on large screens. */
 const TILES: { name: string; Demo: ComponentType; wide?: boolean }[] = [
-  { Demo: ExpandableCardDemo, name: "expandable-card", wide: true },
-  { Demo: TextMorphDemo, name: "text-morph" },
-  { Demo: SegmentedControlDemo, name: "segmented-control" },
-  { Demo: NumberFlipDemo, name: "number-flip" },
-  { Demo: StatusButtonDemo, name: "status-button" },
-  { Demo: AddToCartDemo, name: "add-to-cart", wide: true },
-  { Demo: PaginationDemo, name: "pagination" },
+  { Demo: SortableListDemo, name: "motion/sortable-list" },
   { Demo: KanbanBoardDemo, name: "kanban-board", wide: true },
-  { Demo: StackNavigatorDemo, name: "stack-navigator" },
+  { Demo: SwipeDeckDemo, name: "motion/swipe-deck" },
+  { Demo: TextMorphDemo, name: "text-morph" },
+  { Demo: TiltCardDemo, name: "motion/tilt-card" },
+  { Demo: AddToCartDemo, name: "add-to-cart", wide: true },
+  { Demo: SwipeActionsDemo, name: "motion/swipe-actions" },
+  { Demo: WheelPickerDemo, name: "motion/wheel-picker" },
+  { Demo: NumberFlipDemo, name: "number-flip" },
+  { Demo: MagneticButtonDemo, name: "motion/magnetic-button" },
 ];
 
 export const HomeGallery = () => (
   <section className="rail">
     <SectionHeading
       title="Click around. It's all live."
-      description="Every cell is the real component, running on React's <ViewTransition>. Nothing here is a recording."
+      description="Every cell is the real component, running on React's <ViewTransition> or Motion. Nothing here is a recording."
     />
     <div>
       <div className="bg-border grid gap-px lg:grid-cols-3">
@@ -53,12 +55,19 @@ export const HomeGallery = () => (
               </div>
               <Link
                 to="/docs/$"
-                params={{ _splat: `components/${docsPathForItem(name)}` }}
+                params={{ _splat: docsSplatForItem(name) }}
                 viewTransition={{ types: ["nav-forward"] }}
                 className="group hover:bg-muted/40 focus-visible:ring-ring/50 flex items-center justify-between gap-3 border-t px-4 py-3 text-sm transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-inset"
               >
                 <span className="min-w-0">
-                  <span className="font-medium">{item?.title ?? name}</span>
+                  <span className="flex items-center gap-2 font-medium">
+                    {item?.title ?? name}
+                    {item?.group === "motion" && (
+                      <span className="border-border bg-muted/60 text-muted-foreground inline-flex h-5 items-center rounded-md border px-1.5 text-xs font-medium">
+                        Motion
+                      </span>
+                    )}
+                  </span>
                   <span className="text-muted-foreground hidden line-clamp-2 sm:block">
                     {item?.description}
                   </span>

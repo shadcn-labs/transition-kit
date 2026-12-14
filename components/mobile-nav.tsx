@@ -1,19 +1,20 @@
 "use client";
 
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import type { Root as PageTreeRoot } from "fumadocs-core/page-tree";
 import { useCallback, useMemo, useState } from "react";
 
+import { DocsLibrarySwitcher } from "@/components/docs-library-switcher";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { TOP_LEVEL_SECTIONS } from "@/constants/nav";
+import { sectionsForLibrary } from "@/constants/nav";
 import { ROUTES } from "@/constants/routes";
 import { useFeedback } from "@/hooks/use-feedback";
-import { NEW_DOCS_URLS } from "@/lib/docs";
+import { docsLibraryForPath, NEW_DOCS_URLS } from "@/lib/docs";
 import { getTreeGroups } from "@/lib/page-tree";
 import { cn } from "@/lib/utils";
 
@@ -90,7 +91,13 @@ export const MobileNav = ({
   className?: string;
 }) => {
   const [open, setOpen] = useState(false);
-  const treeGroups = useMemo(() => getTreeGroups(tree), [tree]);
+  const library = useLocation({
+    select: (location) => docsLibraryForPath(location.pathname),
+  });
+  const treeGroups = useMemo(
+    () => getTreeGroups(tree, library),
+    [tree, library]
+  );
 
   return (
     <Popover sounds open={open} onOpenChange={setOpen}>
@@ -153,13 +160,18 @@ export const MobileNav = ({
               Sections
             </div>
             <div className="flex flex-col gap-3">
-              {TOP_LEVEL_SECTIONS.map(({ name, href }) => (
+              {sectionsForLibrary(library).map(({ name, href }) => (
                 <MobileLink key={name} href={href} onOpenChange={setOpen}>
                   {name}
                 </MobileLink>
               ))}
             </div>
           </div>
+          <DocsLibrarySwitcher
+            library={library}
+            onNavigate={() => setOpen(false)}
+            className="-mb-6 max-w-xs"
+          />
           {treeGroups.map((group) => (
             <MobileNavGroup
               key={group.label}

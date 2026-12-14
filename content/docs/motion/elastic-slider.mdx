@@ -1,0 +1,100 @@
+---
+title: "Elastic Slider"
+seoTitle: "Elastic Slider Component for React"
+description: "A slider whose track stretches like a rubber band when you drag past either end, then snaps back. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { ElasticSliderDemo } from "@/examples/motion/elastic-slider-demo";
+
+<ComponentPreview
+  name="motion/elastic-slider"
+  src="examples/motion/elastic-slider-demo.tsx"
+>
+  <ElasticSliderDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/elastic-slider" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/elastic-slider.tsx"
+  title="components/motion/elastic-slider.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ElasticSlider } from "@/components/motion/elastic-slider";
+```
+
+```tsx
+const [volume, setVolume] = React.useState(60);
+
+<ElasticSlider
+  label="Volume"
+  value={volume}
+  onValueChange={setVolume}
+  formatValue={(value) => `${value}%`}
+  startIcon={<Volume1Icon />}
+  endIcon={<Volume2Icon />}
+/>;
+```
+
+Press anywhere on the track to jump there and drag from it. Keep dragging past an end and the track stretches toward your pointer with growing resistance, pushing the end icon aside, then snaps back with a bounce when you let go.
+
+The track is a slider: focus it and use the arrow keys, Page Up and Page Down for tenths, Home and End. Pushing past an end with the keyboard gives the same stretch as a small bump.
+
+```tsx
+<ElasticSlider min={0} max={1} step={0.05} defaultValue={0.5} label="Opacity" />
+```
+
+## API Reference
+
+### ElasticSlider
+
+| Prop            | Type                        | Default   | Description                                  |
+| --------------- | --------------------------- | --------- | -------------------------------------------- |
+| `value`         | `number`                    | -         | Controlled value.                            |
+| `defaultValue`  | `number`                    | `min`     | Initial value when uncontrolled.             |
+| `onValueChange` | `(value: number) => void`   | -         | Called as the value changes.                 |
+| `min`           | `number`                    | `0`       | Lowest value.                                |
+| `max`           | `number`                    | `100`     | Highest value.                               |
+| `step`          | `number`                    | `1`       | Step between values.                         |
+| `label`         | `string`                    | `"Value"` | Accessible name of the slider.               |
+| `formatValue`   | `(value: number) => string` | `String`  | Formats the value for screen readers.        |
+| `startIcon`     | `ReactNode`                 | -         | Shown before the track; nudged by a stretch. |
+| `endIcon`       | `ReactNode`                 | -         | Shown after the track; nudged by a stretch.  |
+
+All other props are passed to the root `<div>`.

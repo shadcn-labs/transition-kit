@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRightIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { docsPathForItem } from "@/lib/docs";
+import { docsSplatForItem } from "@/lib/docs";
 import { cn } from "@/lib/utils";
 import { items } from "@/registry/items";
 import type { ItemGroup, ItemKind, ItemSource } from "@/registry/items";
@@ -12,7 +12,7 @@ import type { ItemGroup, ItemKind, ItemSource } from "@/registry/items";
 type CardItem = Pick<ItemSource, "name" | "title" | "description" | "isNew">;
 
 const docsLink = (name: string) => ({
-  params: { _splat: `components/${docsPathForItem(name)}` },
+  params: { _splat: docsSplatForItem(name) },
   to: "/docs/$" as const,
   viewTransition: { types: ["nav-forward"] },
 });

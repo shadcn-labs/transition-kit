@@ -11,6 +11,7 @@ export const ROUTES = {
   DOCS_CHANGELOG: "/docs/changelog",
   DOCS_COMPONENTS: "/docs/components",
   DOCS_INSTALLATION: "/docs/installation",
+  DOCS_MOTION: "/docs/motion",
   DOCS_PAGE: "/docs/components/page-transition",
   DOCS_REGISTRY: "/docs/registry",
   DOCS_THEME: "/docs/components/theme-transition",

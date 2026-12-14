@@ -16,8 +16,8 @@ export const SITE = {
     TWITTER: "@shadcnlabs",
   },
   DESCRIPTION: {
-    LONG: "Animated React components, theme transitions and page transitions built on React 19.3's <ViewTransition>. 29 shadcn components plus 19 dark mode and 18 route transition styles, installed with the shadcn CLI. No animation library.",
-    SHORT: "Animated React components and view transitions for shadcn",
+    LONG: "Animated React components for shadcn/ui, in two libraries: View Transition components, theme transitions and page transitions built on React 19.3's <ViewTransition>, and a Motion component library built with Motion (formerly Framer Motion). Installed with the shadcn CLI.",
+    SHORT: "Animated React components for shadcn: View Transitions and Motion",
   },
   KEYWORDS: [
     "react view transitions",
@@ -41,8 +41,15 @@ export const SITE = {
     "morphing modal",
     "dynamic island react",
     "tailwindcss",
-    "framer motion alternative",
-    "motion alternative",
+    "motion components",
+    "framer motion components",
+    "shadcn motion",
+    "motion.dev",
+    "react spring animation",
+    "motion react components",
+    "framer motion shadcn",
+    "magnetic button",
+    "tilt card",
   ] as const,
   NAME: "transition-kit",
   OG_IMAGE: `${baseUrl}/og-image.jpg`,
@@ -54,8 +61,8 @@ export const SITE = {
 };
 
 export const META_THEME_COLORS = {
-  dark: "#171612",
-  light: "#f5f4ef",
+  dark: "#09090b",
+  light: "#ffffff",
 };
 
 export const UTM_PARAMS = {

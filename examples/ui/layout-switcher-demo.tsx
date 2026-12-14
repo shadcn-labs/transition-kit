@@ -14,28 +14,28 @@ import {
 
 const members = [
   {
-    gradient: "from-neutral-400 to-neutral-300",
+    avatar: "/images/people/ava.webp",
     id: "ava",
     name: "Ava Chen",
     pulls: 42,
     role: "Design Engineer",
   },
   {
-    gradient: "from-neutral-400 to-neutral-400",
+    avatar: "/images/people/marcus.webp",
     id: "marcus",
     name: "Marcus Reid",
     pulls: 87,
     role: "Staff Engineer",
   },
   {
-    gradient: "from-neutral-400 to-neutral-300",
+    avatar: "/images/people/priya.webp",
     id: "priya",
     name: "Priya Patel",
     pulls: 23,
     role: "Product Designer",
   },
   {
-    gradient: "from-neutral-400 to-neutral-300",
+    avatar: "/images/people/diego.webp",
     id: "diego",
     name: "Diego Alvarez",
     pulls: 64,
@@ -60,15 +60,12 @@ export const LayoutSwitcherDemo = () => (
       {members.map((member) => (
         <LayoutSwitcherItem key={member.id} value={member.id}>
           <LayoutSwitcherItemMedia>
-            <span
-              aria-hidden
-              className={`flex items-center justify-center bg-linear-to-br text-xs font-semibold text-white ${member.gradient}`}
-            >
-              {member.name
-                .split(" ")
-                .map((part) => part[0])
-                .join("")}
-            </span>
+            <img
+              src={member.avatar}
+              alt=""
+              draggable={false}
+              className="object-cover"
+            />
           </LayoutSwitcherItemMedia>
           <LayoutSwitcherItemContent>
             <LayoutSwitcherItemTitle>{member.name}</LayoutSwitcherItemTitle>

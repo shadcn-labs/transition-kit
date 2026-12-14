@@ -7,6 +7,7 @@ import {
   ComponentIcon,
   CornerDownLeftIcon,
   PanelsTopLeftIcon,
+  SparklesIcon,
   SunMoonIcon,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -53,6 +54,10 @@ const parseDocPageUrl = (url: string): DocUrlKind => {
     const kind = match[1] as ItemGroup;
     return { kind, name: `${kind}/${match[2]}` };
   }
+  const motion = url.match(/^\/docs\/motion\/([^/]+)$/);
+  if (motion) {
+    return { kind: "motion", name: `motion/${motion[1]}` };
+  }
   return { kind: "doc" };
 };
 
@@ -82,6 +87,9 @@ const DocPageLeadingIcon = ({ parsed }: { parsed: DocUrlKind }) => {
   }
   if (parsed.kind === "ui") {
     return <ComponentIcon />;
+  }
+  if (parsed.kind === "motion") {
+    return <SparklesIcon />;
   }
   return <ArrowRightIcon />;
 };
@@ -142,7 +150,13 @@ export const CommandMenu = ({
 
   const { copyToClipboard } = useCopyToClipboard();
 
-  const treeGroups = useMemo(() => getTreeGroups(tree), [tree]);
+  const treeGroups = useMemo(
+    () => [
+      ...getTreeGroups(tree, "view-transitions"),
+      ...getTreeGroups(tree, "motion"),
+    ],
+    [tree]
+  );
 
   const handleDocPageHighlight = useCallback(
     (item: { url: string; name?: string }) => {
@@ -212,6 +226,7 @@ export const CommandMenu = ({
       }
 
       if (
+        open &&
         e.key === "c" &&
         (e.metaKey || e.ctrlKey) &&
         copyPayload.includes("shadcn@latest")
@@ -225,7 +240,7 @@ export const CommandMenu = ({
 
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
-  }, [copyPayload, runCommand, copyToClipboard, copyFeedback]);
+  }, [open, copyPayload, runCommand, copyToClipboard, copyFeedback]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen} sounds>

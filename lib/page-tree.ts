@@ -4,7 +4,12 @@ import type {
 } from "fumadocs-core/page-tree";
 
 import { ROUTES } from "@/constants/routes";
-import { EXCLUDED_SECTIONS, isComponentsFolder } from "@/lib/docs";
+import {
+  EXCLUDED_SECTIONS,
+  isComponentsFolder,
+  isMotionFolder,
+} from "@/lib/docs";
+import type { DocsLibrary } from "@/lib/docs";
 
 export type PageTreeFolder = Extract<PageTreeNode, { type: "folder" }>;
 export type PageTreePage = Extract<PageTreeNode, { type: "page" }>;
@@ -46,15 +51,33 @@ const byLabel = (a: PageTreePage, b: PageTreePage) =>
   );
 
 /**
- * Sidebar groups below "Sections": the flat Components group (UI pages plus
- * the Theme/Page hub pages, sorted alphabetically), without the overview
- * pages, which the sections already link to.
+ * Sidebar groups below "Sections" for one library. View Transitions: the flat
+ * Components group (UI pages plus the Theme/Page hub pages, sorted
+ * alphabetically). Motion: the Motion components. Overview pages are left
+ * out; the sections and the library switcher already link to them.
  */
-export const getTreeGroups = (tree: PageTreeRoot): TreeGroup[] => {
+export const getTreeGroups = (
+  tree: PageTreeRoot,
+  library: DocsLibrary = "view-transitions"
+): TreeGroup[] => {
   const groups: TreeGroup[] = [];
 
   for (const item of tree.children) {
     if (item.type !== "folder" || EXCLUDED_SECTIONS.has(item.$id ?? "")) {
+      continue;
+    }
+    if (isMotionFolder(item) !== (library === "motion")) {
+      continue;
+    }
+
+    if (isMotionFolder(item)) {
+      const overviewUrl = `${ROUTES.DOCS}/${item.$id}`;
+      const pages = getAllPagesFromFolder(item)
+        .filter((page) => page.url !== overviewUrl)
+        .toSorted(byLabel);
+      if (pages.length > 0) {
+        groups.push({ label: "Motion Components", pages });
+      }
       continue;
     }
 

@@ -4,6 +4,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import type { Root as PageTreeRoot } from "fumadocs-core/page-tree";
 
 import { DocsEditorcnCard } from "@/components/docs-editorcn-card";
+import { DocsLibrarySwitcher } from "@/components/docs-library-switcher";
 import { ScrollFade } from "@/components/scroll-fade";
 import {
   Sidebar,
@@ -15,17 +16,19 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { TOP_LEVEL_SECTIONS } from "@/constants/nav";
+import { sectionsForLibrary } from "@/constants/nav";
 import { ROUTES } from "@/constants/routes";
-import { NEW_DOCS_URLS } from "@/lib/docs";
+import { docsLibraryForPath, NEW_DOCS_URLS } from "@/lib/docs";
+import type { DocsLibrary } from "@/lib/docs";
 import { getTreeGroups } from "@/lib/page-tree";
 
 /** Docs URLs flagged as new, marked with a dot in the sidebar. */
 const PAGES_NEW = NEW_DOCS_URLS;
 
 /** The section whose URL is the longest prefix of the current path. */
-const activeSectionHref = (pathname: string) =>
-  TOP_LEVEL_SECTIONS.map(({ href }) => href)
+const activeSectionHref = (pathname: string, library: DocsLibrary) =>
+  sectionsForLibrary(library)
+    .map(({ href }) => href)
     .filter((href) =>
       href === ROUTES.DOCS
         ? pathname === href
@@ -122,8 +125,9 @@ export const DocsSidebar = ({
   ...props
 }: React.ComponentProps<typeof Sidebar> & { tree: PageTreeRoot }) => {
   const pathname = useLocation({ select: (location) => location.pathname });
-  const treeGroups = getTreeGroups(tree);
-  const activeSection = activeSectionHref(pathname);
+  const library = docsLibraryForPath(pathname);
+  const treeGroups = getTreeGroups(tree, library);
+  const activeSection = activeSectionHref(pathname, library);
 
   return (
     <Sidebar
@@ -133,13 +137,14 @@ export const DocsSidebar = ({
     >
       <ScrollFade className="flex-1">
         <SidebarContent className="flex-none gap-4 overflow-visible px-3 py-5">
+          <DocsLibrarySwitcher library={library} className="mx-1" />
           <SidebarGroup>
             <SidebarGroupLabel className={GROUP_LABEL_CLS}>
               Sections
             </SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu className={MENU_CLS}>
-                {TOP_LEVEL_SECTIONS.map(({ name, href }) => (
+                {sectionsForLibrary(library).map(({ name, href }) => (
                   <SidebarMenuItemLink
                     key={name}
                     href={href}

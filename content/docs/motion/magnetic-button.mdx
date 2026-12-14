@@ -1,0 +1,84 @@
+---
+title: "Magnetic Button"
+seoTitle: "Magnetic Button Component for React"
+description: "A button that leans toward the pointer as it comes near and springs back when it leaves. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { MagneticButtonDemo } from "@/examples/motion/magnetic-button-demo";
+
+<ComponentPreview
+  name="motion/magnetic-button"
+  src="examples/motion/magnetic-button-demo.tsx"
+>
+  <MagneticButtonDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/magnetic-button" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/magnetic-button.tsx"
+  title="components/motion/magnetic-button.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { MagneticButton } from "@/components/motion/magnetic-button";
+```
+
+```tsx
+<MagneticButton>Get started</MagneticButton>
+```
+
+The pull starts `radius` pixels outside the button and grows as the pointer gets closer. The label follows a little further than the button, which gives it depth. Touch input and reduced motion leave the button still.
+
+```tsx
+<MagneticButton variant="outline" strength={0.25} radius={40}>
+  Subtle pull
+</MagneticButton>
+```
+
+## API Reference
+
+### MagneticButton
+
+| Prop       | Type                                    | Default     | Description                                                                    |
+| ---------- | --------------------------------------- | ----------- | ------------------------------------------------------------------------------ |
+| `variant`  | `"default" \| "outline" \| "secondary"` | `"default"` | Visual style.                                                                  |
+| `strength` | `number`                                | `0.4`       | How far the button follows the pointer, as a fraction of the pointer's offset. |
+| `radius`   | `number`                                | `60`        | Distance in px beyond the button's edge at which the pull starts.              |
+
+All other props are passed to the underlying `motion.button`.
