@@ -31,8 +31,8 @@
 - ⚛️ **React-native transitions** — Driven by `<ViewTransition>`, `startTransition`, and `addTransitionType`; no manual `document.startViewTransition`
 - 🌗 **Theme transitions** — Animate light/dark switches from the click point, a control, or the viewport centre
 - 🧭 **Page transitions** — Animate route changes, with reversed animations for back navigation
-- 🧩 **29 UI components** — Tabs, selects, docks, modals, carousels, kanban boards and more whose state changes glide, morph and slide
-- 🌀 **Motion library** — A second component library built with [Motion](https://motion.dev) (formerly Framer Motion): 12 components today, including magnetic buttons, tilt cards, swipe decks, sortable lists and bottom sheets, with Pro components and blocks on the way
+- 🧩 **28 UI components** — Tabs, selects, docks, modals, carousels, sortable tables and more whose state changes glide, morph and slide
+- 🌀 **Motion library** — A second component library built with [Motion](https://motion.dev) (formerly Framer Motion): 15 components today, including magnetic buttons, tilt cards, swipe decks, kanban boards and bottom sheets, with Pro components and blocks on the way
 - 🎨 **Pure CSS styles** — Every theme and page style is a small CSS file you own; tune duration and easing with CSS variables
 - 📦 **shadcn/ui compatible** — Install the core and any style with the shadcn CLI
 - ♿ **Accessible** — Keyboard support, correct ARIA and `prefers-reduced-motion` handled by the core and by every Motion component
@@ -44,12 +44,12 @@ Browse every item with a live preview: View Transition components at [transition
 
 Pick the library that fits your stack. **View Transition** components need React 19.3 and no animation library. **Motion** components are built with `motion/react`, for projects that already use Motion or want springs, gestures and layout animation. Both install the same way and mix freely.
 
-### UI components (29)
+### UI components (28)
 
 - **Controls:** Tabs, Segmented Control, Pagination, Number Flip, Status Button, Heart Button, Text Morph, Add to Cart
 - **Morphs:** Dynamic Island, Morphing Popover, Select, Morphing Modal, Expanding Search, Avatar Group, Expandable Card
 - **Navigation:** Stack Navigator, Step Wizard, Breadcrumb, Dock, Accordion, Carousel, Collapsible Sidebar
-- **Collections:** Animated List, Filter Grid, Layout Switcher, Sortable Table, Kanban Board, Product Gallery, Toast Stack
+- **Collections:** Animated List, Filter Grid, Layout Switcher, Sortable Table, Product Gallery, Toast Stack
 - **Theme switches:** Theme Toggle Button, Theme Toggle Switch, Theme Mode Switch, Theme Morph Button
 - **Core:** UI Transition (`tk()`, `useTransitionNames`, `FORWARD`/`BACK` transition types and the composable `tk-*` View Transition Classes)
 
@@ -63,12 +63,12 @@ Pick the library that fits your stack. **View Transition** components need React
 - **Core:** Page Transition (`PageTransition`, `navigateWithTransition`)
 - **Styles:** Fade, Slide, Scale, Flip, Blur, Rotate, Zoom, Curtain, Cube, Skew Slide, Page Curl, Accordion, Doorway, Book Flip, Roll, Fold, Glitch, Iris Wipe
 
-### Motion components (12)
+### Motion components (15)
 
-- **Gestures:** Sortable List, Swipe Deck, Swipe Actions, Pull to Refresh
-- **Inputs:** Wheel Picker, Elastic Slider
+- **Gestures:** Sortable List, Kanban Board, Swipe Deck, Swipe Actions, Pull to Refresh
+- **Inputs:** Prompt Input, Wheel Picker, Elastic Slider
 - **Micro-interactions:** Magnetic Button, Tilt Card, Bloom Menu, Hold Button
-- **Navigation:** Expandable Tabs, Snap Sheet
+- **Navigation:** Expandable Tabs, Snap Sheet, Search Modal
 
 ### Pro
 

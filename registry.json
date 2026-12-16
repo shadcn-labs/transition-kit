@@ -2933,28 +2933,6 @@
       ]
     },
     {
-      "name": "kanban-board",
-      "type": "registry:component",
-      "title": "Kanban Board",
-      "description": "Drag cards between columns. The card glides into place while its neighbours make room and the column counts roll.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "https://transition-kit.space/r/ui-transition.json"
-      ],
-      "files": [
-        {
-          "path": ".registry-build/registry/ui/kanban-board.tsx",
-          "target": "components/transitions/kanban-board.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "categories": [
-        "ui"
-      ]
-    },
-    {
       "name": "text-morph",
       "type": "registry:component",
       "title": "Text Morph",
@@ -3189,6 +3167,25 @@
         {
           "path": ".registry-build/registry/motion/sortable-list.tsx",
           "target": "components/motion/sortable-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/kanban-board",
+      "type": "registry:component",
+      "title": "Kanban Board",
+      "description": "Drag cards between columns. The card lifts and tilts with your speed, the others make room, and it springs into its new slot.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/kanban-board.tsx",
+          "target": "components/motion/kanban-board.tsx",
           "type": "registry:component"
         }
       ],

@@ -100,7 +100,7 @@ export const CodeBlockCommand = ({
             {allTabs.map((key) => (
               <TabsTrigger
                 key={key}
-                className="text-muted-foreground hover:text-foreground data-[state=active]:bg-card data-[state=active]:border-border data-[state=active]:text-foreground dark:data-[state=active]:bg-card dark:data-[state=active]:border-border dark:data-[state=active]:text-foreground h-7 flex-none rounded-md border border-transparent px-2.5 data-[state=active]:shadow-sm"
+                className="text-muted-foreground hover:text-foreground data-[state=active]:bg-card data-[state=active]:border-border data-[state=active]:text-foreground dark:data-[state=active]:bg-background dark:data-[state=active]:border-border dark:data-[state=active]:text-foreground h-7 flex-none rounded-md border border-transparent px-2.5 data-[state=active]:shadow-sm"
                 sound="tabSwitch"
                 value={key}
               >

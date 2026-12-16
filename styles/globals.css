@@ -144,7 +144,7 @@
   --sidebar-ring: #71717a;
   --surface: #111113;
   --surface-foreground: #a1a1aa;
-  --code: var(--card);
+  --code: var(--background);
   --code-foreground: var(--surface-foreground);
   --code-highlight: #27272a;
   --code-number: #a1a1aa;
@@ -216,6 +216,10 @@
   border-radius: var(--radius-xl);
   background-color: color-mix(in oklab, var(--muted) 70%, var(--background));
   padding: 4px;
+
+  &:where(.dark, .dark *) {
+    background-color: var(--card);
+  }
 }
 
 @utility bezel-inner {
@@ -223,6 +227,11 @@
   border-radius: calc(var(--radius-xl) - 4px);
   background-color: var(--card);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+
+  &:where(.dark, .dark *) {
+    background-color: var(--background);
+    box-shadow: none;
+  }
 }
 
 @utility text-glow {

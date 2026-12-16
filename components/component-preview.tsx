@@ -211,7 +211,7 @@ export const ComponentPreview = ({
             tabIndex={-1}
             onKeyDown={trapTab}
             data-slot="component-preview-fullscreen"
-            className="bg-card fixed inset-0 z-50 flex outline-none"
+            className="bg-card dark:bg-background fixed inset-0 z-50 flex outline-none"
           >
             <div
               key={run}
