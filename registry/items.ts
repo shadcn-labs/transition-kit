@@ -731,6 +731,11 @@ export const items: ItemSource[] = [
     "A search palette with category filters and grouped results. Filters and results animate as you type, and the arrow keys move through the rows."
   ),
   motionComponent(
+    "otp-input",
+    "OTP Input",
+    "A single-input verification code field drawn as separate slots. The caret glides between slots, digits pop in and out, and error or success states animate across the row."
+  ),
+  motionComponent(
     "prompt-input",
     "Prompt Input",
     "An AI prompt box with attachment chips, a tool switcher, a model menu and a send button. Chips spring in and fold away, the textarea grows as you type and send turns into stop."
