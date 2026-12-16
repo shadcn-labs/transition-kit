@@ -50,7 +50,7 @@ export const PullToRefreshDemo = () => {
           {posts.length}
         </span>
       </div>
-      <div className="border-border/60 bg-card overflow-hidden rounded-[10px] border shadow-xs">
+      <div className="bg-card overflow-hidden rounded-[10px] shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:bg-background dark:shadow-none">
         <PullToRefresh
           className="h-64 [scrollbar-width:none]"
           onRefresh={async () => {

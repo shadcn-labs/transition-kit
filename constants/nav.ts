@@ -80,12 +80,12 @@ export const sectionsForLibrary = (library: DocsLibrary) =>
     : TOP_LEVEL_SECTIONS;
 
 export const DOCS_LIBRARIES = [
+  { href: ROUTES.DOCS_MOTION, id: "motion", name: "Motion" },
   {
     href: ROUTES.DOCS_COMPONENTS,
     id: "view-transitions",
     name: "View Transitions",
   },
-  { href: ROUTES.DOCS_MOTION, id: "motion", name: "Motion" },
 ] as const satisfies readonly {
   href: string;
   id: DocsLibrary;

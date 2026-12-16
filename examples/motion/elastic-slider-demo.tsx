@@ -18,7 +18,7 @@ export const ElasticSliderDemo = () => {
   return (
     <div className="border-border/60 bg-muted/50 w-72 rounded-[14px] border p-[3px]">
       <p className="px-3 py-2 text-sm font-medium">Display and sound</p>
-      <div className="border-border/60 bg-card divide-border/40 divide-y rounded-[10px] border shadow-xs">
+      <div className="bg-card divide-border/40 divide-y rounded-[10px] shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:bg-background dark:shadow-none">
         <div className="flex flex-col gap-2.5 p-4">
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium">Volume</span>

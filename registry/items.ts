@@ -734,6 +734,11 @@ export const items: ItemSource[] = [
     "Search Modal",
     "A search palette with category filters and grouped results. Filters and results animate as you type, and the arrow keys move through the rows."
   ),
+  motionComponent(
+    "prompt-input",
+    "Prompt Input",
+    "An AI prompt box with attachment chips, a tool switcher, a model menu and a send button. Chips spring in and fold away, the textarea grows as you type and send turns into stop."
+  ),
 ];
 
 export const getItem = (name: string) =>

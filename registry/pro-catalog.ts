@@ -17,6 +17,12 @@ export const PRO_CATALOG: ProCatalogItem[] = [
     name: "motion/attachments",
     title: "Attachments",
   },
+  {
+    description:
+      "An AI prompt box with a tray of rich attachment cards below it. Drop or paste files and a fan of file tiles springs up, uploads blur in with live progress, and removed cards fold away.",
+    name: "motion/prompt-composer",
+    title: "Prompt Composer",
+  },
 ];
 
 export const isProItem = (name: string) =>

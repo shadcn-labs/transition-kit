@@ -1,0 +1,119 @@
+---
+title: "Prompt Composer"
+seoTitle: "AI Prompt Composer with File Attachments for React"
+description: "An AI prompt box with a tray of rich attachment cards below it. Drop or paste files and a fan of file tiles springs up, uploads blur in with live progress, and removed cards fold away. A React component built with Motion, installed with the shadcn CLI."
+---
+
+<ProPreview name="motion/prompt-composer" />
+
+## Installation
+
+<ProInstall name="motion/prompt-composer" title="Prompt Composer" />
+
+## Usage
+
+The composer is built on [Prompt Input](/docs/motion/prompt-input), which installs with it. Use its body, textarea and toolbar parts inside `PromptComposer`, and put the cards in a `PromptComposerTray` under the body.
+
+```tsx
+import {
+  PromptComposer,
+  PromptComposerAttach,
+  PromptComposerFile,
+  PromptComposerImage,
+  PromptComposerTray,
+} from "@/components/motion/prompt-composer";
+import {
+  PromptInputBody,
+  PromptInputSubmit,
+  PromptInputTextarea,
+  PromptInputToolbar,
+} from "@/components/motion/prompt-input";
+```
+
+```tsx
+<PromptComposer
+  value={prompt}
+  onValueChange={setPrompt}
+  onSubmit={send}
+  maxSize={25 * 1024 * 1024}
+  onFiles={addFiles}
+  onReject={showError}
+>
+  <PromptInputBody>
+    <PromptInputTextarea placeholder="Ask anything..." />
+    <PromptInputToolbar>
+      <PromptComposerAttach />
+      <PromptInputSubmit />
+    </PromptInputToolbar>
+  </PromptInputBody>
+  <PromptComposerTray>
+    {files.map((file) =>
+      file.image ? (
+        <PromptComposerImage
+          key={file.id}
+          name={file.name}
+          src={file.url}
+          progress={file.progress}
+          onRemove={() => remove(file.id)}
+        />
+      ) : (
+        <PromptComposerFile
+          key={file.id}
+          name={file.name}
+          meta={["12 pages"]}
+          type="PDF"
+          icon={<FileTextIcon />}
+          progress={file.progress}
+          onRemove={() => remove(file.id)}
+        />
+      )
+    )}
+  </PromptComposerTray>
+</PromptComposer>
+```
+
+Drag files over the box, or paste them into it, and they go to `onFiles`. Files over `maxSize`, or outside `accept`, go to `onReject` and the box shakes. While `progress` is below 100 a file card shows a bar and the percentage, and a photo stays blurred under a progress ring; at 100 a check pops in and the details come back.
+
+## API Reference
+
+### PromptComposer
+
+Takes every [PromptInput](/docs/motion/prompt-input#promptinput) prop, plus:
+
+| Prop              | Type                      | Default            | Description                                                 |
+| ----------------- | ------------------------- | ------------------ | ----------------------------------------------------------- |
+| `onFiles`         | `(files: File[]) => void` | -                  | Called with dropped, pasted or picked files.                |
+| `onReject`        | `(files: File[]) => void` | -                  | Called with files that were too large or of the wrong type. |
+| `accept`          | `string`                  | -                  | Same format as the `accept` input attribute.                |
+| `maxSize`         | `number`                  | -                  | Largest file, in bytes.                                     |
+| `dropTitle`       | `ReactNode`               | `"Drop to attach"` | Main line of the drop overlay.                              |
+| `dropDescription` | `ReactNode`               | from `maxSize`     | Second line of the drop overlay.                            |
+
+### PromptComposerAttach
+
+A toolbar button that opens a file picker and sends the files through the same checks as a drop. Takes `label` (default `"Attach files"`) and `multiple`.
+
+### PromptComposerTray
+
+The row of cards. It opens with the first card, scrolls sideways and fades at its edges.
+
+### PromptComposerFile
+
+| Prop       | Type          | Default | Description                               |
+| ---------- | ------------- | ------- | ----------------------------------------- |
+| `name`     | `string`      | -       | File name, up to two lines.               |
+| `meta`     | `ReactNode[]` | -       | Detail lines, such as `"18 files"`.       |
+| `type`     | `ReactNode`   | -       | The tag at the bottom, such as `"PDF"`.   |
+| `icon`     | `ReactNode`   | -       | Icon in the tag.                          |
+| `progress` | `number`      | -       | Upload progress from 0 to 100.            |
+| `onRemove` | `() => void`  | -       | Shows the remove badge on hover or focus. |
+
+### PromptComposerImage
+
+| Prop       | Type         | Default | Description                               |
+| ---------- | ------------ | ------- | ----------------------------------------- |
+| `name`     | `string`     | -       | Shown in the tag under the photo.         |
+| `src`      | `string`     | -       | Image URL.                                |
+| `alt`      | `string`     | `""`    | Alt text.                                 |
+| `progress` | `number`     | -       | Upload progress, drawn as a ring.         |
+| `onRemove` | `() => void` | -       | Shows the remove badge on hover or focus. |

@@ -58,7 +58,7 @@ const byLabel = (a: PageTreePage, b: PageTreePage) =>
  */
 export const getTreeGroups = (
   tree: PageTreeRoot,
-  library: DocsLibrary = "view-transitions"
+  library: DocsLibrary = "motion"
 ): TreeGroup[] => {
   const groups: TreeGroup[] = [];
 

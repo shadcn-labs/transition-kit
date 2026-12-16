@@ -19,10 +19,10 @@ export const isMotionFolder = (folder: PageTreeFolder) =>
 export type DocsLibrary = "view-transitions" | "motion";
 
 export const docsLibraryForPath = (pathname: string): DocsLibrary =>
-  pathname === ROUTES.DOCS_MOTION ||
-  pathname.startsWith(`${ROUTES.DOCS_MOTION}/`)
-    ? "motion"
-    : "view-transitions";
+  pathname === ROUTES.DOCS_COMPONENTS ||
+  pathname.startsWith(`${ROUTES.DOCS_COMPONENTS}/`)
+    ? "view-transitions"
+    : "motion";
 
 const TITLE_OVERRIDES: Record<string, string> = {
   "page-transition": "Page Transitions",

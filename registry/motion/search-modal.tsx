@@ -461,7 +461,7 @@ const SearchModalResults = ({
     <motion.div
       data-slot="search-modal-results"
       className={cn(
-        "border-border/60 bg-card overflow-hidden rounded-[13px] border shadow-xs dark:bg-background",
+        "bg-card overflow-hidden rounded-[13px] shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:bg-background dark:shadow-none",
         className
       )}
       {...props}

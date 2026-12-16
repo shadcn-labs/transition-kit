@@ -3368,6 +3368,26 @@
       "categories": [
         "motion"
       ]
+    },
+    {
+      "name": "motion/prompt-input",
+      "type": "registry:component",
+      "title": "Prompt Input",
+      "description": "An AI prompt box with attachment chips, a tool switcher, a model menu and a send button. Chips spring in and fold away, the textarea grows as you type and send turns into stop.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/prompt-input.tsx",
+          "target": "components/motion/prompt-input.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
     }
   ],
   "name": "transition-kit"
