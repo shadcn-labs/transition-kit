@@ -617,15 +617,6 @@ export const items: ItemSource[] = [
     title: "Sortable Table",
   },
   {
-    description:
-      "Drag cards between columns. The card glides into place while its neighbours make room and the column counts roll.",
-    files: ["registry/ui/kanban-board.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "kanban-board",
-    title: "Kanban Board",
-  },
-  {
     css: "registry/ui/text-morph.css",
     description:
       "Text that morphs between strings. Shared letters glide to their new spot while the rest blur in and out.",
@@ -688,6 +679,11 @@ export const items: ItemSource[] = [
     "sortable-list",
     "Sortable List",
     "Drag rows to reorder them. The picked row lifts, its neighbours spring out of the way and it settles into the gap."
+  ),
+  motionComponent(
+    "kanban-board",
+    "Kanban Board",
+    "Drag cards between columns. The card lifts and tilts with your speed, the others make room, and it springs into its new slot."
   ),
   motionComponent(
     "swipe-deck",

@@ -10,6 +10,7 @@ import { BloomMenuDemo } from "@/examples/motion/bloom-menu-demo";
 import { ElasticSliderDemo } from "@/examples/motion/elastic-slider-demo";
 import { ExpandableTabsDemo } from "@/examples/motion/expandable-tabs-demo";
 import { HoldButtonDemo } from "@/examples/motion/hold-button-demo";
+import { KanbanBoardDemo } from "@/examples/motion/kanban-board-demo";
 import { MagneticButtonDemo } from "@/examples/motion/magnetic-button-demo";
 import { PromptInputDemo } from "@/examples/motion/prompt-input-demo";
 import { PullToRefreshDemo } from "@/examples/motion/pull-to-refresh-demo";
@@ -36,6 +37,12 @@ const SECTIONS = {
       Demo: SortableListDemo,
       hint: "Drag a row by its handle",
       name: "motion/sortable-list",
+    },
+    {
+      Demo: KanbanBoardDemo,
+      hint: "Drag a card to another column",
+      name: "motion/kanban-board",
+      wide: true,
     },
     {
       Demo: SwipeActionsDemo,

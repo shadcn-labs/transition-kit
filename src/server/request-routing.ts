@@ -101,6 +101,7 @@ const MOVED_GROUP_PAGES: Record<string, string> = {
 /** Docs pages of the UI components, moved from `components/ui/` to `components/`. */
 const MOVED_UI_PAGES: Record<string, string> = {
   "components/animated-theme-toggler": "components/theme-morph-button",
+  "components/kanban-board": "motion/kanban-board",
   "components/theme-switcher": "components/theme-mode-switch",
   "components/ui": "components",
   "components/ui/accordion": "components/accordion",
@@ -110,7 +111,7 @@ const MOVED_UI_PAGES: Record<string, string> = {
   "components/ui/carousel": "components/carousel",
   "components/ui/dynamic-island": "components/dynamic-island",
   "components/ui/filter-grid": "components/filter-grid",
-  "components/ui/kanban-board": "components/kanban-board",
+  "components/ui/kanban-board": "motion/kanban-board",
   "components/ui/layout-switcher": "components/layout-switcher",
   "components/ui/morphing-popover": "components/morphing-popover",
   "components/ui/number-flip": "components/number-flip",

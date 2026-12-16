@@ -187,7 +187,7 @@ const WheelPicker = ({
       aria-valuetext={items[index]?.label}
       data-slot="wheel-picker"
       className={cn(
-        "focus-visible:ring-ring/50 relative overflow-hidden rounded-lg outline-none select-none [perspective:700px] focus-visible:ring-[3px]",
+        "focus-visible:ring-ring/50 relative overflow-hidden rounded-lg outline-none select-none [--wheel-picker-surface:var(--color-card)] [perspective:700px] focus-visible:ring-[3px]",
         className
       )}
       style={{ ...style, height: itemHeight * visibleCount }}
@@ -242,12 +242,12 @@ const WheelPicker = ({
       </motion.div>
       <div
         aria-hidden="true"
-        className="from-card via-card/70 pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b to-transparent"
+        className="from-(--wheel-picker-surface) via-(--wheel-picker-surface)/70 pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b to-transparent"
         style={{ height: padding * 0.6 }}
       />
       <div
         aria-hidden="true"
-        className="from-card via-card/70 pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent"
+        className="from-(--wheel-picker-surface) via-(--wheel-picker-surface)/70 pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent"
         style={{ height: padding * 0.6 }}
       />
     </div>

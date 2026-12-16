@@ -4,15 +4,14 @@ import type { ComponentType } from "react";
 
 import { SectionHeading } from "@/components/landing/section-heading";
 import { ROUTES } from "@/constants/routes";
-import { MagneticButtonDemo } from "@/examples/motion/magnetic-button-demo";
+import { KanbanBoardDemo } from "@/examples/motion/kanban-board-demo";
+import { PromptInputDemo } from "@/examples/motion/prompt-input-demo";
+import { SearchModalDemo } from "@/examples/motion/search-modal-demo";
 import { SortableListDemo } from "@/examples/motion/sortable-list-demo";
-import { SwipeActionsDemo } from "@/examples/motion/swipe-actions-demo";
 import { SwipeDeckDemo } from "@/examples/motion/swipe-deck-demo";
 import { TiltCardDemo } from "@/examples/motion/tilt-card-demo";
 import { WheelPickerDemo } from "@/examples/motion/wheel-picker-demo";
 import { AddToCartDemo } from "@/examples/ui/add-to-cart-demo";
-import { KanbanBoardDemo } from "@/examples/ui/kanban-board-demo";
-import { NumberFlipDemo } from "@/examples/ui/number-flip-demo";
 import { TextMorphDemo } from "@/examples/ui/text-morph-demo";
 import { docsSplatForItem } from "@/lib/docs";
 import { cn } from "@/lib/utils";
@@ -20,16 +19,15 @@ import { getItem } from "@/registry/items";
 
 /** Live demos on the home page. `wide` tiles span two columns on large screens. */
 const TILES: { name: string; Demo: ComponentType; wide?: boolean }[] = [
+  { Demo: KanbanBoardDemo, name: "motion/kanban-board", wide: true },
   { Demo: SortableListDemo, name: "motion/sortable-list" },
-  { Demo: KanbanBoardDemo, name: "kanban-board", wide: true },
   { Demo: SwipeDeckDemo, name: "motion/swipe-deck" },
-  { Demo: TextMorphDemo, name: "text-morph" },
+  { Demo: PromptInputDemo, name: "motion/prompt-input", wide: true },
+  { Demo: SearchModalDemo, name: "motion/search-modal" },
+  { Demo: WheelPickerDemo, name: "motion/wheel-picker" },
   { Demo: TiltCardDemo, name: "motion/tilt-card" },
   { Demo: AddToCartDemo, name: "add-to-cart", wide: true },
-  { Demo: SwipeActionsDemo, name: "motion/swipe-actions" },
-  { Demo: WheelPickerDemo, name: "motion/wheel-picker" },
-  { Demo: NumberFlipDemo, name: "number-flip" },
-  { Demo: MagneticButtonDemo, name: "motion/magnetic-button" },
+  { Demo: TextMorphDemo, name: "text-morph" },
 ];
 
 export const HomeGallery = () => (

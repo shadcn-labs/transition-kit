@@ -18,7 +18,6 @@ import { ExpandableCardDemo } from "@/examples/ui/expandable-card-demo";
 import { ExpandingSearchDemo } from "@/examples/ui/expanding-search-demo";
 import { FilterGridDemo } from "@/examples/ui/filter-grid-demo";
 import { HeartButtonDemo } from "@/examples/ui/heart-button-demo";
-import { KanbanBoardDemo } from "@/examples/ui/kanban-board-demo";
 import { LayoutSwitcherDemo } from "@/examples/ui/layout-switcher-demo";
 import { MorphingModalDemo } from "@/examples/ui/morphing-modal-demo";
 import { MorphingPopoverDemo } from "@/examples/ui/morphing-popover-demo";
@@ -76,12 +75,6 @@ const SECTIONS = {
       Demo: SortableTableDemo,
       hint: "Sort a column",
       name: "sortable-table",
-      wide: true,
-    },
-    {
-      Demo: KanbanBoardDemo,
-      hint: "Drag a card to another column",
-      name: "kanban-board",
       wide: true,
     },
     {

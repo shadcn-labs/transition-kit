@@ -45,7 +45,7 @@ const themeTransitionForPathname = (pathname: string) => {
   const known = items.some(
     (item) => item.kind === "style" && item.name === `theme/${slug}`
   );
-  return known ? slug : "circle-reveal";
+  return known ? slug : "gif-michael-jackson";
 };
 
 const RootDocument = () => {

@@ -24,7 +24,7 @@ export const WheelPickerDemo = () => {
   const [period, setPeriod] = useState("AM");
 
   return (
-    <div className="border-border/60 bg-muted/50 w-64 rounded-[14px] border p-[3px]">
+    <div className="border-border/60 bg-muted/50 w-64 rounded-[14px] border p-[3px] dark:bg-card">
       <div className="flex items-center gap-2 px-3 py-2">
         <AlarmClockIcon className="text-muted-foreground size-4" />
         <p className="text-sm font-medium">Wake up</p>
@@ -33,10 +33,10 @@ export const WheelPickerDemo = () => {
         </span>
       </div>
       <div className="bg-card rounded-[10px] px-2 py-1 shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:bg-background dark:shadow-none">
-        <div className="relative flex w-full items-stretch [&_[data-slot=wheel-picker-highlight]]:hidden">
+        <div className="relative flex w-full items-stretch [&_[data-slot=wheel-picker-highlight]]:hidden dark:[&_[data-slot=wheel-picker]]:[--wheel-picker-surface:var(--color-background)]">
           <div
             aria-hidden="true"
-            className="bg-muted pointer-events-none absolute inset-x-0 top-1/2 h-[34px] -translate-y-1/2 rounded-lg"
+            className="bg-muted pointer-events-none absolute inset-x-0 top-1/2 h-[34px] -translate-y-1/2 rounded-lg dark:bg-white/[0.06]"
           />
           <WheelPicker
             aria-label="Hour"
