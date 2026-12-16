@@ -1,0 +1,95 @@
+---
+title: "OTP Input"
+seoTitle: "OTP Input Component for React"
+description: "A verification code input backed by a single real input element with a gliding caret, spring digit transitions, and animated error and success states. Built with Motion."
+---
+
+import { OtpInputDemo } from "@/examples/motion/otp-input-demo";
+
+<ComponentPreview
+  name="motion/otp-input"
+  src="examples/motion/otp-input-demo.tsx"
+>
+  <OtpInputDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/otp-input" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/otp-input.tsx"
+  title="components/motion/otp-input.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { OtpInput } from "@/components/motion/otp-input";
+```
+
+```tsx
+<OtpInput
+  length={6}
+  pattern="digits"
+  separator={3}
+  onComplete={(code) => verifyCode(code)}
+/>
+```
+
+A single native `<input autoComplete="one-time-code">` sits over the visual slots, preserving mobile numeric keyboards, clipboard paste (including formatted codes like `123-456`), and OS SMS autofill.
+
+```tsx
+<OtpInput length={8} pattern="alphanumeric" separator={4} status="error" />
+```
+
+## API Reference
+
+### OtpInput
+
+| Prop            | Type                             | Default                        | Description                                                       |
+| :-------------- | :------------------------------- | :----------------------------- | :---------------------------------------------------------------- |
+| `length`        | `number`                         | `6`                            | Number of character slots.                                        |
+| `pattern`       | `"digits" \| "alphanumeric"`     | `"digits"`                     | Allowed characters and mobile keyboard mode.                      |
+| `separator`     | `number \| ReactNode`            | `3`                            | Group size for default separators (e.g. `3` for `3 + 3`) or node. |
+| `status`        | `"idle" \| "error" \| "success"` | `"idle"`                       | Triggers error shake/tint or success sweep animation.             |
+| `value`         | `string`                         | -                              | Controlled value.                                                 |
+| `defaultValue`  | `string`                         | `""`                           | Initial value when uncontrolled.                                  |
+| `onValueChange` | `(value: string) => void`        | -                              | Called whenever the sanitized value changes.                      |
+| `onComplete`    | `(code: string) => void`         | -                              | Called once when all `length` slots are filled.                   |
+| `autoFocus`     | `boolean`                        | `false`                        | Focuses the input on mount.                                       |
+| `disabled`      | `boolean`                        | `false`                        | Disables input interaction.                                       |
+| `label`         | `string`                         | `"One-time verification code"` | Accessible label for the `<input>`.                               |
+
+All other props are passed to the root `<div>`.

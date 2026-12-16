@@ -11,6 +11,7 @@ import { ElasticSliderDemo } from "@/examples/motion/elastic-slider-demo";
 import { ExpandableTabsDemo } from "@/examples/motion/expandable-tabs-demo";
 import { HoldButtonDemo } from "@/examples/motion/hold-button-demo";
 import { MagneticButtonDemo } from "@/examples/motion/magnetic-button-demo";
+import { OtpInputDemo } from "@/examples/motion/otp-input-demo";
 import { PromptInputDemo } from "@/examples/motion/prompt-input-demo";
 import { PullToRefreshDemo } from "@/examples/motion/pull-to-refresh-demo";
 import { SearchModalDemo } from "@/examples/motion/search-modal-demo";
@@ -63,6 +64,11 @@ const SECTIONS = {
       Demo: ElasticSliderDemo,
       hint: "Drag past either end",
       name: "motion/elastic-slider",
+    },
+    {
+      Demo: OtpInputDemo,
+      hint: "Type or paste a 6-digit code",
+      name: "motion/otp-input",
     },
   ],
   "micro-interactions": [

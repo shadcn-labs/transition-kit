@@ -3370,6 +3370,25 @@
       ]
     },
     {
+      "name": "motion/otp-input",
+      "type": "registry:component",
+      "title": "OTP Input",
+      "description": "A single-input verification code field drawn as separate slots. The caret glides between slots, digits pop in and out, and error or success states animate across the row.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/otp-input.tsx",
+          "target": "components/motion/otp-input.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "motion/prompt-input",
       "type": "registry:component",
       "title": "Prompt Input",
