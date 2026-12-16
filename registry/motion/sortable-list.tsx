@@ -123,7 +123,7 @@ const SortableListItem = <T,>({
         }}
         data-slot="sortable-list-item"
         className={cn(
-          "border-border/60 bg-card text-foreground relative flex items-center gap-3 rounded-[10px] border px-2.5 py-2 text-sm shadow-xs",
+          "bg-card text-foreground relative flex items-center gap-3 rounded-[10px] px-2.5 py-2 text-sm shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:bg-background dark:shadow-none",
           className
         )}
         {...props}

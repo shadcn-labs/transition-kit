@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: ROUTES.DOCS, label: "Docs" },
-  { href: ROUTES.DOCS_COMPONENTS, label: "Components" },
+  { href: ROUTES.DOCS_MOTION, label: "Components" },
   { href: ROUTES.BLOG, label: "Blog" },
   { href: ROUTES.PRICING, label: "Pricing" },
   { href: ROUTES.SPONSOR, label: "Sponsors" },

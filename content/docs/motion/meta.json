@@ -8,6 +8,8 @@
     "expandable-tabs",
     "hold-button",
     "magnetic-button",
+    "prompt-composer",
+    "prompt-input",
     "pull-to-refresh",
     "search-modal",
     "snap-sheet",

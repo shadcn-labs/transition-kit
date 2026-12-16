@@ -32,7 +32,7 @@ export const WheelPickerDemo = () => {
           {hour}:{minute} {period}
         </span>
       </div>
-      <div className="border-border/60 bg-card rounded-[10px] border px-2 py-1 shadow-xs">
+      <div className="bg-card rounded-[10px] px-2 py-1 shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:bg-background dark:shadow-none">
         <div className="relative flex w-full items-stretch [&_[data-slot=wheel-picker-highlight]]:hidden">
           <div
             aria-hidden="true"

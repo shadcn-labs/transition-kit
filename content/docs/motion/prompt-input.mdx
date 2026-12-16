@@ -1,0 +1,200 @@
+---
+title: "Prompt Input"
+seoTitle: "AI Prompt Input Component for React"
+description: "An AI prompt box with attachment chips, a tool switcher, a model menu and a send button. Chips spring in and fold away, the textarea grows as you type and send turns into stop. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { PromptInputDemo } from "@/examples/motion/prompt-input-demo";
+
+<ComponentPreview
+  name="motion/prompt-input"
+  src="examples/motion/prompt-input-demo.tsx"
+>
+  <PromptInputDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/prompt-input" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/prompt-input.tsx"
+  title="components/motion/prompt-input.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  PromptInput,
+  PromptInputAttachment,
+  PromptInputAttachments,
+  PromptInputBody,
+  PromptInputFileButton,
+  PromptInputModelSelect,
+  PromptInputSubmit,
+  PromptInputTextarea,
+  PromptInputTool,
+  PromptInputToolbar,
+  PromptInputTools,
+} from "@/components/motion/prompt-input";
+```
+
+You keep the prompt and the attachments in state. Give every attachment a stable `key` so it can animate out when you remove it.
+
+```tsx
+<PromptInput
+  value={prompt}
+  onValueChange={setPrompt}
+  onSubmit={send}
+  loading={streaming}
+  onStop={stop}
+>
+  <PromptInputAttachments>
+    {files.map((file) => (
+      <PromptInputAttachment
+        key={file.id}
+        name={file.name}
+        icon={<FileTextIcon />}
+        onRemove={() => remove(file.id)}
+      />
+    ))}
+  </PromptInputAttachments>
+  <PromptInputBody>
+    <PromptInputTextarea placeholder="Ask anything..." />
+    <PromptInputToolbar>
+      <PromptInputFileButton onFiles={addFiles} />
+      <PromptInputTools value={tool} onValueChange={setTool}>
+        <PromptInputTool value="rewrite" label="Rewrite">
+          <BrushIcon />
+        </PromptInputTool>
+        <PromptInputTool value="summarize" label="Summarize">
+          <ListChecksIcon />
+        </PromptInputTool>
+      </PromptInputTools>
+      <PromptInputModelSelect
+        models={[
+          {
+            value: "opus",
+            label: "Claude Opus 5.5",
+            group: "Anthropic",
+            icon: <ClaudeIcon />,
+            context: "200K",
+            tags: ["Reasoning"],
+          },
+        ]}
+        value={model}
+        onValueChange={setModel}
+      />
+      <PromptInputSubmit />
+    </PromptInputToolbar>
+  </PromptInputBody>
+</PromptInput>
+```
+
+Enter sends and Shift+Enter adds a line. While `loading` is set the send button spins and becomes a stop button that calls `onStop`. Removing a chip moves focus to the next chip, or back to the textarea. Need a bigger attachment preview? [Prompt Composer](/docs/motion/prompt-composer) adds a tray of preview cards, drag and drop and upload progress.
+
+## API Reference
+
+### PromptInput
+
+The root `form`. Other props go to it.
+
+| Prop            | Type                      | Default | Description                                         |
+| --------------- | ------------------------- | ------- | --------------------------------------------------- |
+| `value`         | `string`                  | -       | The prompt. Leave it out to let the input own it.   |
+| `defaultValue`  | `string`                  | `""`    | Starting prompt when uncontrolled.                  |
+| `onValueChange` | `(value: string) => void` | -       | Called as the user types.                           |
+| `onSubmit`      | `(value: string) => void` | -       | Called on Enter or the send button.                 |
+| `loading`       | `boolean`                 | `false` | Shows the spinner and stop button.                  |
+| `onStop`        | `() => void`              | -       | Called by the stop button.                          |
+| `allowEmpty`    | `boolean`                 | `false` | Lets an empty prompt be sent, e.g. with files only. |
+| `disabled`      | `boolean`                 | `false` | Disables the textarea and send button.              |
+
+### PromptInputTextarea
+
+Grows with its text up to `maxHeight` (default `240`), then scrolls. Other props go to the `textarea`.
+
+### PromptInputAttachments
+
+A horizontal row that opens when its first child arrives and closes after its last one leaves. It scrolls sideways, fades at the edge that has more, and scrolls a new item into view.
+
+| Prop    | Type     | Default         | Description                  |
+| ------- | -------- | --------------- | ---------------------------- |
+| `label` | `string` | `"Attachments"` | Accessible name of the list. |
+
+### PromptInputAttachment
+
+| Prop       | Type         | Default | Description                         |
+| ---------- | ------------ | ------- | ----------------------------------- |
+| `name`     | `string`     | -       | File name.                          |
+| `icon`     | `ReactNode`  | -       | An icon or a small `img` thumbnail. |
+| `onRemove` | `() => void` | -       | Shows the remove button.            |
+
+To put your own element in the row, wrap it in `PromptInputItem`: it handles the enter, the fold away and the scroll into view.
+
+### PromptInputButton and PromptInputFileButton
+
+Square toolbar buttons. `label` is the accessible name and the tooltip. `PromptInputFileButton` opens a file picker and calls `onFiles(files)`; it takes `accept` and `multiple`.
+
+### PromptInputTools
+
+A radio group of tools with a sliding highlight; the arrow keys move between them.
+
+| Prop            | Type                      | Default | Description           |
+| --------------- | ------------------------- | ------- | --------------------- |
+| `value`         | `string`                  | -       | The selected tool.    |
+| `onValueChange` | `(value: string) => void` | -       | Called on a new pick. |
+
+Each `PromptInputTool` takes a `value`, a `label` and an icon as its child.
+
+### PromptInputModelSelect
+
+A searchable model picker. Models that share a `group` are listed under one heading. The footer shows the highlighted model's description, context window and tags. Arrow keys move the highlight and Enter picks.
+
+| Prop                | Type                          | Default             | Description                                                   |
+| ------------------- | ----------------------------- | ------------------- | ------------------------------------------------------------- |
+| `models`            | `PromptInputModelOption[]`    | -                   | The options, see below.                                       |
+| `value`             | `string`                      | -                   | The selected model.                                           |
+| `onValueChange`     | `(value: string) => void`     | -                   | Called on a new pick.                                         |
+| `side`              | `"top" \| "bottom" \| "auto"` | `"auto"`            | Opens the menu above or below; `auto` picks the roomier side. |
+| `label`             | `string`                      | `"Model"`           | Accessible name of the menu.                                  |
+| `searchPlaceholder` | `string`                      | `"Search models"`   | Placeholder of the search field.                              |
+| `emptyText`         | `string`                      | `"No models found"` | Shown when the search matches nothing.                        |
+
+A `PromptInputModelOption` has `value`, `label` and optional `group`, `icon`, `description`, `context` (such as `"200K"`) and `tags` (such as `["Vision"]`).
+
+### usePromptInput
+
+Reads the input's state (`value`, `setValue`, `submit`, `loading`, `textareaRef`) from any part inside `PromptInput`, for building your own controls.

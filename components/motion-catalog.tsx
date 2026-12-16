@@ -11,6 +11,7 @@ import { ElasticSliderDemo } from "@/examples/motion/elastic-slider-demo";
 import { ExpandableTabsDemo } from "@/examples/motion/expandable-tabs-demo";
 import { HoldButtonDemo } from "@/examples/motion/hold-button-demo";
 import { MagneticButtonDemo } from "@/examples/motion/magnetic-button-demo";
+import { PromptInputDemo } from "@/examples/motion/prompt-input-demo";
 import { PullToRefreshDemo } from "@/examples/motion/pull-to-refresh-demo";
 import { SearchModalDemo } from "@/examples/motion/search-modal-demo";
 import { SnapSheetDemo } from "@/examples/motion/snap-sheet-demo";
@@ -48,6 +49,11 @@ const SECTIONS = {
     },
   ],
   inputs: [
+    {
+      Demo: PromptInputDemo,
+      hint: "Remove a chip or pick a model",
+      name: "motion/prompt-input",
+    },
     {
       Demo: WheelPickerDemo,
       hint: "Flick or scroll a wheel",
