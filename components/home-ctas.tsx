@@ -7,16 +7,16 @@ import { ArrowRightIcon } from "@/components/animated-icons/arrow-right";
 import type { ArrowRightIconHandle } from "@/components/animated-icons/arrow-right";
 import { ComponentIcon } from "@/components/animated-icons/component";
 import type { ComponentIconHandle } from "@/components/animated-icons/component";
-import {
-  BRAND_BUTTON,
-  NEUTRAL_BUTTON,
-} from "@/components/landing/button-styles";
+import { NEUTRAL_BUTTON } from "@/components/landing/button-styles";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
+import { useFeedback } from "@/hooks/use-feedback";
 import { cn } from "@/lib/utils";
+import { Button3D } from "@/registry/motion/button-3d";
 
 const GetStartedButton = () => {
   const arrowRightRef = useRef<ArrowRightIconHandle>(null);
+  const playClick = useFeedback({ sound: "click" });
 
   const handleMouseEnter = useCallback(() => {
     arrowRightRef.current?.startAnimation();
@@ -27,10 +27,9 @@ const GetStartedButton = () => {
   }, []);
 
   return (
-    <Button
+    <Button3D
       asChild
-      sound="click"
-      className={cn("sheen px-4", BRAND_BUTTON)}
+      onClick={playClick}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
@@ -44,7 +43,7 @@ const GetStartedButton = () => {
         Get Started
         <ArrowRightIcon className="hidden sm:inline" ref={arrowRightRef} />
       </Link>
-    </Button>
+    </Button3D>
   );
 };
 

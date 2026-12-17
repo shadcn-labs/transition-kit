@@ -1,8 +1,10 @@
 "use client";
 
 import { MenuIcon } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
+import { RailToc } from "@/components/rail-toc";
+import type { RailTocItem } from "@/components/rail-toc";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -12,50 +14,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useFeedback } from "@/hooks/use-feedback";
 import { cn } from "@/lib/utils";
-
-const headingById = (id: string): Element | null =>
-  document.querySelector(`#${CSS.escape(id)}`);
-
-const useActiveItem = (itemIds: string[]) => {
-  const [activeId, setActiveId] = useState<string | null>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: "0% 0% -80% 0%" }
-    );
-
-    for (const id of itemIds ?? []) {
-      if (!id) {
-        continue;
-      }
-      const element = headingById(id);
-      if (element) {
-        observer.observe(element);
-      }
-    }
-
-    return () => {
-      for (const id of itemIds ?? []) {
-        if (!id) {
-          continue;
-        }
-        const element = headingById(id);
-        if (element) {
-          observer.unobserve(element);
-        }
-      }
-    };
-  }, [itemIds]);
-
-  return activeId;
-};
 
 export const DocsTableOfContents = ({
   toc,
@@ -72,11 +30,15 @@ export const DocsTableOfContents = ({
 }) => {
   const [open, setOpen] = useState(false);
   const handleClose = useCallback(() => setOpen(false), []);
-  const itemIds = useMemo(
-    () => toc.map((item) => item.url.replace("#", "")),
+  const items = useMemo<RailTocItem[]>(
+    () =>
+      toc.map((item) => ({
+        depth: Math.max(0, item.depth - 2),
+        id: item.url.replace("#", ""),
+        label: item.title,
+      })),
     [toc]
   );
-  const activeHeading = useActiveItem(itemIds);
   const playTick = useFeedback({ sound: "tick" });
 
   if (!toc?.length) {
@@ -117,22 +79,10 @@ export const DocsTableOfContents = ({
   }
 
   return (
-    <div className={cn("flex flex-col gap-2 p-4 pt-0 text-sm", className)}>
-      <p className="text-muted-foreground bg-background after:from-background sticky top-0 z-10 pt-4 pb-1 text-xs after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-linear-to-b after:to-transparent">
-        On This Page
-      </p>
-      {toc.map((item) => (
-        <a
-          key={item.url}
-          href={item.url}
-          className="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] data-[active=true]:font-medium no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
-          data-active={item.url === `#${activeHeading}`}
-          data-depth={item.depth}
-          onClick={playTick}
-        >
-          {item.title}
-        </a>
-      ))}
-    </div>
+    <RailToc
+      items={items}
+      onSelect={playTick}
+      className={cn("px-5 py-5", className)}
+    />
   );
 };

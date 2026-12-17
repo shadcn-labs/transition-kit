@@ -8,7 +8,7 @@ import { useThemeTransition } from "@/registry/theme/theme-transition";
 const STYLES = [
   "circle-reveal",
   "clock-wipe",
-  "star-reveal",
+  "ripple-reveal",
   "wave-reveal",
   "venetian-blinds",
   "checkerboard-reveal",

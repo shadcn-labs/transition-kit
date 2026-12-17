@@ -1,42 +1,64 @@
 "use client";
 
-import { Link } from "@tanstack/react-router";
-import {
-  CheckIcon,
-  ChevronsUpDownIcon,
-  Layers2Icon,
-  OrbitIcon,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
+import { useRef } from "react";
 
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { DOCS_LIBRARIES } from "@/constants/nav";
+import { useFeedback } from "@/hooks/use-feedback";
 import type { DocsLibrary } from "@/lib/docs";
 import { cn } from "@/lib/utils";
-import { items } from "@/registry/items";
-import { PRO_CATALOG } from "@/registry/pro-catalog";
 
-const ICONS: Record<DocsLibrary, LucideIcon> = {
-  motion: OrbitIcon,
-  "view-transitions": Layers2Icon,
+const STEPS: Record<string, number> = {
+  ArrowDown: 1,
+  ArrowLeft: -1,
+  ArrowRight: 1,
+  ArrowUp: -1,
 };
 
-const isMotion = (name: string) => name.startsWith("motion/");
+const MotionGlyph = () => (
+  <span aria-hidden="true" className="library-glyph relative size-4 shrink-0">
+    <svg viewBox="0 0 16 16" className="absolute inset-0 size-4" fill="none">
+      <path
+        d="M2 13C7 13 7 3 14 3"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        className="library-glyph-curve opacity-60"
+      />
+    </svg>
+    <span className="library-glyph-dot absolute top-0 left-0 size-[5px] rounded-full bg-current" />
+  </span>
+);
 
-const COUNTS: Record<DocsLibrary, number> = {
-  motion:
-    items.filter((item) => item.group === "motion").length +
-    PRO_CATALOG.filter((item) => isMotion(item.name)).length,
-  "view-transitions":
-    items.filter((item) => item.group !== "motion" && item.kind !== "core")
-      .length + PRO_CATALOG.filter((item) => !isMotion(item.name)).length,
+const ViewTransitionGlyph = () => (
+  <span aria-hidden="true" className="library-glyph relative size-4 shrink-0">
+    <svg viewBox="0 0 16 16" className="absolute inset-0 size-4" fill="none">
+      <rect
+        x="1.75"
+        y="5.25"
+        width="8.5"
+        height="8.5"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        className="library-glyph-old opacity-60"
+      />
+      <rect
+        x="5.75"
+        y="2.25"
+        width="8.5"
+        height="8.5"
+        rx="2"
+        fill="currentColor"
+        className="library-glyph-new"
+      />
+    </svg>
+  </span>
+);
+
+const GLYPHS: Record<DocsLibrary, () => React.JSX.Element> = {
+  motion: MotionGlyph,
+  "view-transitions": ViewTransitionGlyph,
 };
 
 export const DocsLibrarySwitcher = ({
@@ -48,69 +70,93 @@ export const DocsLibrarySwitcher = ({
   onNavigate?: () => void;
   className?: string;
 }) => {
-  const current = DOCS_LIBRARIES.find(({ id }) => id === library);
-  const CurrentIcon = ICONS[library];
+  const navigate = useNavigate();
+  const feedback = useFeedback({ sound: "tabSwitch" });
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const select = (next: DocsLibrary) => {
+    if (next === library) {
+      return;
+    }
+    const target = DOCS_LIBRARIES.find(({ id }) => id === next);
+    if (!target) {
+      return;
+    }
+    const to: string = target.href;
+    feedback();
+    onNavigate?.();
+    navigate({ to, viewTransition: { types: ["nav-sidebar"] } });
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent, index: number) => {
+    const step = STEPS[event.key];
+    if (!step) {
+      return;
+    }
+    event.preventDefault();
+    const nextIndex =
+      (index + step + DOCS_LIBRARIES.length) % DOCS_LIBRARIES.length;
+    refs.current[nextIndex]?.focus();
+    select(DOCS_LIBRARIES[nextIndex].id);
+  };
 
   return (
-    <DropdownMenu sounds>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="secondary"
-          data-slot="docs-library-switcher"
-          aria-label={`Component library: ${current?.name}`}
-          className={cn(
-            "bg-surface text-surface-foreground dark:bg-card data-[state=open]:bg-secondary/80 h-8 w-full justify-start gap-2 rounded-lg px-2.5 font-normal shadow-none",
-            className
-          )}
-        >
-          <CurrentIcon
-            aria-hidden="true"
-            className="text-muted-foreground size-4"
-          />
-          <span className="min-w-0 flex-1 truncate text-left font-medium">
-            {current?.name}
-          </span>
-          <ChevronsUpDownIcon
-            aria-hidden="true"
-            className="text-muted-foreground size-3.5"
-          />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="start"
-        collisionPadding={8}
-        className="w-(--radix-dropdown-menu-trigger-width) min-w-52"
-      >
-        <DropdownMenuLabel className="text-muted-foreground text-xs font-medium">
-          Component library
-        </DropdownMenuLabel>
-        {DOCS_LIBRARIES.map(({ href, id, name }) => {
-          const active = id === library;
-          const Icon = ICONS[id];
-          const to: string = href;
-          return (
-            <DropdownMenuItem key={id} asChild sound="click">
-              <Link
-                to={to}
-                onClick={onNavigate}
-                aria-current={active ? "page" : undefined}
-                viewTransition={{ types: ["nav-sidebar"] }}
-                className={cn(active && "font-medium")}
+    <div
+      role="radiogroup"
+      aria-label="Component library"
+      data-slot="docs-library-switcher"
+      className={cn(
+        "bg-muted/70 ring-border/60 flex h-10 items-stretch gap-0.5 rounded-xl p-1 shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] ring-1 dark:bg-white/[0.04]",
+        className
+      )}
+    >
+      {DOCS_LIBRARIES.map(({ id, name }, index) => {
+        const active = id === library;
+        const Glyph = GLYPHS[id];
+        return (
+          <button
+            key={id}
+            ref={(node) => {
+              refs.current[index] = node;
+            }}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            tabIndex={active ? 0 : -1}
+            onClick={() => select(id)}
+            onKeyDown={(event) => handleKeyDown(event, index)}
+            className={cn(
+              "library-switch-option focus-visible:ring-brand/40 relative flex min-w-0 flex-auto items-center justify-center gap-1.5 rounded-lg px-2 text-[13px] font-medium outline-none transition-[color,background-color,scale] duration-200 ease-out focus-visible:ring-[3px] active:scale-[0.97]",
+              active
+                ? "text-white"
+                : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground"
+            )}
+          >
+            {active && (
+              <span
+                aria-hidden="true"
+                data-library-pill=""
+                className="library-pill pointer-events-none absolute inset-0 rounded-lg"
               >
-                <Icon aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate">{name}</span>
-                <span className="text-muted-foreground/70 text-xs font-normal tabular-nums">
-                  {COUNTS[id]}
-                </span>
-                <CheckIcon
-                  aria-hidden="true"
-                  className={cn(!active && "invisible")}
-                />
-              </Link>
-            </DropdownMenuItem>
-          );
-        })}
-      </DropdownMenuContent>
-    </DropdownMenu>
+                <span className="library-pill-gloss absolute top-0 left-1/2 h-2/5 w-4/5 -translate-x-1/2 rounded-t-[inherit]" />
+                <span className="library-pill-inset absolute inset-0 rounded-[inherit]" />
+                <span className="library-pill-shine absolute inset-0 overflow-hidden rounded-[inherit]" />
+                <span className="library-pill-ripple absolute inset-0 rounded-[inherit]" />
+              </span>
+            )}
+            {active && <Glyph />}
+            <span
+              className={cn(
+                "relative truncate",
+                active &&
+                  "library-label drop-shadow-[0_1px_1px_rgb(0_0_0/0.25)]"
+              )}
+            >
+              {name}
+            </span>
+          </button>
+        );
+      })}
+    </div>
   );
 };

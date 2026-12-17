@@ -19,7 +19,7 @@ export const PRO_CATALOG: ProCatalogItem[] = [
   },
   {
     description:
-      "An AI prompt box with a tray of rich attachment cards below it. Drop or paste files and a fan of file tiles springs up, uploads blur in with live progress, and removed cards fold away.",
+      "An AI prompt box with rich attachment cards, @ mentions, / commands and a context window meter. Drop or paste files and a fan of file tiles springs up, uploads blur in with live progress, and the meter fills as the prompt grows.",
     name: "motion/prompt-composer",
     title: "Prompt Composer",
   },

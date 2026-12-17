@@ -6,37 +6,15 @@ import type { ComponentType } from "react";
 
 import { ItemCard } from "@/components/item-grid";
 import { AccordionDemo } from "@/examples/ui/accordion-demo";
-import { AddToCartDemo } from "@/examples/ui/add-to-cart-demo";
 import { AnimatedListDemo } from "@/examples/ui/animated-list-demo";
-import { AvatarGroupDemo } from "@/examples/ui/avatar-group-demo";
-import { BreadcrumbDemo } from "@/examples/ui/breadcrumb-demo";
-import { CarouselDemo } from "@/examples/ui/carousel-demo";
-import { CollapsibleSidebarDemo } from "@/examples/ui/collapsible-sidebar-demo";
-import { DockDemo } from "@/examples/ui/dock-demo";
-import { DynamicIslandDemo } from "@/examples/ui/dynamic-island-demo";
-import { ExpandableCardDemo } from "@/examples/ui/expandable-card-demo";
-import { ExpandingSearchDemo } from "@/examples/ui/expanding-search-demo";
 import { FilterGridDemo } from "@/examples/ui/filter-grid-demo";
-import { HeartButtonDemo } from "@/examples/ui/heart-button-demo";
-import { LayoutSwitcherDemo } from "@/examples/ui/layout-switcher-demo";
-import { MorphingModalDemo } from "@/examples/ui/morphing-modal-demo";
 import { MorphingPopoverDemo } from "@/examples/ui/morphing-popover-demo";
-import { NumberFlipDemo } from "@/examples/ui/number-flip-demo";
 import { PaginationDemo } from "@/examples/ui/pagination-demo";
 import { ProductGalleryDemo } from "@/examples/ui/product-gallery-demo";
-import { SegmentedControlDemo } from "@/examples/ui/segmented-control-demo";
 import { SelectDemo } from "@/examples/ui/select-demo";
-import { SortableTableDemo } from "@/examples/ui/sortable-table-demo";
-import { StackNavigatorDemo } from "@/examples/ui/stack-navigator-demo";
 import { StatusButtonDemo } from "@/examples/ui/status-button-demo";
-import { StepWizardDemo } from "@/examples/ui/step-wizard-demo";
-import { TabsDemo } from "@/examples/ui/tabs-demo";
-import { TextMorphDemo } from "@/examples/ui/text-morph-demo";
 import { ThemeModeSwitchDemo } from "@/examples/ui/theme-mode-switch-demo";
-import { ThemeMorphButtonDemo } from "@/examples/ui/theme-morph-button-demo";
 import { ThemeToggleButtonDemo } from "@/examples/ui/theme-toggle-button-demo";
-import { ThemeToggleSwitchDemo } from "@/examples/ui/theme-toggle-switch-demo";
-import { ToastStackDemo } from "@/examples/ui/toast-stack-demo";
 import { cn } from "@/lib/utils";
 import { getItem, items } from "@/registry/items";
 import { PRO_CATALOG } from "@/registry/pro-catalog";
@@ -61,20 +39,8 @@ const SECTIONS = {
     },
     {
       Demo: FilterGridDemo,
-      hint: "Filter or search the team",
+      hint: "Filter, search or switch to list",
       name: "filter-grid",
-      wide: true,
-    },
-    {
-      Demo: LayoutSwitcherDemo,
-      hint: "Switch the layout",
-      name: "layout-switcher",
-      wide: true,
-    },
-    {
-      Demo: SortableTableDemo,
-      hint: "Sort a column",
-      name: "sortable-table",
       wide: true,
     },
     {
@@ -83,95 +49,19 @@ const SECTIONS = {
       name: "product-gallery",
       wide: true,
     },
-    {
-      Demo: ToastStackDemo,
-      hint: "Show a few toasts",
-      name: "toast-stack",
-      wide: true,
-    },
   ],
   controls: [
-    { Demo: TabsDemo, hint: "Pick a tab", name: "tabs" },
-    {
-      Demo: SegmentedControlDemo,
-      hint: "Pick an option",
-      name: "segmented-control",
-    },
+    { Demo: SelectDemo, hint: "Pick an option", name: "select" },
     { Demo: PaginationDemo, hint: "Change the page", name: "pagination" },
-    {
-      Demo: NumberFlipDemo,
-      hint: "Change the number format",
-      name: "number-flip",
-    },
     { Demo: StatusButtonDemo, hint: "Press the button", name: "status-button" },
-    { Demo: HeartButtonDemo, hint: "Like the post", name: "heart-button" },
-    { Demo: TextMorphDemo, hint: "Change the word", name: "text-morph" },
-    {
-      Demo: AddToCartDemo,
-      hint: "Add a product to the cart",
-      name: "add-to-cart",
-      wide: true,
-    },
   ],
   morphs: [
-    {
-      Demo: DynamicIslandDemo,
-      hint: "Switch the island state",
-      name: "dynamic-island",
-    },
     {
       Demo: MorphingPopoverDemo,
       hint: "Open the popover",
       name: "morphing-popover",
     },
-    { Demo: SelectDemo, hint: "Pick an option", name: "select" },
-    {
-      Demo: MorphingModalDemo,
-      hint: "Open it and pick an option",
-      name: "morphing-modal",
-    },
-    {
-      Demo: ExpandingSearchDemo,
-      hint: "Open the search",
-      name: "expanding-search",
-    },
-    {
-      Demo: AvatarGroupDemo,
-      hint: "Show everyone",
-      name: "avatar-group",
-    },
-    {
-      Demo: ExpandableCardDemo,
-      hint: "Open a card",
-      name: "expandable-card",
-      wide: true,
-    },
-  ],
-  navigation: [
-    {
-      Demo: StackNavigatorDemo,
-      hint: "Open a conversation",
-      name: "stack-navigator",
-    },
-    {
-      Demo: StepWizardDemo,
-      hint: "Step through the setup",
-      name: "step-wizard",
-    },
-    {
-      Demo: BreadcrumbDemo,
-      hint: "Open a folder, then step back",
-      name: "breadcrumb",
-    },
-    { Demo: DockDemo, hint: "Switch sections", name: "dock" },
     { Demo: AccordionDemo, hint: "Open a section", name: "accordion" },
-    { Demo: CarouselDemo, hint: "Use the arrows or dots", name: "carousel" },
-    {
-      Demo: CollapsibleSidebarDemo,
-      hint: "Collapse the sidebar",
-      name: "collapsible-sidebar",
-      wide: true,
-    },
   ],
   "theme-switches": [
     {
@@ -180,19 +70,9 @@ const SECTIONS = {
       name: "theme-toggle-button",
     },
     {
-      Demo: ThemeToggleSwitchDemo,
-      hint: "Switch the theme",
-      name: "theme-toggle-switch",
-    },
-    {
       Demo: ThemeModeSwitchDemo,
       hint: "Switch the theme",
       name: "theme-mode-switch",
-    },
-    {
-      Demo: ThemeMorphButtonDemo,
-      hint: "Switch the theme",
-      name: "theme-morph-button",
     },
   ],
 } satisfies Record<string, Entry[]>;

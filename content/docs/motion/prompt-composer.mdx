@@ -1,7 +1,7 @@
 ---
 title: "Prompt Composer"
 seoTitle: "AI Prompt Composer with File Attachments for React"
-description: "An AI prompt box with a tray of rich attachment cards below it. Drop or paste files and a fan of file tiles springs up, uploads blur in with live progress, and removed cards fold away. A React component built with Motion, installed with the shadcn CLI."
+description: "An AI prompt box with rich attachment cards, @ mentions, / commands and a context window meter. Drop or paste files and a fan of file tiles springs up, uploads blur in with live progress, and the meter fills as the prompt grows. A React component built with Motion, installed with the shadcn CLI."
 ---
 
 <ProPreview name="motion/prompt-composer" />
@@ -12,7 +12,7 @@ description: "An AI prompt box with a tray of rich attachment cards below it. Dr
 
 ## Usage
 
-The composer is built on [Prompt Input](/docs/motion/prompt-input), which installs with it. Use its body, textarea and toolbar parts inside `PromptComposer`, and put the cards in a `PromptComposerTray` under the body.
+The composer is built on [Prompt Input](/docs/motion/prompt-input), which installs with it. Use its body, textarea and toolbar parts inside `PromptComposer`, and put the cards in a `PromptComposerTray` above the body.
 
 ```tsx
 import {
@@ -20,7 +20,9 @@ import {
   PromptComposerAttach,
   PromptComposerFile,
   PromptComposerImage,
+  PromptComposerMentions,
   PromptComposerTray,
+  PromptComposerUsage,
 } from "@/components/motion/prompt-composer";
 import {
   PromptInputBody,
@@ -39,13 +41,6 @@ import {
   onFiles={addFiles}
   onReject={showError}
 >
-  <PromptInputBody>
-    <PromptInputTextarea placeholder="Ask anything..." />
-    <PromptInputToolbar>
-      <PromptComposerAttach />
-      <PromptInputSubmit />
-    </PromptInputToolbar>
-  </PromptInputBody>
   <PromptComposerTray>
     {files.map((file) =>
       file.image ? (
@@ -60,8 +55,6 @@ import {
         <PromptComposerFile
           key={file.id}
           name={file.name}
-          meta={["12 pages"]}
-          type="PDF"
           icon={<FileTextIcon />}
           progress={file.progress}
           onRemove={() => remove(file.id)}
@@ -69,10 +62,27 @@ import {
       )
     )}
   </PromptComposerTray>
+  <PromptInputBody>
+    <PromptInputTextarea placeholder="Ask anything..." />
+    <PromptComposerMentions
+      mentions={files.map((file) => ({ label: file.name, value: file.id }))}
+      commands={[{ label: "Summarize", value: "summarize" }]}
+      onCommand={runCommand}
+    />
+    <PromptInputToolbar>
+      <PromptComposerAttach />
+      <PromptComposerUsage used={tokens} limit={200_000} />
+      <PromptInputSubmit />
+    </PromptInputToolbar>
+  </PromptInputBody>
 </PromptComposer>
 ```
 
-Drag files over the box, or paste them into it, and they go to `onFiles`. Files over `maxSize`, or outside `accept`, go to `onReject` and the box shakes. While `progress` is below 100 a file card shows a bar and the percentage, and a photo stays blurred under a progress ring; at 100 a check pops in and the details come back.
+Drag files over the box, or paste them into it, and they go to `onFiles`. Files over `maxSize`, or outside `accept`, go to `onReject` and the box shakes. While `progress` is below 100 a file card shows a bar and the percentage under its name, and a photo stays blurred under a progress ring; at 100 a check pops in.
+
+Type `@` anywhere to mention one of `mentions`, or `/` at the start of the prompt for one of `commands`. A menu opens at the caret: filter by typing, move with the arrow keys, and pick with Enter, Tab or a click. A mention is written into the prompt as `@Label` and highlighted behind the text; a command's `/text` is removed and its value goes to `onCommand`.
+
+`PromptComposerUsage` draws how much of the model's context window the prompt and files take up. The ring turns amber at 70% and red, with a pulse, at 90%; hover or focus it for the numbers. It hides when the box is narrow.
 
 ## API Reference
 
@@ -97,22 +107,46 @@ A toolbar button that opens a file picker and sends the files through the same c
 
 The row of cards. It opens with the first card, scrolls sideways and fades at its edges.
 
+### PromptComposerMentions
+
+Goes inside `PromptInputBody`, after the textarea.
+
+| Prop            | Type                      | Default      | Description                                    |
+| --------------- | ------------------------- | ------------ | ---------------------------------------------- |
+| `mentions`      | `PromptComposerOption[]`  | `[]`         | Options after `@`, such as the attached files. |
+| `commands`      | `PromptComposerOption[]`  | `[]`         | Options after `/` at the start of the prompt.  |
+| `onMention`     | `(value: string) => void` | -            | Called with the picked mention's value.        |
+| `onCommand`     | `(value: string) => void` | -            | Called with the picked command's value.        |
+| `mentionsLabel` | `string`                  | `"Mention"`  | Heading of the mention menu.                   |
+| `commandsLabel` | `string`                  | `"Commands"` | Heading of the command menu.                   |
+
+A `PromptComposerOption` is `{ value, label, icon?, description? }`.
+
+### PromptComposerUsage
+
+Goes in the toolbar, right before `PromptInputSubmit`.
+
+| Prop      | Type        | Default            | Description                              |
+| --------- | ----------- | ------------------ | ---------------------------------------- |
+| `used`    | `number`    | -                  | Tokens the prompt and files take up.     |
+| `limit`   | `number`    | -                  | The model's context window, in tokens.   |
+| `label`   | `string`    | `"Context window"` | Title of the card and the button label.  |
+| `warning` | `ReactNode` | -                  | Shown in the card once usage passes 90%. |
+
 ### PromptComposerFile
 
-| Prop       | Type          | Default | Description                               |
-| ---------- | ------------- | ------- | ----------------------------------------- |
-| `name`     | `string`      | -       | File name, up to two lines.               |
-| `meta`     | `ReactNode[]` | -       | Detail lines, such as `"18 files"`.       |
-| `type`     | `ReactNode`   | -       | The tag at the bottom, such as `"PDF"`.   |
-| `icon`     | `ReactNode`   | -       | Icon in the tag.                          |
-| `progress` | `number`      | -       | Upload progress from 0 to 100.            |
-| `onRemove` | `() => void`  | -       | Shows the remove badge on hover or focus. |
+| Prop       | Type         | Default | Description                               |
+| ---------- | ------------ | ------- | ----------------------------------------- |
+| `name`     | `string`     | -       | File name, on one line.                   |
+| `icon`     | `ReactNode`  | -       | Icon in the tile at the start.            |
+| `progress` | `number`     | -       | Upload progress from 0 to 100.            |
+| `onRemove` | `() => void` | -       | Shows the remove badge on hover or focus. |
 
 ### PromptComposerImage
 
 | Prop       | Type         | Default | Description                               |
 | ---------- | ------------ | ------- | ----------------------------------------- |
-| `name`     | `string`     | -       | Shown in the tag under the photo.         |
+| `name`     | `string`     | -       | Tooltip and remove label for the photo.   |
 | `src`      | `string`     | -       | Image URL.                                |
 | `alt`      | `string`     | `""`    | Alt text.                                 |
 | `progress` | `number`     | -       | Upload progress, drawn as a ring.         |

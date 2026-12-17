@@ -6,14 +6,14 @@ date: "2026-12-13"
 author: Abdullah Mukadam
 ---
 
-import { ExpandableCardDemo } from "@/examples/ui/expandable-card-demo";
+import { MorphingPopoverDemo } from "@/examples/ui/morphing-popover-demo";
 
 For years, animating a shadcn/ui component meant adding [Motion](https://motion.dev) (formerly Framer Motion): `AnimatePresence` for enter and exit, `layout` for size changes, `layoutId` for shared elements.
 
-React 19.3 changes that. Its `<ViewTransition>` component hands those same jobs to the browser's View Transitions API, and the animations are written in plain CSS. The card below grows into a dialog and folds back with no animation library on the page.
+React 19.3 changes that. Its `<ViewTransition>` component hands those same jobs to the browser's View Transitions API, and the animations are written in plain CSS. The button below grows into a popover and folds back with no animation library on the page.
 
-<ComponentPreview name="expandable-card">
-  <ExpandableCardDemo />
+<ComponentPreview name="morphing-popover">
+  <MorphingPopoverDemo />
 </ComponentPreview>
 
 This post compares the two honestly. Motion is still the right tool for some jobs. For many of the animations shadcn apps actually need, it no longer has to be.
@@ -40,7 +40,7 @@ The browser takes snapshots and animates them on its own. Your animation is a `@
 
 ### Layout and shared elements across the tree
 
-Motion's `layoutId` measures both elements in JavaScript and animates between them. With `<ViewTransition name="...">`, React and the browser pair the two elements by name, wherever they are in the tree, and the browser animates position and size from snapshots. That's how a tab's [active pill](/docs/components/tabs) glides, or a [Dynamic Island](/docs/components/dynamic-island) springs between shapes.
+Motion's `layoutId` measures both elements in JavaScript and animates between them. With `<ViewTransition name="...">`, React and the browser pair the two elements by name, wherever they are in the tree, and the browser animates position and size from snapshots. That's how a filter chip's [active highlight](/docs/components/filter-grid) glides, or a [Morphing Popover](/docs/components/morphing-popover) grows out of its trigger.
 
 ### Whole-page transitions
 
@@ -127,9 +127,9 @@ Keep it if your product depends on drag and drop with physics, gesture-driven sh
 
 ## Get the components
 
-[transition-kit](/docs/components) has 28 shadcn components built this way, including [Tabs](/docs/components/tabs), [Morphing Modal](/docs/components/morphing-modal), [Expandable Card](/docs/components/expandable-card), [Animated List](/docs/components/animated-list) and [Sortable Table](/docs/components/sortable-table). Each installs with the shadcn CLI:
+[transition-kit](/docs/components) has shadcn components built this way, including [Select](/docs/components/select), [Morphing Popover](/docs/components/morphing-popover), [Product Gallery](/docs/components/product-gallery), [Animated List](/docs/components/animated-list) and [Filter Grid](/docs/components/filter-grid). Each installs with the shadcn CLI:
 
-<InstallCommand name="expandable-card" />
+<InstallCommand name="morphing-popover" />
 
 ## FAQ
 

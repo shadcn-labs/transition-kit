@@ -122,7 +122,7 @@ const AnimatedListItem = ({
       <li
         data-slot="animated-list-item"
         className={cn(
-          "bg-card text-card-foreground flex items-center gap-3 rounded-[10px] border border-border/60 px-3 py-2.5 text-sm shadow-xs",
+          "bg-card text-card-foreground flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:bg-background dark:shadow-none",
           className
         )}
         {...props}

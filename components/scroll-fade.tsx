@@ -14,6 +14,7 @@ export const ScrollFade = ({
   viewportClassName?: string;
 }) => {
   const viewportRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const [atEnd, setAtEnd] = useState(false);
 
   const update = useCallback(() => {
@@ -31,8 +32,8 @@ export const ScrollFade = ({
     update();
     const observer = new ResizeObserver(update);
     observer.observe(el);
-    for (const child of el.children) {
-      observer.observe(child);
+    if (contentRef.current) {
+      observer.observe(contentRef.current);
     }
     return () => observer.disconnect();
   }, [update]);
@@ -47,7 +48,7 @@ export const ScrollFade = ({
           viewportClassName
         )}
       >
-        {children}
+        <div ref={contentRef}>{children}</div>
       </div>
       <div
         aria-hidden="true"

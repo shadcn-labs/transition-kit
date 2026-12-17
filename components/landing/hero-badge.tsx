@@ -30,10 +30,10 @@ export const HeroBadge = () =>
   ) : (
     <Link
       to="/docs/$"
-      params={{ _splat: "components/heart-button" }}
+      params={{ _splat: "motion/notification-center" }}
       viewTransition={{ types: ["nav-forward"] }}
       className={BADGE}
     >
-      <Content label="Heart Button component" />
+      <Content label="New: Notification Center" />
     </Link>
   );

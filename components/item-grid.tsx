@@ -105,9 +105,11 @@ export const ItemCard = ({
               </span>
             )}
           </span>
-          <span className="text-muted-foreground line-clamp-2 text-sm">
-            {item.description}
-          </span>
+          {!video && !preview && (
+            <span className="text-muted-foreground line-clamp-2 text-sm">
+              {item.description}
+            </span>
+          )}
         </span>
         <ArrowRightIcon
           className="text-muted-foreground size-4 shrink-0 transition-transform duration-150 group-hover/link:translate-x-0.5"

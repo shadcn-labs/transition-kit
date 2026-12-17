@@ -31,8 +31,8 @@
 - ⚛️ **React-native transitions** — Driven by `<ViewTransition>`, `startTransition`, and `addTransitionType`; no manual `document.startViewTransition`
 - 🌗 **Theme transitions** — Animate light/dark switches from the click point, a control, or the viewport centre
 - 🧭 **Page transitions** — Animate route changes, with reversed animations for back navigation
-- 🧩 **28 UI components** — Tabs, selects, docks, modals, carousels, sortable tables and more whose state changes glide, morph and slide
-- 🌀 **Motion library** — A second component library built with [Motion](https://motion.dev) (formerly Framer Motion): 15 components today, including magnetic buttons, tilt cards, swipe decks, kanban boards and bottom sheets, with Pro components and blocks on the way
+- 🧩 **10 UI components** — selects, popovers, galleries, filterable grids, lists and more whose state changes glide, morph and slide
+- 🌀 **Motion library** — A second component library built with [Motion](https://motion.dev) (formerly Framer Motion): 9 components today, including 3D buttons, sortable lists, prompt inputs, search modals and bottom sheets, with Pro components and blocks on the way
 - 🎨 **Pure CSS styles** — Every theme and page style is a small CSS file you own; tune duration and easing with CSS variables
 - 📦 **shadcn/ui compatible** — Install the core and any style with the shadcn CLI
 - ♿ **Accessible** — Keyboard support, correct ARIA and `prefers-reduced-motion` handled by the core and by every Motion component
@@ -44,31 +44,29 @@ Browse every item with a live preview: View Transition components at [transition
 
 Pick the library that fits your stack. **View Transition** components need React 19.3 and no animation library. **Motion** components are built with `motion/react`, for projects that already use Motion or want springs, gestures and layout animation. Both install the same way and mix freely.
 
-### UI components (28)
+### UI components (10)
 
-- **Controls:** Tabs, Segmented Control, Pagination, Number Flip, Status Button, Heart Button, Text Morph, Add to Cart
-- **Morphs:** Dynamic Island, Morphing Popover, Select, Morphing Modal, Expanding Search, Avatar Group, Expandable Card
-- **Navigation:** Stack Navigator, Step Wizard, Breadcrumb, Dock, Accordion, Carousel, Collapsible Sidebar
-- **Collections:** Animated List, Filter Grid, Layout Switcher, Sortable Table, Product Gallery, Toast Stack
-- **Theme switches:** Theme Toggle Button, Theme Toggle Switch, Theme Mode Switch, Theme Morph Button
+- **Controls:** Select, Pagination, Status Button
+- **Morphs:** Morphing Popover, Accordion
+- **Collections:** Animated List, Filter Grid, Product Gallery
+- **Theme switches:** Theme Toggle Button, Theme Mode Switch
 - **Core:** UI Transition (`tk()`, `useTransitionNames`, `FORWARD`/`BACK` transition types and the composable `tk-*` View Transition Classes)
 
-### Theme transitions (19 styles)
+### Theme transitions (16 styles)
 
 - **Core:** Theme Transition (`ThemeTransitionProvider`, `useThemeTransition`, `ThemeTransitionScript`)
-- **Styles:** Circle Reveal, Circle Blur, Polygon Reveal, Star Reveal, Heart Reveal, Diagonal Wipe, Checkerboard Reveal, Ripple Reveal, Venetian Blinds, Spiral Reveal, Wave Reveal, Clock Wipe, GIF Frog, GIF Penguin, GIF Cat, GIF Michael Jackson, GIF Deadpool, GIF Chika, GIF Hakari Dance
+- **Styles:** Circle Reveal, Circle Blur, Polygon Reveal, Diagonal Wipe, Checkerboard Reveal, Ripple Reveal, Venetian Blinds, Wave Reveal, Clock Wipe, GIF Frog, GIF Penguin, GIF Cat, GIF Michael Jackson, GIF Deadpool, GIF Chika, GIF Hakari Dance
 
-### Page transitions (18 styles)
+### Page transitions (12 styles)
 
 - **Core:** Page Transition (`PageTransition`, `navigateWithTransition`)
-- **Styles:** Fade, Slide, Scale, Flip, Blur, Rotate, Zoom, Curtain, Cube, Skew Slide, Page Curl, Accordion, Doorway, Book Flip, Roll, Fold, Glitch, Iris Wipe
+- **Styles:** Fade, Slide, Scale, Flip, Blur, Rotate, Zoom, Curtain, Page Curl, Accordion, Book Flip, Iris Wipe
 
-### Motion components (15)
+### Motion components (9)
 
-- **Gestures:** Sortable List, Kanban Board, Swipe Deck, Swipe Actions, Pull to Refresh
-- **Inputs:** Prompt Input, Wheel Picker, Elastic Slider
-- **Micro-interactions:** Magnetic Button, Tilt Card, Bloom Menu, Hold Button
-- **Navigation:** Expandable Tabs, Snap Sheet, Search Modal
+- **Drag and drop:** Sortable List
+- **Inputs:** Prompt Input, Elastic Slider, Hold Button, 3D Button
+- **Navigation:** Notification Center, Expandable Tabs, Snap Sheet, Search Modal
 
 ### Pro
 
@@ -155,27 +153,22 @@ navigateWithTransition(() => history.back(), { direction: "back" });
 Install a component (it pulls in the `ui-transition` core and any shadcn primitives it uses):
 
 ```bash
-npx shadcn@latest add @transition-kit/tabs
+npx shadcn@latest add @transition-kit/select
 ```
 
 Use it like any shadcn component; no provider is needed:
 
 ```tsx
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/transitions/tabs";
+import { Select } from "@/components/transitions/select";
 
-<Tabs defaultValue="account">
-  <TabsList>
-    <TabsTrigger value="account">Account</TabsTrigger>
-    <TabsTrigger value="password">Password</TabsTrigger>
-  </TabsList>
-  <TabsContent value="account">Account settings.</TabsContent>
-  <TabsContent value="password">Change your password.</TabsContent>
-</Tabs>;
+<Select
+  value={plan}
+  onValueChange={setPlan}
+  options={[
+    { label: "Free", value: "free" },
+    { label: "Pro", value: "pro" },
+  ]}
+/>;
 ```
 
 ### Motion components
@@ -183,15 +176,15 @@ import {
 Install a component (the CLI adds the `motion` package):
 
 ```bash
-npx shadcn@latest add @transition-kit/motion/magnetic-button
+npx shadcn@latest add @transition-kit/motion/hold-button
 ```
 
 Each one is a single self-contained file in `components/motion/`; no provider is needed:
 
 ```tsx
-import { MagneticButton } from "@/components/motion/magnetic-button";
+import { HoldButton } from "@/components/motion/hold-button";
 
-<MagneticButton>Hover me</MagneticButton>;
+<HoldButton onComplete={deleteProject}>Hold to delete</HoldButton>;
 ```
 
 See the [docs](https://transition-kit.space/docs) for every component, style and customization option.

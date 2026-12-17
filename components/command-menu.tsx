@@ -10,7 +10,7 @@ import {
   SparklesIcon,
   SunMoonIcon,
 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -34,7 +34,6 @@ import { Separator } from "@/components/ui/separator";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { useFeedback } from "@/hooks/use-feedback";
 import { useIsMac } from "@/hooks/use-is-mac";
-import { useMutationObserver } from "@/hooks/use-mutation-observer";
 import {
   PACKAGE_RUNNERS,
   usePackageManager,
@@ -97,40 +96,18 @@ const DocPageLeadingIcon = ({ parsed }: { parsed: DocUrlKind }) => {
 const CommandMenuItem = ({
   children,
   className,
-  onHighlight,
   ...props
-}: React.ComponentProps<typeof CommandItem> & {
-  onHighlight?: () => void;
-  "data-selected"?: string;
-  "aria-selected"?: string;
-}) => {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useMutationObserver(ref, (mutations) => {
-    for (const mutation of mutations) {
-      if (
-        mutation.type === "attributes" &&
-        mutation.attributeName === "aria-selected" &&
-        ref.current?.getAttribute("aria-selected") === "true"
-      ) {
-        onHighlight?.();
-      }
-    }
-  });
-
-  return (
-    <CommandItem
-      ref={ref}
-      className={cn(
-        "data-[selected=true]:border-input data-[selected=true]:bg-input/50 h-9 rounded-md border border-transparent px-3! font-medium",
-        className
-      )}
-      {...props}
-    >
-      {children}
-    </CommandItem>
-  );
-};
+}: React.ComponentProps<typeof CommandItem>) => (
+  <CommandItem
+    className={cn(
+      "data-[selected=true]:border-border/50 data-[selected=true]:bg-muted/70 dark:data-[selected=true]:border-input dark:data-[selected=true]:bg-input/50 h-9 rounded-md border border-transparent px-3! font-medium",
+      className
+    )}
+    {...props}
+  >
+    {children}
+  </CommandItem>
+);
 
 export const CommandMenu = ({
   navItems,
@@ -144,8 +121,7 @@ export const CommandMenu = ({
   const isMac = useIsMac();
   const [{ packageManager }] = usePackageManager();
   const [open, setOpen] = useState(false);
-  const [showGoToPage, setShowGoToPage] = useState(false);
-  const [copyPayload, setCopyPayload] = useState("");
+  const [selected, setSelected] = useState("");
   const copyFeedback = useFeedback({ sound: "copy" });
 
   const { copyToClipboard } = useCopyToClipboard();
@@ -158,18 +134,24 @@ export const CommandMenu = ({
     [tree]
   );
 
-  const handleDocPageHighlight = useCallback(
-    (item: { url: string; name?: string }) => {
-      setShowGoToPage(true);
-      const parsed = parseDocPageUrl(item.url);
-      setCopyPayload(
-        parsed.kind === "doc"
-          ? ""
-          : `${PACKAGE_RUNNERS[packageManager]} shadcn@latest add @transition-kit/${parsed.name}`
-      );
-    },
-    [packageManager]
-  );
+  const copyPayloads = useMemo(() => {
+    const payloads = new Map<string, string>();
+    for (const group of treeGroups) {
+      for (const page of group.pages) {
+        const parsed = parseDocPageUrl(page.url);
+        if (parsed.kind !== "doc") {
+          payloads.set(
+            `${group.label} ${String(page.name)}`.trim(),
+            `${PACKAGE_RUNNERS[packageManager]} shadcn@latest add @transition-kit/${parsed.name}`
+          );
+        }
+      }
+    }
+    return payloads;
+  }, [treeGroups, packageManager]);
+
+  const showGoToPage = selected !== "";
+  const copyPayload = copyPayloads.get(selected) ?? "";
 
   const runCommand = useCallback((command: () => unknown) => {
     setOpen(false);
@@ -200,7 +182,6 @@ export const CommandMenu = ({
         key={url}
         keywords={buildDocPageKeywords(parsed, url, breadcrumb)}
         value={[...breadcrumb, title].filter(Boolean).join(" ")}
-        onHighlight={() => handleDocPageHighlight({ name: title, url })}
         onSelect={() => runCommand(() => navigate({ to: url }))}
       >
         <DocPageLeadingIcon parsed={parsed} />
@@ -263,15 +244,17 @@ export const CommandMenu = ({
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}
-        className="rounded-xl border-none bg-clip-padding p-2 pb-11 shadow-2xl ring-4 ring-neutral-200/80 dark:bg-neutral-900 dark:ring-neutral-800"
+        className="border-border/70 rounded-xl bg-clip-padding p-2 pb-11 shadow-[0_24px_48px_-16px_rgb(0_0_0/0.18)] ring-4 ring-black/[0.03] dark:border-transparent dark:bg-neutral-900 dark:shadow-2xl dark:ring-neutral-800"
       >
         <DialogHeader className="sr-only">
           <DialogTitle>Search documentation...</DialogTitle>
           <DialogDescription>Search for a command to run...</DialogDescription>
         </DialogHeader>
         <Command
-          className="**:data-[slot=command-input-wrapper]:bg-input/50 **:data-[slot=command-input-wrapper]:border-input rounded-none bg-transparent **:data-[slot=command-input]:h-9! **:data-[slot=command-input]:py-0 **:data-[slot=command-input-wrapper]:mb-0 **:data-[slot=command-input-wrapper]:h-9! **:data-[slot=command-input-wrapper]:rounded-md **:data-[slot=command-input-wrapper]:border"
+          className="**:data-[slot=command-input-wrapper]:bg-muted/40 **:data-[slot=command-input-wrapper]:border-border/70 dark:**:data-[slot=command-input-wrapper]:bg-input/50 dark:**:data-[slot=command-input-wrapper]:border-input rounded-none bg-transparent **:data-[slot=command-input]:h-9! **:data-[slot=command-input]:py-0 **:data-[slot=command-input-wrapper]:mb-0 **:data-[slot=command-input-wrapper]:h-9! **:data-[slot=command-input-wrapper]:rounded-md **:data-[slot=command-input-wrapper]:border"
           filter={handleFilter}
+          value={selected}
+          onValueChange={setSelected}
         >
           <CommandInput placeholder="Search documentation..." />
           <CommandList className="no-scrollbar min-h-80 scroll-pt-2 scroll-pb-1.5">
@@ -285,10 +268,6 @@ export const CommandMenu = ({
                     key={item.href}
                     value={`Navigation ${item.label}`}
                     keywords={["nav", "navigation", item.label.toLowerCase()]}
-                    onHighlight={() => {
-                      setShowGoToPage(true);
-                      setCopyPayload("");
-                    }}
                     onSelect={() =>
                       runCommand(() => navigate({ to: item.href }))
                     }
@@ -318,7 +297,7 @@ export const CommandMenu = ({
             ))}
           </CommandList>
         </Command>
-        <div className="text-muted-foreground absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 overflow-hidden rounded-b-xl border-t border-t-neutral-100 bg-neutral-50 px-4 text-xs font-medium dark:border-t-neutral-700 dark:bg-neutral-800">
+        <div className="text-muted-foreground absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 overflow-hidden rounded-b-xl border-t border-t-border/60 bg-muted/40 px-4 text-xs font-medium dark:border-t-neutral-700 dark:bg-neutral-800">
           <div className="flex items-center gap-2 shrink-0">
             <Kbd className="shrink-0">
               <CornerDownLeftIcon />

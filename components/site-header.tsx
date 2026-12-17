@@ -90,7 +90,7 @@ export const SiteHeader = () => {
               <AccountButton />
             </div>
           ) : null}
-          <div className={cn(CELL, "px-2")}>
+          <div className={cn(CELL, "hidden px-2 sm:flex")}>
             <SponsorLink />
           </div>
         </div>

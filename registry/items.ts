@@ -139,18 +139,6 @@ export const items: ItemSource[] = [
     "polygon-reveal.webm"
   ),
   themeStyle(
-    "star-reveal",
-    "Star Reveal",
-    "An expanding star-shaped mask reveals the new theme.",
-    "star-reveal.webm"
-  ),
-  themeStyle(
-    "heart-reveal",
-    "Heart Reveal",
-    "An expanding heart-shaped mask reveals the new theme.",
-    "heart-reveal.webm"
-  ),
-  themeStyle(
     "diagonal-wipe",
     "Diagonal Wipe",
     "A diagonal band sweeps across the viewport.",
@@ -173,12 +161,6 @@ export const items: ItemSource[] = [
     "Venetian Blinds",
     "Horizontal slats open one by one, like blinds.",
     "venetian-blinds-theme.webm"
-  ),
-  themeStyle(
-    "spiral-reveal",
-    "Spiral Reveal",
-    "A spiral-shaped mask winds outward.",
-    "spiral-reveal.webm"
   ),
   themeStyle(
     "wave-reveal",
@@ -294,18 +276,6 @@ export const items: ItemSource[] = [
     "curtain.webm"
   ),
   pageStyle(
-    "cube",
-    "Cube",
-    "Pages turn around the faces of a 3D cube.",
-    "cube.webm"
-  ),
-  pageStyle(
-    "skew-slide",
-    "Skew Slide",
-    "Pages skew as they slide past each other.",
-    "skew-slide.webm"
-  ),
-  pageStyle(
     "page-curl",
     "Page Curl",
     "The old page curls up from the corner like a book page.",
@@ -318,34 +288,10 @@ export const items: ItemSource[] = [
     "accordian.webm"
   ),
   pageStyle(
-    "doorway",
-    "Doorway",
-    "The old page swings away on a hinge, revealing the new one.",
-    "doorway.webm"
-  ),
-  pageStyle(
     "book-flip",
     "Book Flip",
     "The new page turns over the old one around a central spine.",
     "book-flip.webm"
-  ),
-  pageStyle(
-    "roll",
-    "Roll",
-    "The old page rolls away like a scroll as the new one unrolls.",
-    "roll.webm"
-  ),
-  pageStyle(
-    "fold",
-    "Fold",
-    "The old page folds inward along its centre as the new one emerges.",
-    "fold.webm"
-  ),
-  pageStyle(
-    "glitch",
-    "Glitch",
-    "The old page jitters out in stepped frames before the new one snaps in.",
-    "glitch.webm"
   ),
   pageStyle(
     "iris-wipe",
@@ -369,38 +315,10 @@ export const items: ItemSource[] = [
     "A sun and moon icon button that toggles the theme with any transition style."
   ),
   uiToggle(
-    "theme-toggle-switch",
-    "Theme Toggle Switch",
-    "A switch that flips between light and dark with any transition style."
-  ),
-  uiToggle(
     "theme-mode-switch",
     "Theme Mode Switch",
     "A light, dark and system segmented control with any transition style."
   ),
-  uiToggle(
-    "theme-morph-button",
-    "Theme Morph Button",
-    "An icon button whose sun and moon morph while the theme transitions."
-  ),
-  {
-    description:
-      "The active pill glides to the selected tab and the panel slides in the direction you moved.",
-    files: ["registry/ui/tabs.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "tabs",
-    title: "Tabs",
-  },
-  {
-    description:
-      "An iOS-style segmented control whose thumb glides to the chosen option.",
-    files: ["registry/ui/segmented-control.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "segmented-control",
-    title: "Segmented Control",
-  },
   {
     description:
       "Page numbers slide through a fixed window while the current-page pill glides to the one you picked.",
@@ -410,36 +328,6 @@ export const items: ItemSource[] = [
     kind: "component",
     name: "pagination",
     title: "Pagination",
-  },
-  {
-    description:
-      "A stack of overlapping avatars that fans out into a row, the hidden ones popping in one after another.",
-    files: ["registry/ui/avatar-group.tsx"],
-    group: "ui",
-    isNew: true,
-    kind: "component",
-    name: "avatar-group",
-    title: "Avatar Group",
-  },
-  {
-    description:
-      "New crumbs slide in as you go deeper and the trail retracts when you step back, with long paths folding into an ellipsis.",
-    files: ["registry/ui/breadcrumb.tsx"],
-    group: "ui",
-    isNew: true,
-    kind: "component",
-    name: "breadcrumb",
-    title: "Breadcrumb",
-  },
-  {
-    description:
-      "A floating toolbar whose active item widens to show its label while the pill glides and stretches to fit.",
-    files: ["registry/ui/dock.tsx"],
-    group: "ui",
-    isNew: true,
-    kind: "component",
-    name: "dock",
-    title: "Dock",
   },
   {
     css: "registry/ui/select.css",
@@ -453,17 +341,6 @@ export const items: ItemSource[] = [
     title: "Select",
   },
   {
-    css: "registry/ui/morphing-modal.css",
-    description:
-      "A modal that resizes to fit each view while the views slide in the direction you moved.",
-    files: ["registry/ui/morphing-modal.tsx"],
-    group: "ui",
-    isNew: true,
-    kind: "component",
-    name: "morphing-modal",
-    title: "Morphing Modal",
-  },
-  {
     description:
       "Opening a panel grows its item and the items below glide down.",
     files: ["registry/ui/accordion.tsx"],
@@ -471,43 +348,6 @@ export const items: ItemSource[] = [
     kind: "component",
     name: "accordion",
     title: "Accordion",
-  },
-  {
-    css: "registry/ui/carousel.css",
-    description: "Slides push in like a track from the side you moved toward.",
-    files: ["registry/ui/carousel.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "carousel",
-    title: "Carousel",
-  },
-  {
-    description:
-      "Push and pop screens like an iOS navigation stack. Screens slide in the direction you travel and the title glides into the back button.",
-    files: ["registry/ui/stack-navigator.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "stack-navigator",
-    title: "Stack Navigator",
-  },
-  {
-    css: "registry/ui/step-wizard.css",
-    description:
-      "A multi-step form whose panels slide in the direction you move and whose progress indicator glides between steps.",
-    files: ["registry/ui/step-wizard.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "step-wizard",
-    title: "Step Wizard",
-  },
-  {
-    css: "registry/ui/dynamic-island.css",
-    description: "A pill that springs between sizes as its state changes.",
-    files: ["registry/ui/dynamic-island.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "dynamic-island",
-    title: "Dynamic Island",
   },
   {
     css: "registry/ui/status-button.css",
@@ -520,35 +360,6 @@ export const items: ItemSource[] = [
     title: "Status Button",
   },
   {
-    css: "registry/ui/heart-button.css",
-    description:
-      "A like button whose fill blooms from the heart with a burst of sparks, while the count rolls up; unliking drains the fill and rolls it back.",
-    files: ["registry/ui/heart-button.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "heart-button",
-    title: "Heart Button",
-  },
-  {
-    description:
-      "Changed digits roll up when the number grows and down when it shrinks. Separators and unchanged digits stay put.",
-    files: ["registry/ui/number-flip.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "number-flip",
-    title: "Number Flip",
-  },
-  {
-    css: "registry/ui/add-to-cart.css",
-    description:
-      'The product image flies into the cart button, the badge count rolls up and the button label morphs to "Added".',
-    files: ["registry/ui/add-to-cart.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "add-to-cart",
-    title: "Add to Cart",
-  },
-  {
     css: "registry/ui/morphing-popover.css",
     description: "A trigger that morphs into its popover surface and back.",
     files: ["registry/ui/morphing-popover.tsx"],
@@ -556,17 +367,6 @@ export const items: ItemSource[] = [
     kind: "component",
     name: "morphing-popover",
     title: "Morphing Popover",
-  },
-  {
-    css: "registry/ui/expandable-card.css",
-    description:
-      "A card whose media, title and surface grow into a full dialog and fold back into place.",
-    files: ["registry/ui/expandable-card.tsx"],
-    group: "ui",
-    isNew: true,
-    kind: "component",
-    name: "expandable-card",
-    title: "Expandable Card",
   },
   {
     css: "registry/ui/product-gallery.css",
@@ -577,16 +377,6 @@ export const items: ItemSource[] = [
     kind: "component",
     name: "product-gallery",
     title: "Product Gallery",
-  },
-  {
-    css: "registry/ui/layout-switcher.css",
-    description:
-      "Toggle a collection between grid and list. Every card glides to its new spot.",
-    files: ["registry/ui/layout-switcher.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "layout-switcher",
-    title: "Layout Switcher",
   },
   {
     css: "registry/ui/animated-list.css",
@@ -600,76 +390,13 @@ export const items: ItemSource[] = [
   },
   {
     description:
-      "Filter a grid with chips and search. Matches reflow into place, the rest pop out, and new items pop in one after another.",
+      "Filter a grid with chips and search, and switch between grid and list. Matches reflow into place, the rest pop out, and cards glide into rows.",
     files: ["registry/ui/filter-grid.tsx"],
     group: "ui",
     kind: "component",
     name: "filter-grid",
     title: "Filter Grid",
   },
-  {
-    description:
-      "A data table with sortable columns and search. Rows glide to their new positions.",
-    files: ["registry/ui/sortable-table.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "sortable-table",
-    title: "Sortable Table",
-  },
-  {
-    css: "registry/ui/text-morph.css",
-    description:
-      "Text that morphs between strings. Shared letters glide to their new spot while the rest blur in and out.",
-    files: ["registry/ui/text-morph.tsx"],
-    group: "ui",
-    isNew: true,
-    kind: "component",
-    name: "text-morph",
-    title: "Text Morph",
-  },
-  {
-    css: "registry/ui/toast-stack.css",
-    description:
-      "Toast notifications that rise into a stack, slide away when dismissed and close the gap behind them.",
-    files: ["registry/ui/toast-stack.tsx"],
-    group: "ui",
-    isNew: true,
-    kind: "component",
-    name: "toast-stack",
-    title: "Toast Stack",
-  },
-  {
-    css: "registry/ui/expanding-search.css",
-    description:
-      "A round search button that stretches into a search field and folds back when you're done.",
-    files: ["registry/ui/expanding-search.tsx"],
-    group: "ui",
-    isNew: true,
-    kind: "component",
-    name: "expanding-search",
-    title: "Expanding Search",
-  },
-  {
-    css: "registry/ui/collapsible-sidebar.css",
-    description:
-      "A sidebar that collapses to an icon rail. The surface resizes, labels fade and the active pill glides between items.",
-    files: ["registry/ui/collapsible-sidebar.tsx"],
-    group: "ui",
-    isNew: true,
-    kind: "component",
-    name: "collapsible-sidebar",
-    title: "Collapsible Sidebar",
-  },
-  motionComponent(
-    "magnetic-button",
-    "Magnetic Button",
-    "A button that leans toward the pointer as it comes near and springs back to rest when it leaves."
-  ),
-  motionComponent(
-    "tilt-card",
-    "Tilt Card",
-    "A card that tilts in 3D under the pointer, with a glare that follows the light and a spring back to flat."
-  ),
   motionComponent(
     "expandable-tabs",
     "Expandable Tabs",
@@ -679,21 +406,6 @@ export const items: ItemSource[] = [
     "sortable-list",
     "Sortable List",
     "Drag rows to reorder them. The picked row lifts, its neighbours spring out of the way and it settles into the gap."
-  ),
-  motionComponent(
-    "kanban-board",
-    "Kanban Board",
-    "Drag cards between columns. The card lifts and tilts with your speed, the others make room, and it springs into its new slot."
-  ),
-  motionComponent(
-    "swipe-deck",
-    "Swipe Deck",
-    "A stack of cards you fling left or right. The top card follows your finger and the next one rises to take its place."
-  ),
-  motionComponent(
-    "bloom-menu",
-    "Bloom Menu",
-    "A round button that blooms into an arc of actions, each one springing out in turn."
   ),
   motionComponent(
     "context-menu",
@@ -706,19 +418,9 @@ export const items: ItemSource[] = [
     "A bottom sheet you drag between resting heights. The backdrop dims with the drag and a flick down dismisses it."
   ),
   motionComponent(
-    "swipe-actions",
-    "Swipe Actions",
-    "A row that slides aside to reveal actions. They stretch with your finger, and a full swipe runs the last one."
-  ),
-  motionComponent(
-    "pull-to-refresh",
-    "Pull to Refresh",
-    "Pull a list down past its top to refresh. An arc draws itself as you pull, pops when it's ready and spins while it loads."
-  ),
-  motionComponent(
-    "wheel-picker",
-    "Wheel Picker",
-    "A 3D scroll wheel for picking a value. Flick it and it coasts, then settles exactly on an option."
+    "button-3d",
+    "3D Button",
+    "A glossy, raised button in six colours. It lifts on hover, presses in on click, and a light streak sweeps across it."
   ),
   motionComponent(
     "hold-button",
@@ -729,6 +431,11 @@ export const items: ItemSource[] = [
     "elastic-slider",
     "Elastic Slider",
     "A slider whose track stretches like a rubber band when you drag past either end, then snaps back."
+  ),
+  motionComponent(
+    "notification-center",
+    "Notification Center",
+    "A bell with an unread badge that opens a panel of grouped notifications. New ones drop in and ring the bell, read dots shrink away, and dismissed rows slide out while the rest close the gap."
   ),
   motionComponent(
     "search-modal",

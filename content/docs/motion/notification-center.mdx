@@ -1,0 +1,137 @@
+---
+title: "Notification Center"
+seoTitle: "Notification Center Component for React and shadcn/ui"
+description: "A bell with an unread badge that opens a panel of grouped notifications: new ones drop in and ring the bell, read dots shrink away and dismissed rows slide out. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { NotificationCenterDemo } from "@/examples/motion/notification-center-demo";
+
+<ComponentPreview
+  name="motion/notification-center"
+  src="examples/motion/notification-center-demo.tsx"
+>
+  <NotificationCenterDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/notification-center" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/notification-center.tsx"
+  title="components/motion/notification-center.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { NotificationCenter } from "@/components/motion/notification-center";
+```
+
+```tsx
+const [notifications, setNotifications] = useState([
+  {
+    id: "deploy",
+    title: "Deploy #482 is live",
+    description: "web-app · production · 1m 12s",
+    time: "18m ago",
+    group: "Today",
+  },
+]);
+
+<NotificationCenter
+  notifications={notifications}
+  onNotificationsChange={setNotifications}
+  onNotificationClick={(notification) => openActivity(notification.id)}
+/>;
+```
+
+Put it in your app's header. The bell shows how many notifications are unread, and the panel lists them under their `group` heading in the order you pass them, so put the newest first.
+
+Clicking a row marks it read and calls `onNotificationClick`. The cross on each row dismisses it, and **Mark all read** clears every unread dot. Each of these calls `onNotificationsChange` with the new list, so you can save it to your backend.
+
+When a new unread notification arrives, add it to the start of the list: it drops in at the top, the badge rolls up and the bell rings. Leave `notifications` out and pass `defaultNotifications` to let the component keep the list itself.
+
+```tsx
+const notify = (notification: NotificationItem) =>
+  setNotifications((current) => [notification, ...current]);
+```
+
+Use `media` for an avatar or an icon tile, and `footer` for a link to a full activity page:
+
+```tsx
+<NotificationCenter
+  notifications={notifications}
+  onNotificationsChange={setNotifications}
+  footer={<a href="/activity">View all activity</a>}
+/>
+```
+
+The panel is a dialog: it takes focus when it opens, and Escape or a click outside closes it and returns focus to the bell. Each row is a button, the dismiss button appears on hover or focus, and screen readers hear the unread count change. With reduced motion, rows, the badge and the bell change instantly.
+
+## API Reference
+
+### NotificationCenter
+
+| Prop                    | Type                                          | Default                  | Description                                            |
+| ----------------------- | --------------------------------------------- | ------------------------ | ------------------------------------------------------ |
+| `notifications`         | `NotificationItem[]`                          | -                        | The notifications, newest first (controlled).          |
+| `defaultNotifications`  | `NotificationItem[]`                          | `[]`                     | The initial notifications when uncontrolled.           |
+| `onNotificationsChange` | `(notifications: NotificationItem[]) => void` | -                        | Called after a read, mark-all or dismiss.              |
+| `onNotificationClick`   | `(notification: NotificationItem) => void`    | -                        | Called when a row is clicked, after it is marked read. |
+| `open`                  | `boolean`                                     | -                        | Whether the panel is open (controlled).                |
+| `defaultOpen`           | `boolean`                                     | `false`                  | Whether the panel starts open when uncontrolled.       |
+| `onOpenChange`          | `(open: boolean) => void`                     | -                        | Called when the panel opens or closes.                 |
+| `title`                 | `ReactNode`                                   | `"Notifications"`        | Panel heading and the bell's label.                    |
+| `empty`                 | `ReactNode`                                   | `"You're all caught up"` | Shown when there are no notifications.                 |
+| `footer`                | `ReactNode`                                   | -                        | Shown under the list, e.g. a link to all activity.     |
+| `align`                 | `"start" \| "end"`                            | `"end"`                  | Which edge of the bell the panel lines up with.        |
+| `panelClassName`        | `string`                                      | -                        | Classes for the panel, e.g. its width.                 |
+
+All other props are passed to the root `div`.
+
+### NotificationItem
+
+| Field         | Type        | Description                                                      |
+| ------------- | ----------- | ---------------------------------------------------------------- |
+| `id`          | `string`    | Unique id.                                                       |
+| `title`       | `ReactNode` | The main line; bold the actor with a `span`.                     |
+| `description` | `ReactNode` | Where it came from, shown after the time ("2m ago • Marketing"). |
+| `time`        | `string`    | When it happened, as you want it shown ("2m ago").               |
+| `group`       | `string`    | Optional heading the row is listed under ("Today").              |
+| `read`        | `boolean`   | Whether it has been read. Unread rows show a dot.                |
+| `media`       | `ReactNode` | Optional avatar or icon shown before the text.                   |
+| `preview`     | `ReactNode` | Quoted content (a comment, a message) under the title.           |
+| `meta`        | `ReactNode` | Small chips under the text, e.g. branch and duration.            |
+| `actions`     | `ReactNode` | Buttons under the text, e.g. Approve and Decline.                |

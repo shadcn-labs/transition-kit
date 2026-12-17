@@ -133,7 +133,7 @@ const PromptInput = ({
             submit();
           }}
           className={cn(
-            "border-border/60 bg-muted/60 relative flex w-full flex-col rounded-[26px] border p-1 dark:bg-card",
+            "@container/prompt-input border-border/60 bg-muted/60 relative flex w-full flex-col rounded-[26px] border p-1 dark:bg-card",
             className
           )}
           {...props}
@@ -222,7 +222,7 @@ const PromptInputTextarea = ({
       }}
       style={{ maxHeight, ...style }}
       className={cn(
-        "placeholder:text-muted-foreground/70 block min-h-20 w-full resize-none bg-transparent px-5 pt-4 pb-2 text-[15px] leading-6 outline-none disabled:cursor-not-allowed disabled:opacity-60",
+        "placeholder:text-muted-foreground/70 block min-h-20 w-full resize-none bg-transparent px-5 pt-4 pb-2 text-[15px] leading-6 outline-none @max-sm/prompt-input:min-h-16 @max-sm/prompt-input:px-4 @max-sm/prompt-input:pt-3 @max-sm/prompt-input:text-sm disabled:cursor-not-allowed disabled:opacity-60",
         className
       )}
       {...props}
@@ -236,7 +236,10 @@ const PromptInputToolbar = ({
 }: React.ComponentProps<"div">) => (
   <div
     data-slot="prompt-input-toolbar"
-    className={cn("flex items-center gap-1.5 px-3 pt-1 pb-3", className)}
+    className={cn(
+      "flex items-center gap-1.5 px-3 pt-1 pb-3 @max-sm/prompt-input:gap-1 @max-sm/prompt-input:px-2 @max-sm/prompt-input:pb-2 @max-[16rem]/prompt-input:gap-0.5 @max-[16rem]/prompt-input:px-1.5",
+      className
+    )}
     {...props}
   />
 );
@@ -339,7 +342,7 @@ const PromptInputButton = ({
         hint.handlers.onBlur();
       }}
       className={cn(
-        "bg-card ring-border/70 text-foreground/75 hover:text-foreground focus-visible:ring-ring/50 relative inline-grid size-9 shrink-0 place-items-center rounded-xl shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 outline-none transition-colors focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 dark:bg-neutral-900 [&_svg]:size-[18px]",
+        "bg-card ring-border/70 text-foreground/75 hover:text-foreground focus-visible:ring-ring/50 relative inline-grid size-9 shrink-0 place-items-center rounded-xl @max-sm/prompt-input:size-8 shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 outline-none transition-colors focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 dark:bg-neutral-900 [&_svg]:size-[18px]",
         className
       )}
       {...props}
@@ -514,7 +517,7 @@ const PromptInputTool = ({
       }}
       {...hint.handlers}
       className={cn(
-        "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 data-[state=on]:text-foreground relative inline-grid size-8 place-items-center rounded-[10px] outline-none transition-colors duration-300 ease-out focus-visible:ring-[3px] [&_svg]:size-[17px]",
+        "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 data-[state=on]:text-foreground relative inline-grid size-8 place-items-center rounded-[10px] outline-none transition-colors duration-300 ease-out focus-visible:ring-[3px] @max-sm/prompt-input:size-7 [&_svg]:size-[17px] @max-sm/prompt-input:[&_svg]:size-4",
         className
       )}
       {...props}
@@ -822,14 +825,14 @@ const PromptInputModelSelect = ({
             show();
           }
         }}
-        className="bg-card ring-border/70 hover:bg-muted/40 focus-visible:ring-ring/50 inline-flex h-9 items-center gap-2 rounded-xl pr-2.5 pl-3 text-sm font-medium shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 outline-none transition-colors focus-visible:ring-[3px] dark:bg-neutral-900 [&_svg]:size-4"
+        className="bg-card ring-border/70 hover:bg-muted/40 focus-visible:ring-ring/50 inline-flex h-9 items-center gap-2 rounded-xl pr-2.5 pl-3 text-sm font-medium @max-sm/prompt-input:h-8 @max-sm/prompt-input:gap-1 @max-sm/prompt-input:pr-1.5 @max-sm/prompt-input:pl-2 @max-[16rem]/prompt-input:pr-1 @max-[16rem]/prompt-input:pl-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 outline-none transition-colors focus-visible:ring-[3px] dark:bg-neutral-900 [&_svg]:size-4"
       >
         {current?.icon && (
           <span className="text-foreground/80 grid place-items-center">
             {current.icon}
           </span>
         )}
-        <span className="relative inline-grid overflow-hidden">
+        <span className="relative inline-grid overflow-hidden @max-sm/prompt-input:hidden">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span
               key={current?.value}
@@ -960,7 +963,7 @@ const PromptInputSubmit = ({
         }
       }}
       className={cn(
-        "bg-foreground text-background focus-visible:ring-ring/50 disabled:bg-muted disabled:text-muted-foreground/60 relative ml-auto inline-grid size-9 shrink-0 place-items-center overflow-hidden rounded-full outline-none transition-colors focus-visible:ring-[3px] disabled:cursor-not-allowed dark:disabled:bg-white/[0.06] [&_svg]:size-[18px]",
+        "bg-foreground text-background focus-visible:ring-ring/50 disabled:bg-muted disabled:text-muted-foreground/60 relative ml-auto inline-grid size-9 shrink-0 place-items-center overflow-hidden rounded-full @max-sm/prompt-input:size-8 outline-none transition-colors focus-visible:ring-[3px] disabled:cursor-not-allowed dark:disabled:bg-white/[0.06] [&_svg]:size-[18px]",
         loading && "disabled:bg-foreground disabled:text-background",
         className
       )}
@@ -1220,7 +1223,7 @@ const PromptInputAttachment = ({
         exit={{ filter: "blur(4px)", scale: 0.8 }}
         transition={SPRING}
         className={cn(
-          "bg-card flex h-9 items-center gap-2 rounded-xl pr-1 pl-2 text-sm font-medium shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:bg-background dark:shadow-none",
+          "bg-card flex h-9 items-center gap-2 rounded-xl pr-1 pl-2 text-sm font-medium @max-sm/prompt-input:h-8 @max-sm/prompt-input:gap-1.5 @max-sm/prompt-input:text-xs shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:bg-background dark:shadow-none",
           !onRemove && "pr-3",
           className
         )}
@@ -1230,7 +1233,9 @@ const PromptInputAttachment = ({
             {icon}
           </span>
         )}
-        <span className="max-w-44 truncate">{name}</span>
+        <span className="max-w-44 truncate @max-sm/prompt-input:max-w-28">
+          {name}
+        </span>
         {onRemove && (
           <motion.button
             type="button"
