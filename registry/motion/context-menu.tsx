@@ -1,7 +1,12 @@
 "use client";
 
 import { ChevronRightIcon } from "lucide-react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useIsPresent,
+} from "motion/react";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -58,6 +63,7 @@ const MenuList = ({
     text: "",
   });
   const highlightId = React.useId();
+  const isPresent = useIsPresent();
 
   React.useEffect(
     () => () => window.clearTimeout(typeaheadRef.current.timer),
@@ -120,7 +126,9 @@ const MenuList = ({
     hoveredRef.current = false;
     event.stopPropagation();
     const last = items.length - 1;
-    const current = activeIndex ?? -1;
+    const current = itemRefs.current.indexOf(
+      document.activeElement as HTMLButtonElement
+    );
     const target = {
       ArrowDown: current >= last ? 0 : current + 1,
       ArrowUp: current <= 0 ? last : current - 1,
@@ -175,7 +183,10 @@ const MenuList = ({
         setOpenSub(null);
         event.currentTarget.focus({ preventScroll: true });
       }}
-      className="bg-popover text-popover-foreground min-w-44 rounded-lg border p-1 shadow-lg outline-none"
+      className={cn(
+        "bg-popover text-popover-foreground min-w-44 rounded-lg border p-1 shadow-lg outline-none",
+        !isPresent && "pointer-events-none"
+      )}
     >
       {items.map((item, index) => {
         const hasSub = Boolean(item.items?.length);
@@ -199,7 +210,7 @@ const MenuList = ({
               }}
               onFocus={() => setActiveIndex(index)}
               onClick={(event) => {
-                if (closingRef.current) {
+                if (closingRef.current || !isPresent) {
                   return;
                 }
                 if (hasSub) {
