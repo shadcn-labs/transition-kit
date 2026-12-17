@@ -174,7 +174,7 @@ export const PromptInputDemo = () => {
     setAttachments((current) => current.filter((item) => item.id !== id));
 
   return (
-    <div className="@container flex w-full max-w-xl flex-col pt-24">
+    <div className="flex w-full max-w-xl flex-col pt-24">
       <PromptInput
         value={prompt}
         onValueChange={setPrompt}
@@ -237,7 +237,6 @@ export const PromptInputDemo = () => {
               models={models}
               value={model}
               onValueChange={setModel}
-              className="@max-[26rem]:hidden"
             />
             <PromptInputSubmit />
           </PromptInputToolbar>

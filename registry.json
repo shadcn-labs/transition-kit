@@ -1910,25 +1910,6 @@
       ]
     },
     {
-      "name": "motion/kanban-board",
-      "type": "registry:component",
-      "title": "Kanban Board",
-      "description": "Drag cards between columns. The card lifts and tilts with your speed, the others make room, and it springs into its new slot.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": ".registry-build/registry/motion/kanban-board.tsx",
-          "target": "components/motion/kanban-board.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "categories": [
-        "motion"
-      ]
-    },
-    {
       "name": "motion/snap-sheet",
       "type": "registry:component",
       "title": "Snap Sheet",

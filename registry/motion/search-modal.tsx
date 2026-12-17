@@ -914,7 +914,7 @@ const SearchModalFooter = ({
       <Kbd>↓</Kbd>
       Navigate
     </span>
-    <span className="hidden items-center gap-1.5 sm:flex">
+    <span className="flex items-center gap-1.5">
       <Kbd>
         <CornerDownLeftIcon className="size-3" />
       </Kbd>

@@ -9,7 +9,6 @@ import { ItemCard } from "@/components/item-grid";
 import { ElasticSliderDemo } from "@/examples/motion/elastic-slider-demo";
 import { ExpandableTabsDemo } from "@/examples/motion/expandable-tabs-demo";
 import { HoldButtonDemo } from "@/examples/motion/hold-button-demo";
-import { KanbanBoardDemo } from "@/examples/motion/kanban-board-demo";
 import { NotificationCenterDemo } from "@/examples/motion/notification-center-demo";
 import { PromptInputDemo } from "@/examples/motion/prompt-input-demo";
 import { SearchModalDemo } from "@/examples/motion/search-modal-demo";
@@ -26,12 +25,6 @@ const SECTIONS = {
       Demo: SortableListDemo,
       hint: "Drag a row by its handle",
       name: "motion/sortable-list",
-    },
-    {
-      Demo: KanbanBoardDemo,
-      hint: "Drag a card to another column",
-      name: "motion/kanban-board",
-      wide: true,
     },
   ],
   inputs: [
