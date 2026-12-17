@@ -1,4 +1,9 @@
-import { createFileRoute, Link, useLoaderData } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Link,
+  redirect,
+  useLoaderData,
+} from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { Check, Minus, Plus } from "lucide-react";
 import { useState } from "react";
@@ -414,6 +419,11 @@ const PricingPage = () => {
 };
 
 export const Route = createFileRoute("/_site/pricing")({
+  beforeLoad: () => {
+    if (!PRO_SALES_OPEN) {
+      throw redirect({ href: ROUTES.DOCS });
+    }
+  },
   component: PricingPage,
   head: () => metadata,
   headers: () => ({

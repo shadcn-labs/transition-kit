@@ -150,7 +150,7 @@ const ElasticSlider = ({
         <motion.span
           aria-hidden="true"
           data-slot="elastic-slider-start"
-          className="text-muted-foreground/70 flex shrink-0 [&_svg:not([class*='size-'])]:size-3.5"
+          className="text-muted-foreground/70 flex shrink-0 [&_svg:not([class*='size-'])]:size-5"
           style={{ x: startX }}
         >
           {startIcon}
@@ -207,7 +207,7 @@ const ElasticSlider = ({
         <motion.span
           aria-hidden="true"
           data-slot="elastic-slider-end"
-          className="text-muted-foreground/70 flex shrink-0 [&_svg:not([class*='size-'])]:size-3.5"
+          className="text-muted-foreground/70 flex shrink-0 [&_svg:not([class*='size-'])]:size-5"
           style={{ x: endX }}
         >
           {endIcon}

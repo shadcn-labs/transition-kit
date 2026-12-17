@@ -708,165 +708,6 @@
       ]
     },
     {
-      "name": "page/slide",
-      "type": "registry:item",
-      "title": "Slide",
-      "description": "Pages slide past each other; backward navigations reverse.",
-      "registryDependencies": [
-        "https://transition-kit.space/r/page-transition.json"
-      ],
-      "css": {
-        "::view-transition-old(.tk-page-slide), ::view-transition-new(.tk-page-slide)": {
-          "--tk-page-dir": "1"
-        },
-        "::view-transition-old(.tk-page-slide.tk-page-back), ::view-transition-new(.tk-page-slide.tk-page-back)": {
-          "--tk-page-dir": "-1"
-        },
-        "::view-transition-old(.tk-page-slide)": {
-          "animation": "tk-page-slide-out var(--tk-page-duration, 400ms) var(--tk-page-easing, cubic-bezier(0.4, 0, 0.2, 1)) both"
-        },
-        "::view-transition-new(.tk-page-slide)": {
-          "animation": "tk-page-slide-in var(--tk-page-duration, 400ms) var(--tk-page-easing, cubic-bezier(0.4, 0, 0.2, 1)) both"
-        },
-        "@keyframes tk-page-slide-out": {
-          "from": {
-            "transform": "translateX(0)"
-          },
-          "to": {
-            "transform": "translateX(calc(-100% * var(--tk-page-dir)))"
-          }
-        },
-        "@keyframes tk-page-slide-in": {
-          "from": {
-            "transform": "translateX(calc(100% * var(--tk-page-dir)))"
-          },
-          "to": {
-            "transform": "translateX(0)"
-          }
-        }
-      },
-      "categories": [
-        "page"
-      ]
-    },
-    {
-      "name": "page/scale",
-      "type": "registry:item",
-      "title": "Scale",
-      "description": "The new page scales up while the old one fades out.",
-      "registryDependencies": [
-        "https://transition-kit.space/r/page-transition.json"
-      ],
-      "css": {
-        "::view-transition-image-pair(.tk-page-scale.tk-page-exit)": {
-          "--tk-page-x": "calc( (max(0px, var(--tk-exit-cx) - 50vw) + min(100%, var(--tk-exit-cx) + 50vw)) / 2 )",
-          "--tk-page-y": "calc( (max(0px, var(--tk-exit-cy) - 50vh) + min(100%, var(--tk-exit-cy) + 50vh)) / 2 )"
-        },
-        "::view-transition-image-pair(.tk-page-scale.tk-page-enter)": {
-          "--tk-page-x": "calc( ( max(0px, var(--tk-enter-cx) - 50vw) + min(100%, var(--tk-enter-cx) + 50vw) ) / 2 )",
-          "--tk-page-y": "calc( ( max(0px, var(--tk-enter-cy) - 50vh) + min(100%, var(--tk-enter-cy) + 50vh) ) / 2 )"
-        },
-        "::view-transition-old(.tk-page-scale), ::view-transition-new(.tk-page-scale)": {
-          "transform-origin": "var(--tk-page-x) var(--tk-page-y)"
-        },
-        "::view-transition-old(.tk-page-scale)": {
-          "animation": "tk-page-scale-out var(--tk-page-duration, 500ms) var(--tk-page-easing, cubic-bezier(0.16, 1, 0.3, 1)) both"
-        },
-        "::view-transition-new(.tk-page-scale)": {
-          "animation": "tk-page-scale-in var(--tk-page-duration, 500ms) var(--tk-page-easing, cubic-bezier(0.16, 1, 0.3, 1)) both"
-        },
-        "@keyframes tk-page-scale-out": {
-          "from": {
-            "transform": "scale(1)",
-            "opacity": "1"
-          },
-          "to": {
-            "transform": "scale(0.8)",
-            "opacity": "0"
-          }
-        },
-        "@keyframes tk-page-scale-in": {
-          "from": {
-            "transform": "scale(1.2)",
-            "opacity": "0"
-          },
-          "to": {
-            "transform": "scale(1)",
-            "opacity": "1"
-          }
-        }
-      },
-      "categories": [
-        "page"
-      ]
-    },
-    {
-      "name": "page/flip",
-      "type": "registry:item",
-      "title": "Flip",
-      "description": "A 3D card flip around the vertical axis.",
-      "registryDependencies": [
-        "https://transition-kit.space/r/page-transition.json"
-      ],
-      "css": {
-        "::view-transition-image-pair(.tk-page-flip.tk-page-exit)": {
-          "--tk-page-x": "calc( (max(0px, var(--tk-exit-cx) - 50vw) + min(100%, var(--tk-exit-cx) + 50vw)) / 2 )",
-          "--tk-page-y": "calc( (max(0px, var(--tk-exit-cy) - 50vh) + min(100%, var(--tk-exit-cy) + 50vh)) / 2 )",
-          "--tk-page-left": "max(0px, var(--tk-exit-cx) - 50vw)",
-          "--tk-page-right": "min(100%, var(--tk-exit-cx) + 50vw)"
-        },
-        "::view-transition-image-pair(.tk-page-flip.tk-page-enter)": {
-          "--tk-page-x": "calc( ( max(0px, var(--tk-enter-cx) - 50vw) + min(100%, var(--tk-enter-cx) + 50vw) ) / 2 )",
-          "--tk-page-y": "calc( ( max(0px, var(--tk-enter-cy) - 50vh) + min(100%, var(--tk-enter-cy) + 50vh) ) / 2 )",
-          "--tk-page-left": "max(0px, var(--tk-enter-cx) - 50vw)",
-          "--tk-page-right": "min(100%, var(--tk-enter-cx) + 50vw)"
-        },
-        "::view-transition-image-pair(.tk-page-flip)": {
-          "perspective": "1200px",
-          "perspective-origin": "var(--tk-page-x) var(--tk-page-y)"
-        },
-        "::view-transition-old(.tk-page-flip), ::view-transition-new(.tk-page-flip)": {
-          "--tk-page-dir": "1",
-          "backface-visibility": "hidden"
-        },
-        "::view-transition-old(.tk-page-flip)": {
-          "transform-origin": "var(--tk-page-left) var(--tk-page-y)",
-          "animation": "tk-page-flip-out var(--tk-page-duration, 600ms) var(--tk-page-easing, ease-in-out) both"
-        },
-        "::view-transition-new(.tk-page-flip)": {
-          "transform-origin": "var(--tk-page-right) var(--tk-page-y)",
-          "animation": "tk-page-flip-in var(--tk-page-duration, 600ms) var(--tk-page-easing, ease-in-out) both"
-        },
-        "::view-transition-old(.tk-page-flip.tk-page-back)": {
-          "--tk-page-dir": "-1",
-          "transform-origin": "var(--tk-page-right) var(--tk-page-y)"
-        },
-        "::view-transition-new(.tk-page-flip.tk-page-back)": {
-          "--tk-page-dir": "-1",
-          "transform-origin": "var(--tk-page-left) var(--tk-page-y)"
-        },
-        "@keyframes tk-page-flip-out": {
-          "from": {
-            "transform": "rotateY(0deg)"
-          },
-          "to": {
-            "transform": "rotateY(calc(-90deg * var(--tk-page-dir)))"
-          }
-        },
-        "@keyframes tk-page-flip-in": {
-          "from": {
-            "transform": "rotateY(calc(90deg * var(--tk-page-dir)))"
-          },
-          "to": {
-            "transform": "rotateY(0deg)"
-          }
-        }
-      },
-      "categories": [
-        "page"
-      ]
-    },
-    {
       "name": "page/blur",
       "type": "registry:item",
       "title": "Blur",
@@ -914,339 +755,6 @@
             "filter": "blur(0)",
             "opacity": "1",
             "transform": "scale(1)"
-          }
-        }
-      },
-      "categories": [
-        "page"
-      ]
-    },
-    {
-      "name": "page/rotate",
-      "type": "registry:item",
-      "title": "Rotate",
-      "description": "The new page rotates in while the old one fades out.",
-      "registryDependencies": [
-        "https://transition-kit.space/r/page-transition.json"
-      ],
-      "css": {
-        "::view-transition-image-pair(.tk-page-rotate.tk-page-exit)": {
-          "--tk-page-x": "calc( (max(0px, var(--tk-exit-cx) - 50vw) + min(100%, var(--tk-exit-cx) + 50vw)) / 2 )",
-          "--tk-page-y": "calc( (max(0px, var(--tk-exit-cy) - 50vh) + min(100%, var(--tk-exit-cy) + 50vh)) / 2 )"
-        },
-        "::view-transition-image-pair(.tk-page-rotate.tk-page-enter)": {
-          "--tk-page-x": "calc( ( max(0px, var(--tk-enter-cx) - 50vw) + min(100%, var(--tk-enter-cx) + 50vw) ) / 2 )",
-          "--tk-page-y": "calc( ( max(0px, var(--tk-enter-cy) - 50vh) + min(100%, var(--tk-enter-cy) + 50vh) ) / 2 )"
-        },
-        "::view-transition-old(.tk-page-rotate), ::view-transition-new(.tk-page-rotate)": {
-          "--tk-page-dir": "1",
-          "transform-origin": "var(--tk-page-x) var(--tk-page-y)"
-        },
-        "::view-transition-old(.tk-page-rotate.tk-page-back), ::view-transition-new(.tk-page-rotate.tk-page-back)": {
-          "--tk-page-dir": "-1"
-        },
-        "::view-transition-old(.tk-page-rotate)": {
-          "animation": "tk-page-rotate-out var(--tk-page-duration, 500ms) var(--tk-page-easing, cubic-bezier(0.4, 0, 0.2, 1)) both"
-        },
-        "::view-transition-new(.tk-page-rotate)": {
-          "animation": "tk-page-rotate-in var(--tk-page-duration, 500ms) var(--tk-page-easing, cubic-bezier(0.4, 0, 0.2, 1)) both"
-        },
-        "@keyframes tk-page-rotate-out": {
-          "from": {
-            "transform": "rotate(0deg) scale(1)",
-            "opacity": "1"
-          },
-          "to": {
-            "transform": "rotate(calc(-10deg * var(--tk-page-dir))) scale(0.9)",
-            "opacity": "0"
-          }
-        },
-        "@keyframes tk-page-rotate-in": {
-          "from": {
-            "transform": "rotate(calc(10deg * var(--tk-page-dir))) scale(0.9)",
-            "opacity": "0"
-          },
-          "to": {
-            "transform": "rotate(0deg) scale(1)",
-            "opacity": "1"
-          }
-        }
-      },
-      "categories": [
-        "page"
-      ]
-    },
-    {
-      "name": "page/zoom",
-      "type": "registry:item",
-      "title": "Zoom",
-      "description": "The old page zooms out as the new one zooms in.",
-      "registryDependencies": [
-        "https://transition-kit.space/r/page-transition.json"
-      ],
-      "css": {
-        "::view-transition-image-pair(.tk-page-zoom.tk-page-exit)": {
-          "--tk-page-x": "calc( (max(0px, var(--tk-exit-cx) - 50vw) + min(100%, var(--tk-exit-cx) + 50vw)) / 2 )",
-          "--tk-page-y": "calc( (max(0px, var(--tk-exit-cy) - 50vh) + min(100%, var(--tk-exit-cy) + 50vh)) / 2 )"
-        },
-        "::view-transition-image-pair(.tk-page-zoom.tk-page-enter)": {
-          "--tk-page-x": "calc( ( max(0px, var(--tk-enter-cx) - 50vw) + min(100%, var(--tk-enter-cx) + 50vw) ) / 2 )",
-          "--tk-page-y": "calc( ( max(0px, var(--tk-enter-cy) - 50vh) + min(100%, var(--tk-enter-cy) + 50vh) ) / 2 )"
-        },
-        "::view-transition-old(.tk-page-zoom), ::view-transition-new(.tk-page-zoom)": {
-          "transform-origin": "var(--tk-page-x) var(--tk-page-y)"
-        },
-        "::view-transition-old(.tk-page-zoom)": {
-          "animation": "tk-page-zoom-out var(--tk-page-duration, 400ms) var(--tk-page-easing, cubic-bezier(0.4, 0, 0.2, 1)) both"
-        },
-        "::view-transition-new(.tk-page-zoom)": {
-          "animation": "tk-page-zoom-in var(--tk-page-duration, 400ms) var(--tk-page-easing, cubic-bezier(0.4, 0, 0.2, 1)) both"
-        },
-        "@keyframes tk-page-zoom-out": {
-          "from": {
-            "transform": "scale(1)",
-            "opacity": "1"
-          },
-          "to": {
-            "transform": "scale(0.5)",
-            "opacity": "0"
-          }
-        },
-        "@keyframes tk-page-zoom-in": {
-          "from": {
-            "transform": "scale(2)",
-            "opacity": "0"
-          },
-          "to": {
-            "transform": "scale(1)",
-            "opacity": "1"
-          }
-        }
-      },
-      "categories": [
-        "page"
-      ]
-    },
-    {
-      "name": "page/curtain",
-      "type": "registry:item",
-      "title": "Curtain",
-      "description": "The new page opens out of a centre strip as the old one closes into it.",
-      "registryDependencies": [
-        "https://transition-kit.space/r/page-transition.json"
-      ],
-      "css": {
-        "::view-transition-image-pair(.tk-page-curtain.tk-page-exit)": {
-          "--tk-page-x": "calc( (max(0px, var(--tk-exit-cx) - 50vw) + min(100%, var(--tk-exit-cx) + 50vw)) / 2 )"
-        },
-        "::view-transition-image-pair(.tk-page-curtain.tk-page-enter)": {
-          "--tk-page-x": "calc( ( max(0px, var(--tk-enter-cx) - 50vw) + min(100%, var(--tk-enter-cx) + 50vw) ) / 2 )"
-        },
-        "::view-transition-old(.tk-page-curtain)": {
-          "animation": "tk-page-curtain-out var(--tk-page-duration, 600ms) var(--tk-page-easing, cubic-bezier(0.65, 0, 0.35, 1)) both"
-        },
-        "::view-transition-new(.tk-page-curtain)": {
-          "animation": "tk-page-curtain-in var(--tk-page-duration, 600ms) var(--tk-page-easing, cubic-bezier(0.65, 0, 0.35, 1)) both"
-        },
-        "@keyframes tk-page-curtain-out": {
-          "from": {
-            "clip-path": "inset(0 0 0 0)",
-            "opacity": "1"
-          },
-          "to": {
-            "clip-path": "inset(0 calc(100% - var(--tk-page-x)) 0 var(--tk-page-x))",
-            "opacity": "0"
-          }
-        },
-        "@keyframes tk-page-curtain-in": {
-          "from": {
-            "clip-path": "inset(0 calc(100% - var(--tk-page-x)) 0 var(--tk-page-x))"
-          },
-          "to": {
-            "clip-path": "inset(0 0 0 0)"
-          }
-        }
-      },
-      "categories": [
-        "page"
-      ]
-    },
-    {
-      "name": "page/page-curl",
-      "type": "registry:item",
-      "title": "Page Curl",
-      "description": "The old page curls up from the corner like a book page.",
-      "registryDependencies": [
-        "https://transition-kit.space/r/page-transition.json"
-      ],
-      "css": {
-        "::view-transition-image-pair(.tk-page-page-curl.tk-page-exit)": {
-          "--tk-page-x": "calc( (max(0px, var(--tk-exit-cx) - 50vw) + min(100%, var(--tk-exit-cx) + 50vw)) / 2 )",
-          "--tk-page-y": "calc( (max(0px, var(--tk-exit-cy) - 50vh) + min(100%, var(--tk-exit-cy) + 50vh)) / 2 )",
-          "--tk-page-left": "max(0px, var(--tk-exit-cx) - 50vw)",
-          "--tk-page-right": "min(100%, var(--tk-exit-cx) + 50vw)",
-          "--tk-page-bottom": "min(100%, var(--tk-exit-cy) + 50vh)"
-        },
-        "::view-transition-image-pair(.tk-page-page-curl.tk-page-enter)": {
-          "--tk-page-x": "calc( ( max(0px, var(--tk-enter-cx) - 50vw) + min(100%, var(--tk-enter-cx) + 50vw) ) / 2 )",
-          "--tk-page-y": "calc( ( max(0px, var(--tk-enter-cy) - 50vh) + min(100%, var(--tk-enter-cy) + 50vh) ) / 2 )",
-          "--tk-page-left": "max(0px, var(--tk-enter-cx) - 50vw)",
-          "--tk-page-right": "min(100%, var(--tk-enter-cx) + 50vw)",
-          "--tk-page-bottom": "min(100%, var(--tk-enter-cy) + 50vh)"
-        },
-        "::view-transition-group(.tk-page-page-curl.tk-page-exit)": {
-          "z-index": "1"
-        },
-        "::view-transition-image-pair(.tk-page-page-curl)": {
-          "perspective": "1400px",
-          "perspective-origin": "var(--tk-page-x) var(--tk-page-y)"
-        },
-        "::view-transition-old(.tk-page-page-curl)": {
-          "--tk-page-dir": "1",
-          "transform-origin": "var(--tk-page-right) var(--tk-page-bottom)",
-          "animation": "tk-page-page-curl-out var(--tk-page-duration, 650ms) var(--tk-page-easing, ease-in) both"
-        },
-        "::view-transition-old(.tk-page-page-curl.tk-page-back)": {
-          "--tk-page-dir": "-1",
-          "transform-origin": "var(--tk-page-left) var(--tk-page-bottom)"
-        },
-        "::view-transition-new(.tk-page-page-curl)": {
-          "transform-origin": "var(--tk-page-x) var(--tk-page-y)",
-          "animation": "tk-page-page-curl-in var(--tk-page-duration, 650ms) var(--tk-page-easing, ease-out) both"
-        },
-        "@keyframes tk-page-page-curl-out": {
-          "from": {
-            "transform": "rotateX(0deg) rotateY(0deg)",
-            "opacity": "1"
-          },
-          "to": {
-            "transform": "rotateX(20deg) rotateY(calc(-70deg * var(--tk-page-dir)))",
-            "opacity": "0"
-          }
-        },
-        "@keyframes tk-page-page-curl-in": {
-          "from": {
-            "transform": "scale(0.96)",
-            "opacity": "0.4"
-          },
-          "to": {
-            "transform": "scale(1)",
-            "opacity": "1"
-          }
-        }
-      },
-      "categories": [
-        "page"
-      ]
-    },
-    {
-      "name": "page/accordion",
-      "type": "registry:item",
-      "title": "Accordion",
-      "description": "The old page folds shut towards one edge as the new one unfolds from it.",
-      "registryDependencies": [
-        "https://transition-kit.space/r/page-transition.json"
-      ],
-      "css": {
-        "::view-transition-image-pair(.tk-page-accordion.tk-page-exit)": {
-          "--tk-page-y": "calc( (max(0px, var(--tk-exit-cy) - 50vh) + min(100%, var(--tk-exit-cy) + 50vh)) / 2 )",
-          "--tk-page-left": "max(0px, var(--tk-exit-cx) - 50vw)",
-          "--tk-page-right": "min(100%, var(--tk-exit-cx) + 50vw)"
-        },
-        "::view-transition-image-pair(.tk-page-accordion.tk-page-enter)": {
-          "--tk-page-y": "calc( ( max(0px, var(--tk-enter-cy) - 50vh) + min(100%, var(--tk-enter-cy) + 50vh) ) / 2 )",
-          "--tk-page-left": "max(0px, var(--tk-enter-cx) - 50vw)",
-          "--tk-page-right": "min(100%, var(--tk-enter-cx) + 50vw)"
-        },
-        "::view-transition-old(.tk-page-accordion), ::view-transition-new(.tk-page-accordion)": {
-          "transform-origin": "var(--tk-page-left) var(--tk-page-y)"
-        },
-        "::view-transition-old(.tk-page-accordion.tk-page-back), ::view-transition-new(.tk-page-accordion.tk-page-back)": {
-          "transform-origin": "var(--tk-page-right) var(--tk-page-y)"
-        },
-        "::view-transition-old(.tk-page-accordion)": {
-          "animation": "tk-page-accordion-out var(--tk-page-duration, 550ms) var(--tk-page-easing, ease-in-out) both"
-        },
-        "::view-transition-new(.tk-page-accordion)": {
-          "animation": "tk-page-accordion-in var(--tk-page-duration, 550ms) var(--tk-page-easing, ease-in-out) both"
-        },
-        "@keyframes tk-page-accordion-out": {
-          "from": {
-            "transform": "scaleX(1)",
-            "opacity": "1"
-          },
-          "to": {
-            "transform": "scaleX(0)",
-            "opacity": "0.4"
-          }
-        },
-        "@keyframes tk-page-accordion-in": {
-          "from": {
-            "transform": "scaleX(0)",
-            "opacity": "0.4"
-          },
-          "to": {
-            "transform": "scaleX(1)",
-            "opacity": "1"
-          }
-        }
-      },
-      "categories": [
-        "page"
-      ]
-    },
-    {
-      "name": "page/book-flip",
-      "type": "registry:item",
-      "title": "Book Flip",
-      "description": "The new page turns over the old one around a central spine.",
-      "registryDependencies": [
-        "https://transition-kit.space/r/page-transition.json"
-      ],
-      "css": {
-        "::view-transition-image-pair(.tk-page-book-flip.tk-page-exit)": {
-          "--tk-page-x": "calc( (max(0px, var(--tk-exit-cx) - 50vw) + min(100%, var(--tk-exit-cx) + 50vw)) / 2 )",
-          "--tk-page-y": "calc( (max(0px, var(--tk-exit-cy) - 50vh) + min(100%, var(--tk-exit-cy) + 50vh)) / 2 )"
-        },
-        "::view-transition-image-pair(.tk-page-book-flip.tk-page-enter)": {
-          "--tk-page-x": "calc( ( max(0px, var(--tk-enter-cx) - 50vw) + min(100%, var(--tk-enter-cx) + 50vw) ) / 2 )",
-          "--tk-page-y": "calc( ( max(0px, var(--tk-enter-cy) - 50vh) + min(100%, var(--tk-enter-cy) + 50vh) ) / 2 )"
-        },
-        "::view-transition-image-pair(.tk-page-book-flip)": {
-          "perspective": "1600px",
-          "perspective-origin": "var(--tk-page-x) var(--tk-page-y)"
-        },
-        "::view-transition-old(.tk-page-book-flip), ::view-transition-new(.tk-page-book-flip)": {
-          "--tk-page-dir": "1",
-          "transform-origin": "var(--tk-page-x) var(--tk-page-y)"
-        },
-        "::view-transition-old(.tk-page-book-flip.tk-page-back), ::view-transition-new(.tk-page-book-flip.tk-page-back)": {
-          "--tk-page-dir": "-1"
-        },
-        "::view-transition-old(.tk-page-book-flip)": {
-          "animation": "tk-page-book-flip-out var(--tk-page-duration, 700ms) var(--tk-page-easing, ease-in-out) both"
-        },
-        "::view-transition-new(.tk-page-book-flip)": {
-          "animation": "tk-page-book-flip-in var(--tk-page-duration, 700ms) var(--tk-page-easing, ease-in-out) both"
-        },
-        "@keyframes tk-page-book-flip-out": {
-          "from": {
-            "transform": "rotateX(0deg)",
-            "opacity": "1"
-          },
-          "to": {
-            "transform": "rotateX(calc(90deg * var(--tk-page-dir)))",
-            "opacity": "0.3"
-          }
-        },
-        "@keyframes tk-page-book-flip-in": {
-          "from": {
-            "transform": "rotateX(calc(-90deg * var(--tk-page-dir)))",
-            "opacity": "0.3"
-          },
-          "to": {
-            "transform": "rotateX(0deg)",
-            "opacity": "1"
           }
         }
       },
@@ -1602,272 +1110,105 @@
       ]
     },
     {
-      "name": "pagination",
-      "type": "registry:component",
-      "title": "Pagination",
-      "description": "Page numbers slide through a fixed window while the current-page pill glides to the one you picked.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "https://transition-kit.space/r/ui-transition.json"
-      ],
-      "files": [
-        {
-          "path": ".registry-build/registry/ui/pagination.tsx",
-          "target": "components/transitions/pagination.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "categories": [
-        "ui"
-      ]
-    },
-    {
-      "name": "select",
-      "type": "registry:component",
-      "title": "Select",
-      "description": "A select whose trigger grows into the list, the chosen option gliding back into place as it folds shut.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "https://transition-kit.space/r/ui-transition.json"
-      ],
-      "files": [
-        {
-          "path": ".registry-build/registry/ui/select.tsx",
-          "target": "components/transitions/select.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "css": {
-        "::view-transition-group(.tk-select-surface)": {
-          "border-radius": "var(--tk-ui-select-radius, var(--radius))",
-          "background": "var(--popover)",
-          "box-shadow": "0 0 0 1px var(--border)"
-        },
-        "::view-transition-image-pair(.tk-select-surface)": {
-          "overflow": "clip",
-          "border-radius": "inherit"
-        },
-        "::view-transition-old(.tk-select-surface), ::view-transition-new(.tk-select-surface)": {
-          "inline-size": "auto",
-          "block-size": "auto"
-        },
-        "::view-transition-old(.tk-select-surface.tk-down)": {
-          "animation-duration": "var(--tk-ui-exit)"
-        }
-      },
-      "categories": [
-        "ui"
-      ]
-    },
-    {
-      "name": "accordion",
+      "name": "motion/accordion",
       "type": "registry:component",
       "title": "Accordion",
-      "description": "Opening a panel grows its item and the items below glide down.",
+      "description": "Opening a panel springs it to its height while the text slides and sharpens in, and the chevron turns.",
       "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "https://transition-kit.space/r/ui-transition.json"
+        "lucide-react",
+        "motion"
       ],
       "files": [
         {
-          "path": ".registry-build/registry/ui/accordion.tsx",
-          "target": "components/transitions/accordion.tsx",
+          "path": ".registry-build/registry/motion/accordion.tsx",
+          "target": "components/motion/accordion.tsx",
           "type": "registry:component"
         }
       ],
       "categories": [
-        "ui"
+        "motion"
       ]
     },
     {
-      "name": "status-button",
+      "name": "motion/attachments",
       "type": "registry:component",
-      "title": "Status Button",
-      "description": "A button that morphs from idle to loading to success or error, resizing smoothly while its label and icon crossfade.",
+      "title": "Attachments",
+      "description": "A drop zone and attachment list for files, links, photos, voice notes and people. An outline marches while you drag, uploads show live progress, the waveform scrubs and removed items fold away.",
       "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "https://transition-kit.space/r/ui-transition.json",
-        "button"
+        "lucide-react",
+        "motion"
       ],
       "files": [
         {
-          "path": ".registry-build/registry/ui/status-button.tsx",
-          "target": "components/transitions/status-button.tsx",
+          "path": ".registry-build/registry/motion/attachments.tsx",
+          "target": "components/motion/attachments.tsx",
           "type": "registry:component"
         }
       ],
-      "css": {
-        "::view-transition-old(.tk-status-button-surface), ::view-transition-new(.tk-status-button-surface)": {
-          "block-size": "100%"
-        }
-      },
       "categories": [
-        "ui"
+        "motion"
       ]
     },
     {
-      "name": "morphing-popover",
-      "type": "registry:component",
-      "title": "Morphing Popover",
-      "description": "A trigger that morphs into its popover surface and back.",
-      "registryDependencies": [
-        "https://transition-kit.space/r/ui-transition.json"
-      ],
-      "files": [
-        {
-          "path": ".registry-build/registry/ui/morphing-popover.tsx",
-          "target": "components/transitions/morphing-popover.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "css": {
-        "::view-transition-group(.tk-morphing-popover-surface)": {
-          "border-radius": "var( --tk-ui-morphing-popover-radius, calc(var(--radius) + 4px) )",
-          "background": "var(--popover)"
-        },
-        "::view-transition-image-pair(.tk-morphing-popover-surface)": {
-          "overflow": "clip",
-          "border-radius": "inherit",
-          "animation": "var(--tk-ui-move) var(--tk-ui-ease) both tk-morphing-popover-lift"
-        },
-        "::view-transition-image-pair(.tk-morphing-popover-surface.tk-down)": {
-          "animation-direction": "reverse"
-        },
-        "::view-transition-old(.tk-morphing-popover-surface), ::view-transition-new(.tk-morphing-popover-surface)": {
-          "inline-size": "auto",
-          "block-size": "auto"
-        },
-        "::view-transition-old(.tk-morphing-popover-center), ::view-transition-new(.tk-morphing-popover-center)": {
-          "inset-inline": "0",
-          "margin-inline": "auto"
-        },
-        "::view-transition-old(.tk-morphing-popover-end), ::view-transition-new(.tk-morphing-popover-end)": {
-          "inset-inline": "auto 0"
-        },
-        "::view-transition-old(.tk-morphing-popover-top), ::view-transition-new(.tk-morphing-popover-top)": {
-          "inset-block": "auto 0"
-        },
-        "::view-transition-old(.tk-morphing-popover-surface.tk-down)": {
-          "animation-duration": "var(--tk-ui-exit)"
-        },
-        "@keyframes tk-morphing-popover-lift": {
-          "from": {
-            "box-shadow": "0 0 0 1px var(--border), 0 1px 2px 0 rgb(0 0 0 / 0.05), 0 0 0 0 transparent"
-          },
-          "to": {
-            "box-shadow": "0 0 0 1px var(--border), 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)"
-          }
-        }
-      },
-      "categories": [
-        "ui"
-      ]
-    },
-    {
-      "name": "product-gallery",
-      "type": "registry:component",
-      "title": "Product Gallery",
-      "description": "A hero image with a thumbnail strip. The chosen thumbnail grows into the hero while the old hero shrinks back into its slot.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "https://transition-kit.space/r/ui-transition.json"
-      ],
-      "files": [
-        {
-          "path": ".registry-build/registry/ui/product-gallery.tsx",
-          "target": "components/transitions/product-gallery.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "css": {
-        ":root": {
-          "--tk-ui-product-gallery-radius": "calc(var(--radius) + 4px)",
-          "--tk-ui-product-gallery-thumb-radius": "var(--radius)"
-        },
-        "::view-transition-old(.tk-product-gallery-image), ::view-transition-new(.tk-product-gallery-image)": {
-          "block-size": "100%",
-          "object-fit": "cover",
-          "object-position": "center"
-        },
-        "::view-transition-group(.tk-product-gallery-hero)": {
-          "--tk-ui-radius": "var(--tk-ui-product-gallery-radius)",
-          "--tk-ui-product-gallery-from": "var(--tk-ui-product-gallery-thumb-radius)"
-        },
-        "::view-transition-group(.tk-product-gallery-leaving)": {
-          "--tk-ui-radius": "var(--tk-ui-product-gallery-thumb-radius)",
-          "--tk-ui-product-gallery-from": "var(--tk-ui-product-gallery-radius)"
-        },
-        "::view-transition-image-pair(.tk-product-gallery-hero), ::view-transition-image-pair(.tk-product-gallery-leaving)": {
-          "animation": "var(--tk-ui-move) var(--tk-ui-ease) var(--tk-ui-delay, 0s) both tk-product-gallery-radius"
-        },
-        "::view-transition-group(.tk-product-gallery-control)": {
-          "z-index": "20"
-        },
-        "@keyframes tk-product-gallery-radius": {
-          "from": {
-            "border-radius": "var(--tk-ui-product-gallery-from)"
-          }
-        }
-      },
-      "categories": [
-        "ui"
-      ]
-    },
-    {
-      "name": "animated-list",
-      "type": "registry:component",
-      "title": "Animated List",
-      "description": "A list whose items pop in, fade out and glide into place as they change.",
-      "registryDependencies": [
-        "https://transition-kit.space/r/ui-transition.json"
-      ],
-      "files": [
-        {
-          "path": ".registry-build/registry/ui/animated-list.tsx",
-          "target": "components/transitions/animated-list.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "css": {
-        "::view-transition-group(.tk-animated-list-viewport)": {
-          "overflow": "clip"
-        }
-      },
-      "categories": [
-        "ui"
-      ]
-    },
-    {
-      "name": "filter-grid",
+      "name": "motion/filter-grid",
       "type": "registry:component",
       "title": "Filter Grid",
       "description": "Filter a grid with chips and search, and switch between grid and list. Matches reflow into place, the rest pop out, and cards glide into rows.",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "registryDependencies": [
-        "https://transition-kit.space/r/ui-transition.json",
         "input"
       ],
       "files": [
         {
-          "path": ".registry-build/registry/ui/filter-grid.tsx",
-          "target": "components/transitions/filter-grid.tsx",
+          "path": ".registry-build/registry/motion/filter-grid.tsx",
+          "target": "components/motion/filter-grid.tsx",
           "type": "registry:component"
         }
       ],
       "categories": [
-        "ui"
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/morphing-popover",
+      "type": "registry:component",
+      "title": "Morphing Popover",
+      "description": "A trigger that morphs into its popover surface and back, its label gliding into the title.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/morphing-popover.tsx",
+          "target": "components/motion/morphing-popover.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/select",
+      "type": "registry:component",
+      "title": "Select",
+      "description": "A select whose trigger grows into the list, the chosen option gliding back into place as it folds shut.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/select.tsx",
+          "target": "components/motion/select.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
       ]
     },
     {
@@ -1890,37 +1231,18 @@
       ]
     },
     {
-      "name": "motion/sortable-list",
+      "name": "motion/parallax-carousel",
       "type": "registry:component",
-      "title": "Sortable List",
-      "description": "Drag rows to reorder them. The picked row lifts, its neighbours spring out of the way and it settles into the gap.",
+      "title": "Parallax Carousel",
+      "description": "A looping row of portrait cards that glides one card at a time. Each photo drifts slower than its card, and the progress bar fills while the front card waits.",
       "dependencies": [
         "lucide-react",
         "motion"
       ],
       "files": [
         {
-          "path": ".registry-build/registry/motion/sortable-list.tsx",
-          "target": "components/motion/sortable-list.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "categories": [
-        "motion"
-      ]
-    },
-    {
-      "name": "motion/snap-sheet",
-      "type": "registry:component",
-      "title": "Snap Sheet",
-      "description": "A bottom sheet you drag between resting heights. The backdrop dims with the drag and a flick down dismisses it.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": ".registry-build/registry/motion/snap-sheet.tsx",
-          "target": "components/motion/snap-sheet.tsx",
+          "path": ".registry-build/registry/motion/parallax-carousel.tsx",
+          "target": "components/motion/parallax-carousel.tsx",
           "type": "registry:component"
         }
       ],
@@ -1999,6 +1321,29 @@
         {
           "path": ".registry-build/registry/motion/notification-center.tsx",
           "target": "components/motion/notification-center.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/prompt-composer",
+      "type": "registry:component",
+      "title": "Prompt Composer",
+      "description": "An AI prompt box with rich attachment cards, @ mentions, / commands and a context window meter. Drop or paste files and a fan of file tiles springs up, uploads blur in with live progress, and the meter fills as the prompt grows.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://transition-kit.space/r/motion/prompt-input.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/prompt-composer.tsx",
+          "target": "components/motion/prompt-composer.tsx",
           "type": "registry:component"
         }
       ],

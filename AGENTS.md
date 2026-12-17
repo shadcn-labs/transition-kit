@@ -1,6 +1,6 @@
 # AGENTS.md
 
-transition-kit is a [Shadcn Labs](https://shadcn-labs.com) registry of theme, page and UI transitions for React, built on React 19.3's `<ViewTransition>`, `startTransition` and `addTransitionType`. The docs site is TanStack Start + Vite + Fumadocs, deployed to Cloudflare Workers. Its UI mirrors [pdfcn](https://github.com/shadcn-labs/pdfcn).
+transition-kit is a [Shadcn Labs](https://shadcn-labs.com) registry of animated React components built with Motion (GSAP allowed where it fits better), plus a small set of theme and page transitions built on React 19.3's `<ViewTransition>`, `startTransition` and `addTransitionType`. The docs site is TanStack Start + Vite + Fumadocs, deployed to Cloudflare Workers. Its UI mirrors [pdfcn](https://github.com/shadcn-labs/pdfcn).
 
 ## Commands
 
@@ -28,12 +28,13 @@ pnpm test:e2e         # Playwright: no page wider than 360/768/1280px; needs pnp
 | `registry/page/page-transition.tsx`     | Page core: `PageTransition`, `navigateWithTransition`.                                                                                                                                  |
 | `registry/page/page-transition.css`     | Rules shared by every page style.                                                                                                                                                       |
 | `registry/page/styles/<slug>.css`       | One page style. Shipped as the item's `css`.                                                                                                                                            |
-| `registry/ui/ui-transition.ts`          | UI core: `tk()`, `useTransitionNames`, `FORWARD`/`BACK` transition types.                                                                                                               |
-| `registry/ui/ui-transition.css`         | The composable `tk-*` View Transition Classes and `--tk-ui-*` settings.                                                                                                                 |
-| `registry/ui/<name>.tsx` / `.css`       | One UI component, plus optional component CSS shipped as the item's `css`.                                                                                                              |
+| `registry/ui/ui-transition.ts`          | Legacy UI core (`tk()`, `useTransitionNames`), kept only for the hidden Pro Lightbox. Don't build new components on it.                                                                 |
+| `registry/ui/ui-transition.css`         | The legacy core's `tk-*` View Transition Classes.                                                                                                                                       |
+| `registry/ui/theme-*.tsx`               | The two theme controls (Theme Toggle Button, Theme Mode Switch), the only View Transition UI items left.                                                                                |
 | `examples/<group>/*.tsx`                | Docs demos rendered by `<ComponentPreview>`; UI demos are `examples/ui/<slug>-demo.tsx`, exporting `<Slug>Demo`; `components/home-gallery.tsx` picks which ones the home page shows.    |
 | `content/docs/components/<group>/*.mdx` | One docs page per item; list it in that folder's `meta.json`.                                                                                                                           |
-| `components/component-catalog.tsx`      | Components index (`/docs/components`). Its `SECTIONS` must list every `group: "ui", kind: "component"` item once; `pnpm registry:build` fails otherwise.                                |
+| `components/component-catalog.tsx`      | Transitions index (`/docs/components`). Its `SECTIONS` must list every `group: "ui", kind: "component"` item (the theme controls) once; `pnpm registry:build` fails otherwise.          |
+| `lib/sections.ts`                       | Site sections (`/interactions`, `/components`, `/transitions`): sorts every component into Interactions or Components with a category; drives the galleries, header and docs sidebar.   |
 | `registry/motion/<name>.tsx`            | One Motion component (`group: "motion"`, item `motion/<name>`), installed to `components/motion/`, docs at `content/docs/motion/<name>.mdx`, demo at `examples/motion/<name>-demo.tsx`. |
 | `components/motion-catalog.tsx`         | Motion index (`/docs/motion`). Its `SECTIONS` must list every `group: "motion"` component once; `pnpm registry:build` fails otherwise.                                                  |
 
@@ -104,19 +105,13 @@ Exit snapshots are `::view-transition-old(.tk-page-<style>)`, enter snapshots ar
 
 Pivot transforms around what the user sees: `transform-origin: var(--tk-exit-cx) var(--tk-exit-cy)`.
 
-### UI
+### UI (legacy)
 
-Interactive components (tabs, carousel, sortable table, ...) in `registry/ui/<name>.tsx`, ported from transition-ui onto React's `<ViewTransition>`. The core item `ui/ui-transition` ships `registry/ui/ui-transition.ts` (`tk()`, `useTransitionNames`, `FORWARD`/`BACK` types) and `registry/ui/ui-transition.css` (the composable `tk-*` View Transition Classes: `tk-morph`, `tk-text`, `tk-clip`, `tk-spring`, `tk-slow`, `tk-top`, `tk-instant`, `tk-fade`, `tk-pop`, `tk-blur`, `tk-slide`, `tk-push`, `tk-roll`, `tk-forward`/`tk-back`/`tk-up`/`tk-down`, `tk-delay-1..8`; settings `--tk-ui-*`). A component may add `registry/ui/<name>.css` with classes prefixed `tk-<name>-`.
-
-- Animated state changes run in `startTransition(() => setState(...))`; never `flushSync` or `document.startViewTransition`.
-- Wrap each animated part in `<ViewTransition>` placed directly around its DOM element, and pass classes through `tk(...)` so the `tk-ui` base class (reduced motion) is always present: `<ViewTransition default="none" update={tk("tk-morph")}>`.
-- Shared elements (an element that moves between two places, e.g. the active tab pill) use `name={names("pill")}` from `useTransitionNames()` and `share={tk("tk-morph")}`, rendered in exactly one place at a time.
-- Direction comes from transition types, not state-derived classes (an exiting element keeps its previous render's props): `addTransitionType(FORWARD)` inside the `startTransition`, and class maps like `enter={{ [FORWARD]: tk("tk-slide", "tk-forward"), [BACK]: tk("tk-slide", "tk-back"), default: "none" }}`.
-- Guard no-op updates (selecting the active tab must not start a transition).
+On 2026-12-17 every View Transition UI component was removed; Accordion, Filter Grid, Morphing Popover and Select were rebuilt in Motion (`motion/<slug>`), and their old docs URLs 301 to the Motion pages (`src/server/request-routing.ts`, `REMOVED_PAGES`). Only the two theme controls remain in `registry/ui`. Don't add new View Transition UI components.
 
 ### Motion
 
-A second, full component library alongside the View Transition components, built with `motion/react`: free components now, with Pro components and blocks to follow. The docs sidebar and mobile nav switch between the two with `DocsLibrarySwitcher` (`/docs/components` vs `/docs/motion`). Motion components have no core: each file is self-contained, wraps itself in `<MotionConfig reducedMotion="user">` (and checks `useReducedMotion` for pointer-driven motion values), and follows the same shadcn conventions. The View Transition rules below (`startTransition`, no animation library) apply to `ui`, `theme` and `page` only.
+The component library, built with `motion/react` (GSAP is allowed when it fits the effect better, e.g. timeline or scroll-driven work): free components now, with Pro components and blocks to follow. Every component belongs to the Interactions or Components section in `lib/sections.ts`. Motion components have no core: each file is self-contained, wraps itself in `<MotionConfig reducedMotion="user">` (and checks `useReducedMotion` for pointer-driven motion values), and follows the same shadcn conventions. The View Transition rules below (`startTransition`, no animation library) apply to `theme`, `page` and the theme controls only.
 
 ## Rules
 

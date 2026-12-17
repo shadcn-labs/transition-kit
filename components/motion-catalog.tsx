@@ -6,29 +6,52 @@ import { Suspense } from "react";
 import { DemoCard, useSeen } from "@/components/component-catalog";
 import type { Entry } from "@/components/component-catalog";
 import { ItemCard } from "@/components/item-grid";
+import { AccordionDemo } from "@/examples/motion/accordion-demo";
+import { AttachmentsDemo } from "@/examples/motion/attachments-demo";
 import { Button3DDemo } from "@/examples/motion/button-3d-demo";
 import { ElasticSliderDemo } from "@/examples/motion/elastic-slider-demo";
 import { ExpandableTabsDemo } from "@/examples/motion/expandable-tabs-demo";
+import { FilterGridDemo } from "@/examples/motion/filter-grid-demo";
 import { HoldButtonDemo } from "@/examples/motion/hold-button-demo";
+import { MorphingPopoverDemo } from "@/examples/motion/morphing-popover-demo";
 import { NotificationCenterDemo } from "@/examples/motion/notification-center-demo";
+import { ParallaxCarouselDemo } from "@/examples/motion/parallax-carousel-demo";
+import { PromptComposerDemo } from "@/examples/motion/prompt-composer-demo";
 import { PromptInputDemo } from "@/examples/motion/prompt-input-demo";
 import { SearchModalDemo } from "@/examples/motion/search-modal-demo";
-import { SnapSheetDemo } from "@/examples/motion/snap-sheet-demo";
-import { SortableListDemo } from "@/examples/motion/sortable-list-demo";
+import { SelectDemo } from "@/examples/motion/select-demo";
 import { PRO_CATALOG } from "@/registry/pro-catalog";
 import type { ProCatalogItem } from "@/registry/pro-catalog";
 import { PRO_DEMOS } from "@/registry/pro/__index__";
 
 /** Sections of the Motion components index. Each one is a heading in content/docs/motion/index.mdx. */
 const SECTIONS = {
-  "drag-and-drop": [
+  collections: [
     {
-      Demo: SortableListDemo,
-      hint: "Drag a row by its handle",
-      name: "motion/sortable-list",
+      Demo: FilterGridDemo,
+      hint: "Filter, search or switch to list",
+      name: "motion/filter-grid",
+      wide: true,
     },
   ],
   inputs: [
+    {
+      Demo: PromptComposerDemo,
+      hint: "Drop a file, type @ or /",
+      name: "motion/prompt-composer",
+      wide: true,
+    },
+    {
+      Demo: AttachmentsDemo,
+      hint: "Drag a file in or remove one",
+      name: "motion/attachments",
+      wide: true,
+    },
+    {
+      Demo: SelectDemo,
+      hint: "Pick an option",
+      name: "motion/select",
+    },
     {
       Demo: PromptInputDemo,
       hint: "Remove a chip or pick a model",
@@ -50,6 +73,22 @@ const SECTIONS = {
       name: "motion/button-3d",
     },
   ],
+  media: [
+    {
+      Demo: ParallaxCarouselDemo,
+      hint: "Click a card, drag, or wait",
+      name: "motion/parallax-carousel",
+      wide: true,
+    },
+  ],
+  morphs: [
+    {
+      Demo: MorphingPopoverDemo,
+      hint: "Open the popover",
+      name: "motion/morphing-popover",
+    },
+    { Demo: AccordionDemo, hint: "Open a section", name: "motion/accordion" },
+  ],
   navigation: [
     {
       Demo: NotificationCenterDemo,
@@ -62,11 +101,6 @@ const SECTIONS = {
       name: "motion/expandable-tabs",
     },
     {
-      Demo: SnapSheetDemo,
-      hint: "Open the sheet and drag it",
-      name: "motion/snap-sheet",
-    },
-    {
       Demo: SearchModalDemo,
       hint: "Open it and start typing",
       name: "motion/search-modal",
@@ -75,6 +109,8 @@ const SECTIONS = {
 } satisfies Record<string, Entry[]>;
 
 export type MotionCatalogSectionId = keyof typeof SECTIONS;
+
+export const MOTION_CATALOG_ENTRIES: Entry[] = Object.values(SECTIONS).flat();
 
 export const MotionCatalogSection = ({
   section,
