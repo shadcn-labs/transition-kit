@@ -4,12 +4,11 @@ import { Heart, Plus, Star } from "lucide-react";
 
 import { ExternalLinkButton } from "@/components/external-link-button";
 import { PageTransition } from "@/components/page-transition";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { LINK, MAINTAINERS } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
 import { getStargazers } from "@/lib/github";
 import { tiers } from "@/lib/sponsors";
+import { Button3D } from "@/registry/motion/button-3d";
 import { createPageMetadata } from "@/seo/metadata";
 
 const metadata = createPageMetadata({
@@ -23,157 +22,131 @@ const loadStargazers = createServerFn({ method: "GET" }).handler(() =>
   getStargazers()
 );
 
+const MAINTAINER =
+  MAINTAINERS.find((maintainer) => maintainer.login === "AbdullahMukadam") ??
+  MAINTAINERS[0];
+
 const SponsorPage = () => {
   const stargazers = useLoaderData({ from: "/_site/sponsor" });
 
   return (
     <PageTransition>
       <section className="container-wrapper relative">
-        <div className="container max-w-2xl flex flex-col items-center gap-4 py-16 text-center md:py-20 lg:py-24">
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl from-foreground via-foreground to-foreground/65 bg-linear-to-b bg-clip-text text-transparent">
-            Support the project
+        <div className="container flex max-w-2xl flex-col items-center gap-5 pt-16 pb-12 text-center md:pt-20 lg:pt-24">
+          <span className="border-brand/25 bg-brand/10 text-brand-text inline-flex h-7 items-center gap-1.5 rounded-full border px-3 text-xs font-medium">
+            <Heart className="size-3.5" />
+            Sponsor
+          </span>
+          <h1 className="text-4xl font-normal tracking-tight text-balance sm:text-5xl">
+            Keep transition-kit free
           </h1>
-          <p className="text-base text-muted-foreground text-balance">
-            transition-kit is a free, open-source registry of theme, page and UI
-            transitions for React, maintained by Shadcn Labs. Every component is
-            free and that&apos;s not changing.
+          <p className="text-muted-foreground max-w-lg text-base text-balance">
+            Every component here is free and open source, and that&apos;s not
+            changing. Sponsoring pays for the time it takes to build the next
+            ones.
           </p>
-          <p className="text-sm text-muted-foreground text-balance">
-            We&apos;re not going to paywall features or gate transitions behind
-            a sponsorship tier. But if transition-kit made your project better,
-            or you just like that this exists in the open, sponsoring is a nice
-            way to say so. It helps us justify spending real time on it instead
-            of treating it like a side-of-desk thing.
+          <p className="text-muted-foreground max-w-lg text-sm text-balance">
+            Any amount helps. Not a money thing? A star or a share means a lot
+            too.
           </p>
-          <p className="text-sm text-muted-foreground text-balance">
-            Any amount is genuinely appreciated. And if money&apos;s not your
-            thing, starring the repo or sharing something you liked works too.
-          </p>
+        </div>
+      </section>
+
+      <section className="container-wrapper relative">
+        <div className="container max-w-md pb-16">
           <div
             id="maintainers"
-            className="mt-4 grid w-full scroll-mt-24 gap-3 text-left sm:grid-cols-2"
+            className="bezel scroll-mt-24 flex flex-col items-center gap-4 p-6 text-center"
           >
-            {MAINTAINERS.map((maintainer) => (
-              <div
-                key={maintainer.login}
-                className="bg-card ring-foreground/10 flex items-center gap-3 rounded-xl p-3 ring-1"
+            <img
+              src={MAINTAINER.avatar}
+              alt=""
+              width={64}
+              height={64}
+              className="ring-background size-16 rounded-full shadow-[0_0_0_1px_var(--border),0_8px_24px_-8px_var(--brand-glow)] ring-4"
+            />
+            <div className="flex flex-col gap-0.5">
+              <p className="text-base font-medium">{MAINTAINER.name}</p>
+              <p className="text-muted-foreground font-mono text-xs">
+                @{MAINTAINER.login}
+              </p>
+            </div>
+            <p className="text-muted-foreground max-w-xs text-sm text-balance">
+              Designs and builds every transition and component in the kit.
+            </p>
+            <Button3D asChild className="w-full">
+              <a
+                href={MAINTAINER.sponsor}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Sponsor ${MAINTAINER.name} on GitHub`}
               >
-                <img
-                  src={maintainer.avatar}
-                  alt=""
-                  width={40}
-                  height={40}
-                  className="ring-border size-10 rounded-full ring-1"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">
-                    {maintainer.name}
-                  </p>
-                  <p className="text-muted-foreground truncate font-mono text-xs">
-                    @{maintainer.login}
-                  </p>
-                </div>
-                <ExternalLinkButton
-                  sound="heart"
-                  size="sm"
-                  href={maintainer.sponsor}
-                  aria-label={`Sponsor ${maintainer.name} on GitHub`}
-                >
-                  <Heart />
-                  Sponsor
-                </ExternalLinkButton>
-              </div>
-            ))}
+                <Heart />
+                Sponsor on GitHub
+              </a>
+            </Button3D>
           </div>
         </div>
       </section>
 
       <section className="container-wrapper relative">
-        <div className="container max-w-2xl flex flex-col">
+        <div className="container flex max-w-2xl flex-col gap-3 pb-6">
+          <h2 className="text-muted-foreground px-1 text-xs font-medium tracking-wide uppercase">
+            Sponsors
+          </h2>
           {tiers.map((tier) => {
-            const filled = tier.sponsors.length;
-            const empty = tier.slots - filled;
-
+            const empty = Math.max(0, tier.slots - tier.sponsors.length);
             return (
               <div
                 key={tier.name}
-                className="flex flex-col gap-3 py-6 first-of-type:pt-0"
+                className="bezel flex flex-col gap-3 p-3 sm:flex-row sm:items-center"
               >
-                <div
-                  className="relative flex items-center justify-center rounded-md px-8 py-2.5"
-                  style={{
-                    background: tier.colors.bg,
-                    boxShadow:
-                      "inset 0 1px 1px rgba(255,255,255,0.35), inset 0 -1px 2px rgba(0,0,0,0.15), 0 1px 3px rgba(0,0,0,0.12)",
-                  }}
-                >
-                  {[
-                    "left-2.5 top-1/2 -translate-y-1/2",
-                    "right-2.5 top-1/2 -translate-y-1/2",
-                  ].map((pos) => (
-                    <span
-                      key={pos}
-                      className={`absolute size-2 rounded-full ${pos}`}
-                      style={{
-                        background: `radial-gradient(circle at 35% 35%, rgba(255,255,255,0.5), transparent 50%), ${tier.colors.bg}`,
-                        border: "1px solid rgba(0,0,0,0.15)",
-                        boxShadow:
-                          "inset 0 1px 2px rgba(0,0,0,0.3), inset 0 -1px 1px rgba(255,255,255,0.2), 0 1px 1px rgba(255,255,255,0.15)",
-                      }}
-                    />
-                  ))}
-                  <h3
-                    className="text-xs font-extrabold uppercase tracking-[0.2em]"
-                    style={{ color: tier.colors.text }}
-                  >
-                    {tier.name}
-                  </h3>
+                <div className="flex items-center gap-3 px-1 sm:w-36 sm:shrink-0">
+                  <span
+                    aria-hidden="true"
+                    className="size-7 shrink-0 rounded-full shadow-[inset_0_1px_1px_rgb(255_255_255/0.45),inset_0_-1px_2px_rgb(0_0_0/0.2),0_1px_2px_rgb(0_0_0/0.15)]"
+                    style={{ background: tier.colors.bg }}
+                  />
+                  <div className="flex flex-col">
+                    <h3 className="text-sm font-medium">{tier.name}</h3>
+                    <span className="text-muted-foreground text-xs whitespace-nowrap tabular-nums">
+                      {empty === 1 ? "1 spot open" : `${empty} spots open`}
+                    </span>
+                  </div>
                 </div>
-
-                <div
-                  className="grid gap-2 max-sm:grid-cols-[repeat(1,1fr)]! max-lg:grid-cols-[repeat(2,1fr)]!"
-                  style={{
-                    gridTemplateColumns: `repeat(${Math.min(tier.slots, 4)}, 1fr)`,
-                  }}
-                >
+                <div className="grid flex-1 grid-cols-3 gap-2">
                   {tier.sponsors.map((sponsor) => (
                     <a
                       key={sponsor.name}
                       href={sponsor.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-center rounded-md border p-6 transition-all hover:scale-[1.02]"
-                      style={{
-                        backgroundColor: tier.colors.slotBg,
-                        borderColor: tier.colors.slotBorder,
-                      }}
+                      className="bezel-inner group flex h-14 items-center justify-center px-3 transition-colors"
                     >
                       {sponsor.logo ? (
                         <img
                           src={sponsor.logo}
                           alt={sponsor.name}
-                          className="h-8 w-auto opacity-60 transition-opacity group-hover:opacity-100"
+                          className="h-6 w-auto opacity-70 transition-opacity group-hover:opacity-100"
                         />
                       ) : (
-                        <span className="text-sm font-medium text-foreground">
+                        <span className="truncate text-sm font-medium">
                           {sponsor.name}
                         </span>
                       )}
                     </a>
                   ))}
-
-                  {Array.from({ length: empty }).map((_, i) => (
+                  {Array.from({ length: empty }, (_, index) => (
                     <a
-                      key={`empty-${tier.name}-${i}`}
-                      href="#maintainers"
-                      aria-label={`Sponsor at ${tier.name} tier`}
-                      className="flex items-center justify-center rounded-md border border-dashed p-8 transition-all hover:scale-[1.02]"
-                      style={{ borderColor: tier.colors.slotBorder }}
+                      key={`${tier.name}-${index}`}
+                      href={MAINTAINER.sponsor}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Sponsor at the ${tier.name} tier`}
+                      className="group text-muted-foreground/70 hover:border-brand/40 hover:bg-brand/5 hover:text-brand-text focus-visible:ring-ring/50 flex h-14 items-center justify-center gap-1.5 rounded-lg border border-dashed text-xs font-medium transition-colors outline-none focus-visible:ring-[3px]"
                     >
-                      <Plus
-                        className="size-5"
-                        style={{ color: tier.colors.border, opacity: 0.5 }}
-                      />
+                      <Plus className="size-3.5 transition-transform duration-300 group-hover:rotate-90" />
+                      Your logo
                     </a>
                   ))}
                 </div>
@@ -186,16 +159,17 @@ const SponsorPage = () => {
       {stargazers.length > 0 && (
         <section className="container-wrapper relative">
           <div className="container max-w-2xl pt-6">
-            <Card className="shadow-none gap-4 py-4">
-              <CardHeader className="flex items-center gap-3 px-4">
-                <h3 className="text-xs font-bold uppercase tracking-wide text-foreground">
+            <div className="bezel flex flex-col gap-4 p-4">
+              <div className="flex items-center gap-2 px-1">
+                <Star className="text-muted-foreground size-3.5" />
+                <h2 className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
                   Stargazers
-                </h3>
-                <span className="text-xs tabular-nums text-muted-foreground">
+                </h2>
+                <span className="text-muted-foreground/70 text-xs tabular-nums">
                   {stargazers.length}
                 </span>
-              </CardHeader>
-              <CardContent className="flex flex-wrap justify-center gap-0 px-4">
+              </div>
+              <div className="flex flex-wrap justify-center gap-1">
                 {stargazers.map((user) => (
                   <a
                     key={user.login}
@@ -203,19 +177,19 @@ const SponsorPage = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     title={user.login}
-                    className="group relative p-1.5 transition-colors hover:bg-accent/50"
+                    className="group rounded-full p-0.5"
                   >
                     <img
                       src={user.avatar_url}
                       alt={user.login}
                       width={36}
                       height={36}
-                      className="rounded-full ring-1 ring-border transition-all group-hover:ring-foreground/30 group-hover:scale-110"
+                      className="ring-border group-hover:ring-brand/50 size-9 rounded-full ring-1 transition-[scale,box-shadow] duration-200 group-hover:scale-110"
                     />
                   </a>
                 ))}
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </div>
         </section>
       )}
@@ -223,21 +197,24 @@ const SponsorPage = () => {
       <section className="container-wrapper relative">
         <div className="container flex flex-col items-center gap-4 py-16 md:py-20 lg:py-24">
           <div className="flex flex-col items-center gap-2 text-center">
-            <h2 className="text-lg font-semibold tracking-tight">
+            <h2 className="text-2xl font-normal tracking-tight">
               Want to back the project?
             </h2>
-            <p className="max-w-sm text-sm text-muted-foreground">
-              Every bit helps — whether it&apos;s a sponsorship, a star, or
-              sharing something you found useful.
+            <p className="text-muted-foreground max-w-sm text-sm text-balance">
+              A sponsorship, a star or a share: every bit helps.
             </p>
           </div>
-          <div className="flex items-center gap-3">
-            <Button sound="heart" asChild>
-              <a href="#maintainers">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Button3D asChild>
+              <a
+                href={MAINTAINER.sponsor}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Heart />
-                Become a Sponsor
+                Become a sponsor
               </a>
-            </Button>
+            </Button3D>
             <ExternalLinkButton
               sound="star"
               variant="outline"

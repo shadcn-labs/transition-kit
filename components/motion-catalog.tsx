@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { DemoCard, useSeen } from "@/components/component-catalog";
 import type { Entry } from "@/components/component-catalog";
 import { ItemCard } from "@/components/item-grid";
+import { Button3DDemo } from "@/examples/motion/button-3d-demo";
 import { ElasticSliderDemo } from "@/examples/motion/elastic-slider-demo";
 import { ExpandableTabsDemo } from "@/examples/motion/expandable-tabs-demo";
 import { HoldButtonDemo } from "@/examples/motion/hold-button-demo";
@@ -42,6 +43,11 @@ const SECTIONS = {
       Demo: HoldButtonDemo,
       hint: "Press and hold",
       name: "motion/hold-button",
+    },
+    {
+      Demo: Button3DDemo,
+      hint: "Hover and press",
+      name: "motion/button-3d",
     },
   ],
   navigation: [

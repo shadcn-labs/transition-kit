@@ -1,6 +1,7 @@
 "use client";
 
 import { Link, useLocation } from "@tanstack/react-router";
+import { CircleIcon, Clock3Icon, SunMoonIcon, WavesIcon } from "lucide-react";
 
 import { DiscordIcon, GithubIcon, XIcon } from "@/components/icons";
 import { LogoMark } from "@/components/logo";
@@ -79,7 +80,16 @@ const SOCIALS = [
 ];
 
 const YEAR = new Date().getFullYear();
-const FOOTER_STYLES = ["circle-reveal", "wave-reveal", "clock-wipe"];
+const FOOTER_STYLES = [
+  {
+    Icon: CircleIcon,
+    label: "Circle reveal",
+    short: "Circle",
+    slug: "circle-reveal",
+  },
+  { Icon: WavesIcon, label: "Wave reveal", short: "Wave", slug: "wave-reveal" },
+  { Icon: Clock3Icon, label: "Clock wipe", short: "Clock", slug: "clock-wipe" },
+];
 
 const LINK_CLASS =
   "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 rounded-sm text-sm transition-colors outline-none focus-visible:ring-[3px]";
@@ -99,14 +109,19 @@ export const SiteFooter = () => {
     >
       <div className={isHome ? "rail" : "rail-wide"}>
         <div className="flex flex-col items-start justify-between gap-3 border-b px-4 py-4 sm:flex-row sm:items-center md:px-6">
-          <p className="text-muted-foreground text-sm">
-            <span className="text-foreground font-medium">
-              This footer is a demo too.
-            </span>{" "}
-            Flip the theme with:
+          <p className="text-muted-foreground flex items-center gap-3 text-sm">
+            <span className="bg-brand/10 text-brand-text grid size-8 shrink-0 place-items-center rounded-lg">
+              <SunMoonIcon className="size-4" aria-hidden="true" />
+            </span>
+            <span>
+              <span className="text-foreground font-medium">
+                This footer is a demo too.
+              </span>{" "}
+              Flip the theme with:
+            </span>
           </p>
           <div className="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto">
-            {FOOTER_STYLES.map((slug) => (
+            {FOOTER_STYLES.map(({ Icon, label, short, slug }) => (
               <button
                 key={slug}
                 type="button"
@@ -114,10 +129,14 @@ export const SiteFooter = () => {
                   playToggle();
                   toggleTheme({ origin: event, transition: slug });
                 }}
-                className="text-muted-foreground hover:text-foreground hover:border-brand/40 focus-visible:ring-ring/50 h-8 cursor-pointer rounded-md border px-2 font-mono text-[0.7rem] transition-colors sm:h-7 sm:px-2.5 sm:text-xs outline-none focus-visible:ring-[3px]"
+                className="group bg-card text-muted-foreground hover:text-foreground hover:border-brand/40 focus-visible:ring-ring/50 inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-medium shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-[color,border-color,scale] outline-none focus-visible:ring-[3px] active:scale-[0.96] dark:bg-white/[0.03]"
               >
-                <span className="sm:hidden">{slug.split("-")[0]}</span>
-                <span className="hidden sm:inline">{slug}</span>
+                <Icon
+                  className="text-brand size-3.5 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-12"
+                  aria-hidden="true"
+                />
+                <span className="sm:hidden">{short}</span>
+                <span className="hidden sm:inline">{label}</span>
               </button>
             ))}
           </div>

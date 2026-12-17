@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "attachments",
+    "button-3d",
     "elastic-slider",
     "expandable-tabs",
     "hold-button",

@@ -413,6 +413,11 @@ export const items: ItemSource[] = [
     "A bottom sheet you drag between resting heights. The backdrop dims with the drag and a flick down dismisses it."
   ),
   motionComponent(
+    "button-3d",
+    "3D Button",
+    "A glossy, raised button in six colours. It lifts on hover, presses in on click, and a light streak sweeps across it."
+  ),
+  motionComponent(
     "hold-button",
     "Hold Button",
     "A button you press and hold to confirm. A filled copy of the label wipes across, and letting go early springs it back."
