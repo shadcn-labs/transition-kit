@@ -82,7 +82,8 @@ const resolveImport = (specifier: string, from: string) => {
   );
 };
 
-const IMPORT_SPECIFIER = /(\bfrom\s*|\bimport\s*\(?\s*)(["'])([^"']+)\2/g;
+const IMPORT_SPECIFIER =
+  /((?<![\w$-])from\s*|(?<![\w$-])import\s*\(?\s*)(["'])([^"']+)\2/g;
 
 /** shadcn/ui primitives, installed from shadcn's registry by name (`button`). */
 const SHADCN_UI_IMPORT = "@/components/ui/";

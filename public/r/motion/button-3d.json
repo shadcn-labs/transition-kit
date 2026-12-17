@@ -4,7 +4,6 @@
   "title": "3D Button",
   "description": "A glossy, raised button in six colours. It lifts on hover, presses in on click, and a light streak sweeps across it.",
   "dependencies": [
-    ": tone.from,\n            ",
     "motion",
     "radix-ui"
   ],
