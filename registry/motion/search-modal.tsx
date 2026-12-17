@@ -229,7 +229,7 @@ const SearchModalPanel = ({
         exit="hidden"
         onKeyDown={onKeyDown}
         className={cn(
-          "border-border/60 bg-muted text-popover-foreground fixed inset-x-3 top-3 z-50 mx-auto flex max-w-[36rem] origin-top flex-col rounded-[16px] border p-[3px] shadow-[0_8px_30px_-12px_rgb(0_0_0/0.25)] sm:top-[14vh] dark:bg-card",
+          "bg-popover text-popover-foreground fixed inset-x-3 top-3 z-50 mx-auto flex max-w-[36rem] origin-top flex-col overflow-hidden rounded-xl border border-border/70 bg-clip-padding p-2 shadow-[0_24px_48px_-16px_rgb(0_0_0/0.18)] ring-4 ring-black/[0.03] sm:top-[14vh] dark:border-transparent dark:bg-neutral-900 dark:shadow-2xl dark:ring-neutral-800",
           className
         )}
         {...props}
@@ -262,7 +262,7 @@ const SearchModal = ({ open, ...props }: SearchModalProps) => {
 const Kbd = ({ className, ...props }: React.ComponentProps<"kbd">) => (
   <kbd
     className={cn(
-      "border-border bg-card text-muted-foreground inline-flex h-5 min-w-5 items-center justify-center gap-0.5 rounded-[5px] border px-1 font-sans text-[11px] font-medium shadow-[0_1px_0_rgb(0_0_0/0.04)] dark:bg-white/[0.06]",
+      "text-muted-foreground inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm bg-black/5 px-1 font-sans text-xs/none font-normal shadow-[inset_0_-1px_2px] shadow-black/10 select-none dark:bg-white/10 dark:shadow-white/10 [&_svg:not([class*='size-'])]:size-3",
       className
     )}
     {...props}
@@ -277,7 +277,7 @@ const SearchModalButton = ({
     type="button"
     data-slot="search-modal-button"
     className={cn(
-      "text-muted-foreground hover:bg-background/70 hover:text-foreground focus-visible:ring-ring/50 aria-pressed:text-foreground grid size-8 place-items-center rounded-lg outline-none transition-colors focus-visible:ring-[3px] dark:hover:bg-white/[0.06] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+      "text-muted-foreground hover:bg-background hover:text-foreground focus-visible:ring-ring/50 aria-pressed:bg-background aria-pressed:text-foreground grid size-7 place-items-center rounded-sm outline-none transition-colors focus-visible:ring-[3px] dark:hover:bg-white/[0.06] dark:aria-pressed:bg-white/[0.08] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
       className
     )}
     {...props}
@@ -340,11 +340,11 @@ const SearchModalInput = ({
   return (
     <div
       data-slot="search-modal-bar"
-      className="flex h-12 items-center gap-2.5 pr-1.5 pl-3.5"
+      className="border-border/70 bg-muted/40 flex h-9 items-center gap-2 rounded-md border pr-1 pl-2.5 dark:border-input dark:bg-input/50"
     >
       <SearchIcon
         aria-hidden="true"
-        className="text-muted-foreground size-4 shrink-0"
+        className="text-muted-foreground size-4 shrink-0 opacity-50"
       />
       <input
         type="text"
@@ -363,7 +363,7 @@ const SearchModalInput = ({
         onChange={(event) => onQueryChange(event.target.value)}
         onKeyDown={onKeyDown}
         className={cn(
-          "placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-[15px] outline-none",
+          "placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-sm outline-none",
           className
         )}
         {...props}
@@ -396,9 +396,9 @@ const SearchModalInput = ({
           type="button"
           aria-label="Close search"
           onClick={() => onOpenChange(false)}
-          className="focus-visible:ring-ring/50 rounded-[6px] outline-none focus-visible:ring-[3px]"
+          className="focus-visible:ring-ring/50 rounded-sm outline-none focus-visible:ring-[3px]"
         >
-          <Kbd className="hover:text-foreground h-6 px-1.5 transition-colors">
+          <Kbd className="hover:text-foreground px-1.5 transition-colors">
             Esc
           </Kbd>
         </button>
@@ -460,10 +460,7 @@ const SearchModalResults = ({
   return (
     <motion.div
       data-slot="search-modal-results"
-      className={cn(
-        "bg-card overflow-hidden rounded-[13px] shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:bg-background dark:shadow-none",
-        className
-      )}
+      className={cn("overflow-hidden", className)}
       {...props}
     >
       <div
@@ -473,9 +470,9 @@ const SearchModalResults = ({
         <motion.div
           ref={scrollerRef}
           layoutScroll
-          className="h-full max-h-[inherit] overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:thin]"
+          className="h-full max-h-[inherit] overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          <div ref={contentRef} className="p-1.5">
+          <div ref={contentRef} className="pt-1">
             {children}
           </div>
         </motion.div>
@@ -547,7 +544,7 @@ const SearchModalFilters = ({
             aria-label="Filter results"
             data-slot="search-modal-filters"
             className={cn(
-              "bg-muted mx-1.5 mt-1.5 mb-1 flex h-9 gap-0.5 overflow-x-auto rounded-lg p-0.5 [scrollbar-width:none] dark:bg-background",
+              "mt-2 flex h-8 gap-1 overflow-x-auto [scrollbar-width:none]",
               className
             )}
             {...props}
@@ -572,7 +569,7 @@ const SearchModalFilters = ({
                   onClick={() => active || onValueChange(filter.value)}
                   onKeyDown={(event) => onKeyDown(event, index)}
                   className={cn(
-                    "focus-visible:ring-ring/50 relative flex h-full min-w-fit flex-1 shrink-0 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium outline-none transition-colors duration-200 focus-visible:ring-[3px] disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+                    "focus-visible:ring-ring/50 relative flex h-full min-w-fit shrink-0 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium outline-none transition-colors duration-200 focus-visible:ring-[3px] disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
                     active
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -582,7 +579,7 @@ const SearchModalFilters = ({
                     <motion.span
                       layoutId="search-modal-filter"
                       aria-hidden="true"
-                      className="bg-background border-border/60 dark:bg-accent absolute inset-0 rounded-md border shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:shadow-none"
+                      className="bg-muted/70 border-border/50 absolute inset-0 rounded-md border dark:border-input dark:bg-input/50"
                     />
                   )}
                   {filter.icon && (
@@ -658,7 +655,6 @@ const SearchModalGroup = ({
   ...props
 }: SearchModalGroupProps) => {
   const headingId = React.useId();
-  const count = React.Children.toArray(children).length;
   return (
     <motion.div
       layout="position"
@@ -668,18 +664,15 @@ const SearchModalGroup = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.12 } }}
-      className={cn("relative flex flex-col [&+&]:mt-1.5", className)}
+      className={cn("relative flex flex-col", className)}
       {...props}
     >
       <div
         id={headingId}
         data-slot="search-modal-group-heading"
-        className="text-muted-foreground flex items-center justify-between px-2.5 pt-2.5 pb-1 text-xs font-medium"
+        className="text-muted-foreground px-3 pt-3 pb-1 text-xs font-medium"
       >
         {heading}
-        <span className="border-border/60 bg-background grid h-5 min-w-6 place-items-center rounded-md border px-1.5 dark:border-transparent dark:bg-white/[0.07]">
-          <Roll value={count} />
-        </span>
       </div>
       <div className="relative flex flex-col">
         <AnimatePresence mode="popLayout" initial={false}>
@@ -775,7 +768,7 @@ const SearchModalItem = ({
         }
       }}
       className={cn(
-        "data-highlighted:bg-muted relative flex min-h-13 cursor-pointer items-center gap-3 rounded-[10px] px-2.5 py-2 outline-none select-none",
+        "data-highlighted:border-border/50 data-highlighted:bg-muted/70 dark:data-highlighted:border-input dark:data-highlighted:bg-input/50 relative flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md border border-transparent px-2.5 py-1.5 outline-none select-none",
         className
       )}
       {...props}
@@ -783,7 +776,7 @@ const SearchModalItem = ({
       {media && (
         <span
           data-slot="search-modal-item-media"
-          className="relative grid size-10 shrink-0 place-items-center [&_img]:size-full [&_img]:object-cover"
+          className="relative grid size-7 shrink-0 place-items-center [&_img]:size-full [&_img]:object-cover"
         >
           {media}
         </span>
@@ -866,7 +859,7 @@ const SearchModalItemAction = ({
       onClick?.(event);
     }}
     className={cn(
-      "text-muted-foreground hover:bg-background hover:text-foreground focus-visible:ring-ring/50 grid size-7 place-items-center rounded-md outline-none transition-colors focus-visible:ring-[3px] dark:hover:bg-white/10 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5",
+      "text-muted-foreground hover:bg-background hover:text-foreground focus-visible:ring-ring/50 grid size-7 place-items-center rounded-sm outline-none transition-colors focus-visible:ring-[3px] dark:hover:bg-white/10 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5",
       className
     )}
     {...props}
@@ -877,7 +870,8 @@ const BADGE_TONES = {
   amber:
     "border-amber-500/15 bg-amber-500/10 text-amber-800 dark:text-amber-300",
   danger: "border-rose-500/15 bg-rose-500/10 text-rose-800 dark:text-rose-300",
-  neutral: "border-border bg-background text-foreground dark:bg-white/[0.04]",
+  neutral:
+    "border-border/70 bg-muted/40 text-muted-foreground dark:border-transparent dark:bg-white/[0.07]",
   success:
     "border-emerald-500/15 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
 } as const;
@@ -890,7 +884,7 @@ const SearchModalBadge = ({
   <span
     data-slot="search-modal-badge"
     className={cn(
-      "inline-flex h-5 shrink-0 items-center gap-1 rounded-md border px-1.5 text-xs font-medium",
+      "inline-flex h-5 shrink-0 items-center gap-1 rounded-[5px] border px-1.5 text-[11px] font-medium",
       BADGE_TONES[tone],
       className
     )}
@@ -910,7 +904,7 @@ const SearchModalFooter = ({
   <div
     data-slot="search-modal-footer"
     className={cn(
-      "text-muted-foreground flex h-10 items-center gap-4 px-3 text-xs",
+      "text-muted-foreground -mx-2 mt-2 -mb-2 flex h-10 items-center gap-4 border-t border-t-border/60 bg-muted/40 px-4 text-xs font-medium dark:border-t-neutral-700 dark:bg-neutral-800",
       className
     )}
     {...props}
@@ -961,7 +955,7 @@ const SearchModalEmpty = ({
       initial={{ rotate: -12, scale: 0.6 }}
       animate={{ rotate: 0, scale: 1 }}
       transition={{ bounce: 0.5, duration: 0.5, type: "spring" }}
-      className="border-border/60 text-muted-foreground grid size-10 place-items-center rounded-lg border"
+      className="border-border/70 bg-muted/40 text-muted-foreground grid size-10 place-items-center rounded-md border dark:border-input dark:bg-input/50"
     >
       <SearchXIcon className="size-5" />
     </motion.span>

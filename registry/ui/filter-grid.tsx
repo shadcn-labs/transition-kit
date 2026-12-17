@@ -1,6 +1,6 @@
 "use client";
 
-import { SearchIcon, XIcon } from "lucide-react";
+import { LayoutGridIcon, ListIcon, SearchIcon, XIcon } from "lucide-react";
 import * as React from "react";
 
 import { Input } from "@/components/ui/input";
@@ -10,6 +10,10 @@ import type { TransitionNames } from "@/registry/ui/ui-transition";
 
 /** The filter value that shows every item. */
 const FILTER_ALL = "all";
+
+type FilterGridLayout = "grid" | "list";
+
+const LAYOUTS: FilterGridLayout[] = ["grid", "list"];
 
 interface FilterGridItem {
   id: string | number;
@@ -24,11 +28,13 @@ type FilterGridMatch<T extends FilterGridItem> = (
 interface FilterGridContextValue {
   filter: string;
   query: string;
+  layout: FilterGridLayout;
   visible: FilterGridItem[];
   total: number;
   name: TransitionNames;
   setFilter: (filter: string) => void;
   setQuery: (query: string) => void;
+  setLayout: (layout: FilterGridLayout) => void;
 }
 
 const FilterGridContext = React.createContext<FilterGridContextValue | null>(
@@ -65,6 +71,9 @@ const FilterGrid = <T extends FilterGridItem>({
   query: queryProp,
   defaultQuery = "",
   onQueryChange,
+  layout: layoutProp,
+  defaultLayout = "grid",
+  onLayoutChange,
   match = defaultMatch,
   status = (shown, total) => `Showing ${shown} of ${total}`,
   className,
@@ -78,11 +87,16 @@ const FilterGrid = <T extends FilterGridItem>({
   query?: string;
   defaultQuery?: string;
   onQueryChange?: (query: string) => void;
+  layout?: FilterGridLayout;
+  defaultLayout?: FilterGridLayout;
+  onLayoutChange?: (layout: FilterGridLayout) => void;
   match?: FilterGridMatch<T>;
   status?: (shown: number, total: number) => string;
 }) => {
   const [filterState, setFilterState] = React.useState(defaultFilter);
   const [queryState, setQueryState] = React.useState(defaultQuery);
+  const [layoutState, setLayoutState] = React.useState(defaultLayout);
+  const layout = layoutProp ?? layoutState;
   const name = useTransitionNames();
   const filter = filterProp ?? filterState;
   const query = queryProp ?? queryState;
@@ -141,23 +155,49 @@ const FilterGrid = <T extends FilterGridItem>({
     [query, onQueryChange, select, filter, visible]
   );
 
+  const setLayout = React.useCallback(
+    (next: FilterGridLayout) => {
+      if (next === layout) {
+        return;
+      }
+      React.startTransition(() => {
+        setLayoutState(next);
+        onLayoutChange?.(next);
+      });
+    },
+    [layout, onLayoutChange]
+  );
+
   const context = React.useMemo(
     () => ({
       filter,
+      layout,
       name,
       query,
       setFilter,
+      setLayout,
       setQuery,
       total: items.length,
       visible: visible as FilterGridItem[],
     }),
-    [filter, name, query, setFilter, setQuery, items.length, visible]
+    [
+      filter,
+      layout,
+      name,
+      query,
+      setFilter,
+      setLayout,
+      setQuery,
+      items.length,
+      visible,
+    ]
   );
 
   return (
     <FilterGridContext.Provider value={context}>
       <div
         data-slot="filter-grid"
+        data-layout={layout}
         className={cn("@container flex w-full flex-col gap-4", className)}
         {...props}
       >
@@ -283,6 +323,138 @@ const FilterGridFilter = ({
         </span>
       </React.ViewTransition>
     </button>
+  );
+};
+
+const layoutIcons = { grid: LayoutGridIcon, list: ListIcon } as const;
+
+const FilterGridLayoutToggle = ({
+  labels = { grid: "Grid", list: "List" },
+  className,
+  onKeyDown,
+  ...props
+}: React.ComponentProps<"div"> & {
+  /** Accessible names of the two options. */
+  labels?: Record<FilterGridLayout, string>;
+}) => {
+  const { layout, name, setLayout } = useFilterGrid();
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(event);
+    const index = LAYOUTS.indexOf(layout);
+    const target = {
+      ArrowDown: LAYOUTS[(index + 1) % LAYOUTS.length],
+      ArrowLeft: LAYOUTS[(index + LAYOUTS.length - 1) % LAYOUTS.length],
+      ArrowRight: LAYOUTS[(index + 1) % LAYOUTS.length],
+      ArrowUp: LAYOUTS[(index + LAYOUTS.length - 1) % LAYOUTS.length],
+      End: LAYOUTS.at(-1),
+      Home: LAYOUTS[0],
+    }[event.key];
+    if (target === undefined || event.defaultPrevented) {
+      return;
+    }
+    event.preventDefault();
+    setLayout(target);
+    ref.current
+      ?.querySelector<HTMLElement>(`[data-value="${target}"]`)
+      ?.focus();
+  };
+
+  return (
+    <div
+      ref={ref}
+      role="radiogroup"
+      aria-label="Layout"
+      data-slot="filter-grid-layout"
+      onKeyDown={handleKeyDown}
+      className={cn(
+        "border-border/60 bg-muted/70 text-muted-foreground inline-flex h-8 w-fit shrink-0 items-center rounded-lg border p-0.5 dark:border-white/[0.06] dark:bg-white/[0.04]",
+        className
+      )}
+      {...props}
+    >
+      {LAYOUTS.map((option) => {
+        const checked = option === layout;
+        const Icon = layoutIcons[option];
+        return (
+          <button
+            key={option}
+            type="button"
+            role="radio"
+            aria-checked={checked}
+            aria-label={labels[option]}
+            tabIndex={checked ? 0 : -1}
+            data-value={option}
+            data-state={checked ? "on" : "off"}
+            onClick={() => setLayout(option)}
+            className="hover:text-foreground focus-visible:ring-ring/50 data-[state=on]:text-foreground relative inline-flex h-full cursor-pointer items-center justify-center rounded-md px-2 transition-colors outline-none focus-visible:ring-[3px]"
+          >
+            {checked ? (
+              <React.ViewTransition
+                name={name("layout-indicator")}
+                default="none"
+                share={tk("tk-morph")}
+              >
+                <span
+                  aria-hidden
+                  data-slot="filter-grid-layout-indicator"
+                  className="bg-card absolute inset-0 rounded-md shadow-[0_1px_2px_rgb(0_0_0/0.1)] dark:bg-neutral-800 dark:shadow-none"
+                />
+              </React.ViewTransition>
+            ) : null}
+            <React.ViewTransition
+              default="none"
+              update={tk("tk-morph", "tk-top")}
+            >
+              <Icon
+                aria-hidden
+                data-layout={layout}
+                className="relative size-4"
+              />
+            </React.ViewTransition>
+          </button>
+        );
+      })}
+    </div>
+  );
+};
+
+const FilterGridCellContext = React.createContext<{
+  id: string | number;
+  delay: string | false;
+} | null>(null);
+
+/**
+ * Names one part of an item (its image, its title) after the item, so the
+ * part glides on its own between the grid card and the list row.
+ */
+const FilterGridItemPart = ({
+  part,
+  text = false,
+  children,
+}: {
+  part: string;
+  /** Keep the part's own size instead of stretching it (titles, labels). */
+  text?: boolean;
+  children: React.ReactElement;
+}) => {
+  const { name } = useFilterGrid();
+  const cell = React.useContext(FilterGridCellContext);
+  if (!cell) {
+    throw new Error(
+      "FilterGridItemPart must be used within <FilterGridItems>."
+    );
+  }
+  return (
+    <React.ViewTransition
+      name={name("part", part, cell.id)}
+      default={tk("tk-morph", text && "tk-text", cell.delay)}
+      enter="none"
+      exit="none"
+    >
+      {children}
+    </React.ViewTransition>
   );
 };
 
@@ -432,13 +604,17 @@ const FilterGridItems = <T extends FilterGridItem = FilterGridItem>({
   className,
   ...props
 }: Omit<React.ComponentProps<"ul">, "children"> & {
-  children: (item: T, index: number) => React.ReactNode;
+  children: (
+    item: T,
+    index: number,
+    layout: FilterGridLayout
+  ) => React.ReactNode;
   /** Shown when no item matches the filter and search. */
   empty?: React.ReactNode;
   /** Keep the height of the unfiltered grid so the page never jumps. */
   reserveSpace?: boolean;
 }) => {
-  const { total, visible } = useFilterGrid();
+  const { layout, total, visible } = useFilterGrid();
   const ref = React.useRef<HTMLUListElement>(null);
   useReservedHeight(ref, total, reserveSpace);
 
@@ -446,9 +622,13 @@ const FilterGridItems = <T extends FilterGridItem = FilterGridItem>({
     <ul
       ref={ref}
       data-slot="filter-grid-items"
+      data-layout={layout}
       data-empty={visible.length === 0 ? "" : undefined}
       className={cn(
-        "grid grid-cols-2 content-start gap-3 @sm:grid-cols-3 @lg:grid-cols-4 data-[empty]:content-stretch",
+        "grid content-start gap-3 data-[empty]:content-stretch",
+        layout === "grid"
+          ? "grid-cols-2 @sm:grid-cols-3 @lg:grid-cols-4"
+          : "grid-cols-1",
         className
       )}
       {...props}
@@ -456,11 +636,8 @@ const FilterGridItems = <T extends FilterGridItem = FilterGridItem>({
       {visible.map((item, index) => {
         // Matches glide to their new cell, new ones pop in one after another
         // and the rest pop out.
-        const transition = tk(
-          "tk-morph",
-          "tk-pop",
-          index > 0 && `tk-delay-${Math.min(index, 8)}`
-        );
+        const delay = index > 0 && `tk-delay-${Math.min(index, 8)}`;
+        const transition = tk("tk-morph", "tk-pop", delay);
         return (
           <React.ViewTransition
             key={item.id}
@@ -472,9 +649,12 @@ const FilterGridItems = <T extends FilterGridItem = FilterGridItem>({
             <li
               data-filter-grid-cell
               data-slot="filter-grid-item"
+              data-layout={layout}
               className="min-w-0"
             >
-              {children(item as T, index)}
+              <FilterGridCellContext.Provider value={{ delay, id: item.id }}>
+                {children(item as T, index, layout)}
+              </FilterGridCellContext.Provider>
             </li>
           </React.ViewTransition>
         );
@@ -502,7 +682,9 @@ export {
   FilterGrid,
   FilterGridFilter,
   FilterGridFilters,
+  FilterGridItemPart,
   FilterGridItems,
+  FilterGridLayoutToggle,
   FilterGridSearch,
 };
-export type { FilterGridItem, FilterGridMatch };
+export type { FilterGridItem, FilterGridLayout, FilterGridMatch };

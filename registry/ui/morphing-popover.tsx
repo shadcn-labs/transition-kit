@@ -244,7 +244,7 @@ const MorphingPopoverTrigger = ({
         }
       }}
       className={cn(
-        "bg-popover text-popover-foreground ring-border/60 inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-medium whitespace-nowrap ring-1 transition-[color,background-color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[state=open]:invisible [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "bg-popover text-popover-foreground ring-border/60 inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-medium whitespace-nowrap ring-1 transition-[color,background-color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[state=open]:invisible [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 dark:ring-white/[0.08]",
         className
       )}
       {...props}
@@ -349,7 +349,7 @@ const MorphingPopoverContent = ({
             }
           }}
           className={cn(
-            "bg-popover text-popover-foreground ring-border/60 absolute z-50 flex w-72 flex-col gap-3 rounded-xl p-3 text-sm shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)] ring-1 outline-none",
+            "bg-popover text-popover-foreground ring-border/60 absolute z-50 flex w-72 flex-col gap-3 rounded-xl p-3 text-sm shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)] ring-1 outline-none dark:ring-white/[0.08]",
             side === "top" ? "bottom-0" : "top-0",
             align === "start" && "start-0",
             align === "end" && "end-0",

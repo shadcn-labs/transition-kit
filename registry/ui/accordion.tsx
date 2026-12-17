@@ -209,7 +209,7 @@ const AccordionItem = ({
           data-disabled={disabled ? "" : undefined}
           // The divider sits on top of each item so it travels with the item below.
           className={cn(
-            "border-t border-border/60 first:border-t-0",
+            "border-t border-border/60 first:border-t-0 dark:border-white/[0.06]",
             className
           )}
           {...props}

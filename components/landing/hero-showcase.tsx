@@ -2,15 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRightIcon } from "lucide-react";
 import type { ComponentType } from "react";
 
-import { DockDemo } from "@/examples/ui/dock-demo";
-import { DynamicIslandDemo } from "@/examples/ui/dynamic-island-demo";
-import { HeartButtonDemo } from "@/examples/ui/heart-button-demo";
+import { MorphingPopoverDemo } from "@/examples/ui/morphing-popover-demo";
+import { SelectDemo } from "@/examples/ui/select-demo";
+import { StatusButtonDemo } from "@/examples/ui/status-button-demo";
 import { getItem } from "@/registry/items";
 
 const TILES: { Demo: ComponentType; name: string }[] = [
-  { Demo: DynamicIslandDemo, name: "dynamic-island" },
-  { Demo: HeartButtonDemo, name: "heart-button" },
-  { Demo: DockDemo, name: "dock" },
+  { Demo: SelectDemo, name: "select" },
+  { Demo: MorphingPopoverDemo, name: "morphing-popover" },
+  { Demo: StatusButtonDemo, name: "status-button" },
 ];
 
 export const HeroShowcase = () => (

@@ -122,7 +122,7 @@ const CommandMenuItem = ({
     <CommandItem
       ref={ref}
       className={cn(
-        "data-[selected=true]:border-input data-[selected=true]:bg-input/50 h-9 rounded-md border border-transparent px-3! font-medium",
+        "data-[selected=true]:border-border/50 data-[selected=true]:bg-muted/70 dark:data-[selected=true]:border-input dark:data-[selected=true]:bg-input/50 h-9 rounded-md border border-transparent px-3! font-medium",
         className
       )}
       {...props}
@@ -263,14 +263,14 @@ export const CommandMenu = ({
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}
-        className="rounded-xl border-none bg-clip-padding p-2 pb-11 shadow-2xl ring-4 ring-neutral-200/80 dark:bg-neutral-900 dark:ring-neutral-800"
+        className="border-border/70 rounded-xl bg-clip-padding p-2 pb-11 shadow-[0_24px_48px_-16px_rgb(0_0_0/0.18)] ring-4 ring-black/[0.03] dark:border-transparent dark:bg-neutral-900 dark:shadow-2xl dark:ring-neutral-800"
       >
         <DialogHeader className="sr-only">
           <DialogTitle>Search documentation...</DialogTitle>
           <DialogDescription>Search for a command to run...</DialogDescription>
         </DialogHeader>
         <Command
-          className="**:data-[slot=command-input-wrapper]:bg-input/50 **:data-[slot=command-input-wrapper]:border-input rounded-none bg-transparent **:data-[slot=command-input]:h-9! **:data-[slot=command-input]:py-0 **:data-[slot=command-input-wrapper]:mb-0 **:data-[slot=command-input-wrapper]:h-9! **:data-[slot=command-input-wrapper]:rounded-md **:data-[slot=command-input-wrapper]:border"
+          className="**:data-[slot=command-input-wrapper]:bg-muted/40 **:data-[slot=command-input-wrapper]:border-border/70 dark:**:data-[slot=command-input-wrapper]:bg-input/50 dark:**:data-[slot=command-input-wrapper]:border-input rounded-none bg-transparent **:data-[slot=command-input]:h-9! **:data-[slot=command-input]:py-0 **:data-[slot=command-input-wrapper]:mb-0 **:data-[slot=command-input-wrapper]:h-9! **:data-[slot=command-input-wrapper]:rounded-md **:data-[slot=command-input-wrapper]:border"
           filter={handleFilter}
         >
           <CommandInput placeholder="Search documentation..." />
@@ -318,7 +318,7 @@ export const CommandMenu = ({
             ))}
           </CommandList>
         </Command>
-        <div className="text-muted-foreground absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 overflow-hidden rounded-b-xl border-t border-t-neutral-100 bg-neutral-50 px-4 text-xs font-medium dark:border-t-neutral-700 dark:bg-neutral-800">
+        <div className="text-muted-foreground absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 overflow-hidden rounded-b-xl border-t border-t-border/60 bg-muted/40 px-4 text-xs font-medium dark:border-t-neutral-700 dark:bg-neutral-800">
           <div className="flex items-center gap-2 shrink-0">
             <Kbd className="shrink-0">
               <CornerDownLeftIcon />

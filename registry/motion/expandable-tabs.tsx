@@ -75,7 +75,7 @@ const ExpandableTabs = ({
           aria-orientation="horizontal"
           data-slot="expandable-tabs"
           className={cn(
-            "bg-muted text-muted-foreground inline-flex h-9 items-center gap-0.5 rounded-lg p-0.5 dark:bg-background",
+            "border-border/60 bg-muted/70 text-muted-foreground inline-flex h-9 items-center gap-0.5 rounded-[10px] border p-0.5 dark:border-white/[0.06] dark:bg-white/[0.04]",
             className
           )}
           {...props}
@@ -98,9 +98,9 @@ const ExpandableTabs = ({
                 data-state={active ? "active" : "inactive"}
                 onClick={() => select(tab.value)}
                 onKeyDown={(event) => onKeyDown(event, index)}
-                style={{ borderRadius: 6 }}
+                style={{ borderRadius: 7 }}
                 className={cn(
-                  "focus-visible:ring-ring/50 relative flex h-8 items-center px-2.5 text-sm font-medium outline-none transition-colors focus-visible:ring-[3px] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+                  "focus-visible:ring-ring/50 relative flex h-full items-center px-2.5 text-sm font-medium outline-none transition-colors focus-visible:ring-[3px] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
                   active ? "text-foreground" : "hover:text-foreground"
                 )}
               >
@@ -109,12 +109,23 @@ const ExpandableTabs = ({
                     layoutId="expandable-tabs-pill"
                     aria-hidden="true"
                     data-slot="expandable-tabs-pill"
-                    className="bg-background border-border/60 dark:bg-accent absolute inset-0 border shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:shadow-none"
-                    style={{ borderRadius: 6 }}
+                    className="bg-card absolute inset-0 shadow-[0_1px_2px_rgb(0_0_0/0.1)] dark:bg-neutral-800 dark:shadow-none"
+                    style={{ borderRadius: 7 }}
                   />
                 )}
                 <motion.span layout="position" className="relative z-10">
-                  {tab.icon}
+                  <motion.span
+                    className="block"
+                    initial={false}
+                    animate={
+                      active
+                        ? { rotate: [0, -12, 6, 0], scale: [0.8, 1.12, 1] }
+                        : { rotate: 0, scale: 1 }
+                    }
+                    transition={{ duration: 0.45, ease: "easeOut" }}
+                  >
+                    {tab.icon}
+                  </motion.span>
                 </motion.span>
                 <AnimatePresence initial={false}>
                   {active && (

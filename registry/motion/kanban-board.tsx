@@ -488,7 +488,7 @@ const KanbanCount = ({ value }: { value: number }) => {
   return (
     <span
       data-slot="kanban-column-count"
-      className="border-border/60 bg-background text-muted-foreground relative grid h-5 min-w-6 place-items-center overflow-hidden rounded-md border px-1.5 text-xs tabular-nums dark:border-transparent dark:bg-white/[0.07]"
+      className="text-muted-foreground relative grid overflow-hidden text-xs tabular-nums"
     >
       <AnimatePresence
         mode="popLayout"
@@ -523,6 +523,10 @@ type KanbanColumnProps<T extends KanbanItem> = Omit<
   title: string;
   /** Shown before the title, e.g. a colored dot. */
   icon?: React.ReactNode;
+  /** Shown at the end of the header, e.g. the column's total. */
+  meta?: React.ReactNode;
+  /** Buttons at the end of the header, e.g. an add button. */
+  actions?: React.ReactNode;
   /** Renders a card. Return a `<KanbanCard>`. */
   children: (item: T) => React.ReactNode;
   /** Shown when the column has no cards. */
@@ -533,6 +537,8 @@ const KanbanColumn = <T extends KanbanItem>({
   value,
   title,
   icon,
+  meta,
+  actions,
   children,
   empty = "No cards",
   className,
@@ -559,19 +565,28 @@ const KanbanColumn = <T extends KanbanItem>({
           : undefined
       }
       className={cn(
-        "border-border/60 bg-muted/50 flex min-w-0 flex-col rounded-[14px] border p-1.5 transition-colors dark:bg-card",
+        "border-border/60 bg-muted/50 flex min-w-0 flex-col rounded-[14px] border p-1.5 transition-colors dark:border-white/[0.06] dark:bg-card",
         "data-active:bg-muted/80 dark:data-active:bg-muted/60",
         className
       )}
       {...props}
     >
-      <header className="flex items-center gap-2 px-2 pt-1.5 pb-2.5">
+      <header className="flex h-8 items-center gap-2 pr-1 pl-2 mb-1.5">
         {icon}
         <h3 id={headingId} className="truncate text-sm font-medium">
           {title}
         </h3>
-        <span className="flex-1" />
         <KanbanCount value={cards.length} />
+        <span className="flex-1" />
+        {meta !== undefined && (
+          <span
+            data-slot="kanban-column-meta"
+            className="text-muted-foreground shrink-0 text-xs tabular-nums"
+          >
+            {meta}
+          </span>
+        )}
+        {actions}
       </header>
       <ul
         data-slot="kanban-column-content"
@@ -647,7 +662,7 @@ const KanbanCard = ({
   const board = useRequiredContext(KanbanBoardContext, "KanbanCard");
   const { item, overlay } = useRequiredContext(KanbanCardContext, "KanbanCard");
   const surface =
-    "bg-card text-foreground border-border/70 relative block rounded-xl border text-sm shadow-[0_1px_2px_rgb(0_0_0/0.04)] select-none dark:border-border/60 dark:bg-background dark:shadow-none";
+    "bg-card text-foreground relative block rounded-xl text-sm shadow-[0_1px_2px_rgb(0_0_0/0.06)] select-none dark:bg-background dark:shadow-none";
 
   if (overlay) {
     return (

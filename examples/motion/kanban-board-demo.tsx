@@ -1,6 +1,6 @@
 "use client";
 
-import { AlarmClockIcon, CheckIcon } from "lucide-react";
+import { BanknoteIcon, CalendarIcon, MapPinIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -11,108 +11,161 @@ import {
 } from "@/registry/motion/kanban-board";
 
 const columns = [
-  { dot: "bg-sky-500", id: "open", title: "Open" },
-  { dot: "bg-amber-500", id: "pending", title: "Pending" },
-  { dot: "bg-emerald-500", id: "solved", title: "Solved" },
+  { bar: "bg-sky-500", dot: "bg-sky-500", id: "qualified", title: "Qualified" },
+  {
+    bar: "bg-foreground/40",
+    dot: "bg-violet-500",
+    id: "proposal",
+    title: "Proposal",
+  },
+  {
+    bar: "bg-emerald-500",
+    dot: "bg-emerald-500",
+    id: "contract",
+    title: "Contract",
+  },
 ];
 
-const people = {
-  ava: { name: "Ava Brooks", photo: "/images/people/ava.webp" },
-  diego: { name: "Diego Ruiz", photo: "/images/people/diego.webp" },
-  marcus: { name: "Marcus Lee", photo: "/images/people/marcus.webp" },
-  mira: { name: "Mira Kovac", photo: "/images/people/mira.webp" },
-  priya: { name: "Priya Shah", photo: "/images/people/priya.webp" },
-  tom: { name: "Tom Fischer", photo: "/images/people/tom.webp" },
+const statuses = {
+  "At risk":
+    "border-amber-500/15 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+  Committed:
+    "border-emerald-500/15 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  New: "border-border/70 bg-muted/40 text-muted-foreground dark:border-transparent dark:bg-white/[0.07]",
+  Working:
+    "border-border/70 bg-muted/40 text-muted-foreground dark:border-transparent dark:bg-white/[0.07]",
 };
 
-type Person = keyof typeof people;
-
-const priorities = {
-  High: "border-amber-500/15 bg-amber-500/10 text-amber-800 dark:text-amber-300",
-  Urgent: "border-rose-500/15 bg-rose-500/10 text-rose-800 dark:text-rose-300",
-};
-
-interface Ticket {
+interface Deal {
   id: string;
   column: string;
-  number: number;
-  title: string;
-  requester: Person;
-  assignee: Person;
-  tags: string[];
-  priority?: keyof typeof priorities;
-  sla?: { label: string; overdue?: boolean };
+  company: string;
+  kind: string;
+  photo: string;
+  city: string;
+  region: string;
+  close: string;
+  amount: number;
+  chance: number;
+  status: keyof typeof statuses;
 }
 
-const tickets: Ticket[] = [
+const deals: Deal[] = [
   {
-    assignee: "ava",
-    column: "open",
-    id: "t-2318",
-    number: 2318,
-    priority: "Urgent",
-    requester: "priya",
-    sla: { label: "25m" },
-    tags: ["payments", "outage"],
-    title: "Checkout fails with Apple Pay",
+    amount: 5800,
+    chance: 45,
+    city: "Portland, US",
+    close: "Sep 3, 2026",
+    column: "qualified",
+    company: "Harbor & Pine",
+    id: "harbor",
+    kind: "New logo · Consulting",
+    photo: "/images/people/priya.webp",
+    region: "NA-West",
+    status: "New",
   },
   {
-    assignee: "ava",
-    column: "open",
-    id: "t-2315",
-    number: 2315,
-    requester: "diego",
-    sla: { label: "+15m", overdue: true },
-    tags: ["shipping", "address"],
-    title: "Order went to my old address",
+    amount: 8900,
+    chance: 48,
+    city: "Toronto, CA",
+    close: "Aug 22, 2026",
+    column: "proposal",
+    company: "Lumen Analytics",
+    id: "lumen",
+    kind: "New logo · SaaS",
+    photo: "/images/people/marcus.webp",
+    region: "NA-East",
+    status: "Working",
   },
   {
-    assignee: "diego",
-    column: "pending",
-    id: "t-2309",
-    number: 2309,
-    priority: "High",
-    requester: "mira",
-    tags: ["billing", "refund"],
-    title: "Refund for a duplicate order",
+    amount: 4400,
+    chance: 28,
+    city: "Denver, US",
+    close: "Sep 18, 2026",
+    column: "proposal",
+    company: "Kestrel Pay",
+    id: "kestrel",
+    kind: "New logo · Fintech",
+    photo: "/images/people/diego.webp",
+    region: "NA-West",
+    status: "At risk",
   },
   {
-    assignee: "tom",
-    column: "solved",
-    id: "t-2304",
-    number: 2304,
-    priority: "High",
-    requester: "ava",
-    tags: ["promo", "checkout"],
-    title: "Gift card code won't apply",
+    amount: 6200,
+    chance: 86,
+    city: "London, UK",
+    close: "Aug 8, 2026",
+    column: "contract",
+    company: "Northwind Studio",
+    id: "northwind",
+    kind: "Expansion · Design",
+    photo: "/images/people/mira.webp",
+    region: "EMEA",
+    status: "Committed",
   },
 ];
 
-const chip =
-  "inline-flex h-5 shrink-0 items-center gap-1 rounded-md border px-1.5 text-xs font-medium";
+const newDeals: Omit<Deal, "id" | "column">[] = [
+  {
+    amount: 3200,
+    chance: 20,
+    city: "Austin, US",
+    close: "Oct 2, 2026",
+    company: "Atlas Freight",
+    kind: "New logo · Logistics",
+    photo: "/images/people/tom.webp",
+    region: "NA-West",
+    status: "New",
+  },
+  {
+    amount: 7400,
+    chance: 35,
+    city: "Madrid, ES",
+    close: "Oct 14, 2026",
+    company: "Orchard Health",
+    kind: "Renewal · Healthcare",
+    photo: "/images/people/ava.webp",
+    region: "EMEA",
+    status: "New",
+  },
+];
 
-const Avatar = ({
-  person,
-  className,
+const money = (value: number) =>
+  value >= 1000
+    ? `$${(value / 1000).toFixed(1).replace(/\.0$/, "")}k`
+    : `$${value}`;
+
+const Detail = ({
+  icon,
+  children,
 }: {
-  person: Person;
-  className?: string;
+  icon: React.ReactNode;
+  children: React.ReactNode;
 }) => (
-  <img
-    src={people[person].photo}
-    alt=""
-    draggable={false}
-    className={cn("size-5 shrink-0 rounded-full object-cover", className)}
-  />
+  <div className="text-muted-foreground flex min-w-0 items-center gap-2 text-xs [&_svg]:size-3.5 [&_svg]:shrink-0">
+    {icon}
+    {children}
+  </div>
 );
 
 export const KanbanBoardDemo = () => {
-  const [selected, setSelected] = useState<string[]>([]);
+  const [items, setItems] = useState(deals);
+  const [added, setAdded] = useState(0);
+
+  const add = (column: string) => {
+    const next = newDeals[added % newDeals.length];
+    setItems((current) => [
+      ...current,
+      { ...next, column, id: `new-${added}` },
+    ]);
+    setAdded((count) => count + 1);
+  };
 
   return (
     <KanbanBoard
-      aria-label="Support tickets"
-      defaultItems={tickets}
+      aria-label="Sales pipeline"
+      items={items}
+      onItemsChange={setItems}
       className="max-w-3xl [--kanban-gap:0.5rem]"
     >
       {columns.map((column) => (
@@ -126,78 +179,87 @@ export const KanbanBoardDemo = () => {
               className={cn("size-2 shrink-0 rounded-full", column.dot)}
             />
           }
+          meta={money(
+            items
+              .filter((deal) => deal.column === column.id)
+              .reduce((sum, deal) => sum + deal.amount, 0)
+          )}
+          actions={
+            <button
+              type="button"
+              aria-label={`Add a deal to ${column.title}`}
+              onClick={() => add(column.id)}
+              className="text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] focus-visible:ring-ring/50 grid size-6 place-items-center rounded-md transition-colors outline-none focus-visible:ring-[3px]"
+            >
+              <PlusIcon aria-hidden="true" className="size-3.5" />
+            </button>
+          }
         >
-          {(ticket: Ticket) => {
-            const checked = selected.includes(ticket.id);
-            const open = ticket.column === "open";
+          {(deal: Deal) => {
+            const bar = deal.status === "At risk" ? "bg-amber-500" : column.bar;
             return (
               <KanbanCard
-                label={`#${ticket.number} ${ticket.title}`}
-                className="flex flex-col gap-2 p-2.5"
+                label={`${deal.company}, ${money(deal.amount)}`}
+                className="flex flex-col gap-3 p-3"
               >
-                <div className="flex items-center gap-1.5">
-                  <span className="relative grid size-4 shrink-0 place-items-center">
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      aria-label={`Select ticket ${ticket.number}`}
-                      onChange={() =>
-                        setSelected((current) =>
-                          checked
-                            ? current.filter((id) => id !== ticket.id)
-                            : [...current, ticket.id]
-                        )
-                      }
-                      className="border-input bg-background checked:border-primary checked:bg-primary focus-visible:ring-ring/50 peer size-4 cursor-pointer appearance-none rounded-[5px] border shadow-xs outline-none focus-visible:ring-[3px]"
-                    />
-                    <CheckIcon
-                      aria-hidden="true"
-                      className="text-primary-foreground pointer-events-none absolute size-3 opacity-0 peer-checked:opacity-100"
-                    />
-                  </span>
-                  <span className="text-muted-foreground text-xs tabular-nums">
-                    #{ticket.number}
-                  </span>
-                  {ticket.priority && (
-                    <span className={cn(chip, priorities[ticket.priority])}>
-                      {ticket.priority}
-                    </span>
-                  )}
-                  {open && ticket.sla && (
-                    <span
-                      className={cn(
-                        chip,
-                        "ml-auto tabular-nums",
-                        ticket.sla.overdue
-                          ? "border-rose-500/15 bg-rose-500/10 text-rose-800 dark:text-rose-300"
-                          : "border-border bg-background text-foreground dark:bg-white/[0.04]"
-                      )}
-                    >
-                      <AlarmClockIcon className="size-3" aria-hidden="true" />
-                      {ticket.sla.label}
-                    </span>
-                  )}
+                <div className="flex items-center gap-2.5">
+                  <img
+                    src={deal.photo}
+                    alt=""
+                    draggable={false}
+                    className="size-7 shrink-0 rounded-full object-cover"
+                  />
+                  <div className="min-w-0">
+                    <p className="truncate leading-tight font-medium">
+                      {deal.company}
+                    </p>
+                    <p className="text-muted-foreground truncate text-xs">
+                      {deal.kind}
+                    </p>
+                  </div>
                 </div>
-                <p className="leading-snug font-medium">{ticket.title}</p>
-                <div className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-xs">
-                  <Avatar person={ticket.requester} />
-                  <span className="truncate">
-                    {people[ticket.requester].name}
-                    {open && " · Replied"}
-                  </span>
+                <div className="flex flex-col gap-1.5">
+                  <div className="text-muted-foreground flex justify-between text-xs">
+                    Win probability
+                    <span className="text-foreground tabular-nums">
+                      {deal.chance}%
+                    </span>
+                  </div>
+                  <div className="bg-foreground/[0.08] h-1 overflow-hidden rounded-full">
+                    <div
+                      className={cn("h-full rounded-full", bar)}
+                      style={{ width: `${deal.chance}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="flex items-end gap-1.5">
-                  <span className="flex min-w-0 flex-wrap gap-1.5">
-                    {ticket.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="border-border/80 text-muted-foreground inline-flex h-6 items-center rounded-md border px-1.5 text-xs"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
+                <div className="flex flex-col gap-1.5">
+                  <Detail icon={<MapPinIcon aria-hidden="true" />}>
+                    <span className="truncate">{deal.city}</span>
+                    <span className="border-border/70 bg-muted/40 ml-auto inline-flex h-5 shrink-0 items-center rounded-[5px] border px-1.5 text-[11px] dark:border-transparent dark:bg-white/[0.07]">
+                      {deal.region}
+                    </span>
+                  </Detail>
+                  <Detail icon={<CalendarIcon aria-hidden="true" />}>
+                    {deal.close}
+                  </Detail>
+                  <Detail icon={<BanknoteIcon aria-hidden="true" />}>
+                    <span className="text-foreground tabular-nums">
+                      ${deal.amount.toLocaleString("en-US")}
+                    </span>
+                  </Detail>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={cn(
+                      "inline-flex h-5 items-center rounded-[5px] border px-1.5 text-[11px] font-medium",
+                      statuses[deal.status]
+                    )}
+                  >
+                    {deal.status}
                   </span>
-                  <Avatar person={ticket.assignee} className="ml-auto" />
+                  <span className="text-muted-foreground text-[11px]">
+                    In forecast
+                  </span>
                 </div>
               </KanbanCard>
             );

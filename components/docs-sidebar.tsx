@@ -139,7 +139,7 @@ export const DocsSidebar = ({
     >
       <ScrollFade className="flex-1">
         <SidebarContent className="flex-none gap-4 overflow-visible px-3 py-5">
-          <DocsLibrarySwitcher library={library} className="mx-1" />
+          <DocsLibrarySwitcher library={library} className="mx-2" />
           <SidebarGroup>
             <SidebarGroupLabel className={GROUP_LABEL_CLS}>
               Sections

@@ -20,18 +20,24 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 let scrollLocks = 0;
-let lockedOverflow = "";
+let locked = { overflow: "", paddingRight: "" };
 
 const lockScroll = () => {
   if (scrollLocks === 0) {
-    lockedOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const { style } = document.body;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    locked = { overflow: style.overflow, paddingRight: style.paddingRight };
+    style.overflow = "hidden";
+    if (scrollbar > 0) {
+      style.paddingRight = `${scrollbar}px`;
+    }
   }
   scrollLocks += 1;
   return () => {
     scrollLocks -= 1;
     if (scrollLocks === 0) {
-      document.body.style.overflow = lockedOverflow;
+      document.body.style.overflow = locked.overflow;
+      document.body.style.paddingRight = locked.paddingRight;
     }
   };
 };
@@ -162,7 +168,7 @@ const SnapSheetPanel = ({
       <motion.div
         aria-hidden="true"
         data-slot="snap-sheet-backdrop"
-        className="fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px]"
+        className="fixed inset-0 z-50 bg-black/40 will-change-[opacity]"
         style={{ opacity: backdrop }}
         onClick={() => onOpenChange(false)}
       />
@@ -175,7 +181,7 @@ const SnapSheetPanel = ({
         tabIndex={-1}
         data-slot="snap-sheet"
         className={cn(
-          "bg-popover text-foreground fixed inset-x-0 bottom-0 z-50 mx-auto flex w-full max-w-md flex-col border-border/60 rounded-t-[28px] border border-b-0 shadow-[0_-8px_30px_-12px_rgb(0_0_0/0.2)] outline-none",
+          "bg-popover text-foreground fixed inset-x-0 bottom-0 z-50 mx-auto flex w-full max-w-md flex-col border-border/60 rounded-t-[28px] border border-b-0 shadow-[0_-8px_30px_-12px_rgb(0_0_0/0.2)] outline-none will-change-transform dark:border-white/[0.08]",
           className
         )}
         style={{ height, y }}
