@@ -321,8 +321,11 @@ const ContextMenu = ({
     []
   );
 
-  const openAt = (x: number, y: number) => {
-    returnFocusRef.current = document.activeElement as HTMLElement | null;
+  const openAt = (x: number, y: number, trigger: HTMLElement) => {
+    returnFocusRef.current =
+      trigger.tabIndex >= 0
+        ? trigger
+        : (document.activeElement as HTMLElement | null);
     setPlacement(null);
     setPoint({ x, y });
   };
@@ -374,7 +377,7 @@ const ContextMenu = ({
           if (menuRef.current?.contains(event.target as Node)) {
             return;
           }
-          openAt(event.clientX, event.clientY);
+          openAt(event.clientX, event.clientY, event.currentTarget);
         }}
         onPointerDown={(event) => {
           onPointerDown?.(event);
@@ -384,10 +387,13 @@ const ContextMenu = ({
           ) {
             return;
           }
-          const { clientX: x, clientY: y } = event;
+          const { clientX: x, clientY: y, currentTarget: trigger } = event;
           window.clearTimeout(longPressRef.current.timer);
           longPressRef.current = {
-            timer: window.setTimeout(() => openAt(x, y), LONG_PRESS_MS),
+            timer: window.setTimeout(
+              () => openAt(x, y, trigger),
+              LONG_PRESS_MS
+            ),
             x,
             y,
           };

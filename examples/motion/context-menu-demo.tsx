@@ -19,6 +19,7 @@ export const ContextMenuDemo = () => {
     <div className="flex flex-col items-center gap-4 py-8">
       <ContextMenu
         label="File actions"
+        tabIndex={0}
         className="text-muted-foreground flex h-40 w-72 items-center justify-center rounded-xl border border-dashed text-sm"
         items={[
           {

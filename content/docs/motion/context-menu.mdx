@@ -1,7 +1,7 @@
 ---
 title: "Context Menu"
-seoTitle: "Animated Context Menu Component for React"
-description: "A menu that opens at the pointer on right-click or long-press. A React component built with Motion, installed with the shadcn CLI."
+seoTitle: "Animated Context Menu Component for React and shadcn/ui"
+description: "A menu that opens at the pointer on right-click or long-press, with a highlight that glides between items and submenus that slide out. A React component built with Motion, installed with the shadcn CLI."
 ---
 
 import { ContextMenuDemo } from "@/examples/motion/context-menu-demo";
@@ -12,3 +12,112 @@ import { ContextMenuDemo } from "@/examples/motion/context-menu-demo";
 >
   <ContextMenuDemo />
 </ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/context-menu" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/context-menu.tsx"
+  title="components/motion/context-menu.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ContextMenu } from "@/components/motion/context-menu";
+```
+
+```tsx
+<ContextMenu
+  label="File actions"
+  tabIndex={0}
+  items={[
+    { label: "Rename", icon: <PencilIcon />, onSelect: rename },
+    {
+      label: "Duplicate",
+      icon: <CopyIcon />,
+      shortcut: "⌘D",
+      onSelect: duplicate,
+    },
+    {
+      label: "Share",
+      icon: <Share2Icon />,
+      items: [
+        { label: "Copy link", onSelect: copyLink },
+        { label: "Email", onSelect: sendEmail },
+      ],
+    },
+    {
+      label: "Delete",
+      icon: <TrashIcon />,
+      destructive: true,
+      onSelect: remove,
+    },
+  ]}
+>
+  Right-click anywhere here
+</ContextMenu>
+```
+
+The children are the area that listens for the menu. A right-click opens the menu at the pointer, scaling out from that point. Near a screen edge it opens the other way, so it always stays in view. On touch screens, press and hold for half a second.
+
+An item with `items` opens a submenu instead of selecting. Submenus slide out beside their parent and flip to the other side when there is no room.
+
+The arrow keys, Home and End move between items, and typing letters jumps to the item that starts with them. Right opens a submenu, Left or Escape closes it, and Enter selects. Escape closes the menu and returns focus to the trigger. To make the area reachable from the keyboard, pass `tabIndex={0}`: focus then returns to it when the menu closes. Without it, focus goes back to whichever element had it before the menu opened.
+
+Each item is a real button, and the highlight glides between items. With reduced motion, everything changes instantly.
+
+## API Reference
+
+### ContextMenu
+
+| Prop       | Type                | Default     | Description                                                |
+| ---------- | ------------------- | ----------- | ---------------------------------------------------------- |
+| `items`    | `ContextMenuItem[]` | -           | The menu entries, in order.                                |
+| `label`    | `string`            | `"Actions"` | Accessible name of the menu.                               |
+| `children` | `ReactNode`         | -           | The area that opens the menu on right-click or long-press. |
+
+All other props are passed to the root `div`. Your own `onContextMenu` and pointer handlers run first, and calling `preventDefault()` in `onContextMenu` keeps the menu closed.
+
+### ContextMenuItem
+
+| Field         | Type                | Description                                                                     |
+| ------------- | ------------------- | ------------------------------------------------------------------------------- |
+| `label`       | `string`            | The text of the item. Also used by typeahead, so keep it unique among siblings. |
+| `icon`        | `ReactNode`         | Optional icon shown before the label.                                           |
+| `shortcut`    | `string`            | Optional hint shown at the end, e.g. `⌘D`. Display only.                        |
+| `destructive` | `boolean`           | Styles the item as a dangerous action, e.g. Delete.                             |
+| `onSelect`    | `() => void`        | Called when the item is picked. The menu then closes.                           |
+| `items`       | `ContextMenuItem[]` | Nested items. The item opens a submenu instead of selecting.                    |
