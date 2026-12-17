@@ -1,7 +1,6 @@
 "use client";
 
 import { Link, useLocation } from "@tanstack/react-router";
-import { CircleIcon, Clock3Icon, SunMoonIcon, WavesIcon } from "lucide-react";
 
 import { DiscordIcon, GithubIcon, XIcon } from "@/components/icons";
 import { LogoMark } from "@/components/logo";
@@ -9,8 +8,8 @@ import { LINK } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
 import { SITE, UTM_PARAMS } from "@/constants/site";
 import { useFeedback } from "@/hooks/use-feedback";
+import { PRO_SALES_OPEN } from "@/lib/plans";
 import { addQueryParams } from "@/lib/url";
-import { useThemeTransition } from "@/registry/theme/theme-transition";
 
 interface FooterLink {
   external?: boolean;
@@ -20,12 +19,11 @@ interface FooterLink {
 
 const COLUMNS: { heading: string; links: FooterLink[] }[] = [
   {
-    heading: "Components",
+    heading: "Browse",
     links: [
-      { href: ROUTES.DOCS_THEME, label: "Theme transitions" },
-      { href: ROUTES.DOCS_PAGE, label: "Page transitions" },
-      { href: ROUTES.DOCS_COMPONENTS, label: "UI components" },
-      { href: ROUTES.DOCS_MOTION, label: "Motion components" },
+      { href: ROUTES.INTERACTIONS, label: "Interactions" },
+      { href: ROUTES.COMPONENTS, label: "Components" },
+      { href: ROUTES.TRANSITIONS, label: "Transitions" },
     ],
   },
   {
@@ -33,28 +31,19 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
     links: [
       { href: ROUTES.DOCS, label: "Documentation" },
       { href: ROUTES.DOCS_INSTALLATION, label: "Installation" },
-      { href: ROUTES.DOCS_REGISTRY, label: "Registry" },
       { href: ROUTES.BLOG, label: "Blog" },
       { href: ROUTES.DOCS_CHANGELOG, label: "Changelog" },
-      { external: true, href: ROUTES.LLMS, label: "llms.txt" },
-    ],
-  },
-  {
-    heading: "Community",
-    links: [
-      { external: true, href: LINK.GITHUB, label: "GitHub" },
-      { external: true, href: LINK.DISCORD, label: "Discord" },
-      { external: true, href: LINK.X_SHADCN_LABS, label: "X" },
       { href: ROUTES.SPONSOR, label: "Sponsor" },
+      { external: true, href: ROUTES.LLMS, label: "llms.txt" },
     ],
   },
   {
     heading: "Legal",
     links: [
-      { href: ROUTES.PRICING, label: "Pricing" },
+      ...(PRO_SALES_OPEN ? [{ href: ROUTES.PRICING, label: "Pricing" }] : []),
       { href: ROUTES.TERMS, label: "Terms" },
       { href: ROUTES.PRIVACY, label: "Privacy" },
-      { href: ROUTES.REFUNDS, label: "Refunds" },
+      ...(PRO_SALES_OPEN ? [{ href: ROUTES.REFUNDS, label: "Refunds" }] : []),
       { href: ROUTES.LICENSE, label: "License" },
     ],
   },
@@ -80,24 +69,12 @@ const SOCIALS = [
 ];
 
 const YEAR = new Date().getFullYear();
-const FOOTER_STYLES = [
-  {
-    Icon: CircleIcon,
-    label: "Circle reveal",
-    short: "Circle",
-    slug: "circle-reveal",
-  },
-  { Icon: WavesIcon, label: "Wave reveal", short: "Wave", slug: "wave-reveal" },
-  { Icon: Clock3Icon, label: "Clock wipe", short: "Clock", slug: "clock-wipe" },
-];
 
 const LINK_CLASS =
   "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 rounded-sm text-sm transition-colors outline-none focus-visible:ring-[3px]";
 
 export const SiteFooter = () => {
   const playClick = useFeedback({ sound: "click" });
-  const playToggle = useFeedback({ sound: "toggleOn" });
-  const { toggleTheme } = useThemeTransition();
   const isHome = useLocation({
     select: (location) => location.pathname === ROUTES.HOME,
   });
@@ -108,46 +85,13 @@ export const SiteFooter = () => {
       data-slot="site-footer"
     >
       <div className={isHome ? "rail" : "rail-wide"}>
-        <div className="flex flex-col items-start justify-between gap-3 border-b px-4 py-4 sm:flex-row sm:items-center md:px-6">
-          <p className="text-muted-foreground flex items-center gap-3 text-sm">
-            <span className="bg-brand/10 text-brand-text grid size-8 shrink-0 place-items-center rounded-lg">
-              <SunMoonIcon className="size-4" aria-hidden="true" />
-            </span>
-            <span>
-              <span className="text-foreground font-medium">
-                This footer is a demo too.
-              </span>{" "}
-              Flip the theme with:
-            </span>
-          </p>
-          <div className="grid w-full grid-cols-3 gap-1.5 sm:flex sm:w-auto">
-            {FOOTER_STYLES.map(({ Icon, label, short, slug }) => (
-              <button
-                key={slug}
-                type="button"
-                onClick={(event) => {
-                  playToggle();
-                  toggleTheme({ origin: event, transition: slug });
-                }}
-                className="group bg-card text-muted-foreground hover:text-foreground hover:border-brand/40 focus-visible:ring-ring/50 inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-medium shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-[color,border-color,scale] outline-none focus-visible:ring-[3px] active:scale-[0.96] dark:bg-white/[0.03]"
-              >
-                <Icon
-                  className="text-brand size-3.5 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-12"
-                  aria-hidden="true"
-                />
-                <span className="sm:hidden">{short}</span>
-                <span className="hidden sm:inline">{label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
         <div className="bg-border grid grid-cols-2 gap-px border-b lg:grid-cols-6">
-          <div className="bg-background col-span-2 flex flex-col gap-2 px-4 py-5 md:gap-3 md:p-8 lg:col-span-1">
+          <div className="bg-background col-span-2 flex flex-col gap-2 px-4 py-5 md:gap-3 md:p-8">
             <span className="flex items-center gap-2 font-medium">
               <LogoMark className="fill-brand size-5" />
               transition-kit
             </span>
-            <p className="text-muted-foreground text-sm leading-relaxed">
+            <p className="text-muted-foreground max-w-xs text-sm leading-relaxed">
               {SITE.DESCRIPTION.SHORT}. Built on React&apos;s{" "}
               <code className="font-mono text-[0.85em]">
                 &lt;ViewTransition&gt;
@@ -158,7 +102,7 @@ export const SiteFooter = () => {
           {COLUMNS.map((column) => (
             <div
               key={column.heading}
-              className="bg-background px-4 py-5 last:col-span-2 md:p-8 lg:last:col-span-1"
+              className="bg-background px-4 py-5 md:p-8"
             >
               <h3 className="mb-3 text-sm font-medium md:mb-4">
                 {column.heading}

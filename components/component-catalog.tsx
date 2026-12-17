@@ -5,14 +5,6 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import type { ComponentType } from "react";
 
 import { ItemCard } from "@/components/item-grid";
-import { AccordionDemo } from "@/examples/ui/accordion-demo";
-import { AnimatedListDemo } from "@/examples/ui/animated-list-demo";
-import { FilterGridDemo } from "@/examples/ui/filter-grid-demo";
-import { MorphingPopoverDemo } from "@/examples/ui/morphing-popover-demo";
-import { PaginationDemo } from "@/examples/ui/pagination-demo";
-import { ProductGalleryDemo } from "@/examples/ui/product-gallery-demo";
-import { SelectDemo } from "@/examples/ui/select-demo";
-import { StatusButtonDemo } from "@/examples/ui/status-button-demo";
 import { ThemeModeSwitchDemo } from "@/examples/ui/theme-mode-switch-demo";
 import { ThemeToggleButtonDemo } from "@/examples/ui/theme-toggle-button-demo";
 import { cn } from "@/lib/utils";
@@ -26,51 +18,21 @@ export interface Entry {
   Demo: ComponentType;
   hint: string;
   wide?: boolean;
+  compact?: boolean;
 }
 
 /** Sections of the components index. Each one is a heading in index.mdx. */
 const SECTIONS = {
-  collections: [
-    {
-      Demo: AnimatedListDemo,
-      hint: "Shuffle or sort the list",
-      name: "animated-list",
-      wide: true,
-    },
-    {
-      Demo: FilterGridDemo,
-      hint: "Filter, search or switch to list",
-      name: "filter-grid",
-      wide: true,
-    },
-    {
-      Demo: ProductGalleryDemo,
-      hint: "Pick a photo",
-      name: "product-gallery",
-      wide: true,
-    },
-  ],
-  controls: [
-    { Demo: SelectDemo, hint: "Pick an option", name: "select" },
-    { Demo: PaginationDemo, hint: "Change the page", name: "pagination" },
-    { Demo: StatusButtonDemo, hint: "Press the button", name: "status-button" },
-  ],
-  morphs: [
-    {
-      Demo: MorphingPopoverDemo,
-      hint: "Open the popover",
-      name: "morphing-popover",
-    },
-    { Demo: AccordionDemo, hint: "Open a section", name: "accordion" },
-  ],
   "theme-switches": [
     {
       Demo: ThemeToggleButtonDemo,
+      compact: true,
       hint: "Switch the theme",
       name: "theme-toggle-button",
     },
     {
       Demo: ThemeModeSwitchDemo,
+      compact: true,
       hint: "Switch the theme",
       name: "theme-mode-switch",
     },
@@ -78,6 +40,8 @@ const SECTIONS = {
 } satisfies Record<string, Entry[]>;
 
 export type CatalogSectionId = keyof typeof SECTIONS;
+
+export const CATALOG_ENTRIES: Entry[] = Object.values(SECTIONS).flat();
 
 export const useSeen = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -104,7 +68,14 @@ export const useSeen = () => {
   return [ref, seen] as const;
 };
 
-export const DemoCard = ({ name, Demo, hint, wide }: Entry) => {
+export const DemoCard = ({
+  name,
+  Demo,
+  hint,
+  wide,
+  compact,
+  meta,
+}: Entry & { meta?: string }) => {
   const item = getItem(name);
   const [ref, seen] = useSeen();
   if (!item) {
@@ -114,6 +85,7 @@ export const DemoCard = ({ name, Demo, hint, wide }: Entry) => {
   return (
     <ItemCard
       item={item}
+      meta={meta}
       className={cn(wide && "sm:col-span-2")}
       preview={
         <div className="flex flex-1 flex-col">
@@ -121,7 +93,9 @@ export const DemoCard = ({ name, Demo, hint, wide }: Entry) => {
             ref={ref}
             className={cn(
               "@container flex flex-1 items-center justify-center px-6 pt-6",
-              wide ? "min-h-80" : "min-h-64"
+              "min-h-64",
+              compact && "min-h-36",
+              wide && "min-h-80"
             )}
           >
             {seen && <Demo />}
@@ -185,7 +159,7 @@ export const TransitionHubs = () => (
     {(
       [
         ["theme-transition", "theme", "theme/circle-reveal"],
-        ["page-transition", "page", "page/slide"],
+        ["page-transition", "page", "page/iris-wipe"],
       ] as const
     ).map(([name, group, preview]) => {
       const item = getItem(name);

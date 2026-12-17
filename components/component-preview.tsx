@@ -170,11 +170,11 @@ export const ComponentPreview = ({
   );
 
   return (
-    <div data-slot="component-preview" className="bezel mt-6 w-full">
+    <div data-slot="component-preview" className="preview-shell mt-6 w-full">
       <div
         key={fullscreen ? "placeholder" : run}
         className={cn(
-          "bezel-inner @container relative flex min-h-96 w-full items-center justify-center p-4 shadow-none sm:p-10",
+          "preview-panel @container relative flex min-h-96 w-full items-center justify-center p-4 shadow-none sm:p-10",
           className
         )}
       >

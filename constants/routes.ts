@@ -7,6 +7,7 @@ export const ROUTES = {
   API_STATUS: "/api/status",
   BLOG: "/blog",
   CHECKOUT_RETURN: "/checkout/return",
+  COMPONENTS: "/components",
   DOCS: "/docs",
   DOCS_CHANGELOG: "/docs/changelog",
   DOCS_COMPONENTS: "/docs/components",
@@ -16,6 +17,7 @@ export const ROUTES = {
   DOCS_REGISTRY: "/docs/registry",
   DOCS_THEME: "/docs/components/theme-transition",
   HOME: "/",
+  INTERACTIONS: "/interactions",
   LICENSE: "/license",
   LLMS: "/llms.txt",
   LLMS_FULL: "/llms-full.txt",
@@ -34,4 +36,5 @@ export const ROUTES = {
   SPONSOR: "/sponsor",
   SUBSCRIBE: "/api/subscribe",
   TERMS: "/terms",
+  TRANSITIONS: "/transitions",
 } as const;

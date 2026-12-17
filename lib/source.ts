@@ -4,11 +4,23 @@ import { loader } from "fumadocs-core/source";
 import { docs } from "@/.source/server";
 import { ROUTES } from "@/constants/routes";
 import { AGENT_DOCS_DIRECTIVE_MARKDOWN } from "@/lib/agent-discovery/directive";
-import { docsContentRoute } from "@/lib/docs";
+import { docsContentRoute, docsSplatForItem } from "@/lib/docs";
+import { PRO_SALES_OPEN } from "@/lib/plans";
+import { PRO_CATALOG } from "@/registry/pro-catalog";
+
+const HIDDEN_DOC_FILES = new Set(
+  PRO_SALES_OPEN
+    ? []
+    : PRO_CATALOG.map((item) => `${docsSplatForItem(item.name)}.mdx`)
+);
+
+const docsSource = docs.toFumadocsSource();
 
 export const source = loader({
   baseUrl: ROUTES.DOCS,
-  source: docs.toFumadocsSource(),
+  source: {
+    files: docsSource.files.filter((file) => !HIDDEN_DOC_FILES.has(file.path)),
+  },
 });
 
 export const getPageMarkdownUrl = (page: InferPageType<typeof source>) => {

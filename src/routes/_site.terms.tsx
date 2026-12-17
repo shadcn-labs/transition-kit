@@ -4,10 +4,11 @@ import { LegalPage, LegalSection } from "@/components/legal-page";
 import { LINK } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
+import { PRO_SALES_OPEN } from "@/lib/plans";
 import { createPageMetadata } from "@/seo/metadata";
 
 const metadata = createPageMetadata({
-  description: `The terms that apply when you use ${SITE.NAME}, its open-source components, and transition-kit Pro.`,
+  description: `The terms that apply when you use ${SITE.NAME} and its open-source components${PRO_SALES_OPEN ? ", and transition-kit Pro" : ""}.`,
   path: ROUTES.TERMS,
   title: "Terms of Service",
 });
@@ -16,13 +17,13 @@ const TermsPage = () => (
   <LegalPage
     path={ROUTES.TERMS}
     title="Terms of Service"
-    updated="Nov 19, 2026"
+    updated={PRO_SALES_OPEN ? "Nov 19, 2026" : "Dec 17, 2026"}
     intro={
       <p>
         {SITE.NAME} is operated by {SITE.AUTHOR.NAME} (&ldquo;we&rdquo;,
-        &ldquo;us&rdquo;). By using this website, the {SITE.NAME} registry, or
-        transition-kit Pro, you agree to these terms. If you don&apos;t agree,
-        please don&apos;t use them.
+        &ldquo;us&rdquo;). By using this website or the {SITE.NAME} registry
+        {PRO_SALES_OPEN && ", or transition-kit Pro"}, you agree to these terms.
+        If you don&apos;t agree, please don&apos;t use them.
       </p>
     }
   >
@@ -38,38 +39,44 @@ const TermsPage = () => (
         warranty of any kind.
       </p>
     </LegalSection>
-    <LegalSection title="Accounts">
-      <p>
-        You can buy transition-kit Pro without an account. Pro belongs to the
-        email you pay with, and you need an account with that email to install
-        it. You can sign in with a one-time code sent to your email, or with
-        Google. You&apos;re responsible for activity under your account and for
-        keeping your Pro API key secret. If a key leaks, revoke it and create a
-        new one from your account.
-      </p>
-    </LegalSection>
-    <LegalSection title="transition-kit Pro">
-      <p>
-        transition-kit Pro is a paid license to premium components, installed
-        through an authenticated shadcn registry with your personal API key.
-        Plans are Pro Annual (a yearly subscription), Lifetime (a one-time
-        payment), and Team (a one-time payment covering the number of seats
-        bought, 2 to 25, whose members share one API key). What you may do with
-        Pro source is described in the <Link to={ROUTES.LICENSE}>license</Link>.
-        Access starts after a verified payment and ends if a subscription lapses
-        or a payment is refunded or charged back.
-      </p>
-    </LegalSection>
-    <LegalSection title="Payments">
-      <p>
-        Purchases are processed by Dodo Payments, which acts as our merchant of
-        record. Dodo handles checkout, invoices, taxes, and payment methods, and
-        its own terms apply to the transaction. Prices are shown on the{" "}
-        <Link to={ROUTES.PRICING}>pricing page</Link> and may change for future
-        purchases; changes never affect a period you&apos;ve already paid for.
-        Refunds follow our <Link to={ROUTES.REFUNDS}>refund policy</Link>.
-      </p>
-    </LegalSection>
+    {PRO_SALES_OPEN && (
+      <>
+        <LegalSection title="Accounts">
+          <p>
+            You can buy transition-kit Pro without an account. Pro belongs to
+            the email you pay with, and you need an account with that email to
+            install it. You can sign in with a one-time code sent to your email,
+            or with Google. You&apos;re responsible for activity under your
+            account and for keeping your Pro API key secret. If a key leaks,
+            revoke it and create a new one from your account.
+          </p>
+        </LegalSection>
+        <LegalSection title="transition-kit Pro">
+          <p>
+            transition-kit Pro is a paid license to premium components,
+            installed through an authenticated shadcn registry with your
+            personal API key. Plans are Pro Annual (a yearly subscription),
+            Lifetime (a one-time payment), and Team (a one-time payment covering
+            the number of seats bought, 2 to 25, whose members share one API
+            key). What you may do with Pro source is described in the{" "}
+            <Link to={ROUTES.LICENSE}>license</Link>. Access starts after a
+            verified payment and ends if a subscription lapses or a payment is
+            refunded or charged back.
+          </p>
+        </LegalSection>
+        <LegalSection title="Payments">
+          <p>
+            Purchases are processed by Dodo Payments, which acts as our merchant
+            of record. Dodo handles checkout, invoices, taxes, and payment
+            methods, and its own terms apply to the transaction. Prices are
+            shown on the <Link to={ROUTES.PRICING}>pricing page</Link> and may
+            change for future purchases; changes never affect a period
+            you&apos;ve already paid for. Refunds follow our{" "}
+            <Link to={ROUTES.REFUNDS}>refund policy</Link>.
+          </p>
+        </LegalSection>
+      </>
+    )}
     <LegalSection title="Your content">
       <p>
         You own the apps, sites, and code you make with {SITE.NAME}. We
@@ -77,26 +84,35 @@ const TermsPage = () => (
       </p>
     </LegalSection>
     <LegalSection title="Acceptable use">
-      <p>Don&apos;t use {SITE.NAME} or transition-kit Pro to:</p>
+      <p>
+        Don&apos;t use {SITE.NAME}
+        {PRO_SALES_OPEN && " or transition-kit Pro"} to:
+      </p>
       <ul>
-        <li>
-          Share, resell, or publish your API key or Pro source outside what your
-          license allows.
-        </li>
+        {PRO_SALES_OPEN && (
+          <li>
+            Share, resell, or publish your API key or Pro source outside what
+            your license allows.
+          </li>
+        )}
         <li>
           Abuse, scrape, or overload the registry, API, or sign-in endpoints, or
           try to get around access controls.
         </li>
         <li>Break the law or infringe on anyone else&apos;s rights.</li>
       </ul>
-      <p>We may suspend accounts or revoke keys that break these rules.</p>
+      {PRO_SALES_OPEN && (
+        <p>We may suspend accounts or revoke keys that break these rules.</p>
+      )}
     </LegalSection>
     <LegalSection title="Disclaimers and liability">
       <p>
         The service is provided &ldquo;as is&rdquo; and &ldquo;as
         available&rdquo;. To the extent the law allows, we aren&apos;t liable
-        for indirect or consequential damages, and our total liability for any
-        claim is limited to the amount you paid us in the 12 months before it.
+        for indirect or consequential damages
+        {PRO_SALES_OPEN
+          ? ", and our total liability for any claim is limited to the amount you paid us in the 12 months before it."
+          : "."}
       </p>
     </LegalSection>
     <LegalSection title="Changes">

@@ -11,18 +11,6 @@ export const PRO_CATALOG: ProCatalogItem[] = [
     name: "lightbox",
     title: "Lightbox",
   },
-  {
-    description:
-      "A drop zone and attachment list for files, links, photos, voice notes and people. An outline marches while you drag, uploads show live progress, the waveform scrubs and removed items fold away.",
-    name: "motion/attachments",
-    title: "Attachments",
-  },
-  {
-    description:
-      "An AI prompt box with rich attachment cards, @ mentions, / commands and a context window meter. Drop or paste files and a fan of file tiles springs up, uploads blur in with live progress, and the meter fills as the prompt grows.",
-    name: "motion/prompt-composer",
-    title: "Prompt Composer",
-  },
 ];
 
 export const isProItem = (name: string) =>

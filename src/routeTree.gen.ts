@@ -20,6 +20,8 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as DotwellKnownApiCatalogRouteImport } from './routes/[.]well-known.api-catalog'
 import { Route as SiteIndexRouteImport } from './routes/_site.index'
 import { Route as SiteAccountRouteImport } from './routes/_site.account'
+import { Route as SiteComponentsRouteImport } from './routes/_site.components'
+import { Route as SiteInteractionsRouteImport } from './routes/_site.interactions'
 import { Route as SiteLicenseRouteImport } from './routes/_site.license'
 import { Route as SitePricingRouteImport } from './routes/_site.pricing'
 import { Route as SitePrivacyRouteImport } from './routes/_site.privacy'
@@ -27,6 +29,7 @@ import { Route as SiteRefundsRouteImport } from './routes/_site.refunds'
 import { Route as SiteSignInRouteImport } from './routes/_site.sign-in'
 import { Route as SiteSponsorRouteImport } from './routes/_site.sponsor'
 import { Route as SiteTermsRouteImport } from './routes/_site.terms'
+import { Route as SiteTransitionsRouteImport } from './routes/_site.transitions'
 import { Route as ApiApiKeyRouteImport } from './routes/api.api-key'
 import { Route as ApiCheckoutRouteImport } from './routes/api.checkout'
 import { Route as ApiMeRouteImport } from './routes/api.me'
@@ -100,6 +103,16 @@ const SiteAccountRoute = SiteAccountRouteImport.update({
   path: '/account',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteComponentsRoute = SiteComponentsRouteImport.update({
+  id: '/components',
+  path: '/components',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteInteractionsRoute = SiteInteractionsRouteImport.update({
+  id: '/interactions',
+  path: '/interactions',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteLicenseRoute = SiteLicenseRouteImport.update({
   id: '/license',
   path: '/license',
@@ -133,6 +146,11 @@ const SiteSponsorRoute = SiteSponsorRouteImport.update({
 const SiteTermsRoute = SiteTermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteTransitionsRoute = SiteTransitionsRouteImport.update({
+  id: '/transitions',
+  path: '/transitions',
   getParentRoute: () => SiteRoute,
 } as any)
 const ApiApiKeyRoute = ApiApiKeyRouteImport.update({
@@ -239,6 +257,8 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/account': typeof SiteAccountRoute
+  '/components': typeof SiteComponentsRoute
+  '/interactions': typeof SiteInteractionsRoute
   '/license': typeof SiteLicenseRoute
   '/pricing': typeof SitePricingRoute
   '/privacy': typeof SitePrivacyRoute
@@ -246,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof SiteSignInRoute
   '/sponsor': typeof SiteSponsorRoute
   '/terms': typeof SiteTermsRoute
+  '/transitions': typeof SiteTransitionsRoute
   '/api/api-key': typeof ApiApiKeyRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/me': typeof ApiMeRoute
@@ -275,6 +296,8 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/account': typeof SiteAccountRoute
+  '/components': typeof SiteComponentsRoute
+  '/interactions': typeof SiteInteractionsRoute
   '/license': typeof SiteLicenseRoute
   '/pricing': typeof SitePricingRoute
   '/privacy': typeof SitePrivacyRoute
@@ -282,6 +305,7 @@ export interface FileRoutesByTo {
   '/sign-in': typeof SiteSignInRoute
   '/sponsor': typeof SiteSponsorRoute
   '/terms': typeof SiteTermsRoute
+  '/transitions': typeof SiteTransitionsRoute
   '/api/api-key': typeof ApiApiKeyRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/me': typeof ApiMeRoute
@@ -314,6 +338,8 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/api-catalog': typeof DotwellKnownApiCatalogRoute
   '/_site/account': typeof SiteAccountRoute
+  '/_site/components': typeof SiteComponentsRoute
+  '/_site/interactions': typeof SiteInteractionsRoute
   '/_site/license': typeof SiteLicenseRoute
   '/_site/pricing': typeof SitePricingRoute
   '/_site/privacy': typeof SitePrivacyRoute
@@ -321,6 +347,7 @@ export interface FileRoutesById {
   '/_site/sign-in': typeof SiteSignInRoute
   '/_site/sponsor': typeof SiteSponsorRoute
   '/_site/terms': typeof SiteTermsRoute
+  '/_site/transitions': typeof SiteTransitionsRoute
   '/api/api-key': typeof ApiApiKeyRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/me': typeof ApiMeRoute
@@ -354,6 +381,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/.well-known/api-catalog'
     | '/account'
+    | '/components'
+    | '/interactions'
     | '/license'
     | '/pricing'
     | '/privacy'
@@ -361,6 +390,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sponsor'
     | '/terms'
+    | '/transitions'
     | '/api/api-key'
     | '/api/checkout'
     | '/api/me'
@@ -390,6 +420,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/.well-known/api-catalog'
     | '/account'
+    | '/components'
+    | '/interactions'
     | '/license'
     | '/pricing'
     | '/privacy'
@@ -397,6 +429,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sponsor'
     | '/terms'
+    | '/transitions'
     | '/api/api-key'
     | '/api/checkout'
     | '/api/me'
@@ -428,6 +461,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/.well-known/api-catalog'
     | '/_site/account'
+    | '/_site/components'
+    | '/_site/interactions'
     | '/_site/license'
     | '/_site/pricing'
     | '/_site/privacy'
@@ -435,6 +470,7 @@ export interface FileRouteTypes {
     | '/_site/sign-in'
     | '/_site/sponsor'
     | '/_site/terms'
+    | '/_site/transitions'
     | '/api/api-key'
     | '/api/checkout'
     | '/api/me'
@@ -561,6 +597,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteAccountRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/components': {
+      id: '/_site/components'
+      path: '/components'
+      fullPath: '/components'
+      preLoaderRoute: typeof SiteComponentsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/interactions': {
+      id: '/_site/interactions'
+      path: '/interactions'
+      fullPath: '/interactions'
+      preLoaderRoute: typeof SiteInteractionsRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/license': {
       id: '/_site/license'
       path: '/license'
@@ -608,6 +658,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof SiteTermsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/transitions': {
+      id: '/_site/transitions'
+      path: '/transitions'
+      fullPath: '/transitions'
+      preLoaderRoute: typeof SiteTransitionsRouteImport
       parentRoute: typeof SiteRoute
     }
     '/api/api-key': {
@@ -741,6 +798,8 @@ declare module '@tanstack/react-router' {
 
 interface SiteRouteChildren {
   SiteAccountRoute: typeof SiteAccountRoute
+  SiteComponentsRoute: typeof SiteComponentsRoute
+  SiteInteractionsRoute: typeof SiteInteractionsRoute
   SiteLicenseRoute: typeof SiteLicenseRoute
   SitePricingRoute: typeof SitePricingRoute
   SitePrivacyRoute: typeof SitePrivacyRoute
@@ -748,6 +807,7 @@ interface SiteRouteChildren {
   SiteSignInRoute: typeof SiteSignInRoute
   SiteSponsorRoute: typeof SiteSponsorRoute
   SiteTermsRoute: typeof SiteTermsRoute
+  SiteTransitionsRoute: typeof SiteTransitionsRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteBlogSlugRoute: typeof SiteBlogSlugRoute
   SiteCheckoutReturnRoute: typeof SiteCheckoutReturnRoute
@@ -757,6 +817,8 @@ interface SiteRouteChildren {
 
 const SiteRouteChildren: SiteRouteChildren = {
   SiteAccountRoute: SiteAccountRoute,
+  SiteComponentsRoute: SiteComponentsRoute,
+  SiteInteractionsRoute: SiteInteractionsRoute,
   SiteLicenseRoute: SiteLicenseRoute,
   SitePricingRoute: SitePricingRoute,
   SitePrivacyRoute: SitePrivacyRoute,
@@ -764,6 +826,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteSignInRoute: SiteSignInRoute,
   SiteSponsorRoute: SiteSponsorRoute,
   SiteTermsRoute: SiteTermsRoute,
+  SiteTransitionsRoute: SiteTransitionsRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteBlogSlugRoute: SiteBlogSlugRoute,
   SiteCheckoutReturnRoute: SiteCheckoutReturnRoute,

@@ -7,7 +7,7 @@ description: "PageTransition and navigateWithTransition: route changes animated 
 import { PageTransitionDemo } from "@/examples/page/page-transition-demo";
 
 <ComponentPreview bare name="page-transition">
-  <PageTransitionDemo transition="slide" />
+  <PageTransitionDemo transition="blur" />
 </ComponentPreview>
 
 ## Installation
@@ -81,7 +81,7 @@ export const PageTransitions = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
 
   return (
-    <PageTransition id={pathname} transition="slide" className="bg-background">
+    <PageTransition id={pathname} transition="blur" className="bg-background">
       {children}
     </PageTransition>
   );
@@ -131,7 +131,7 @@ export const Layout = () => {
   const { pathname } = useLocation();
 
   return (
-    <PageTransition id={pathname} transition="slide" className="bg-background">
+    <PageTransition id={pathname} transition="blur" className="bg-background">
       <Outlet />
     </PageTransition>
   );
@@ -188,7 +188,7 @@ export const Tabs = () => {
           </button>
         ))}
       </nav>
-      <PageTransition id={tab} transition="slide" className="bg-background">
+      <PageTransition id={tab} transition="blur" className="bg-background">
         <TabPanel tab={tab} />
       </PageTransition>
     </>

@@ -1,0 +1,133 @@
+---
+title: "Morphing Popover"
+seoTitle: "Morphing Popover Component for React"
+description: "A trigger that morphs into its popover surface and back, its label gliding into the title. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { MorphingPopoverDemo } from "@/examples/motion/morphing-popover-demo";
+
+<ComponentPreview
+  name="motion/morphing-popover"
+  src="examples/motion/morphing-popover-demo.tsx"
+>
+  <MorphingPopoverDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/morphing-popover" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/morphing-popover.tsx"
+  title="components/motion/morphing-popover.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  MorphingPopover,
+  MorphingPopoverBody,
+  MorphingPopoverClose,
+  MorphingPopoverContent,
+  MorphingPopoverTitle,
+  MorphingPopoverTrigger,
+} from "@/components/motion/morphing-popover";
+```
+
+```tsx
+<MorphingPopover>
+  <MorphingPopoverTrigger>
+    <MessageSquareIcon />
+    Feedback
+  </MorphingPopoverTrigger>
+  <MorphingPopoverContent>
+    <MorphingPopoverTitle>
+      <MessageSquareIcon />
+      Feedback
+    </MorphingPopoverTitle>
+    <MorphingPopoverBody>
+      <textarea aria-label="Your feedback" />
+      <MorphingPopoverClose>Cancel</MorphingPopoverClose>
+    </MorphingPopoverBody>
+  </MorphingPopoverContent>
+</MorphingPopover>
+```
+
+Wrap everything except the title in `MorphingPopoverBody`: it fades and sharpens in once the surface has started to grow, and keeps its children from stretching while the panel changes size. The panel unmounts when it closes, so lift any draft you want to keep into state outside it.
+
+```tsx
+<MorphingPopoverContent side="top" align="end">
+  …
+</MorphingPopoverContent>
+```
+
+```tsx
+const SendButton = () => {
+  const { setOpen } = useMorphingPopover();
+  return (
+    <button type="submit" onClick={() => setOpen(false)}>
+      Send
+    </button>
+  );
+};
+```
+
+## API Reference
+
+### MorphingPopover
+
+| Prop           | Type                      | Default | Description                                        |
+| -------------- | ------------------------- | ------- | -------------------------------------------------- |
+| `open`         | `boolean`                 | -       | Controlled open state.                             |
+| `defaultOpen`  | `boolean`                 | `false` | Initial open state when uncontrolled.              |
+| `onOpenChange` | `(open: boolean) => void` | -       | Called when the open state is requested to change. |
+
+### MorphingPopoverContent
+
+| Prop    | Type                           | Default    | Description                                 |
+| ------- | ------------------------------ | ---------- | ------------------------------------------- |
+| `side`  | `"bottom" \| "top"`            | `"bottom"` | Which way the panel grows.                  |
+| `align` | `"start" \| "center" \| "end"` | `"start"`  | Which trigger edge the panel lines up with. |
+
+### MorphingPopoverBody
+
+The panel's content below the title. Accepts all `div` props.
+
+### useMorphingPopover
+
+| Return    | Type                      | Description                                 |
+| --------- | ------------------------- | ------------------------------------------- |
+| `open`    | `boolean`                 | Whether the popover is open.                |
+| `setOpen` | `(open: boolean) => void` | Opens or closes with the trigger animation. |

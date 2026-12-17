@@ -2,16 +2,19 @@
   "title": "Motion",
   "pages": [
     "index",
+    "accordion",
     "attachments",
     "button-3d",
     "elastic-slider",
     "expandable-tabs",
+    "filter-grid",
     "hold-button",
+    "morphing-popover",
     "notification-center",
+    "parallax-carousel",
     "prompt-composer",
     "prompt-input",
     "search-modal",
-    "snap-sheet",
-    "sortable-list"
+    "select"
   ]
 }

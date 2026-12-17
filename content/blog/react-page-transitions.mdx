@@ -13,7 +13,7 @@ Single-page apps swap routes instantly. That is fast, but it can be disorienting
 A page transition fixes that. The old page slides, fades or folds away while the new one comes in, and going back plays the animation in reverse. In 2026 you don't need an animation library for this. The browser's [View Transitions API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) does the animating and React 19.3's `<ViewTransition>` decides when.
 
 <ComponentPreview bare name="page-transition">
-  <PageTransitionDemo transition="slide" />
+  <PageTransitionDemo transition="blur" />
 </ComponentPreview>
 
 This guide shows how to add page transitions to the three most common React routers, using [transition-kit](/docs)'s [page transition](/docs/components/page-transition):
@@ -34,14 +34,14 @@ Two things have to be true for React to animate a route change:
 transition-kit's `PageTransition` component is that keyed boundary, plus CSS for 18 styles:
 
 ```tsx
-<PageTransition id={pathname} transition="slide">
+<PageTransition id={pathname} transition="blur">
   {children}
 </PageTransition>
 ```
 
 Install the core and a style with the shadcn CLI. Add the [transition-kit registry](/docs/registry) to `components.json` first:
 
-<InstallCommand name="page/slide" />
+<InstallCommand name="page/blur" />
 
 The [React `<ViewTransition>` guide](/blog/react-viewtransition) covers the underlying API if you want to build this yourself.
 
@@ -61,7 +61,7 @@ export const PageTransitions = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
 
   return (
-    <PageTransition id={pathname} transition="slide" className="bg-background">
+    <PageTransition id={pathname} transition="blur" className="bg-background">
       {children}
     </PageTransition>
   );
@@ -105,7 +105,7 @@ export const Layout = () => {
   const { pathname } = useLocation();
 
   return (
-    <PageTransition id={pathname} transition="slide" className="bg-background">
+    <PageTransition id={pathname} transition="blur" className="bg-background">
       <Outlet />
     </PageTransition>
   );

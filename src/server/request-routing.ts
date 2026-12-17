@@ -101,7 +101,7 @@ const MOVED_GROUP_PAGES: Record<string, string> = {
 /** Docs pages of the UI components, moved from `components/ui/` to `components/`. */
 const MOVED_UI_PAGES: Record<string, string> = {
   "components/animated-theme-toggler": "components/theme-morph-button",
-  "components/kanban-board": "motion/sortable-list",
+  "components/kanban-board": "motion",
   "components/theme-switcher": "components/theme-mode-switch",
   "components/ui": "components",
   "components/ui/accordion": "components/accordion",
@@ -111,7 +111,7 @@ const MOVED_UI_PAGES: Record<string, string> = {
   "components/ui/carousel": "components/carousel",
   "components/ui/dynamic-island": "components/dynamic-island",
   "components/ui/filter-grid": "components/filter-grid",
-  "components/ui/kanban-board": "motion/sortable-list",
+  "components/ui/kanban-board": "motion",
   "components/ui/layout-switcher": "components/layout-switcher",
   "components/ui/morphing-popover": "components/morphing-popover",
   "components/ui/number-flip": "components/number-flip",
@@ -130,28 +130,46 @@ const MOVED_UI_PAGES: Record<string, string> = {
 
 /** Docs pages of items removed from the library, sent to their closest replacement. */
 const REMOVED_PAGES: Record<string, string> = {
-  "components/add-to-cart": "components/status-button",
+  "components/accordion": "motion/accordion",
+  "components/add-to-cart": "motion/hold-button",
+  "components/animated-list": "motion/notification-center",
   "components/avatar-group": "components",
   "components/breadcrumb": "components",
-  "components/carousel": "components/product-gallery",
+  "components/carousel": "motion/parallax-carousel",
   "components/collapsible-sidebar": "components",
   "components/dock": "components",
   "components/dynamic-island": "components",
-  "components/expandable-card": "components/morphing-popover",
+  "components/expandable-card": "motion/morphing-popover",
   "components/expanding-search": "motion/search-modal",
-  "components/heart-button": "components/status-button",
-  "components/layout-switcher": "components/filter-grid",
-  "components/morphing-modal": "components/morphing-popover",
+  "components/filter-grid": "motion/filter-grid",
+  "components/heart-button": "motion/hold-button",
+  "components/layout-switcher": "motion/filter-grid",
+  "components/morphing-modal": "motion/morphing-popover",
+  "components/morphing-popover": "motion/morphing-popover",
   "components/number-flip": "components",
+  "components/page-transition/accordion": "components/page-transition",
+  "components/page-transition/book-flip": "components/page-transition",
   "components/page-transition/cube": "components/page-transition",
+  "components/page-transition/curtain": "components/page-transition",
   "components/page-transition/doorway": "components/page-transition",
+  "components/page-transition/flip": "components/page-transition",
   "components/page-transition/fold": "components/page-transition",
   "components/page-transition/glitch": "components/page-transition",
+  "components/page-transition/page-curl": "components/page-transition",
   "components/page-transition/roll": "components/page-transition",
+  "components/page-transition/rotate": "components/page-transition",
+  "components/page-transition/scale": "components/page-transition",
   "components/page-transition/skew-slide": "components/page-transition",
+  "components/page-transition/slide": "components/page-transition",
+  "components/page-transition/zoom": "components/page-transition",
+  "components/pagination": "motion",
+  "components/product-gallery": "motion/parallax-carousel",
+  "components/route-morph": "motion",
   "components/segmented-control": "components",
-  "components/sortable-table": "components/filter-grid",
+  "components/select": "motion/select",
+  "components/sortable-table": "motion/filter-grid",
   "components/stack-navigator": "components",
+  "components/status-button": "motion/hold-button",
   "components/step-wizard": "components",
   "components/tabs": "motion/expandable-tabs",
   "components/text-morph": "components",
@@ -162,9 +180,11 @@ const REMOVED_PAGES: Record<string, string> = {
   "components/theme-transition/star-reveal": "components/theme-transition",
   "components/toast-stack": "motion/notification-center",
   "motion/bloom-menu": "motion",
-  "motion/kanban-board": "motion/sortable-list",
+  "motion/kanban-board": "motion",
   "motion/magnetic-button": "motion",
   "motion/pull-to-refresh": "motion",
+  "motion/snap-sheet": "motion",
+  "motion/sortable-list": "motion",
   "motion/swipe-actions": "motion",
   "motion/swipe-deck": "motion",
   "motion/tilt-card": "motion",
@@ -202,6 +222,9 @@ const legacyRedirect = (pathname: string): string | undefined => {
       break;
     }
     case "components": {
+      if (rest.length === 0 && !markdown) {
+        return undefined;
+      }
       if (!last || last === "theme") {
         target = ROUTES.DOCS_THEME;
       } else if (OLD_THEME_TOGGLES.has(last)) {

@@ -95,12 +95,13 @@ const uiToggle = (
 const motionComponent = (
   slug: string,
   title: string,
-  description: string
+  description: string,
+  isNew = false
 ): ItemSource => ({
   description,
   files: [`registry/motion/${slug}.tsx`],
   group: "motion",
-  isNew: true,
+  isNew,
   kind: "component",
   name: `motion/${slug}`,
   title,
@@ -234,64 +235,10 @@ export const items: ItemSource[] = [
     "fade.webm"
   ),
   pageStyle(
-    "slide",
-    "Slide",
-    "Pages slide past each other; backward navigations reverse.",
-    "slide.webm"
-  ),
-  pageStyle(
-    "scale",
-    "Scale",
-    "The new page scales up while the old one fades out.",
-    "scale.webm"
-  ),
-  pageStyle(
-    "flip",
-    "Flip",
-    "A 3D card flip around the vertical axis.",
-    "flip.webm"
-  ),
-  pageStyle(
     "blur",
     "Blur",
     "The old page blurs away while the new one sharpens in.",
     "blur.webm"
-  ),
-  pageStyle(
-    "rotate",
-    "Rotate",
-    "The new page rotates in while the old one fades out.",
-    "rotate.webm"
-  ),
-  pageStyle(
-    "zoom",
-    "Zoom",
-    "The old page zooms out as the new one zooms in.",
-    "zoom.webm"
-  ),
-  pageStyle(
-    "curtain",
-    "Curtain",
-    "The new page opens out of a centre strip as the old one closes into it.",
-    "curtain.webm"
-  ),
-  pageStyle(
-    "page-curl",
-    "Page Curl",
-    "The old page curls up from the corner like a book page.",
-    "page-curl.webm"
-  ),
-  pageStyle(
-    "accordion",
-    "Accordion",
-    "The old page folds shut towards one edge as the new one unfolds from it.",
-    "accordian.webm"
-  ),
-  pageStyle(
-    "book-flip",
-    "Book Flip",
-    "The new page turns over the old one around a central spine.",
-    "book-flip.webm"
   ),
   pageStyle(
     "iris-wipe",
@@ -319,98 +266,46 @@ export const items: ItemSource[] = [
     "Theme Mode Switch",
     "A light, dark and system segmented control with any transition style."
   ),
-  {
-    description:
-      "Page numbers slide through a fixed window while the current-page pill glides to the one you picked.",
-    files: ["registry/ui/pagination.tsx"],
-    group: "ui",
-    isNew: true,
-    kind: "component",
-    name: "pagination",
-    title: "Pagination",
-  },
-  {
-    css: "registry/ui/select.css",
-    description:
-      "A select whose trigger grows into the list, the chosen option gliding back into place as it folds shut.",
-    files: ["registry/ui/select.tsx"],
-    group: "ui",
-    isNew: true,
-    kind: "component",
-    name: "select",
-    title: "Select",
-  },
-  {
-    description:
-      "Opening a panel grows its item and the items below glide down.",
-    files: ["registry/ui/accordion.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "accordion",
-    title: "Accordion",
-  },
-  {
-    css: "registry/ui/status-button.css",
-    description:
-      "A button that morphs from idle to loading to success or error, resizing smoothly while its label and icon crossfade.",
-    files: ["registry/ui/status-button.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "status-button",
-    title: "Status Button",
-  },
-  {
-    css: "registry/ui/morphing-popover.css",
-    description: "A trigger that morphs into its popover surface and back.",
-    files: ["registry/ui/morphing-popover.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "morphing-popover",
-    title: "Morphing Popover",
-  },
-  {
-    css: "registry/ui/product-gallery.css",
-    description:
-      "A hero image with a thumbnail strip. The chosen thumbnail grows into the hero while the old hero shrinks back into its slot.",
-    files: ["registry/ui/product-gallery.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "product-gallery",
-    title: "Product Gallery",
-  },
-  {
-    css: "registry/ui/animated-list.css",
-    description:
-      "A list whose items pop in, fade out and glide into place as they change.",
-    files: ["registry/ui/animated-list.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "animated-list",
-    title: "Animated List",
-  },
-  {
-    description:
-      "Filter a grid with chips and search, and switch between grid and list. Matches reflow into place, the rest pop out, and cards glide into rows.",
-    files: ["registry/ui/filter-grid.tsx"],
-    group: "ui",
-    kind: "component",
-    name: "filter-grid",
-    title: "Filter Grid",
-  },
+  motionComponent(
+    "accordion",
+    "Accordion",
+    "Opening a panel springs it to its height while the text slides and sharpens in, and the chevron turns.",
+    true
+  ),
+  motionComponent(
+    "attachments",
+    "Attachments",
+    "A drop zone and attachment list for files, links, photos, voice notes and people. An outline marches while you drag, uploads show live progress, the waveform scrubs and removed items fold away.",
+    true
+  ),
+  motionComponent(
+    "filter-grid",
+    "Filter Grid",
+    "Filter a grid with chips and search, and switch between grid and list. Matches reflow into place, the rest pop out, and cards glide into rows.",
+    true
+  ),
+  motionComponent(
+    "morphing-popover",
+    "Morphing Popover",
+    "A trigger that morphs into its popover surface and back, its label gliding into the title.",
+    true
+  ),
+  motionComponent(
+    "select",
+    "Select",
+    "A select whose trigger grows into the list, the chosen option gliding back into place as it folds shut.",
+    true
+  ),
   motionComponent(
     "expandable-tabs",
     "Expandable Tabs",
     "Icon tabs where the active one stretches open to show its label while the highlight glides across."
   ),
   motionComponent(
-    "sortable-list",
-    "Sortable List",
-    "Drag rows to reorder them. The picked row lifts, its neighbours spring out of the way and it settles into the gap."
-  ),
-  motionComponent(
-    "snap-sheet",
-    "Snap Sheet",
-    "A bottom sheet you drag between resting heights. The backdrop dims with the drag and a flick down dismisses it."
+    "parallax-carousel",
+    "Parallax Carousel",
+    "A looping row of portrait cards that glides one card at a time. Each photo drifts slower than its card, and the progress bar fills while the front card waits.",
+    true
   ),
   motionComponent(
     "button-3d",
@@ -431,6 +326,12 @@ export const items: ItemSource[] = [
     "notification-center",
     "Notification Center",
     "A bell with an unread badge that opens a panel of grouped notifications. New ones drop in and ring the bell, read dots shrink away, and dismissed rows slide out while the rest close the gap."
+  ),
+  motionComponent(
+    "prompt-composer",
+    "Prompt Composer",
+    "An AI prompt box with rich attachment cards, @ mentions, / commands and a context window meter. Drop or paste files and a fan of file tiles springs up, uploads blur in with live progress, and the meter fills as the prompt grows.",
+    true
   ),
   motionComponent(
     "search-modal",

@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRightIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { ProBadge } from "@/components/pro-badge";
+import { NewBadge, ProBadge } from "@/components/pro-badge";
 import { docsSplatForItem } from "@/lib/docs";
 import { cn } from "@/lib/utils";
 import { items } from "@/registry/items";
@@ -45,10 +45,7 @@ export const ItemCard = ({
 }) => (
   <article
     data-slot="item-card"
-    className={cn(
-      "bezel has-[[data-slot=item-card-link]:hover]:border-foreground/20 flex min-w-0 flex-col transition-colors duration-150",
-      className
-    )}
+    className={cn("preview-shell flex min-w-0 flex-col", className)}
     {...(video && {
       onBlur: pausePreview,
       onFocus: playPreview,
@@ -62,7 +59,7 @@ export const ItemCard = ({
         tabIndex={-1}
         aria-hidden
         data-slot="item-card-link"
-        className="bezel-inner bg-muted aspect-video overflow-hidden"
+        className="preview-panel bg-muted aspect-video overflow-hidden"
       >
         <video
           src={`${video}#t=0.1`}
@@ -75,14 +72,14 @@ export const ItemCard = ({
       </Link>
     )}
     {preview && (
-      <div className="bezel-inner flex flex-1 flex-col overflow-hidden">
+      <div className="preview-panel flex flex-1 flex-col overflow-hidden">
         {preview}
       </div>
     )}
     <div
       className={cn(
         "mt-auto rounded-[calc(var(--radius-xl)-4px)] transition-colors duration-150 has-[[data-slot=item-card-link]:hover]:bg-background/60",
-        !video && !preview && "bezel-inner"
+        !video && !preview && "preview-panel"
       )}
     >
       <Link
@@ -94,11 +91,7 @@ export const ItemCard = ({
           <span className="text-foreground flex items-center gap-2 text-sm font-medium">
             {item.title}
             {item.pro && <ProBadge />}
-            {item.isNew && !item.pro && (
-              <span className="text-muted-foreground text-xs font-normal">
-                New
-              </span>
-            )}
+            {item.isNew && !item.pro && <NewBadge />}
             {meta && (
               <span className="text-muted-foreground text-xs font-normal">
                 {meta}

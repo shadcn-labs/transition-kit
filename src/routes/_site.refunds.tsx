@@ -1,10 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 
 import { Frame } from "@/components/frame";
 import { LegalPage, LegalSection } from "@/components/legal-page";
 import { LINK } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
+import { PRO_SALES_OPEN } from "@/lib/plans";
 import { createPageMetadata } from "@/seo/metadata";
 
 const metadata = createPageMetadata({
@@ -107,6 +108,11 @@ const RefundsPage = () => (
 );
 
 export const Route = createFileRoute("/_site/refunds")({
+  beforeLoad: () => {
+    if (!PRO_SALES_OPEN) {
+      throw redirect({ href: ROUTES.DOCS });
+    }
+  },
   component: RefundsPage,
   head: () => metadata,
 });

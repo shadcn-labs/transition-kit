@@ -1,7 +1,7 @@
 import { GITHUB, LINK } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
-import { PLANS } from "@/lib/plans";
+import { PLANS, PRO_SALES_OPEN } from "@/lib/plans";
 
 const AUTHOR = {
   "@type": "Person",
@@ -60,14 +60,16 @@ export const SoftwareSourceCodeJsonLd = () => (
           price: "0",
           priceCurrency: "USD",
         },
-        ...PLANS.filter((plan) => plan.slug !== "team").map((plan) => ({
-          "@type": "Offer",
-          availability: "https://schema.org/InStock",
-          name: `${SITE.NAME} ${plan.name}`,
-          price: plan.price.replace("$", ""),
-          priceCurrency: "USD",
-          url: `${SITE.URL}${ROUTES.PRICING}`,
-        })),
+        ...(PRO_SALES_OPEN ? PLANS : [])
+          .filter((plan) => plan.slug !== "team")
+          .map((plan) => ({
+            "@type": "Offer",
+            availability: "https://schema.org/InStock",
+            name: `${SITE.NAME} ${plan.name}`,
+            price: plan.price.replace("$", ""),
+            priceCurrency: "USD",
+            url: `${SITE.URL}${ROUTES.PRICING}`,
+          })),
       ],
       programmingLanguage: ["TypeScript", "CSS"],
       publisher: PUBLISHER,

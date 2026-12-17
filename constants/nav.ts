@@ -1,4 +1,3 @@
-import type { DocsLibrary } from "../lib/docs";
 import { ROUTES } from "./routes";
 
 export interface LabsNavLink {
@@ -63,31 +62,7 @@ export const LABS_NAV_SECTIONS = [
 export const TOP_LEVEL_SECTIONS = [
   { href: ROUTES.DOCS, name: "Introduction" },
   { href: ROUTES.DOCS_INSTALLATION, name: "Installation" },
-  { href: ROUTES.DOCS_COMPONENTS, name: "Components" },
   { href: ROUTES.DOCS_REGISTRY, name: "Registry" },
   { href: ROUTES.LLMS, name: "llms.txt" },
   { href: ROUTES.DOCS_CHANGELOG, name: "Changelog" },
 ];
-
-/** The docs sections, with "Components" pointing at the active library's index. */
-export const sectionsForLibrary = (library: DocsLibrary) =>
-  library === "motion"
-    ? TOP_LEVEL_SECTIONS.map((section) =>
-        section.href === ROUTES.DOCS_COMPONENTS
-          ? { ...section, href: ROUTES.DOCS_MOTION }
-          : section
-      )
-    : TOP_LEVEL_SECTIONS;
-
-export const DOCS_LIBRARIES = [
-  { href: ROUTES.DOCS_MOTION, id: "motion", name: "Motion" },
-  {
-    href: ROUTES.DOCS_COMPONENTS,
-    id: "view-transitions",
-    name: "View Transitions",
-  },
-] as const satisfies readonly {
-  href: string;
-  id: DocsLibrary;
-  name: string;
-}[];
