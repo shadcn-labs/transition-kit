@@ -7,6 +7,7 @@ import { DemoCard, useSeen } from "@/components/component-catalog";
 import type { Entry } from "@/components/component-catalog";
 import { ItemCard } from "@/components/item-grid";
 import { Button3DDemo } from "@/examples/motion/button-3d-demo";
+import { ContextMenuDemo } from "@/examples/motion/context-menu-demo";
 import { ElasticSliderDemo } from "@/examples/motion/elastic-slider-demo";
 import { ExpandableTabsDemo } from "@/examples/motion/expandable-tabs-demo";
 import { HoldButtonDemo } from "@/examples/motion/hold-button-demo";
@@ -70,6 +71,11 @@ const SECTIONS = {
       Demo: SearchModalDemo,
       hint: "Open it and start typing",
       name: "motion/search-modal",
+    },
+    {
+      Demo: ContextMenuDemo,
+      hint: "Right-click the box",
+      name: "motion/context-menu",
     },
   ],
 } satisfies Record<string, Entry[]>;

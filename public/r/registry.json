@@ -1910,6 +1910,26 @@
       ]
     },
     {
+      "name": "motion/context-menu",
+      "type": "registry:component",
+      "title": "Context Menu",
+      "description": "A menu that opens at the pointer on right-click or long-press, with a highlight that glides between items and submenus that slide out.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/context-menu.tsx",
+          "target": "components/motion/context-menu.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "motion/snap-sheet",
       "type": "registry:component",
       "title": "Snap Sheet",
