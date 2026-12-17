@@ -6,10 +6,10 @@ import { Suspense } from "react";
 import { DemoCard, useSeen } from "@/components/component-catalog";
 import type { Entry } from "@/components/component-catalog";
 import { ItemCard } from "@/components/item-grid";
+import { Button3DDemo } from "@/examples/motion/button-3d-demo";
 import { ElasticSliderDemo } from "@/examples/motion/elastic-slider-demo";
 import { ExpandableTabsDemo } from "@/examples/motion/expandable-tabs-demo";
 import { HoldButtonDemo } from "@/examples/motion/hold-button-demo";
-import { KanbanBoardDemo } from "@/examples/motion/kanban-board-demo";
 import { NotificationCenterDemo } from "@/examples/motion/notification-center-demo";
 import { PromptInputDemo } from "@/examples/motion/prompt-input-demo";
 import { SearchModalDemo } from "@/examples/motion/search-modal-demo";
@@ -27,12 +27,6 @@ const SECTIONS = {
       hint: "Drag a row by its handle",
       name: "motion/sortable-list",
     },
-    {
-      Demo: KanbanBoardDemo,
-      hint: "Drag a card to another column",
-      name: "motion/kanban-board",
-      wide: true,
-    },
   ],
   inputs: [
     {
@@ -49,6 +43,11 @@ const SECTIONS = {
       Demo: HoldButtonDemo,
       hint: "Press and hold",
       name: "motion/hold-button",
+    },
+    {
+      Demo: Button3DDemo,
+      hint: "Hover and press",
+      name: "motion/button-3d",
     },
   ],
   navigation: [

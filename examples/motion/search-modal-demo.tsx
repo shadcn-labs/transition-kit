@@ -220,6 +220,10 @@ export const SearchModalDemo = () => {
         filter === "all" ? group.results.slice(0, PREVIEW) : group.results,
     }))
     .filter((group) => group.results.length > 0);
+  const count = visible.reduce(
+    (total, group) => total + group.results.length,
+    0
+  );
 
   const filters = [
     { label: "All", value: "all" },
@@ -303,7 +307,7 @@ export const SearchModalDemo = () => {
             )}
           </SearchModalList>
         </SearchModalResults>
-        <SearchModalFooter />
+        <SearchModalFooter count={count} />
       </SearchModal>
     </div>
   );

@@ -11,7 +11,7 @@ import {
 
 The Motion library is a second set of transition-kit components, built with [Motion](https://motion.dev), the animation library formerly known as Framer Motion. It's the right pick for projects that already use Motion, or for animation that needs springs, gestures and layout transitions. Pro components and blocks are on the way. If you'd rather ship no animation library, use the [View Transition components](/docs/components).
 
-Each one installs to `components/motion/` and needs nothing but `motion` and React. Every component respects the user's reduced-motion setting without a provider.
+Each one installs to `components/motion/` and needs nothing but `motion` and React (3D Button also uses `radix-ui` for `asChild`). Every component respects the user's reduced-motion setting without a provider.
 
 <InstallCommand name="motion/search-modal" />
 
@@ -23,13 +23,13 @@ Larger components for real product surfaces, installed with a [Pro plan](/pricin
 
 ## Drag and drop
 
-Reorder lists and move cards between columns, with physics that carry your velocity.
+Reorder lists with physics that carry your velocity.
 
 <MotionCatalogSection section="drag-and-drop" />
 
 ## Inputs
 
-Prompt boxes, sliders and confirm buttons that feel physical.
+Prompt boxes, sliders and buttons that feel physical.
 
 <MotionCatalogSection section="inputs" />
 

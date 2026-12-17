@@ -3,10 +3,10 @@
   "pages": [
     "index",
     "attachments",
+    "button-3d",
     "elastic-slider",
     "expandable-tabs",
     "hold-button",
-    "kanban-board",
     "notification-center",
     "prompt-composer",
     "prompt-input",

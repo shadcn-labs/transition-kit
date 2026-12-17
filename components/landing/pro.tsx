@@ -1,14 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRightIcon, CheckIcon } from "lucide-react";
 
-import {
-  BRAND_BUTTON,
-  NEUTRAL_BUTTON,
-} from "@/components/landing/button-styles";
+import { NEUTRAL_BUTTON } from "@/components/landing/button-styles";
 import { SectionHeading } from "@/components/landing/section-heading";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
+import { Button3D } from "@/registry/motion/button-3d";
 
 const PERKS = [
   "Every Pro component, as source",
@@ -33,12 +31,12 @@ export const Pro = () => (
         ))}
       </ul>
       <div className="flex shrink-0 flex-wrap gap-3">
-        <Button asChild sound="click" className={cn("px-4", BRAND_BUTTON)}>
+        <Button3D asChild>
           <Link to={ROUTES.PRICING}>
             See pricing
             <ArrowRightIcon aria-hidden="true" />
           </Link>
-        </Button>
+        </Button3D>
         <Button
           asChild
           variant="secondary"

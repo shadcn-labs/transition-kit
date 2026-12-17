@@ -408,14 +408,14 @@ export const items: ItemSource[] = [
     "Drag rows to reorder them. The picked row lifts, its neighbours spring out of the way and it settles into the gap."
   ),
   motionComponent(
-    "kanban-board",
-    "Kanban Board",
-    "Drag cards between columns. The card lifts and tilts with your speed, the others make room, and it springs into its new slot."
-  ),
-  motionComponent(
     "snap-sheet",
     "Snap Sheet",
     "A bottom sheet you drag between resting heights. The backdrop dims with the drag and a flick down dismisses it."
+  ),
+  motionComponent(
+    "button-3d",
+    "3D Button",
+    "A glossy, raised button in six colours. It lifts on hover, presses in on click, and a light streak sweeps across it."
   ),
   motionComponent(
     "hold-button",

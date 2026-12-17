@@ -14,10 +14,12 @@ import { docsSplatForItem } from "@/lib/docs";
 import { cn } from "@/lib/utils";
 import { getItem } from "@/registry/items";
 
+const PinnedNotificationCenter = () => <NotificationCenterDemo alwaysOpen />;
+
 /** Live demos on the home page. `wide` tiles span two columns on large screens. */
 const TILES: { name: string; Demo: ComponentType; wide?: boolean }[] = [
   {
-    Demo: NotificationCenterDemo,
+    Demo: PinnedNotificationCenter,
     name: "motion/notification-center",
     wide: true,
   },
@@ -63,9 +65,6 @@ export const HomeGallery = () => (
                         Motion
                       </span>
                     )}
-                  </span>
-                  <span className="text-muted-foreground hidden line-clamp-2 sm:block">
-                    {item?.description}
                   </span>
                 </span>
                 <ArrowRightIcon

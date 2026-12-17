@@ -32,7 +32,7 @@
 - 🌗 **Theme transitions** — Animate light/dark switches from the click point, a control, or the viewport centre
 - 🧭 **Page transitions** — Animate route changes, with reversed animations for back navigation
 - 🧩 **10 UI components** — selects, popovers, galleries, filterable grids, lists and more whose state changes glide, morph and slide
-- 🌀 **Motion library** — A second component library built with [Motion](https://motion.dev) (formerly Framer Motion): 15 components today, including magnetic buttons, tilt cards, swipe decks, kanban boards and bottom sheets, with Pro components and blocks on the way
+- 🌀 **Motion library** — A second component library built with [Motion](https://motion.dev) (formerly Framer Motion): 9 components today, including 3D buttons, sortable lists, prompt inputs, search modals and bottom sheets, with Pro components and blocks on the way
 - 🎨 **Pure CSS styles** — Every theme and page style is a small CSS file you own; tune duration and easing with CSS variables
 - 📦 **shadcn/ui compatible** — Install the core and any style with the shadcn CLI
 - ♿ **Accessible** — Keyboard support, correct ARIA and `prefers-reduced-motion` handled by the core and by every Motion component
@@ -64,8 +64,8 @@ Pick the library that fits your stack. **View Transition** components need React
 
 ### Motion components (9)
 
-- **Drag and drop:** Sortable List, Kanban Board
-- **Inputs:** Prompt Input, Elastic Slider, Hold Button
+- **Drag and drop:** Sortable List
+- **Inputs:** Prompt Input, Elastic Slider, Hold Button, 3D Button
 - **Navigation:** Notification Center, Expandable Tabs, Snap Sheet, Search Modal
 
 ### Pro

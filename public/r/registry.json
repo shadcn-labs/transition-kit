@@ -1910,25 +1910,6 @@
       ]
     },
     {
-      "name": "motion/kanban-board",
-      "type": "registry:component",
-      "title": "Kanban Board",
-      "description": "Drag cards between columns. The card lifts and tilts with your speed, the others make room, and it springs into its new slot.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": ".registry-build/registry/motion/kanban-board.tsx",
-          "target": "components/motion/kanban-board.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "categories": [
-        "motion"
-      ]
-    },
-    {
       "name": "motion/snap-sheet",
       "type": "registry:component",
       "title": "Snap Sheet",
@@ -1940,6 +1921,26 @@
         {
           "path": ".registry-build/registry/motion/snap-sheet.tsx",
           "target": "components/motion/snap-sheet.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/button-3d",
+      "type": "registry:component",
+      "title": "3D Button",
+      "description": "A glossy, raised button in six colours. It lifts on hover, presses in on click, and a light streak sweeps across it.",
+      "dependencies": [
+        "motion",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/button-3d.tsx",
+          "target": "components/motion/button-3d.tsx",
           "type": "registry:component"
         }
       ],
