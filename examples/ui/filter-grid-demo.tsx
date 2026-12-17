@@ -3,7 +3,9 @@ import {
   FilterGrid,
   FilterGridFilter,
   FilterGridFilters,
+  FilterGridItemPart,
   FilterGridItems,
+  FilterGridLayoutToggle,
   FilterGridSearch,
 } from "@/registry/ui/filter-grid";
 
@@ -91,9 +93,18 @@ const projects: Project[] = [
 
 const tags = ["Design", "Engineering", "Product"];
 
+const tones: Record<string, string> = {
+  Design:
+    "bg-violet-500/10 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300",
+  Engineering:
+    "bg-sky-500/10 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300",
+  Product:
+    "bg-amber-500/10 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
+};
+
 export const FilterGridDemo = () => (
   <FilterGrid items={projects} className="max-w-xl">
-    <div className="flex flex-col gap-2 @lg:flex-row @lg:items-center @lg:justify-between">
+    <div className="flex flex-col gap-2 @xl:flex-row @xl:items-center @xl:justify-between">
       <FilterGridFilters aria-label="Team">
         <FilterGridFilter value={FILTER_ALL}>All</FilterGridFilter>
         {tags.map((tag) => (
@@ -102,29 +113,73 @@ export const FilterGridDemo = () => (
           </FilterGridFilter>
         ))}
       </FilterGridFilters>
-      <FilterGridSearch placeholder="Search projects…" />
+      <div className="flex items-center gap-2">
+        <FilterGridSearch
+          placeholder="Search projects…"
+          className="flex-1 @lg:w-auto @xl:w-40 @xl:flex-none"
+        />
+        <FilterGridLayoutToggle />
+      </div>
     </div>
     <FilterGridItems<Project>
-      className="gap-2"
+      className="gap-2 data-[layout=list]:gap-0.5"
       empty="No projects match. Try another team or search."
     >
-      {(project) => (
-        <article
-          className="relative flex h-20 flex-col justify-end overflow-hidden rounded-lg p-2.5 text-white"
-          style={{
-            backgroundImage: `linear-gradient(to top, rgb(0 0 0 / 0.65), rgb(0 0 0 / 0.1)), url(${project.image})`,
-            backgroundPosition: "center",
-            backgroundSize: "cover",
-          }}
-        >
-          <h3 className="relative truncate text-sm leading-tight font-semibold">
-            {project.title}
-          </h3>
-          <p className="relative truncate text-[11px] text-white/80">
-            {project.tags.join(" · ")}
-          </p>
-        </article>
-      )}
+      {(project, _index, layout) =>
+        layout === "grid" ? (
+          <article className="relative">
+            <FilterGridItemPart part="media">
+              <div className="relative h-20 overflow-hidden rounded-lg">
+                <img
+                  src={project.image}
+                  alt=""
+                  draggable={false}
+                  className="absolute inset-0 size-full object-cover"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/65 to-black/10" />
+              </div>
+            </FilterGridItemPart>
+            <div className="absolute inset-x-2.5 bottom-2 min-w-0 text-white">
+              <FilterGridItemPart part="title" text>
+                <h3 className="w-fit max-w-full truncate text-sm leading-tight font-semibold">
+                  {project.title}
+                </h3>
+              </FilterGridItemPart>
+              <p className="truncate text-[11px] text-white/80">
+                {project.tags.join(" · ")}
+              </p>
+            </div>
+          </article>
+        ) : (
+          <article className="hover:bg-muted/60 flex items-center gap-3 rounded-lg p-1.5 transition-colors dark:hover:bg-white/[0.04]">
+            <FilterGridItemPart part="media">
+              <div className="relative h-9 w-16 shrink-0 overflow-hidden rounded-md">
+                <img
+                  src={project.image}
+                  alt=""
+                  draggable={false}
+                  className="absolute inset-0 size-full object-cover"
+                />
+              </div>
+            </FilterGridItemPart>
+            <FilterGridItemPart part="title" text>
+              <h3 className="min-w-0 flex-1 truncate text-sm font-medium">
+                {project.title}
+              </h3>
+            </FilterGridItemPart>
+            <span className="ml-auto hidden shrink-0 gap-1 @sm:flex">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className={`inline-flex h-5 items-center rounded-full px-2 text-[11px] font-medium ${tones[tag]}`}
+                >
+                  {tag}
+                </span>
+              ))}
+            </span>
+          </article>
+        )
+      }
     </FilterGridItems>
   </FilterGrid>
 );

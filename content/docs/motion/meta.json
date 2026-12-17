@@ -3,21 +3,15 @@
   "pages": [
     "index",
     "attachments",
-    "bloom-menu",
     "elastic-slider",
     "expandable-tabs",
     "hold-button",
     "kanban-board",
-    "magnetic-button",
+    "notification-center",
     "prompt-composer",
     "prompt-input",
-    "pull-to-refresh",
     "search-modal",
     "snap-sheet",
-    "sortable-list",
-    "swipe-actions",
-    "swipe-deck",
-    "tilt-card",
-    "wheel-picker"
+    "sortable-list"
   ]
 }

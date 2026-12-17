@@ -128,6 +128,56 @@ const MOVED_UI_PAGES: Record<string, string> = {
   "components/ui/ui-transition": "components/ui-transition",
 };
 
+/** Docs pages of items removed from the library, sent to their closest replacement. */
+const REMOVED_PAGES: Record<string, string> = {
+  "components/add-to-cart": "components/status-button",
+  "components/avatar-group": "components",
+  "components/breadcrumb": "components",
+  "components/carousel": "components/product-gallery",
+  "components/collapsible-sidebar": "components",
+  "components/dock": "components",
+  "components/dynamic-island": "components",
+  "components/expandable-card": "components/morphing-popover",
+  "components/expanding-search": "motion/search-modal",
+  "components/heart-button": "components/status-button",
+  "components/layout-switcher": "components/filter-grid",
+  "components/morphing-modal": "components/morphing-popover",
+  "components/number-flip": "components",
+  "components/page-transition/cube": "components/page-transition",
+  "components/page-transition/doorway": "components/page-transition",
+  "components/page-transition/fold": "components/page-transition",
+  "components/page-transition/glitch": "components/page-transition",
+  "components/page-transition/roll": "components/page-transition",
+  "components/page-transition/skew-slide": "components/page-transition",
+  "components/segmented-control": "components",
+  "components/sortable-table": "components/filter-grid",
+  "components/stack-navigator": "components",
+  "components/step-wizard": "components",
+  "components/tabs": "motion/expandable-tabs",
+  "components/text-morph": "components",
+  "components/theme-morph-button": "components/theme-toggle-button",
+  "components/theme-toggle-switch": "components/theme-toggle-button",
+  "components/theme-transition/heart-reveal": "components/theme-transition",
+  "components/theme-transition/spiral-reveal": "components/theme-transition",
+  "components/theme-transition/star-reveal": "components/theme-transition",
+  "components/toast-stack": "motion/notification-center",
+  "motion/bloom-menu": "motion",
+  "motion/magnetic-button": "motion",
+  "motion/pull-to-refresh": "motion",
+  "motion/swipe-actions": "motion",
+  "motion/swipe-deck": "motion",
+  "motion/tilt-card": "motion",
+  "motion/wheel-picker": "motion",
+};
+
+const docsKey = (path: string) => path.slice(`${ROUTES.DOCS}/`.length);
+
+/** Follows a docs path through REMOVED_PAGES, so old links land in one hop. */
+const replaceRemoved = (path: string) => {
+  const replacement = REMOVED_PAGES[docsKey(path)];
+  return replacement ? `${ROUTES.DOCS}/${replacement}` : path;
+};
+
 /** Maps URLs of the pre-docs site (/templates, /components, /transition) to their docs pages. */
 const legacyRedirect = (pathname: string): string | undefined => {
   const path = pathname.replace(/\/+$/, "");
@@ -176,26 +226,33 @@ const legacyRedirect = (pathname: string): string | undefined => {
     }
   }
 
-  return markdown ? `${target}.md` : target;
+  const resolved = replaceRemoved(target);
+  return markdown ? `${resolved}.md` : resolved;
+};
+
+/** Where a moved or removed docs page now lives, keeping a `.md` suffix. */
+const movedDocsPath = (pathname: string): string | undefined => {
+  const docsPrefix = `${ROUTES.DOCS}/`;
+  if (!pathname.startsWith(docsPrefix)) {
+    return undefined;
+  }
+  const rest = pathname.slice(docsPrefix.length);
+  const markdown = rest.endsWith(".md");
+  const key = markdown ? rest.slice(0, -3) : rest;
+  const found =
+    MOVED_DOCS_PAGES[key] ?? MOVED_UI_PAGES[key] ?? MOVED_GROUP_PAGES[key];
+  const moved = REMOVED_PAGES[found ?? key] ?? found;
+  return moved ? `${docsPrefix}${moved}${markdown ? ".md" : ""}` : undefined;
 };
 
 export const routeRequest = (request: Request): Request | Response => {
   const url = new URL(request.url);
-  const docsPrefix = `${ROUTES.DOCS}/`;
-  if (url.pathname.startsWith(docsPrefix)) {
-    const rest = url.pathname.slice(docsPrefix.length);
-    const markdown = rest.endsWith(".md");
-    const key = markdown ? rest.slice(0, -3) : rest;
-    const moved =
-      MOVED_DOCS_PAGES[key] ?? MOVED_UI_PAGES[key] ?? MOVED_GROUP_PAGES[key];
-    if (moved) {
-      return new Response(null, {
-        headers: {
-          Location: `${docsPrefix}${moved}${markdown ? ".md" : ""}${url.search}`,
-        },
-        status: 301,
-      });
-    }
+  const moved = movedDocsPath(url.pathname);
+  if (moved) {
+    return new Response(null, {
+      headers: { Location: `${moved}${url.search}` },
+      status: 301,
+    });
   }
   const legacy = legacyRedirect(url.pathname);
   if (legacy) {

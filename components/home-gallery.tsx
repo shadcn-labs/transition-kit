@@ -4,30 +4,28 @@ import type { ComponentType } from "react";
 
 import { SectionHeading } from "@/components/landing/section-heading";
 import { ROUTES } from "@/constants/routes";
-import { KanbanBoardDemo } from "@/examples/motion/kanban-board-demo";
+import { NotificationCenterDemo } from "@/examples/motion/notification-center-demo";
 import { PromptInputDemo } from "@/examples/motion/prompt-input-demo";
 import { SearchModalDemo } from "@/examples/motion/search-modal-demo";
 import { SortableListDemo } from "@/examples/motion/sortable-list-demo";
-import { SwipeDeckDemo } from "@/examples/motion/swipe-deck-demo";
-import { TiltCardDemo } from "@/examples/motion/tilt-card-demo";
-import { WheelPickerDemo } from "@/examples/motion/wheel-picker-demo";
-import { AddToCartDemo } from "@/examples/ui/add-to-cart-demo";
-import { TextMorphDemo } from "@/examples/ui/text-morph-demo";
+import { FilterGridDemo } from "@/examples/ui/filter-grid-demo";
+import { StatusButtonDemo } from "@/examples/ui/status-button-demo";
 import { docsSplatForItem } from "@/lib/docs";
 import { cn } from "@/lib/utils";
 import { getItem } from "@/registry/items";
 
 /** Live demos on the home page. `wide` tiles span two columns on large screens. */
 const TILES: { name: string; Demo: ComponentType; wide?: boolean }[] = [
-  { Demo: KanbanBoardDemo, name: "motion/kanban-board", wide: true },
+  {
+    Demo: NotificationCenterDemo,
+    name: "motion/notification-center",
+    wide: true,
+  },
   { Demo: SortableListDemo, name: "motion/sortable-list" },
-  { Demo: SwipeDeckDemo, name: "motion/swipe-deck" },
   { Demo: PromptInputDemo, name: "motion/prompt-input", wide: true },
   { Demo: SearchModalDemo, name: "motion/search-modal" },
-  { Demo: WheelPickerDemo, name: "motion/wheel-picker" },
-  { Demo: TiltCardDemo, name: "motion/tilt-card" },
-  { Demo: AddToCartDemo, name: "add-to-cart", wide: true },
-  { Demo: TextMorphDemo, name: "text-morph" },
+  { Demo: FilterGridDemo, name: "filter-grid", wide: true },
+  { Demo: StatusButtonDemo, name: "status-button" },
 ];
 
 export const HomeGallery = () => (

@@ -16,7 +16,7 @@ import { SnapSheet } from "@/registry/motion/snap-sheet";
 const STATUS = {
   closed: {
     className:
-      "border-border bg-background text-muted-foreground dark:bg-white/[0.04]",
+      "border-border/70 bg-muted/40 text-muted-foreground dark:border-transparent dark:bg-white/[0.07]",
     label: "Closed",
   },
   open: {
@@ -98,20 +98,20 @@ export const SnapSheetDemo = () => {
         title="Nearby"
         description={`${places.length} places within a 20 minute walk`}
       >
-        <ul className="divide-border/40 -mx-2 flex flex-col divide-y">
+        <ul className="divide-border/50 -mx-2 flex flex-col divide-y dark:divide-white/[0.06]">
           {places.map(({ distance, icon: Icon, meta, name, status }) => (
             <li
               key={name}
-              className="hover:bg-muted/60 flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors"
+              className="hover:bg-muted/60 flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors dark:hover:bg-white/[0.04]"
             >
-              <span className="bg-muted border-background text-foreground grid size-10 shrink-0 place-items-center rounded-[10px] border-2 shadow-[0_1px_3px_rgb(0_0_0/0.14)] dark:shadow-none">
+              <span className="bg-muted border-background text-foreground grid size-10 shrink-0 place-items-center rounded-[10px] border-2 shadow-[0_1px_3px_rgb(0_0_0/0.14)] dark:border-white/[0.06] dark:shadow-none">
                 <Icon className="size-[18px]" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5">
                   <span className="truncate text-sm font-medium">{name}</span>
                   <span
-                    className={`inline-flex h-5 shrink-0 items-center rounded-md border px-1.5 text-xs font-medium ${STATUS[status].className}`}
+                    className={`inline-flex h-5 shrink-0 items-center rounded-[5px] border px-1.5 text-[11px] font-medium ${STATUS[status].className}`}
                   >
                     {STATUS[status].label}
                   </span>
@@ -120,7 +120,7 @@ export const SnapSheetDemo = () => {
                   {meta}
                 </span>
               </span>
-              <span className="text-muted-foreground text-xs tabular-nums">
+              <span className="text-muted-foreground text-[11px] tabular-nums">
                 {distance}
               </span>
             </li>

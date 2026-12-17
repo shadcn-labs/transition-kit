@@ -1,31 +1,27 @@
 "use client";
 
 import {
-  CheckIcon,
   FileSpreadsheetIcon,
   FileTextIcon,
   FolderClosedIcon,
   ImageIcon,
-  Link2Icon,
   SlidersHorizontalIcon,
   MusicIcon,
   PresentationIcon,
   SearchIcon,
   UsersRoundIcon,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { ReactNode } from "react";
 
 import {
   SearchModal,
-  SearchModalBadge,
   SearchModalButton,
   SearchModalEmpty,
   SearchModalFilters,
   SearchModalGroup,
   SearchModalInput,
   SearchModalItem,
-  SearchModalItemAction,
   SearchModalList,
   SearchModalFooter,
   SearchModalResults,
@@ -35,18 +31,8 @@ interface Result {
   id: string;
   title: string;
   media: ReactNode;
-  badge?: ReactNode;
-  description: ReactNode[];
   trailing?: ReactNode;
 }
-
-const typeChip = (label: string) => (
-  <SearchModalBadge>{label}</SearchModalBadge>
-);
-
-const role = (name: string) => (
-  <span className="text-foreground font-medium">{name}</span>
-);
 
 const avatar = (src: string) => (
   <img
@@ -64,13 +50,13 @@ const photo = (src: string) => (
     alt=""
     draggable={false}
     loading="lazy"
-    className="border-background rounded-[10px] border-2 shadow-[0_1px_3px_rgb(0_0_0/0.14)]"
+    className="rounded-[6px]"
   />
 );
 
 const fileTile = (Icon: typeof FileTextIcon) => (
-  <span className="bg-muted border-background text-foreground grid size-full place-items-center rounded-[10px] border-2 shadow-[0_1px_3px_rgb(0_0_0/0.14)] dark:shadow-none">
-    <Icon className="size-[18px]" />
+  <span className="bg-muted text-muted-foreground grid size-full place-items-center rounded-[6px]">
+    <Icon className="size-3.5" />
   </span>
 );
 
@@ -79,52 +65,40 @@ const GROUPS: { value: string; label: string; results: Result[] }[] = [
     label: "People",
     results: [
       {
-        badge: <SearchModalBadge tone="success">Active</SearchModalBadge>,
-        description: ["ava@lumen.studio", role("Admin")],
         id: "ava",
         media: avatar("/images/people/ava.webp"),
         title: "Ava Chen",
-        trailing: "Now",
+        trailing: "Admin",
       },
       {
-        badge: <SearchModalBadge tone="success">Active</SearchModalBadge>,
-        description: ["marcus@lumen.studio", role("Owner")],
         id: "marcus",
         media: avatar("/images/people/marcus.webp"),
         title: "Marcus Reid",
-        trailing: "5m ago",
+        trailing: "Owner",
       },
       {
-        badge: <SearchModalBadge tone="danger">Inactive</SearchModalBadge>,
-        description: ["mira@lumen.studio", role("Admin")],
         id: "mira",
         media: avatar("/images/people/mira.webp"),
         title: "Mira Okafor",
-        trailing: "3w ago",
+        trailing: "Admin",
       },
       {
-        badge: <SearchModalBadge tone="success">Active</SearchModalBadge>,
-        description: ["priya@lumen.studio", role("Editor")],
         id: "priya",
         media: avatar("/images/people/priya.webp"),
         title: "Priya Patel",
-        trailing: "1h ago",
+        trailing: "Editor",
       },
       {
-        badge: <SearchModalBadge tone="amber">Away</SearchModalBadge>,
-        description: ["diego@lumen.studio", role("Viewer")],
         id: "diego",
         media: avatar("/images/people/diego.webp"),
         title: "Diego Alvarez",
-        trailing: "1d ago",
+        trailing: "Viewer",
       },
       {
-        badge: <SearchModalBadge tone="danger">Inactive</SearchModalBadge>,
-        description: ["tom@lumen.studio", role("Editor")],
         id: "tom",
         media: avatar("/images/people/tom.webp"),
         title: "Tom Becker",
-        trailing: "2mo ago",
+        trailing: "Editor",
       },
     ],
     value: "people",
@@ -133,39 +107,34 @@ const GROUPS: { value: string; label: string; results: Result[] }[] = [
     label: "Files",
     results: [
       {
-        description: ["5.31 MB", "Edited 12 min ago"],
         id: "launch-deck",
         media: fileTile(PresentationIcon),
         title: "Launch Plan.pptx",
-        trailing: typeChip("PPTX"),
+        trailing: "5.3 MB",
       },
       {
-        description: ["1.2 MB", "Edited yesterday"],
         id: "interview-notes",
         media: fileTile(FileTextIcon),
         title: "Interview Notes.docx",
-        trailing: typeChip("DOCX"),
+        trailing: "1.2 MB",
       },
       {
-        description: ["840 KB", "Edited 3 days ago"],
         id: "budget",
         media: fileTile(FileSpreadsheetIcon),
         title: "Q4 Budget.xlsx",
-        trailing: typeChip("XLSX"),
+        trailing: "840 KB",
       },
       {
-        description: ["14.8 MB", "Edited last week"],
         id: "brand-guide",
         media: fileTile(FileTextIcon),
         title: "Brand Guidelines.pdf",
-        trailing: typeChip("PDF"),
+        trailing: "14.8 MB",
       },
       {
-        description: ["3.9 MB", "Edited 2 weeks ago"],
         id: "roadmap",
         media: fileTile(PresentationIcon),
         title: "Roadmap 2027.pptx",
-        trailing: typeChip("PPTX"),
+        trailing: "3.9 MB",
       },
     ],
     value: "files",
@@ -174,25 +143,22 @@ const GROUPS: { value: string; label: string; results: Result[] }[] = [
     label: "Media",
     results: [
       {
-        description: ["2.4 MB", "JPG"],
         id: "harbour",
         media: photo("/images/motion/coast-harbour.webp"),
         title: "Harbour at Dawn.jpg",
-        trailing: "1600 × 1200",
+        trailing: "JPG",
       },
       {
-        description: ["3.1 MB", "JPG"],
         id: "sunset",
         media: photo("/images/motion/coast-sunset.webp"),
         title: "Coast Sunset.jpg",
-        trailing: "1600 × 1200",
+        trailing: "JPG",
       },
       {
-        description: ["2.8 MB", "JPG"],
         id: "huts",
         media: photo("/images/motion/coast-huts.webp"),
         title: "Beach Huts.jpg",
-        trailing: "1600 × 1200",
+        trailing: "JPG",
       },
     ],
     value: "media",
@@ -201,21 +167,18 @@ const GROUPS: { value: string; label: string; results: Result[] }[] = [
     label: "Music",
     results: [
       {
-        description: ["Low Tide Club", "Single"],
         id: "slow-water",
         media: photo("/images/motion/cover-tide.webp"),
         title: "Slow Water",
         trailing: "3:42",
       },
       {
-        description: ["Marlo Venn", "Single"],
         id: "afterglow",
         media: photo("/images/motion/cover-orb.webp"),
         title: "Afterglow",
         trailing: "4:05",
       },
       {
-        description: ["Nadia Oro", "Single"],
         id: "night-drive",
         media: photo("/images/motion/cover-dusk.webp"),
         title: "Night Drive",
@@ -240,16 +203,7 @@ export const SearchModalDemo = () => {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const [showFilters, setShowFilters] = useState(true);
-  const [copied, setCopied] = useState<string | null>(null);
   const [opened, setOpened] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (copied === null) {
-      return;
-    }
-    const timer = setTimeout(() => setCopied(null), 1400);
-    return () => clearTimeout(timer);
-  }, [copied]);
 
   const needle = query.trim().toLowerCase();
   const matches = GROUPS.map((group) => ({
@@ -267,12 +221,9 @@ export const SearchModalDemo = () => {
     }))
     .filter((group) => group.results.length > 0);
 
-  const total = visible.reduce((sum, group) => sum + group.results.length, 0);
-
   const filters = [
     { label: "All", value: "all" },
     ...matches.map((group) => ({
-      count: group.results.length,
       icon: ICONS[group.value],
       label: group.label,
       value: group.value,
@@ -289,9 +240,9 @@ export const SearchModalDemo = () => {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="border-border bg-card text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex h-10 w-full max-w-64 items-center gap-2.5 rounded-xl border px-3 text-sm shadow-xs transition-colors outline-none focus-visible:ring-[3px]"
+        className="bg-secondary text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex h-8 w-full max-w-64 items-center gap-2 rounded-md px-2.5 text-sm transition-colors outline-none focus-visible:ring-[3px] dark:bg-card"
       >
-        <SearchIcon className="size-4" />
+        <SearchIcon className="size-4 opacity-50" />
         Search people, files...
       </button>
       <p className="text-muted-foreground text-xs">
@@ -334,18 +285,8 @@ export const SearchModalDemo = () => {
                     value={result.id}
                     title={result.title}
                     media={result.media}
-                    badge={result.badge}
-                    description={result.description}
                     trailing={result.trailing}
                     onSelect={() => select(result.title)}
-                    actions={
-                      <SearchModalItemAction
-                        aria-label={`Copy link to ${result.title}`}
-                        onClick={() => setCopied(result.id)}
-                      >
-                        {copied === result.id ? <CheckIcon /> : <Link2Icon />}
-                      </SearchModalItemAction>
-                    }
                   />
                 ))}
               </SearchModalGroup>
@@ -362,7 +303,7 @@ export const SearchModalDemo = () => {
             )}
           </SearchModalList>
         </SearchModalResults>
-        <SearchModalFooter count={total} />
+        <SearchModalFooter />
       </SearchModal>
     </div>
   );

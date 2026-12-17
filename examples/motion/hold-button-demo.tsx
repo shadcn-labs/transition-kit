@@ -20,7 +20,7 @@ export const HoldButtonDemo = () => (
     </HoldButton>
     <p className="text-muted-foreground text-xs">
       Press and hold, or hold{" "}
-      <kbd className="bg-muted rounded-md border px-1.5 font-sans text-xs">
+      <kbd className="border-border/70 bg-background inline-flex h-5 items-center rounded-[5px] border px-1.5 font-sans text-[11px] shadow-[0_1px_0_rgb(0_0_0/0.06)] dark:border-white/[0.08] dark:bg-white/[0.06] dark:shadow-none">
         Space
       </kbd>
     </p>

@@ -108,13 +108,15 @@ Focus a card and press Space or Enter to pick it up. The arrow keys then move it
 
 ### KanbanColumn
 
-| Prop       | Type                     | Default      | Description                                 |
-| ---------- | ------------------------ | ------------ | ------------------------------------------- |
-| `value`    | `string`                 | -            | The `column` value of the cards it shows.   |
-| `title`    | `string`                 | -            | Heading, also read out when a card moves.   |
-| `icon`     | `ReactNode`              | -            | Shown before the title, e.g. a colored dot. |
-| `empty`    | `ReactNode`              | `"No cards"` | Shown when the column has no cards.         |
-| `children` | `(item: T) => ReactNode` | -            | Renders one card. Return a `<KanbanCard>`.  |
+| Prop       | Type                     | Default      | Description                                            |
+| ---------- | ------------------------ | ------------ | ------------------------------------------------------ |
+| `value`    | `string`                 | -            | The `column` value of the cards it shows.              |
+| `title`    | `string`                 | -            | Heading, also read out when a card moves.              |
+| `icon`     | `ReactNode`              | -            | Shown before the title, e.g. a colored dot.            |
+| `meta`     | `ReactNode`              | -            | Shown at the end of the header, e.g. the column total. |
+| `actions`  | `ReactNode`              | -            | Buttons at the end of the header, e.g. an add button.  |
+| `empty`    | `ReactNode`              | `"No cards"` | Shown when the column has no cards.                    |
+| `children` | `(item: T) => ReactNode` | -            | Renders one card. Return a `<KanbanCard>`.             |
 
 ### KanbanCard
 

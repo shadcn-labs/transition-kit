@@ -179,10 +179,10 @@ const BlogPostPage = () => {
           </article>
           <aside className="hidden w-72 shrink-0 border-l xl:block">
             <div className="sticky top-(--header-height) z-30 flex h-[calc(100svh-var(--header-height))] flex-col overscroll-none">
-              <ScrollFade className="min-h-0 shrink">
+              <ScrollFade className="flex-1">
                 <TocContent />
               </ScrollFade>
-              <DocsEditorcnCard className="mt-auto shrink-0 border-t" />
+              <DocsEditorcnCard className="shrink-0 border-t" />
             </div>
           </aside>
         </div>
