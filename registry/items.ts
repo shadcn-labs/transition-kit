@@ -696,6 +696,11 @@ export const items: ItemSource[] = [
     "A round button that blooms into an arc of actions, each one springing out in turn."
   ),
   motionComponent(
+    "context-menu",
+    "Context Menu",
+    "A menu that opens at the pointer on right-click or long-press, with a highlight that glides between items and submenus that slide out."
+  ),
+  motionComponent(
     "snap-sheet",
     "Snap Sheet",
     "A bottom sheet you drag between resting heights. The backdrop dims with the drag and a flick down dismisses it."
