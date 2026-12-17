@@ -97,7 +97,7 @@ An item with `items` opens a submenu instead of selecting. Submenus slide out be
 
 The arrow keys, Home and End move between items, and typing letters jumps to the item that starts with them. Right opens a submenu, Left or Escape closes it, and Enter selects. Escape closes the menu and returns focus to the trigger. To make the area reachable from the keyboard, pass `tabIndex={0}`: focus then returns to it when the menu closes. Without it, focus goes back to whichever element had it before the menu opened.
 
-Each item is a real button, and the highlight glides between items. With reduced motion, everything changes instantly.
+Each item is a real button, and the highlight glides between items. With reduced motion, the highlight, scaling and sliding are turned off and the menu only fades in and out.
 
 ## API Reference
 

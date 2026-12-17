@@ -21,11 +21,14 @@ interface ContextMenuItem {
   items?: ContextMenuItem[];
 }
 
+const hasSubmenu = (item?: ContextMenuItem) => Boolean(item?.items?.length);
+
 interface MenuListProps {
   items: ContextMenuItem[];
   label: string;
   depth: number;
   onClose: (restoreFocus?: boolean) => void;
+  closingRef: { current: boolean };
   onExit?: () => void;
   focusFirst?: boolean;
   focusKey?: unknown;
@@ -36,6 +39,7 @@ const MenuList = ({
   label,
   depth,
   onClose,
+  closingRef,
   onExit,
   focusFirst = false,
   focusKey,
@@ -45,10 +49,11 @@ const MenuList = ({
     index: number;
     keyboard: boolean;
   } | null>(null);
-  const [side, setSide] = React.useState({ flip: false, shift: 0 });
+  const [side, setSide] = React.useState({ flip: false, shift: 0, shiftX: 0 });
   const listRef = React.useRef<HTMLDivElement>(null);
   const panelRef = React.useRef<HTMLDivElement>(null);
   const itemRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
+  const hoveredRef = React.useRef(false);
   const typeaheadRef = React.useRef<{ text: string; timer?: number }>({
     text: "",
   });
@@ -73,13 +78,18 @@ const MenuList = ({
     if (depth === 0 || !panel || !anchor) {
       return;
     }
-    const { right, top } = anchor.getBoundingClientRect();
+    const { left, right, top } = anchor.getBoundingClientRect();
     const viewportWidth = document.documentElement.clientWidth;
     const viewportHeight = document.documentElement.clientHeight;
+    const width = panel.offsetWidth;
+    const maxRight = viewportWidth - EDGE_MARGIN;
+    const fitsRight = right + width <= maxRight;
+    const fitsLeft = left - width >= EDGE_MARGIN;
     const overflowY = top + panel.offsetHeight - (viewportHeight - EDGE_MARGIN);
     setSide({
-      flip: right + panel.offsetWidth > viewportWidth - EDGE_MARGIN,
+      flip: !fitsRight && fitsLeft,
       shift: overflowY > 0 ? -overflowY : 0,
+      shiftX: fitsRight || fitsLeft ? 0 : maxRight - (right + width),
     });
   }, [depth]);
 
@@ -107,6 +117,7 @@ const MenuList = ({
   };
 
   const onKeyDown = (event: React.KeyboardEvent) => {
+    hoveredRef.current = false;
     event.stopPropagation();
     const last = items.length - 1;
     const current = activeIndex ?? -1;
@@ -128,11 +139,7 @@ const MenuList = ({
     } else if (event.key === "ArrowLeft" && onExit) {
       event.preventDefault();
       onExit();
-    } else if (
-      event.key === "ArrowRight" &&
-      current >= 0 &&
-      items[current].items?.length
-    ) {
+    } else if (event.key === "ArrowRight" && hasSubmenu(items[current])) {
       event.preventDefault();
       setOpenSub({ index: current, keyboard: true });
     } else if (event.key === "Tab") {
@@ -160,6 +167,10 @@ const MenuList = ({
       data-slot="context-menu-content"
       onKeyDown={onKeyDown}
       onPointerLeave={(event) => {
+        if (!hoveredRef.current) {
+          return;
+        }
+        hoveredRef.current = false;
         setActiveIndex(null);
         setOpenSub(null);
         event.currentTarget.focus({ preventScroll: true });
@@ -182,11 +193,15 @@ const MenuList = ({
               aria-expanded={hasSub ? subOpen : undefined}
               data-slot="context-menu-item"
               onPointerEnter={() => {
+                hoveredRef.current = true;
                 itemRefs.current[index]?.focus();
                 setOpenSub(hasSub ? { index, keyboard: false } : null);
               }}
               onFocus={() => setActiveIndex(index)}
               onClick={(event) => {
+                if (closingRef.current) {
+                  return;
+                }
                 if (hasSub) {
                   setOpenSub({ index, keyboard: event.detail === 0 });
                 } else {
@@ -235,6 +250,7 @@ const MenuList = ({
                     depth={depth + 1}
                     focusFirst={openSub?.keyboard}
                     onClose={onClose}
+                    closingRef={closingRef}
                     onExit={() => {
                       setOpenSub(null);
                       itemRefs.current[index]?.focus();
@@ -259,6 +275,7 @@ const MenuList = ({
       data-slot="context-menu-submenu"
       style={{
         left: side.flip ? undefined : "100%",
+        marginLeft: side.shiftX,
         right: side.flip ? "100%" : undefined,
         top: side.shift - 5,
         transformOrigin: side.flip ? "right top" : "left top",
@@ -300,12 +317,14 @@ const ContextMenu = ({
   } | null>(null);
   const menuRef = React.useRef<HTMLDivElement>(null);
   const returnFocusRef = React.useRef<HTMLElement | null>(null);
+  const closingRef = React.useRef(false);
   const longPressRef = React.useRef<{ x: number; y: number; timer?: number }>({
     x: 0,
     y: 0,
   });
 
   const close = React.useCallback((restoreFocus = false) => {
+    closingRef.current = true;
     setPoint(null);
     if (restoreFocus) {
       returnFocusRef.current?.focus();
@@ -322,6 +341,7 @@ const ContextMenu = ({
   );
 
   const openAt = (x: number, y: number, trigger: HTMLElement) => {
+    closingRef.current = false;
     returnFocusRef.current =
       trigger.tabIndex >= 0
         ? trigger
@@ -437,6 +457,7 @@ const ContextMenu = ({
                 label={label}
                 depth={0}
                 onClose={close}
+                closingRef={closingRef}
                 focusKey={point}
               />
             </motion.div>
