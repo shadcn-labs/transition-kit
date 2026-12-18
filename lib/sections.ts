@@ -11,19 +11,19 @@ export interface SiteSectionItem {
   url: string;
 }
 
+/** Driven by a gesture, such as a hold, a drag or a scroll. Everything else is a component. */
 const INTERACTION_CATEGORIES: Record<string, string> = {
-  "motion/button-3d": "Buttons",
-  "motion/elastic-slider": "Controls",
-  "motion/expandable-tabs": "Controls",
-  "motion/hold-button": "Buttons",
-  "motion/parallax-carousel": "Media",
-  "theme-mode-switch": "Theme",
-  "theme-toggle-button": "Theme",
+  "motion/elastic-slider": "Drag",
+  "motion/hold-button": "Hold",
+  "motion/nightfall": "Scroll",
+  "motion/parallax-carousel": "Drag",
 };
 
 const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/accordion": "Lists",
   "motion/attachments": "Inputs",
+  "motion/button-3d": "Buttons",
+  "motion/expandable-tabs": "Navigation",
   "motion/filter-grid": "Lists",
   "motion/morphing-popover": "Overlays",
   "motion/notification-center": "Overlays",
@@ -31,6 +31,8 @@ const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/prompt-input": "Inputs",
   "motion/search-modal": "Overlays",
   "motion/select": "Inputs",
+  "theme-mode-switch": "Theme",
+  "theme-toggle-button": "Theme",
 };
 
 const isComponent = (name: string) => {
@@ -86,7 +88,7 @@ export const TRANSITION_HUBS = [
 export const SITE_SECTIONS = [
   {
     description:
-      "Small, self-contained moments: buttons, sliders, tabs and switches that reward every click.",
+      "Pieces you hold, drag and scroll: a hold-to-confirm button, a stretchy slider, a draggable carousel and a nightfall scene.",
     docs: INTERACTIONS.map((item) => item.url),
     href: ROUTES.INTERACTIONS,
     id: "interactions",
@@ -94,7 +96,7 @@ export const SITE_SECTIONS = [
   },
   {
     description:
-      "Larger pieces for real products: popovers, selects, accordions, grids and prompt boxes.",
+      "Larger pieces for real products: selects, popovers, tabs, buttons, grids and prompt boxes.",
     docs: COMPONENTS.map((item) => item.url),
     href: ROUTES.COMPONENTS,
     id: "components",
@@ -102,7 +104,7 @@ export const SITE_SECTIONS = [
   },
   {
     description:
-      "Light to dark with a reveal or wipe, and route changes that slide, fold or flip.",
+      "Light to dark with a reveal or wipe, and route changes that fade, blur or close like an iris.",
     docs: [ROUTES.DOCS_THEME, ROUTES.DOCS_PAGE],
     href: ROUTES.TRANSITIONS,
     id: "transitions",

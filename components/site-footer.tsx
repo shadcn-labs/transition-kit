@@ -68,8 +68,6 @@ const SOCIALS = [
   { Icon: XIcon, href: LINK.X_SHADCN_LABS, label: "X" },
 ];
 
-const YEAR = new Date().getFullYear();
-
 const LINK_CLASS =
   "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 rounded-sm text-sm transition-colors outline-none focus-visible:ring-[3px]";
 
@@ -92,11 +90,12 @@ export const SiteFooter = () => {
               transition-kit
             </span>
             <p className="text-muted-foreground max-w-xs text-sm leading-relaxed">
-              {SITE.DESCRIPTION.SHORT}. Built on React&apos;s{" "}
+              {SITE.DESCRIPTION.SHORT}, plus theme and page transitions on
+              React&apos;s{" "}
               <code className="font-mono text-[0.85em]">
                 &lt;ViewTransition&gt;
-              </code>{" "}
-              and Motion.
+              </code>
+              .
             </p>
           </div>
           {COLUMNS.map((column) => (
@@ -144,7 +143,7 @@ export const SiteFooter = () => {
           <p className="text-muted-foreground flex items-center gap-2 text-xs sm:text-sm">
             <LogoMark className="fill-brand hidden size-4 shrink-0 sm:block" />
             <span>
-              © {YEAR} Shadcn Labs. Built by{" "}
+              © {new Date().getFullYear()} Shadcn Labs. Built by{" "}
               <a
                 href={addQueryParams(LINK.PORTFOLIO, UTM_PARAMS)}
                 target="_blank"

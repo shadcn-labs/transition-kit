@@ -68,6 +68,7 @@ const ControlButton = ({
 
 export const ComponentPreview = ({
   bare = false,
+  fill = false,
   className,
   children,
 }: {
@@ -76,6 +77,8 @@ export const ComponentPreview = ({
    * when the demo already draws its own window, like the page demos.
    */
   bare?: boolean;
+  /** Full screen drops its padding, for demos that stretch to the whole screen. */
+  fill?: boolean;
   /** Unused, kept so existing pages keep working; the code lives under Installation. */
   name?: string;
   src?: string;
@@ -216,11 +219,17 @@ export const ComponentPreview = ({
             <div
               key={run}
               className={cn(
-                "@container relative flex flex-1 items-center justify-center overflow-auto p-4 sm:p-10",
+                "@container relative flex flex-1 items-center justify-center overflow-auto",
+                fill ? "p-0" : "p-4 sm:p-10",
                 className
               )}
             >
-              <div className="absolute top-3 right-3 z-10 flex items-center gap-0.5">
+              <div
+                className={cn(
+                  "absolute top-3 right-3 z-10 flex items-center gap-0.5",
+                  fill && "bg-background/80 rounded-lg p-0.5 backdrop-blur-sm"
+                )}
+              >
                 {replay}
                 <ControlButton
                   label="Exit full screen"

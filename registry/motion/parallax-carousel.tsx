@@ -3,10 +3,12 @@
 import { PauseIcon, PlayIcon } from "lucide-react";
 import {
   animate,
+  AnimatePresence,
   MotionConfig,
   motion,
   useMotionValue,
   useReducedMotion,
+  useSpring,
   useTransform,
 } from "motion/react";
 import type { AnimationPlaybackControls, MotionValue } from "motion/react";
@@ -15,11 +17,14 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const GLIDE = { bounce: 0.16, duration: 0.85, type: "spring" } as const;
-const GAP_RATIO = 0.45;
+const GAP_RATIO = 0.2;
 const stepFor = (width: number) => width * (1 + GAP_RATIO);
 const MAX_PARALLAX_OFFSET = 1.5;
 const DEG = Math.PI / 180;
 const ARC_TOP = 12;
+const LOOK = 10;
+const FOLLOW = { damping: 22, stiffness: 180 } as const;
+const REACT = { damping: 24, stiffness: 380 } as const;
 
 const arcRadius = (step: number, arc: number) =>
   arc > 0 ? step / (2 * Math.sin((arc * DEG) / 2)) : 0;
@@ -44,8 +49,6 @@ interface ParallaxCarouselItem {
   id: string;
   src: string;
   alt: string;
-  title?: React.ReactNode;
-  meta?: React.ReactNode;
 }
 
 type ParallaxCarouselProps = Omit<
@@ -76,6 +79,10 @@ const ParallaxCarouselCard = ({
   arc,
   height,
   active,
+  lookX,
+  lookY,
+  grip,
+  still,
   onSelect,
 }: {
   item: ParallaxCarouselItem;
@@ -87,6 +94,10 @@ const ParallaxCarouselCard = ({
   arc: number;
   height: number;
   active: boolean;
+  lookX: MotionValue<number>;
+  lookY: MotionValue<number>;
+  grip: MotionValue<number>;
+  still: boolean;
   onSelect: () => void;
 }) => {
   const offset = useTransform(position, (value) =>
@@ -98,11 +109,17 @@ const ParallaxCarouselCard = ({
   const x = useTransform(offset, (value) =>
     arc > 0 ? radius * Math.sin(value * arc * DEG) : value * step
   );
-  const y = useTransform(offset, (value) => arcDrop(step, arc, value));
-  const rotate = useTransform(offset, (value) => value * arc);
+  const hover = useSpring(0, REACT);
+  const aside = useTransform(offset, (value) => Math.min(Math.abs(value), 1));
+  const peek = useTransform(() => hover.get() * aside.get());
+  const y = useTransform(
+    () => arcDrop(step, arc, offset.get()) - (arc > 0 ? peek.get() * 8 : 0)
+  );
+  const rotate = useTransform(
+    () => offset.get() * arc * (1 - peek.get() * 0.3)
+  );
   const scale = useTransform(
-    offset,
-    (value) => 1 - Math.min(Math.abs(value), 1) * 0.05
+    () => 1 - aside.get() * 0.05 + peek.get() * 0.025 - grip.get() * 0.025
   );
   const opacity = useTransform(offset, (value) =>
     Math.min(1, Math.max(0, (edge - 0.5 - Math.abs(value)) / 0.5))
@@ -113,26 +130,16 @@ const ParallaxCarouselCard = ({
   const zIndex = useTransform(offset, (value) =>
     Math.round(100 - Math.abs(value) * 10)
   );
-  const shade = useTransform(
-    offset,
-    (value) => Math.min(Math.abs(value), 1) * 0.2
-  );
-  const caption = useTransform(
-    offset,
-    (value) => 1 - Math.min(Math.abs(value) * 2, 1)
-  );
-  const captionY = useTransform(
-    offset,
-    (value) => Math.min(Math.abs(value), 1) * 12
-  );
-  const shift = MAX_PARALLAX_OFFSET * parallax * width;
-  const imageX = useTransform(
-    offset,
-    (value) =>
-      -Math.max(-MAX_PARALLAX_OFFSET, Math.min(MAX_PARALLAX_OFFSET, value)) *
-      parallax *
-      width
-  );
+  const shade = useTransform(() => aside.get() * 0.2 * (1 - peek.get() * 0.8));
+  const shift = MAX_PARALLAX_OFFSET * parallax * width + LOOK;
+  const imageX = useTransform(() => {
+    const drift = Math.max(
+      -MAX_PARALLAX_OFFSET,
+      Math.min(MAX_PARALLAX_OFFSET, offset.get())
+    );
+    return -drift * parallax * width - lookX.get() * LOOK * (1 - aside.get());
+  });
+  const imageY = useTransform(() => -lookY.get() * LOOK * (1 - aside.get()));
 
   return (
     <motion.div
@@ -142,6 +149,12 @@ const ParallaxCarouselCard = ({
       aria-hidden={!active}
       data-slot="parallax-carousel-card"
       data-state={active ? "active" : "inactive"}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse" && !still) {
+          hover.set(1);
+        }
+      }}
+      onPointerLeave={() => hover.set(0)}
       style={{
         height,
         marginLeft: -width / 2,
@@ -161,27 +174,21 @@ const ParallaxCarouselCard = ({
         src={item.src}
         alt={item.alt}
         draggable={false}
-        style={{ left: -shift, width: width + shift * 2, x: imageX }}
-        className="absolute inset-y-0 h-full max-w-none object-cover select-none"
+        style={{
+          height: height + LOOK * 2,
+          left: -shift,
+          top: -LOOK,
+          width: width + shift * 2,
+          x: imageX,
+          y: imageY,
+        }}
+        className="absolute max-w-none object-cover select-none"
       />
       <motion.div
         aria-hidden="true"
         style={{ opacity: shade }}
         className="pointer-events-none absolute inset-0 bg-black"
       />
-      {item.title || item.meta ? (
-        <motion.div
-          style={{ opacity: caption, y: captionY }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-0.5 bg-linear-to-t from-black/65 to-transparent p-4 pt-10 text-white"
-        >
-          {item.title ? (
-            <span className="text-sm font-medium">{item.title}</span>
-          ) : null}
-          {item.meta ? (
-            <span className="text-xs text-white/75">{item.meta}</span>
-          ) : null}
-        </motion.div>
-      ) : null}
       {active ? null : (
         <button
           type="button"
@@ -217,7 +224,7 @@ const ParallaxCarouselSegment = ({
   });
 
   return (
-    <span className="bg-foreground/15 relative block h-0.5 w-full overflow-hidden rounded-full">
+    <span className="bg-foreground/15 group-hover/segment:bg-foreground/25 relative block h-0.5 w-full overflow-hidden rounded-full transition-[height,background-color] duration-200 group-hover/segment:h-1">
       <motion.span
         style={{ scaleX: fill }}
         className="bg-foreground absolute inset-0 origin-left rounded-full"
@@ -246,6 +253,9 @@ const ParallaxCarousel = ({
   const indexRef = React.useRef(index);
   const position = useMotionValue(index);
   const progress = useMotionValue(0);
+  const lookX = useSpring(0, FOLLOW);
+  const lookY = useSpring(0, FOLLOW);
+  const grip = useSpring(0, REACT);
   const glide = React.useRef<AnimationPlaybackControls | null>(null);
   const sizerRef = React.useRef<HTMLDivElement>(null);
   const rootRef = React.useRef<HTMLDivElement>(null);
@@ -345,6 +355,16 @@ const ParallaxCarousel = ({
     };
   }, []);
 
+  React.useEffect(() => {
+    const release = () => grip.set(0);
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    return () => {
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
+    };
+  }, [grip]);
+
   const autoplayMs = autoplay === false ? 0 : autoplay;
   const running =
     autoplayMs > 0 &&
@@ -405,8 +425,23 @@ const ParallaxCarousel = ({
       >
         <motion.div
           data-slot="parallax-carousel-track"
-          onPointerDownCapture={() => {
+          onPointerDownCapture={(event) => {
             panned.current = false;
+            if (event.button === 0 && !reduceMotion) {
+              grip.set(1);
+            }
+          }}
+          onPointerMove={(event) => {
+            if (event.pointerType !== "mouse" || reduceMotion) {
+              return;
+            }
+            const box = event.currentTarget.getBoundingClientRect();
+            lookX.set(((event.clientX - box.left) / box.width) * 2 - 1);
+            lookY.set(((event.clientY - box.top) / box.height) * 2 - 1);
+          }}
+          onPointerLeave={() => {
+            lookX.set(0);
+            lookY.set(0);
           }}
           onClickCapture={(event) => {
             if (panned.current) {
@@ -431,12 +466,12 @@ const ParallaxCarousel = ({
             select(Math.round(projected));
           }}
           style={trackPadding(step, arc)}
-          className="relative w-full touch-pan-y overflow-hidden select-none"
+          className="relative w-full touch-pan-y overflow-hidden mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] select-none"
         >
           <div
             ref={sizerRef}
             aria-hidden="true"
-            className={cn("invisible mx-auto aspect-[3/4] w-48", cardClassName)}
+            className={cn("invisible mx-auto aspect-[3/4] w-56", cardClassName)}
           />
           {width > 0
             ? items.map((item, itemIndex) => (
@@ -451,6 +486,10 @@ const ParallaxCarousel = ({
                   arc={Math.max(0, arc)}
                   height={height}
                   active={itemIndex === index}
+                  lookX={lookX}
+                  lookY={lookY}
+                  grip={grip}
+                  still={Boolean(reduceMotion)}
                   onSelect={() => select(itemIndex)}
                 />
               ))
@@ -462,16 +501,19 @@ const ParallaxCarousel = ({
             className="flex flex-1 items-center gap-1.5"
           >
             {items.map((item, itemIndex) => (
-              <button
+              <motion.button
                 key={item.id}
                 type="button"
+                initial={false}
+                animate={{ flexGrow: itemIndex === index ? 2.4 : 1 }}
+                transition={reduceMotion ? { duration: 0 } : GLIDE}
                 aria-label={`Show ${item.alt}`}
                 aria-current={itemIndex === index ? "true" : undefined}
                 onClick={() => {
                   setAnnounce(true);
                   select(itemIndex);
                 }}
-                className="focus-visible:ring-ring/50 flex h-4 flex-1 cursor-pointer items-center rounded-sm outline-none focus-visible:ring-[3px]"
+                className="group/segment focus-visible:ring-ring/50 flex h-4 basis-0 cursor-pointer items-center rounded-sm outline-none focus-visible:ring-[3px]"
               >
                 <ParallaxCarouselSegment
                   active={itemIndex === index}
@@ -479,19 +521,30 @@ const ParallaxCarousel = ({
                   progress={progress}
                   autoplay={autoplayMs > 0 && !reduceMotion}
                 />
-              </button>
+              </motion.button>
             ))}
           </div>
           {autoplayMs > 0 && !reduceMotion ? (
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.9 }}
               aria-label={paused ? "Play" : "Pause"}
               aria-pressed={paused}
               onClick={() => setPaused((value) => !value)}
               className="text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:ring-ring/50 grid size-7 shrink-0 cursor-pointer place-items-center rounded-lg border outline-none transition-colors focus-visible:ring-[3px] [&_svg]:size-3.5"
             >
-              {paused ? <PlayIcon /> : <PauseIcon />}
-            </button>
+              <AnimatePresence initial={false} mode="popLayout">
+                <motion.span
+                  key={paused ? "play" : "pause"}
+                  initial={{ filter: "blur(3px)", opacity: 0, scale: 0.5 }}
+                  animate={{ filter: "blur(0px)", opacity: 1, scale: 1 }}
+                  exit={{ filter: "blur(3px)", opacity: 0, scale: 0.5 }}
+                  transition={{ bounce: 0.2, duration: 0.3, type: "spring" }}
+                >
+                  {paused ? <PlayIcon /> : <PauseIcon />}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
           ) : null}
         </div>
         <p aria-live={announce ? "polite" : "off"} className="sr-only">

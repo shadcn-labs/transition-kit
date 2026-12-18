@@ -4,7 +4,7 @@ seoTitle: "transition-kit shadcn Registry Setup"
 description: Learn how to use the transition-kit registry with the shadcn CLI.
 ---
 
-The **transition-kit** registry ships theme transitions, page transitions, View Transition UI components and Motion components in the [shadcn registry format](https://ui.shadcn.com/docs/registry). Register the namespace once in `components.json`, then pull items by name with the CLI.
+The **transition-kit** registry ships Motion components, theme transitions and page transitions in the [shadcn registry format](https://ui.shadcn.com/docs/registry). Register the namespace once in `components.json`, then pull items by name with the CLI.
 
 ## Setup
 
@@ -22,15 +22,29 @@ You can replace `@transition-kit` with another namespace; it only needs to match
 
 ## Usage
 
-Items are named by group: `theme/<slug>` for theme transitions, `page/<slug>` for page transitions, `ui/<slug>` for UI components and `motion/<slug>` for Motion components.
+Items are named by group: `motion/<slug>` for components, `theme/<slug>` for theme transition styles and `page/<slug>` for page transition styles. The cores and theme controls use bare names: `theme-transition`, `page-transition`, `theme-toggle-button` and `theme-mode-switch`.
 
 Registry files follow these destinations:
 
-- Cores and View Transition components install into `components/transitions/`.
-- Motion components install into `components/motion/`, and the CLI adds the `motion` package.
-- Style and component CSS is merged into your `globals.css`.
+- Components install into `components/motion/`, and the CLI adds the `motion` package.
+- Transition cores and theme controls install into `components/transitions/`.
+- Transition styles are merged into your `globals.css`.
 
-Styles and components declare the core they need, and UI components also declare the shadcn primitives and other transition-kit components they use, so installing one does not require additional setup.
+Each item declares what it depends on: styles pull in their core, and components pull in the shadcn primitives they use.
+
+### Components
+
+Install a component:
+
+```bash
+npx shadcn@latest add @transition-kit/motion/search-modal
+```
+
+Without a registry alias, use the full URL:
+
+```bash
+npx shadcn@latest add https://transition-kit.space/r/motion/search-modal.json
+```
 
 ### Theme
 
@@ -58,34 +72,6 @@ Without a registry alias, use the full URL:
 
 ```bash
 npx shadcn@latest add https://transition-kit.space/r/page/blur.json
-```
-
-### UI
-
-Install a component:
-
-```bash
-npx shadcn@latest add @transition-kit/ui/tabs
-```
-
-Without a registry alias, use the full URL:
-
-```bash
-npx shadcn@latest add https://transition-kit.space/r/ui/tabs.json
-```
-
-### Motion
-
-Install a component:
-
-```bash
-npx shadcn@latest add @transition-kit/motion/search-modal
-```
-
-Without a registry alias, use the full URL:
-
-```bash
-npx shadcn@latest add https://transition-kit.space/r/motion/search-modal.json
 ```
 
 ## Inspect an item

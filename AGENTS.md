@@ -33,12 +33,12 @@ pnpm test:e2e         # Playwright: no page wider than 360/768/1280px; needs pnp
 | `registry/ui/theme-*.tsx`               | The two theme controls (Theme Toggle Button, Theme Mode Switch), the only View Transition UI items left.                                                                                |
 | `examples/<group>/*.tsx`                | Docs demos rendered by `<ComponentPreview>`; UI demos are `examples/ui/<slug>-demo.tsx`, exporting `<Slug>Demo`; `components/home-gallery.tsx` picks which ones the home page shows.    |
 | `content/docs/components/<group>/*.mdx` | One docs page per item; list it in that folder's `meta.json`.                                                                                                                           |
-| `components/component-catalog.tsx`      | Transitions index (`/docs/components`). Its `SECTIONS` must list every `group: "ui", kind: "component"` item (the theme controls) once; `pnpm registry:build` fails otherwise.          |
+| `components/component-catalog.tsx`      | Transitions and theme controls index (`/docs/components`). Its `SECTIONS` must list every `group: "ui", kind: "component"` item (the theme controls) once; `pnpm registry:build` fails otherwise.          |
 | `lib/sections.ts`                       | Site sections (`/interactions`, `/components`, `/transitions`): sorts every component into Interactions or Components with a category; drives the galleries, header and docs sidebar.   |
 | `registry/motion/<name>.tsx`            | One Motion component (`group: "motion"`, item `motion/<name>`), installed to `components/motion/`, docs at `content/docs/motion/<name>.mdx`, demo at `examples/motion/<name>-demo.tsx`. |
 | `components/motion-catalog.tsx`         | Motion index (`/docs/motion`). Its `SECTIONS` must list every `group: "motion"` component once; `pnpm registry:build` fails otherwise.                                                  |
 
-Items are named like their docs URLs: bare slugs for UI components and cores (`tabs`), `theme/<slug>` or `page/<slug>` for styles. They install as `@transition-kit/<name>`. Cores and components install to `components/transitions/`. `scripts/build-registry.ts` rewrites `@/registry/<group>/x` imports to `@/components/transitions/x` and turns imports into `registryDependencies`: the group core (unless the item sets `omitGroupCore`, e.g. the theme toggles, which live in `ui` but depend on the `theme` core) and any other item imported, plus shadcn primitives for `@/components/ui/<name>`.
+Items are named like their docs URLs: `motion/<slug>` for components, bare slugs for cores and the theme controls (`theme-toggle-button`), `theme/<slug>` or `page/<slug>` for styles. They install as `@transition-kit/<name>`. Components install to `components/motion/`; cores and theme controls install to `components/transitions/`. `scripts/build-registry.ts` rewrites `@/registry/<group>/x` imports to `@/components/transitions/x` and turns imports into `registryDependencies`: the group core (unless the item sets `omitGroupCore`, e.g. the theme toggles, which live in `ui` but depend on the `theme` core) and any other item imported, plus shadcn primitives for `@/components/ui/<name>`.
 
 ## How the cores work
 
@@ -93,7 +93,7 @@ A theme style targets only its own class:
 
 ### Page
 
-`<PageTransition id={pathname} transition="slide">` renders `<ViewTransition key={id}>` with `enter`/`exit` classes, so a new `id` inside a Transition makes the old page exit and the new one enter as two separate snapshot groups. Classes: `tk-page tk-page-<style> tk-page-exit` on the old page, `tk-page tk-page-<style> tk-page-enter` on the new one, plus `tk-page-back` when `navigateWithTransition(fn, { direction: "back" })` added the `page-back` type. The core clips both snapshots to their frame.
+`<PageTransition id={pathname} transition="blur">` renders `<ViewTransition key={id}>` with `enter`/`exit` classes, so a new `id` inside a Transition makes the old page exit and the new one enter as two separate snapshot groups. Classes: `tk-page tk-page-<style> tk-page-exit` on the old page, `tk-page tk-page-<style> tk-page-enter` on the new one, plus `tk-page-back` when `navigateWithTransition(fn, { direction: "back" })` added the `page-back` type. The core clips both snapshots to their frame.
 
 Exit snapshots are `::view-transition-old(.tk-page-<style>)`, enter snapshots are `::view-transition-new(.tk-page-<style>)`. They live in different groups: stack them with `::view-transition-group(.tk-page-<style>.tk-page-exit) { z-index: 1 }`, and give 3D styles `perspective` on each `::view-transition-image-pair(.tk-page-<style>)`.
 
@@ -107,11 +107,11 @@ Pivot transforms around what the user sees: `transform-origin: var(--tk-exit-cx)
 
 ### UI (legacy)
 
-On 2026-12-17 every View Transition UI component was removed; Accordion, Filter Grid, Morphing Popover and Select were rebuilt in Motion (`motion/<slug>`), and their old docs URLs 301 to the Motion pages (`src/server/request-routing.ts`, `REMOVED_PAGES`). Only the two theme controls remain in `registry/ui`. Don't add new View Transition UI components.
+On 2026-12-17 every View Transition UI component was removed; Accordion, Filter Grid, Morphing Popover and Select were rebuilt in Motion (`motion/<slug>`). Only the two theme controls remain in `registry/ui`. Don't add new View Transition UI components.
 
 ### Motion
 
-The component library, built with `motion/react` (GSAP is allowed when it fits the effect better, e.g. timeline or scroll-driven work): free components now, with Pro components and blocks to follow. Every component belongs to the Interactions or Components section in `lib/sections.ts`. Motion components have no core: each file is self-contained, wraps itself in `<MotionConfig reducedMotion="user">` (and checks `useReducedMotion` for pointer-driven motion values), and follows the same shadcn conventions. The View Transition rules below (`startTransition`, no animation library) apply to `theme`, `page` and the theme controls only.
+The component library, built with `motion/react` (GSAP is allowed when it fits the effect better, e.g. timeline or scroll-driven work): free components now, with Pro components and blocks to follow. Every component belongs to the Interactions or Components section in `lib/sections.ts`: Interactions are driven by a gesture (hold, drag, scroll), everything else is a component. Motion components have no core: each file is self-contained, wraps itself in `<MotionConfig reducedMotion="user">` (and checks `useReducedMotion` for pointer-driven motion values), and follows the same shadcn conventions. The View Transition rules below (`startTransition`, no animation library) apply to `theme`, `page` and the theme controls only.
 
 ## Rules
 
@@ -125,4 +125,4 @@ The component library, built with `motion/react` (GSAP is allowed when it fits t
 
 - Theme changes on the site go through the theme core (`ThemeTransitionProvider` in `src/routes/__root.tsx`); every `registry/*/styles/*.css` is loaded automatically.
 - Docs navigation slides like pdfcn, but TanStack Router commits navigations through `useSyncExternalStore`, which React can't animate with `<ViewTransition>`. Links opt in with the router's `viewTransition={{ types: ["nav-forward" | "nav-back"] }}`, and `styles/globals.css` names `page`/`site-header`/`site-footer` only under `:active-view-transition-type(nav-forward, nav-back)`, so React's theme transitions never see those names. This is the only place the site uses a non-React view transition; registry code never does.
-- `wrangler.jsonc` `main` is `src/server.ts` (redirects, markdown negotiation); deploy with `pnpm deploy`.
+- `wrangler.jsonc` `main` is `src/server.ts` (markdown negotiation); deploy with `pnpm deploy`.

@@ -1,28 +1,76 @@
 "use client";
 
 import { Lock } from "lucide-react";
-import { Suspense } from "react";
+import { lazy, Suspense } from "react";
 
-import { DemoCard, useSeen } from "@/components/component-catalog";
+import { DemoCard } from "@/components/component-catalog";
 import type { Entry } from "@/components/component-catalog";
 import { ItemCard } from "@/components/item-grid";
-import { AccordionDemo } from "@/examples/motion/accordion-demo";
-import { AttachmentsDemo } from "@/examples/motion/attachments-demo";
-import { Button3DDemo } from "@/examples/motion/button-3d-demo";
-import { ElasticSliderDemo } from "@/examples/motion/elastic-slider-demo";
-import { ExpandableTabsDemo } from "@/examples/motion/expandable-tabs-demo";
-import { FilterGridDemo } from "@/examples/motion/filter-grid-demo";
-import { HoldButtonDemo } from "@/examples/motion/hold-button-demo";
-import { MorphingPopoverDemo } from "@/examples/motion/morphing-popover-demo";
-import { NotificationCenterDemo } from "@/examples/motion/notification-center-demo";
-import { ParallaxCarouselDemo } from "@/examples/motion/parallax-carousel-demo";
-import { PromptComposerDemo } from "@/examples/motion/prompt-composer-demo";
-import { PromptInputDemo } from "@/examples/motion/prompt-input-demo";
-import { SearchModalDemo } from "@/examples/motion/search-modal-demo";
-import { SelectDemo } from "@/examples/motion/select-demo";
+import { useSeen } from "@/hooks/use-seen";
 import { PRO_CATALOG } from "@/registry/pro-catalog";
 import type { ProCatalogItem } from "@/registry/pro-catalog";
 import { PRO_DEMOS } from "@/registry/pro/__index__";
+
+const AccordionDemo = lazy(async () => {
+  const module = await import("@/examples/motion/accordion-demo");
+  return { default: module.AccordionDemo };
+});
+const AttachmentsDemo = lazy(async () => {
+  const module = await import("@/examples/motion/attachments-demo");
+  return { default: module.AttachmentsDemo };
+});
+const Button3DDemo = lazy(async () => {
+  const module = await import("@/examples/motion/button-3d-demo");
+  return { default: module.Button3DDemo };
+});
+const ElasticSliderDemo = lazy(async () => {
+  const module = await import("@/examples/motion/elastic-slider-demo");
+  return { default: module.ElasticSliderDemo };
+});
+const ExpandableTabsDemo = lazy(async () => {
+  const module = await import("@/examples/motion/expandable-tabs-demo");
+  return { default: module.ExpandableTabsDemo };
+});
+const FilterGridDemo = lazy(async () => {
+  const module = await import("@/examples/motion/filter-grid-demo");
+  return { default: module.FilterGridDemo };
+});
+const HoldButtonDemo = lazy(async () => {
+  const module = await import("@/examples/motion/hold-button-demo");
+  return { default: module.HoldButtonDemo };
+});
+const NightfallDemo = lazy(async () => {
+  const module = await import("@/examples/motion/nightfall-demo");
+  return { default: module.NightfallDemo };
+});
+const MorphingPopoverDemo = lazy(async () => {
+  const module = await import("@/examples/motion/morphing-popover-demo");
+  return { default: module.MorphingPopoverDemo };
+});
+const NotificationCenterDemo = lazy(async () => {
+  const module = await import("@/examples/motion/notification-center-demo");
+  return { default: module.NotificationCenterDemo };
+});
+const ParallaxCarouselDemo = lazy(async () => {
+  const module = await import("@/examples/motion/parallax-carousel-demo");
+  return { default: module.ParallaxCarouselDemo };
+});
+const PromptComposerDemo = lazy(async () => {
+  const module = await import("@/examples/motion/prompt-composer-demo");
+  return { default: module.PromptComposerDemo };
+});
+const PromptInputDemo = lazy(async () => {
+  const module = await import("@/examples/motion/prompt-input-demo");
+  return { default: module.PromptInputDemo };
+});
+const SearchModalDemo = lazy(async () => {
+  const module = await import("@/examples/motion/search-modal-demo");
+  return { default: module.SearchModalDemo };
+});
+const SelectDemo = lazy(async () => {
+  const module = await import("@/examples/motion/select-demo");
+  return { default: module.SelectDemo };
+});
 
 /** Sections of the Motion components index. Each one is a heading in content/docs/motion/index.mdx. */
 const SECTIONS = {
@@ -78,6 +126,12 @@ const SECTIONS = {
       Demo: ParallaxCarouselDemo,
       hint: "Click a card, drag, or wait",
       name: "motion/parallax-carousel",
+      wide: true,
+    },
+    {
+      Demo: NightfallDemo,
+      hint: "Scroll inside the frame",
+      name: "motion/nightfall",
       wide: true,
     },
   ],

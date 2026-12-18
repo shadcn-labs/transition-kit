@@ -5,9 +5,9 @@
 <h1 align="center">transition-kit</h1>
 
 <p align="center">
-  Animated React components for shadcn/ui, in two libraries:<br/>
-  View Transition components, theme and page transitions built on React 19.3 <code>&lt;ViewTransition&gt;</code>,<br/>
-  and a Motion component library built with Motion. Installed with the <a href="https://ui.shadcn.com/">shadcn</a> CLI.
+  Animated React components for shadcn/ui, built with <a href="https://motion.dev">Motion</a>,<br/>
+  plus theme and page transitions built on React 19.3 <code>&lt;ViewTransition&gt;</code>.<br/>
+  Installed with the <a href="https://ui.shadcn.com/">shadcn</a> CLI.
 </p>
 
 <p align="center">
@@ -19,62 +19,56 @@
 
 <p align="center">
   <a href="https://transition-kit.space/docs">Get Started</a> ·
-  <a href="https://transition-kit.space/docs/components">Components</a> ·
-  <a href="https://transition-kit.space/docs/components/theme-transition">Theme</a> ·
-  <a href="https://transition-kit.space/docs/components/page-transition">Page</a> ·
-  <a href="https://transition-kit.space/docs/motion">Motion</a> ·
-  <a href="https://transition-kit.space/pricing">Pro</a>
+  <a href="https://transition-kit.space/components">Components</a> ·
+  <a href="https://transition-kit.space/interactions">Interactions</a> ·
+  <a href="https://transition-kit.space/docs/components/theme-transition">Theme transitions</a> ·
+  <a href="https://transition-kit.space/docs/components/page-transition">Page transitions</a>
 </p>
 
 ## Features
 
-- ⚛️ **React-native transitions** — Driven by `<ViewTransition>`, `startTransition`, and `addTransitionType`; no manual `document.startViewTransition`
+- 🌀 **Motion components** — 14 components built with [Motion](https://motion.dev) (formerly Framer Motion): selects, popovers, accordions, filterable grids, prompt inputs, notifications and more
 - 🌗 **Theme transitions** — Animate light/dark switches from the click point, a control, or the viewport centre
-- 🧭 **Page transitions** — Animate route changes, with reversed animations for back navigation
-- 🧩 **10 UI components** — selects, popovers, galleries, filterable grids, lists and more whose state changes glide, morph and slide
-- 🌀 **Motion library** — A second component library built with [Motion](https://motion.dev) (formerly Framer Motion): 9 components today, including 3D buttons, sortable lists, prompt inputs, search modals and bottom sheets, with Pro components and blocks on the way
+- 🧭 **Page transitions** — Animate route changes in Next.js, React Router or any keyed state
+- ⚛️ **React owns the transition** — Theme and page transitions are driven by `<ViewTransition>`, `startTransition`, and `addTransitionType`; no animation library and no manual `document.startViewTransition`
 - 🎨 **Pure CSS styles** — Every theme and page style is a small CSS file you own; tune duration and easing with CSS variables
-- 📦 **shadcn/ui compatible** — Install the core and any style with the shadcn CLI
-- ♿ **Accessible** — Keyboard support, correct ARIA and `prefers-reduced-motion` handled by the core and by every Motion component
-- 🛟 **Graceful fallback** — Browsers without view transitions switch instantly
+- 📦 **shadcn/ui compatible** — Install any component or style with the shadcn CLI and own the code
+- ♿ **Accessible** — Keyboard support, correct ARIA and `prefers-reduced-motion` handled for you
+- 🛟 **Graceful fallback** — Browsers without view transitions switch themes and pages instantly
 
-## Components
+## What's inside
 
-Browse every item with a live preview: View Transition components at [transition-kit.space/docs/components](https://transition-kit.space/docs/components) and Motion components at [transition-kit.space/docs/motion](https://transition-kit.space/docs/motion).
+Browse everything with a live preview: [components](https://transition-kit.space/components), [interactions](https://transition-kit.space/interactions) and [transitions](https://transition-kit.space/transitions).
 
-Pick the library that fits your stack. **View Transition** components need React 19.3 and no animation library. **Motion** components are built with `motion/react`, for projects that already use Motion or want springs, gestures and layout animation. Both install the same way and mix freely.
+### Components (14)
 
-### UI components (10)
+Built with `motion/react`. Each one is a single self-contained file.
 
-- **Controls:** Select, Pagination, Status Button
-- **Morphs:** Morphing Popover, Accordion
-- **Collections:** Animated List, Filter Grid, Product Gallery
-- **Theme switches:** Theme Toggle Button, Theme Mode Switch
-- **Core:** UI Transition (`tk()`, `useTransitionNames`, `FORWARD`/`BACK` transition types and the composable `tk-*` View Transition Classes)
+- **Inputs:** Select, Prompt Input, Prompt Composer, Attachments
+- **Overlays:** Morphing Popover, Search Modal, Notification Center
+- **Lists:** Accordion, Filter Grid
+- **Buttons:** 3D Button, Hold Button
+- **Controls:** Elastic Slider, Expandable Tabs
+- **Media:** Parallax Carousel
 
 ### Theme transitions (16 styles)
 
+Built on React's `<ViewTransition>`.
+
 - **Core:** Theme Transition (`ThemeTransitionProvider`, `useThemeTransition`, `ThemeTransitionScript`)
+- **Controls:** Theme Toggle Button, Theme Mode Switch
 - **Styles:** Circle Reveal, Circle Blur, Polygon Reveal, Diagonal Wipe, Checkerboard Reveal, Ripple Reveal, Venetian Blinds, Wave Reveal, Clock Wipe, GIF Frog, GIF Penguin, GIF Cat, GIF Michael Jackson, GIF Deadpool, GIF Chika, GIF Hakari Dance
 
-### Page transitions (12 styles)
+### Page transitions (3 styles)
+
+Built on React's `<ViewTransition>`.
 
 - **Core:** Page Transition (`PageTransition`, `navigateWithTransition`)
-- **Styles:** Fade, Slide, Scale, Flip, Blur, Rotate, Zoom, Curtain, Page Curl, Accordion, Book Flip, Iris Wipe
-
-### Motion components (9)
-
-- **Drag and drop:** Sortable List
-- **Inputs:** Prompt Input, Elastic Slider, Hold Button, 3D Button
-- **Navigation:** Notification Center, Expandable Tabs, Snap Sheet, Search Modal
-
-### Pro
-
-[transition-kit Pro](https://transition-kit.space/pricing) adds premium components on the same cores. Every Pro component has a free live preview in the docs; a license gives you the source, installed with the shadcn CLI using your API key.
+- **Styles:** Fade, Blur, Iris Wipe
 
 ## Quick start
 
-The View Transition components, theme and page transitions require `react` and `react-dom` 19.3 or later. Motion components work on React 19 and need `motion`, which the shadcn CLI installs for you.
+Components work on React 19 and need `motion`, which the shadcn CLI installs for you. Theme and page transitions need `react` and `react-dom` 19.3 or later and no animation library.
 
 Add the registry to your `components.json`:
 
@@ -84,6 +78,22 @@ Add the registry to your `components.json`:
     "@transition-kit": "https://transition-kit.space/r/{name}.json"
   }
 }
+```
+
+### Components
+
+Install a component (the CLI adds the `motion` package):
+
+```bash
+npx shadcn@latest add @transition-kit/motion/hold-button
+```
+
+Each one is a single self-contained file in `components/motion/`; no provider is needed:
+
+```tsx
+import { HoldButton } from "@/components/motion/hold-button";
+
+<HoldButton onComplete={deleteProject}>Hold to delete</HoldButton>;
 ```
 
 ### Theme transitions
@@ -129,7 +139,7 @@ export const ThemeButton = () => {
 ### Page transitions
 
 ```bash
-npx shadcn@latest add @transition-kit/page/slide
+npx shadcn@latest add @transition-kit/page/blur
 ```
 
 Key the page by its route and wrap navigations:
@@ -140,7 +150,7 @@ import {
   PageTransition,
 } from "@/components/transitions/page-transition";
 
-<PageTransition id={pathname} transition="slide">
+<PageTransition id={pathname} transition="blur">
   {children}
 </PageTransition>;
 
@@ -148,50 +158,11 @@ navigateWithTransition(() => navigate("/about"));
 navigateWithTransition(() => history.back(), { direction: "back" });
 ```
 
-### UI components
-
-Install a component (it pulls in the `ui-transition` core and any shadcn primitives it uses):
-
-```bash
-npx shadcn@latest add @transition-kit/select
-```
-
-Use it like any shadcn component; no provider is needed:
-
-```tsx
-import { Select } from "@/components/transitions/select";
-
-<Select
-  value={plan}
-  onValueChange={setPlan}
-  options={[
-    { label: "Free", value: "free" },
-    { label: "Pro", value: "pro" },
-  ]}
-/>;
-```
-
-### Motion components
-
-Install a component (the CLI adds the `motion` package):
-
-```bash
-npx shadcn@latest add @transition-kit/motion/hold-button
-```
-
-Each one is a single self-contained file in `components/motion/`; no provider is needed:
-
-```tsx
-import { HoldButton } from "@/components/motion/hold-button";
-
-<HoldButton onComplete={deleteProject}>Hold to delete</HoldButton>;
-```
-
 See the [docs](https://transition-kit.space/docs) for every component, style and customization option.
 
 ## Browser support
 
-View Transition components and styles rely on the View Transition API and `view-transition-class`:
+Components work in every modern browser. Theme and page transitions rely on the View Transition API and `view-transition-class`:
 
 | Browser       | Version |
 | ------------- | ------- |
@@ -199,7 +170,7 @@ View Transition components and styles rely on the View Transition API and `view-
 | Safari        | 18.2+   |
 | Firefox       | 144+    |
 
-In other browsers, React applies the update without an animation, so themes, pages and components switch instantly. Motion components work in every modern browser.
+In other browsers, React applies the update without an animation, so themes and pages switch instantly.
 
 ## Development
 
@@ -218,7 +189,7 @@ pnpm deploy          # build and deploy to Cloudflare Workers
 
 Before the first `pnpm test:e2e`, download the browser it runs in with `pnpm exec playwright install chromium`. On Linux, use `pnpm exec playwright install --with-deps chromium` to also install the system libraries Chromium needs.
 
-The site is built with TanStack Start, Vite, and Fumadocs and deployed to Cloudflare Workers. Registry source lives in `registry/` (`registry/motion/` for Motion components); [AGENTS.md](./AGENTS.md) documents the architecture.
+The site is built with TanStack Start, Vite, and Fumadocs and deployed to Cloudflare Workers. Registry source lives in `registry/` (`registry/motion/` for components, `registry/theme/` and `registry/page/` for transitions); [AGENTS.md](./AGENTS.md) documents the architecture.
 
 ## Community
 

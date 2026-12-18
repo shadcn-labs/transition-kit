@@ -222,7 +222,7 @@ navigateWithTransition(navigate: () => void, options?: { direction?: "forward" |
 | Param               | Type                  | Default     | Description                                                                                                                          |
 | ------------------- | --------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `navigate`          | `() => void`          | -           | Anything updating the state `id` comes from: `router.push`, React Router's `navigate`, or `setState`. Runs inside `startTransition`. |
-| `options.direction` | `"forward" \| "back"` | `"forward"` | `"back"` plays directional styles in reverse.                                                                                        |
+| `options.direction` | `"forward" \| "back"` | `"forward"` | `"back"` adds the `page-back` type, so your own styles can reverse through the `tk-page-back` class.                                 |
 
 ### PAGE_BACK_TYPE
 

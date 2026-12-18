@@ -65,22 +65,16 @@ const trips = [
     id: "big-sur",
     src: "/big-sur.jpg",
     alt: "A cliff road",
-    title: "Big Sur",
-    meta: "6 nights",
   },
   {
     id: "brighton",
     src: "/brighton.jpg",
     alt: "Beach huts",
-    title: "Brighton",
-    meta: "3 nights",
   },
   {
     id: "positano",
     src: "/positano.jpg",
     alt: "A town at sunset",
-    title: "Positano",
-    meta: "4 nights",
   },
 ];
 
@@ -88,6 +82,8 @@ const trips = [
 ```
 
 The row loops, so the card after the last is the first. Use five or more items so the wrap happens out of sight. Clicking a side card, dragging, the arrow keys and the progress segments all glide to a card the short way round.
+
+With a mouse, the front photo shifts as the pointer moves, like looking through a window, and side cards lift and brighten on hover. The whole row squeezes slightly while you hold it. Reduced motion turns these off.
 
 Autoplay pauses while the pointer is over the carousel, while it has focus, while it's dragged and while it's off screen. The pause button stops it for good, and with reduced motion it never starts.
 
@@ -124,10 +120,8 @@ All other props are passed to the root `div`. Give it an `aria-label`.
 
 ### ParallaxCarouselItem
 
-| Field   | Type              | Default | Description                                        |
-| ------- | ----------------- | ------- | -------------------------------------------------- |
-| `id`    | `string`          | -       | Stable identity.                                   |
-| `src`   | `string`          | -       | Image URL, cropped to cover the card.              |
-| `alt`   | `string`          | -       | Image description, also used for the progress bar. |
-| `title` | `React.ReactNode` | -       | Caption title, shown on the front card.            |
-| `meta`  | `React.ReactNode` | -       | Caption line under the title.                      |
+| Field | Type     | Default | Description                                        |
+| ----- | -------- | ------- | -------------------------------------------------- |
+| `id`  | `string` | -       | Stable identity.                                   |
+| `src` | `string` | -       | Image URL, cropped to cover the card.              |
+| `alt` | `string` | -       | Image description, also used for the progress bar. |

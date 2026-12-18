@@ -1,0 +1,147 @@
+---
+title: "Nightfall"
+seoTitle: "Nightfall Scroll Section for React"
+description: "A pinned section where night falls over the page as you scroll. A dark curve comes down through an amber dusk, stars come out, then it sinks away like a sunrise. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { NightfallDemo } from "@/examples/motion/nightfall-demo";
+
+<ComponentPreview
+  fill
+  name="motion/nightfall"
+  src="examples/motion/nightfall-demo.tsx"
+>
+  <NightfallDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/nightfall" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/nightfall.tsx"
+  title="components/motion/nightfall.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  Nightfall,
+  NightfallFade,
+  NightfallLines,
+  NightfallScene,
+} from "@/components/motion/nightfall";
+```
+
+```tsx
+<Nightfall aria-label="Work that runs overnight">
+  <NightfallScene phase="before">
+    <NightfallLines lines={["Close your laptop"]} />
+  </NightfallScene>
+  <NightfallScene phase="inside">
+    <NightfallLines lines={["The night shift", "just clocked in"]} />
+    <NightfallFade>Your agents are sorting 214 tickets.</NightfallFade>
+  </NightfallScene>
+  <NightfallScene phase="after">
+    <NightfallLines lines={["Good morning,", "it’s all done"]} />
+  </NightfallScene>
+</Nightfall>
+```
+
+The section pins with `position: sticky`, so none of its parents can have `overflow: hidden`; use `overflow: clip` instead. The sky is your `background` colour, so it works in light and dark themes. Faint stars come out while the dark fills the screen. Only the glow and the dark are drawn, by a small WebGL shader with no extra library. In browsers without hardware WebGL, a 2D canvas draws the same picture.
+
+Focusing a link or button in a hidden scene scrolls to that scene. With reduced motion the night still follows the scroll, but without smoothing, the pointer lean or sliding text.
+
+### Colours and length
+
+`length` is how many screens of scrolling the night takes, from dusk to dawn. `colors` accepts any CSS colour. From the dark edge outwards the glow runs through `edge`, `inner`, `body`, `outer` and `haze`; `rim` lights the edge of the dark and `deep` fills it.
+
+```tsx
+<Nightfall
+  length={6}
+  colors={{
+    edge: "#0ea5e9",
+    inner: "#22d3ee",
+    body: "#34d399",
+    outer: "#a3e635",
+  }}
+/>
+```
+
+### Inside a scrolling element
+
+Pass the scrolling element as `container`, give it `position: relative`, and set `--nightfall-height` to its height.
+
+```tsx
+const scroller = useRef<HTMLDivElement>(null);
+
+<div ref={scroller} className="relative h-120 overflow-y-auto">
+  <Nightfall container={scroller} className="[--nightfall-height:30rem]">
+    ...
+  </Nightfall>
+</div>;
+```
+
+## API Reference
+
+### Nightfall
+
+| Prop        | Type                             | Default | Description                                                            |
+| ----------- | -------------------------------- | ------- | ---------------------------------------------------------------------- |
+| `length`    | `number`                         | `4`     | Screens of scrolling from dusk to dawn.                                |
+| `colors`    | `Partial<NightfallColors>`       | -       | Overrides for `edge`, `inner`, `body`, `outer`, `haze`, `rim`, `deep`. |
+| `container` | `RefObject<HTMLElement \| null>` | -       | The scrolling element, when it isn't the page.                         |
+
+All other props are passed to the root `section`. Give it an `aria-label`.
+
+### NightfallScene
+
+| Prop    | Type                              | Default | Description                                        |
+| ------- | --------------------------------- | ------- | -------------------------------------------------- |
+| `phase` | `"before" \| "inside" \| "after"` | -       | Before night falls, in the dark, or once it lifts. |
+
+### NightfallLines
+
+| Prop    | Type          | Default | Description                                  |
+| ------- | ------------- | ------- | -------------------------------------------- |
+| `lines` | `ReactNode[]` | -       | Heading lines, revealed one after the other. |
+
+Renders an `h2`.
+
+### NightfallFade
+
+| Prop    | Type     | Default | Description                              |
+| ------- | -------- | ------- | ---------------------------------------- |
+| `delay` | `number` | `0.25`  | Seconds to wait after the scene appears. |

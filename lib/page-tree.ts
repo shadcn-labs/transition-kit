@@ -51,10 +51,9 @@ const byLabel = (a: PageTreePage, b: PageTreePage) =>
   );
 
 /**
- * Sidebar groups below "Sections" for one library. View Transitions: the flat
- * Components group (UI pages plus the Theme/Page hub pages, sorted
- * alphabetically). Motion: the Motion components. Overview pages are left
- * out; the sections and the library switcher already link to them.
+ * Command menu groups for one docs folder. Motion: the components.
+ * Transitions: the theme controls plus the Theme/Page hub pages, sorted
+ * alphabetically. Overview pages are left out.
  */
 export const getTreeGroups = (
   tree: PageTreeRoot,
@@ -76,7 +75,7 @@ export const getTreeGroups = (
         .filter((page) => page.url !== overviewUrl)
         .toSorted(byLabel);
       if (pages.length > 0) {
-        groups.push({ label: "Motion Components", pages });
+        groups.push({ label: "Components", pages });
       }
       continue;
     }

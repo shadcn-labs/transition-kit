@@ -3,12 +3,10 @@ import type { Payment } from "dodopayments/resources/payments";
 import type { Subscription } from "dodopayments/resources/subscriptions";
 import {
   and,
-  count,
   desc,
   eq,
   gt,
   gte,
-  inArray,
   isNull,
   lte,
   notExists,
@@ -25,68 +23,11 @@ import {
   billingPayment,
   billingWebhook,
 } from "@/lib/db/schema";
-import {
-  EARLY_BIRD_LIMIT,
-  findPlan,
-  isTeamSeatCount,
-  PLANS,
-  TEAM,
-} from "@/lib/plans";
-import type { Plan, PlanOffers, PlanSlug } from "@/lib/plans";
+import { findPlan, isTeamSeatCount, PLANS, TEAM } from "@/lib/plans";
+import type { Plan, PlanSlug } from "@/lib/plans";
 
 const productIdsFor = (plans: readonly Plan[]) =>
-  plans
-    .flatMap((plan) =>
-      plan.earlyBird ? [plan.env, plan.earlyBird.env] : [plan.env]
-    )
-    .flatMap((name) => process.env[name] || []);
-
-const earlyBirdSeatsLeft = async () => {
-  const products = new Map(
-    PLANS.flatMap((plan) => {
-      const id = plan.earlyBird && process.env[plan.earlyBird.env];
-      return id ? [[id, plan.slug] as const] : [];
-    })
-  );
-  const left = new Map<PlanSlug, number>();
-  if (products.size === 0) {
-    return left;
-  }
-  for (const slug of products.values()) {
-    left.set(slug, EARLY_BIRD_LIMIT);
-  }
-  const rows = await getDb()
-    .select({ productId: billingEntitlement.productId, sold: count() })
-    .from(billingEntitlement)
-    .where(
-      and(
-        inArray(billingEntitlement.productId, [...products.keys()]),
-        isNull(billingEntitlement.refundedAt)
-      )
-    )
-    .groupBy(billingEntitlement.productId);
-  for (const row of rows) {
-    const slug = products.get(row.productId);
-    if (slug) {
-      left.set(slug, Math.max(0, EARLY_BIRD_LIMIT - row.sold));
-    }
-  }
-  return left;
-};
-
-export const getPlanOffers = async (): Promise<PlanOffers> => {
-  const left = await earlyBirdSeatsLeft();
-  const offers = {} as PlanOffers;
-  for (const plan of PLANS) {
-    const seats = left.get(plan.slug) ?? 0;
-    offers[plan.slug] = {
-      earlyBirdLeft: plan.earlyBird && seats > 0 ? seats : null,
-      price: plan.earlyBird && seats > 0 ? plan.earlyBird.price : plan.price,
-      regularPrice: plan.price,
-    };
-  }
-  return offers;
-};
+  plans.flatMap((plan) => process.env[plan.env] || []);
 
 export const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
@@ -139,16 +80,10 @@ export interface Buyer {
   email: string;
 }
 
-const planProductEnvs = (slug: PlanSlug) => {
-  const plan = findPlan(slug);
-  if (!plan) {
-    return [];
-  }
-  return slug === "team" ? [plan.env, TEAM.seatEnv] : [plan.env];
+export const missingPlanProduct = (slug: PlanSlug) => {
+  const env = findPlan(slug)?.env;
+  return env && !process.env[env] ? env : null;
 };
-
-export const missingPlanProduct = (slug: PlanSlug) =>
-  planProductEnvs(slug).find((name) => !process.env[name]) ?? null;
 
 export const createCheckout = async (
   buyer: Buyer | null,
@@ -170,22 +105,11 @@ export const createCheckout = async (
   if (slug === "team" && !isTeamSeatCount(seats)) {
     throw new Error(`Team needs ${TEAM.minSeats} to ${TEAM.maxSeats} seats.`);
   }
-  const seatsLeft = await earlyBirdSeatsLeft();
-  const productId =
-    plan.earlyBird && (seatsLeft.get(plan.slug) ?? 0) > 0
-      ? process.env[plan.earlyBird.env]
-      : process.env[plan.env];
+  const productId = process.env[plan.env];
   if (!productId) {
     throw new Error(`Billing is not configured: ${plan.env} is missing.`);
   }
-  const seatProductId = process.env[TEAM.seatEnv];
-  const productCart =
-    slug === "team" && seatProductId && seats
-      ? [
-          { product_id: productId, quantity: 1 },
-          { product_id: seatProductId, quantity: seats },
-        ]
-      : [{ product_id: productId, quantity: 1 }];
+  const quantity = slug === "team" && seats ? seats : 1;
   const session = await getDodo().checkoutSessions.create(
     {
       cancel_url: `${appOrigin()}/pricing`,
@@ -195,7 +119,7 @@ export const createCheckout = async (
         ...(slug === "team" && seats ? { tk_seats: String(seats) } : {}),
         ...(buyer ? { user_id: buyer.id } : {}),
       },
-      product_cart: productCart,
+      product_cart: [{ product_id: productId, quantity }],
       return_url: `${appOrigin()}/checkout/return`,
     },
     { idempotencyKey: crypto.randomUUID() }
