@@ -12,7 +12,7 @@ export const GET = async (request: Request) => {
       $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
       skills: [
         {
-          description: `Install and use ${SITE.NAME} theme, page and UI transitions (React 19.3 <ViewTransition>) from the @transition-kit shadcn registry.`,
+          description: `Install and use ${SITE.NAME} animated components (Motion) and theme and page transitions (React 19.3 <ViewTransition>) from the @transition-kit shadcn registry.`,
           digest: await siteAgentSkillDigest(),
           name: SITE.NAME,
           type: "skill-md",

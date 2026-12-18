@@ -301,7 +301,7 @@ const Select = ({
                     setOpen(false);
                   }
                 }}
-                className="bg-popover text-popover-foreground ring-border/60 absolute start-0 top-0 z-50 flex max-h-72 w-full min-w-max flex-col overflow-y-auto p-1 text-sm shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)] ring-1 outline-none dark:ring-white/[0.08]"
+                className="bg-popover text-popover-foreground ring-border/60 absolute start-0 top-0 z-50 flex max-h-72 w-full min-w-max flex-col overflow-x-hidden overflow-y-auto overscroll-contain p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-sm shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)] ring-1 outline-none dark:ring-white/[0.08]"
               >
                 {options.map((option, index) => {
                   const isSelected = option.value === value;

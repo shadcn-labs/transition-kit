@@ -1,7 +1,6 @@
 export const PRO_SALES_OPEN = false;
 
 export const TEAM = {
-  basePrice: 199,
   defaultSeats: 10,
   maxSeats: 25,
   minSeats: 2,
@@ -14,8 +13,7 @@ export const isTeamSeatCount = (value: unknown): value is number =>
   (value as number) >= TEAM.minSeats &&
   (value as number) <= TEAM.maxSeats;
 
-export const teamPrice = (seats: number) =>
-  TEAM.basePrice + TEAM.seatPrice * seats;
+export const teamPrice = (seats: number) => TEAM.seatPrice * seats;
 
 export const formatUsd = (dollars: number) =>
   `$${dollars.toLocaleString("en-US", {
@@ -26,28 +24,25 @@ const TEAM_DEFAULT_PRICE = formatUsd(teamPrice(TEAM.defaultSeats));
 
 export const PLANS = [
   {
-    earlyBird: { env: "DODO_PRODUCT_PRO_ANNUAL_EARLY", price: "$149" },
     env: "DODO_PRODUCT_PRO_ANNUAL",
     interval: "/ year",
     kind: "subscription",
     name: "Pro",
     note: "Per year. Cancel anytime.",
-    price: "$179",
+    price: "$30",
     slug: "annual",
   },
   {
-    earlyBird: { env: "DODO_PRODUCT_PRO_LIFETIME_EARLY", price: "$199" },
     env: "DODO_PRODUCT_PRO_LIFETIME",
     interval: "once",
     kind: "one_time",
     name: "Lifetime",
     note: "One-time payment. No renewal.",
-    price: "$249",
+    price: "$40",
     slug: "lifetime",
   },
   {
-    earlyBird: null,
-    env: "DODO_PRODUCT_PRO_TEAM",
+    env: TEAM.seatEnv,
     interval: "once",
     kind: "one_time",
     name: "Team",
@@ -58,15 +53,6 @@ export const PLANS = [
 ] as const;
 export type Plan = (typeof PLANS)[number];
 export type PlanSlug = Plan["slug"];
-
-export const EARLY_BIRD_LIMIT = 50;
-
-export interface PlanOffer {
-  earlyBirdLeft: number | null;
-  price: string;
-  regularPrice: string;
-}
-export type PlanOffers = Record<PlanSlug, PlanOffer>;
 
 export const findPlan = (slug: unknown) =>
   PLANS.find((plan) => plan.slug === slug);

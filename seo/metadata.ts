@@ -90,7 +90,7 @@ export const createPageMetadata = ({
   };
 };
 
-const HOME_TITLE = `Animated shadcn Components for React: View Transitions and Motion | ${SITE.NAME}`;
+const HOME_TITLE = `Animated shadcn Components for React, Built with Motion | ${SITE.NAME}`;
 
 const siteHead = createPageMetadata({
   description: SITE.DESCRIPTION.LONG,

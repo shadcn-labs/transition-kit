@@ -1,47 +1,47 @@
 ---
 title: "Introduction"
-seoTitle: "Animated shadcn Components for React: View Transitions and Motion"
-description: "Animated React components for shadcn/ui: View Transition components, theme and page transitions built on React's <ViewTransition>, plus a Motion component library. Installed with the shadcn CLI."
+seoTitle: "Animated shadcn Components for React, Built with Motion"
+description: "Animated React components for shadcn/ui built with Motion, plus theme and page transitions built on React's <ViewTransition>. Installed with the shadcn CLI."
 ---
 
-**transition-kit** is a shadcn registry of animated React components in two libraries, designed to work seamlessly with the [shadcn CLI](https://ui.shadcn.com):
+**transition-kit** is a shadcn registry of animated React components and transitions, designed to work seamlessly with the [shadcn CLI](https://ui.shadcn.com):
 
-- **View Transitions**: UI components, theme transitions and page transitions built on React 19.3's [`<ViewTransition>`](https://react.dev/reference/react/ViewTransition), `startTransition` and `addTransitionType`. No animation library.
-- **Motion**: a component library built with [Motion](https://motion.dev) (formerly Framer Motion), with springs, gestures and layout animation. Pro components and blocks are on the way.
+- **Components**: selects, popovers, accordions, prompt inputs and more, built with [Motion](https://motion.dev) (formerly Framer Motion) for springs, gestures and layout animation.
+- **Theme and page transitions**: light and dark switches and route changes built on React 19.3's [`<ViewTransition>`](https://react.dev/reference/react/ViewTransition). No animation library.
 
 ## Philosophy
 
 transition-kit follows the shadcn model for motion: copy-paste code you own, with zero lock-in and defaults that work immediately.
 
-View transitions are often wired up by hand — `document.startViewTransition` calls scattered across event handlers, racing the framework's own rendering. transition-kit takes a different approach. **React owns the transition**: every state change runs inside `startTransition`, tagged with `addTransitionType`, and React decides what to snapshot and when. There is no animation library and no runtime beyond React itself.
+Each part uses the tool that fits it. **Components run on Motion**, because they need what JavaScript animation does best: springs that carry velocity, drag, and layouts you can interrupt halfway. Each one is a single self-contained file that respects reduced motion without a provider.
 
-The Motion library takes the same copy-paste approach with [Motion](https://motion.dev) as its engine, for projects that already use it or need what only JavaScript animation can do, like springs that carry velocity and drag. Each Motion component is a single self-contained file that respects reduced motion without a provider.
+**Theme and page transitions run on View Transitions**, because they change the whole page at once. These are often wired up by hand, with `document.startViewTransition` calls racing the framework's own rendering. Here, React owns the transition: every change runs inside `startTransition`, tagged with `addTransitionType`, and React decides what to snapshot and when. Each style is a few lines of plain CSS.
 
-Each transition is a few lines of plain CSS or a copy-paste component. The shadcn CLI adds it to your project, where you can tweak timing, easing and keyframes like any other stylesheet.
+The shadcn CLI adds the code to your project, where you can tweak timing, easing and keyframes like anything else you wrote.
 
 ## What's inside
 
-Browse [Components](/docs/components) to find your transition — animated theme toggles, page transitions and interactive components (tabs, carousel, morphing modal and more). Installing any of them pulls in its core automatically.
+Browse [Components](/docs/motion) for every Motion component, from the [Select](/docs/motion/select) and [Morphing Popover](/docs/motion/morphing-popover) to the [Prompt Composer](/docs/motion/prompt-composer).
 
-Browse [Motion](/docs/motion) for the Motion library: magnetic buttons, tilt cards, swipe decks, sortable lists, bottom sheets, wheel pickers and more. Switch between the two libraries from the top of the docs sidebar.
+Browse [Transitions](/docs/components) for [theme transitions](/docs/components/theme-transition), [page transitions](/docs/components/page-transition) and ready-made theme switches. Installing a style pulls in its core automatically.
 
 ## Features
 
 <div className="not-prose grid gap-4 sm:grid-cols-2 mt-4">
   <FeatureCard
-    icon={ZapIcon}
-    title="Native"
-    description="View Transition components run on the browser's View Transitions API, coordinated by React. No animation library."
+    icon={OrbitIcon}
+    title="Built with Motion"
+    description="Components use springs, gestures and layout animation that stay smooth when interrupted."
   />
   <FeatureCard
-    icon={OrbitIcon}
-    title="Two libraries"
-    description="Pick View Transitions or Motion per project. Both install with the shadcn CLI and mix freely."
+    icon={ZapIcon}
+    title="Native transitions"
+    description="Theme and page transitions run on the browser's View Transitions API, coordinated by React."
   />
   <FeatureCard
     icon={SparklesIcon}
-    title="Composable"
-    description="Composable tk-* classes that glide, morph and slide any UI state change."
+    title="Self-contained"
+    description="Each component is one file you own, with no provider to set up."
   />
   <FeatureCard
     icon={AccessibilityIcon}
@@ -51,17 +51,17 @@ Browse [Motion](/docs/motion) for the Motion library: magnetic buttons, tilt car
   <FeatureCard
     icon={Code2Icon}
     title="TypeScript"
-    description="Small, fully typed cores: a provider, a hook and a page boundary."
+    description="Fully typed components, hooks and providers."
   />
   <FeatureCard
     icon={ClipboardCopyIcon}
     title="Plain CSS"
-    description="Every style is a stylesheet you own. Change timing and keyframes freely."
+    description="Every theme and page style is a stylesheet you own. Change timing and keyframes freely."
   />
   <FeatureCard
     icon={BlocksIcon}
     title="shadcn Compatible"
-    description="Uses the shadcn registry format — add any transition with one command."
+    description="Uses the shadcn registry format — add any component or transition with one command."
   />
 </div>
 

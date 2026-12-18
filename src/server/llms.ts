@@ -52,8 +52,8 @@ ${getBlogPosts()
 
 - Namespace: \`${REGISTRY_NAMESPACE}\` resolves to \`${base}/r/{name}.json\`
 - [Registry index](${base}${ROUTES.REGISTRY})
-- View Transition items require React 19.3 (\`<ViewTransition>\`, \`addTransitionType\`)
-- Motion items (\`motion/<slug>\`) require \`motion\` and install to \`components/motion/\`
+- Components (\`motion/<slug>\`) require \`motion\` and install to \`components/motion/\`
+- Theme transitions, page transitions and theme controls require React 19.3 (\`<ViewTransition>\`, \`addTransitionType\`) and install to \`components/transitions/\`
 
 ## Machine-readable Resources
 

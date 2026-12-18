@@ -34,7 +34,7 @@ The browser takes snapshots and animates them on its own. Your animation is a `@
 
 ### Layout and shared elements across the tree
 
-Motion's `layoutId` measures both elements in JavaScript and animates between them. With `<ViewTransition name="...">`, React and the browser pair the two elements by name, wherever they are in the tree, and the browser animates position and size from snapshots. That's how a filter chip's [active highlight](/docs/components/filter-grid) glides, or a [Morphing Popover](/docs/components/morphing-popover) grows out of its trigger.
+Motion's `layoutId` measures both elements in JavaScript and animates between them. With `<ViewTransition name="...">`, React and the browser pair the two elements by name, wherever they are in the tree, and the browser animates position and size from snapshots. That's enough to glide a tab's active pill, or to grow a card into its detail view.
 
 ### Whole-page transitions
 
@@ -145,4 +145,4 @@ Yes. You style the `::view-transition-*` pseudo-elements in your global styleshe
 
 ### Which browsers support View Transitions?
 
-Chrome and Edge 125+, Safari 18.2+ and Firefox 144+ support what these components use. Other browsers update instantly without animation.
+Chrome and Edge 125+, Safari 18.2+ and Firefox 144+ support what transition-kit's theme and page transitions use. Other browsers update instantly without animation.

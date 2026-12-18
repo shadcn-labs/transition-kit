@@ -7,7 +7,7 @@ import { ROUTES } from "@/constants/routes";
 import { createPageMetadata } from "@/seo/metadata";
 
 const DESCRIPTION =
-  "Theme transitions that reveal light and dark from where the user clicked, and page transitions that slide, fold or flip between routes. Built on React's <ViewTransition>.";
+  "Theme transitions that reveal light and dark from where the user clicked, and page transitions that fade, blur or close like an iris between routes. Built on React's <ViewTransition>.";
 
 const Section = ({
   title,
@@ -45,7 +45,7 @@ const TransitionsPage = () => (
     </Section>
     <Section
       title="Page transitions"
-      description="Forward and back are built in, so every style knows which way to go."
+      description="One boundary around your routes. Each style is one stylesheet."
     >
       <ItemGrid group="page" kind="style" className="lg:grid-cols-3" />
     </Section>

@@ -1,5 +1,5 @@
 {
-  "title": "Motion",
+  "title": "Components",
   "pages": [
     "index",
     "accordion",
@@ -10,6 +10,7 @@
     "filter-grid",
     "hold-button",
     "morphing-popover",
+    "nightfall",
     "notification-center",
     "parallax-carousel",
     "prompt-composer",

@@ -120,7 +120,7 @@ Then style the shared element's group. It animates position and size from the ol
 
 ### Keep the labels on top
 
-During the animation the pill is a snapshot drawn above the page, so it can briefly cover the labels. transition-kit fixes this by giving each label its own snapshot that changes on every selection, which lets React paint the labels above the moving pill. If you build your own, the simplest version is to keep the animation short.
+During the animation the pill is a snapshot drawn above the page, so it can briefly cover the labels. To fix it, give each label its own `<ViewTransition>` with something that changes on every selection, so React paints the labels above the moving pill. The simplest version is to keep the animation short.
 
 ## Make the panel slide the right way
 

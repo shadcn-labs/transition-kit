@@ -108,7 +108,7 @@ The string you pass to a prop becomes a [View Transition Class](https://develope
 }
 ```
 
-You can pass several classes separated by spaces and combine them, which is how [transition-kit](/docs/components)'s `tk-*` classes work: `tk-slide tk-forward` is a slide that moves forward.
+You can pass several classes separated by spaces and combine them, which is how [transition-kit](/docs)'s page transitions work: `tk-page tk-page-blur tk-page-enter` is a page entering with the Blur style.
 
 ## Shared elements: move one thing between two places
 
@@ -138,7 +138,7 @@ When `active` changes inside a Transition, the old pill unmounts and the new one
 }
 ```
 
-Names must be unique on the page. If a component can render twice, build the name from `useId()` so two instances never pair up. transition-kit's `useTransitionNames()` does this for you.
+Names must be unique on the page. If a component can render twice, build the name from `useId()` so two instances never pair up.
 
 ## Add direction with addTransitionType
 
@@ -179,7 +179,7 @@ Changing the `key` makes the old slide exit and the new one enter. Both read the
 
 ## Skip the setup with transition-kit
 
-[transition-kit](/docs) is a shadcn registry built on exactly these APIs. It has a [theme transition](/docs/components/theme-transition) for dark mode, a [page transition](/docs/components/page-transition) for route changes. Each one installs with a single command and lands in your project as code you own:
+[transition-kit](/docs) builds its theme and page transitions on exactly these APIs: a [theme transition](/docs/components/theme-transition) for dark mode and a [page transition](/docs/components/page-transition) for route changes. Its [components](/docs/motion) are built with Motion instead. Each one installs with a single command and lands in your project as code you own:
 
 <InstallCommand name="theme-transition" />
 

@@ -45,8 +45,8 @@ body:
     id: items-and-versions
     attributes:
       label: Affected items and versions
-      description: The registry items you installed (for example `@transition-kit/theme/circle-reveal`) and your exact `react` / `react-dom` versions from the lockfile.
-      placeholder: "@transition-kit/page/slide, react@19.3.0"
+      description: The registry items you installed (for example `@transition-kit/motion/select` or `@transition-kit/theme/circle-reveal`) and your exact `react` / `react-dom` versions, plus `motion` for components, from the lockfile.
+      placeholder: "@transition-kit/page/blur, react@19.3.0"
     validations:
       required: true
   - type: textarea

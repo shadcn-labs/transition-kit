@@ -1,25 +1,63 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRightIcon } from "lucide-react";
-import type { ComponentType } from "react";
+import { lazy, Suspense } from "react";
+import type { ComponentType, LazyExoticComponent } from "react";
 
 import { SectionHeading } from "@/components/landing/section-heading";
 import { ROUTES } from "@/constants/routes";
-import { AttachmentsDemo } from "@/examples/motion/attachments-demo";
-import { MorphingPopoverDemo } from "@/examples/motion/morphing-popover-demo";
-import { ParallaxCarouselDemo } from "@/examples/motion/parallax-carousel-demo";
-import { PromptInputDemo } from "@/examples/motion/prompt-input-demo";
-import { SelectDemo } from "@/examples/motion/select-demo";
+import { useSeen } from "@/hooks/use-seen";
 import { docsSplatForItem } from "@/lib/docs";
 import { cn } from "@/lib/utils";
 import { getItem } from "@/registry/items";
 
-const TILES: { name: string; Demo: ComponentType; wide?: boolean }[] = [
+const AttachmentsDemo = lazy(async () => {
+  const module = await import("@/examples/motion/attachments-demo");
+  return { default: module.AttachmentsDemo };
+});
+const MorphingPopoverDemo = lazy(async () => {
+  const module = await import("@/examples/motion/morphing-popover-demo");
+  return { default: module.MorphingPopoverDemo };
+});
+const ParallaxCarouselDemo = lazy(async () => {
+  const module = await import("@/examples/motion/parallax-carousel-demo");
+  return { default: module.ParallaxCarouselDemo };
+});
+const PromptInputDemo = lazy(async () => {
+  const module = await import("@/examples/motion/prompt-input-demo");
+  return { default: module.PromptInputDemo };
+});
+const SelectDemo = lazy(async () => {
+  const module = await import("@/examples/motion/select-demo");
+  return { default: module.SelectDemo };
+});
+
+const TILES: {
+  name: string;
+  Demo: LazyExoticComponent<ComponentType>;
+  wide?: boolean;
+}[] = [
   { Demo: SelectDemo, name: "motion/select" },
   { Demo: MorphingPopoverDemo, name: "motion/morphing-popover" },
   { Demo: PromptInputDemo, name: "motion/prompt-input" },
   { Demo: ParallaxCarouselDemo, name: "motion/parallax-carousel" },
   { Demo: AttachmentsDemo, name: "motion/attachments", wide: true },
 ];
+
+const LiveDemo = ({ Demo }: Pick<(typeof TILES)[number], "Demo">) => {
+  const [ref, seen] = useSeen();
+  return (
+    <div
+      ref={ref}
+      className="@container flex min-h-80 flex-1 items-center justify-center p-6 md:p-10 lg:min-h-[28rem]"
+    >
+      {seen ? (
+        <Suspense fallback={null}>
+          <Demo />
+        </Suspense>
+      ) : null}
+    </div>
+  );
+};
 
 export const HomeGallery = () => (
   <section className="rail">
@@ -38,9 +76,7 @@ export const HomeGallery = () => (
               wide && "lg:col-span-2"
             )}
           >
-            <div className="@container flex min-h-80 flex-1 items-center justify-center p-6 md:p-10 lg:min-h-[28rem]">
-              <Demo />
-            </div>
+            <LiveDemo Demo={Demo} />
             <Link
               to="/docs/$"
               params={{ _splat: docsSplatForItem(name) }}

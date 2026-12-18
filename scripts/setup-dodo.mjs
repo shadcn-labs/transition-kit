@@ -12,7 +12,7 @@ const sameName = (a, b) =>
 const SITE_URL = "https://transition-kit.space";
 const BRAND = {
   description:
-    "transition-kit by Abdullah Mukadam: animated React components built on View Transitions. transition-kit Pro unlocks every Pro component's source.",
+    "transition-kit by Abdullah Mukadam: animated React components built with Motion, plus theme and page transitions. transition-kit Pro unlocks every Pro component's source.",
   name: "transition-kit",
   statement_descriptor: "TRANSITIONKIT",
   support_email: "support@transition-kit.space",
@@ -41,34 +41,16 @@ const PRODUCTS = [
     description: `${SUMMARY} Billed annually; cancel anytime.`,
     key: "DODO_PRODUCT_PRO_ANNUAL",
     name: "transition-kit Pro — Annual",
-    price: recurringPrice(17_900, "Year"),
-  },
-  {
-    description: `${SUMMARY} Early-bird price, billed annually and kept on renewal; cancel anytime.`,
-    key: "DODO_PRODUCT_PRO_ANNUAL_EARLY",
-    name: "transition-kit Pro — Annual (Early bird)",
-    price: recurringPrice(14_900, "Year"),
+    price: recurringPrice(3000, "Year"),
   },
   {
     description: `${SUMMARY} One-time payment; nothing renews.`,
     key: "DODO_PRODUCT_PRO_LIFETIME",
     name: "transition-kit Pro — Lifetime",
-    price: oneTimePrice(24_900),
+    price: oneTimePrice(4000),
   },
   {
-    description: `${SUMMARY} Early-bird price. One-time payment; nothing renews.`,
-    key: "DODO_PRODUCT_PRO_LIFETIME_EARLY",
-    name: "transition-kit Pro — Lifetime (Early bird)",
-    price: oneTimePrice(19_900),
-  },
-  {
-    description: `${SUMMARY} Team license base, sold with per-seat lines; members share one team API key. One-time payment; nothing renews.`,
-    key: "DODO_PRODUCT_PRO_TEAM",
-    name: "transition-kit Pro — Team",
-    price: oneTimePrice(19_900),
-  },
-  {
-    description: `${SUMMARY} One Team seat, bought alongside the Team license. One-time payment; nothing renews.`,
+    description: `${SUMMARY} One Team seat; members share one team API key. One-time payment; nothing renews.`,
     key: "DODO_PRODUCT_PRO_TEAM_SEAT",
     name: "transition-kit Pro — Team seat",
     price: oneTimePrice(3000),

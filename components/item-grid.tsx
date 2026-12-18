@@ -5,6 +5,7 @@ import { ArrowRightIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { NewBadge, ProBadge } from "@/components/pro-badge";
+import { useSeen } from "@/hooks/use-seen";
 import { docsSplatForItem } from "@/lib/docs";
 import { cn } from "@/lib/utils";
 import { items } from "@/registry/items";
@@ -27,6 +28,21 @@ const playPreview = (event: React.SyntheticEvent<HTMLElement>) => {
 
 const pausePreview = (event: React.SyntheticEvent<HTMLElement>) => {
   event.currentTarget.querySelector("video")?.pause();
+};
+
+const PreviewVideo = ({ src }: { src: string }) => {
+  const [ref, seen] = useSeen<HTMLVideoElement>();
+  return (
+    <video
+      ref={ref}
+      src={seen ? `${src}#t=0.1` : undefined}
+      className="size-full object-cover"
+      muted
+      loop
+      playsInline
+      preload="metadata"
+    />
+  );
 };
 
 export const ItemCard = ({
@@ -61,14 +77,7 @@ export const ItemCard = ({
         data-slot="item-card-link"
         className="preview-panel bg-muted aspect-video overflow-hidden"
       >
-        <video
-          src={`${video}#t=0.1`}
-          className="size-full object-cover"
-          muted
-          loop
-          playsInline
-          preload="metadata"
-        />
+        <PreviewVideo src={video} />
       </Link>
     )}
     {preview && (

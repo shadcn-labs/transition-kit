@@ -813,7 +813,7 @@
       "name": "ui-transition",
       "type": "registry:component",
       "title": "UI Transition",
-      "description": "The tk() class helper, useTransitionNames and the tk-* View Transition Classes every UI component composes with React's <ViewTransition>.",
+      "description": "Legacy core: the tk() class helper, useTransitionNames and the tk-* View Transition Classes. New components are built with Motion.",
       "files": [
         {
           "path": ".registry-build/registry/ui/ui-transition.ts",
@@ -1243,6 +1243,25 @@
         {
           "path": ".registry-build/registry/motion/parallax-carousel.tsx",
           "target": "components/motion/parallax-carousel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/nightfall",
+      "type": "registry:component",
+      "title": "Nightfall",
+      "description": "A pinned section where night falls over the page as you scroll. A dark curve comes down through an amber dusk, stars come out, then it sinks away like a sunrise.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/nightfall.tsx",
+          "target": "components/motion/nightfall.tsx",
           "type": "registry:component"
         }
       ],

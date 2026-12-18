@@ -2,18 +2,17 @@ import { LINK } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
 import {
+  groupItems,
   installCommand,
   ITEM_GROUPS,
   itemDocsPath,
   REGISTRY_NAMESPACE,
 } from "@/lib/agent-discovery/registry-items";
-import { items } from "@/registry/items";
 
 const itemList = ITEM_GROUPS.map(
   ({ group, title }) => `### ${title}
 
-${items
-  .filter((item) => item.group === group)
+${groupItems(group)
   .map(
     (item) =>
       `- \`${item.name}\` (${item.kind}): ${item.description} Docs: ${SITE.URL}${itemDocsPath(item)}`
@@ -68,8 +67,8 @@ ${itemList}
 ## Docs
 
 - Installation: ${SITE.URL}${ROUTES.DOCS_INSTALLATION}
-- View Transition components: ${SITE.URL}${ROUTES.DOCS_COMPONENTS}
-- Motion components: ${SITE.URL}${ROUTES.DOCS_MOTION}
+- Components: ${SITE.URL}${ROUTES.DOCS_MOTION}
+- Theme and page transitions, theme controls: ${SITE.URL}${ROUTES.DOCS_COMPONENTS}
 - LLM index: ${SITE.URL}${ROUTES.LLMS}
 
 ## MCP

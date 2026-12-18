@@ -5,6 +5,7 @@ import { Faq } from "@/components/landing/faq";
 import { Hero } from "@/components/landing/hero";
 import { Install } from "@/components/landing/install";
 import { Pro } from "@/components/landing/pro";
+import { Sponsors } from "@/components/landing/sponsors";
 import { PageTransition } from "@/components/page-transition";
 import { ROUTES } from "@/constants/routes";
 import { PRO_SALES_OPEN } from "@/lib/plans";
@@ -29,6 +30,8 @@ const IndexPage = () => (
         <Pro />
       </>
     ) : null}
+    <Rule />
+    <Sponsors />
     <Rule />
     <Faq />
   </>
