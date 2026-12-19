@@ -314,11 +314,6 @@ export const items: ItemSource[] = [
     "A menu that opens at the pointer on right-click or long-press, with a highlight that glides between items and submenus that slide out."
   ),
   motionComponent(
-    "context-menu",
-    "Context Menu",
-    "A menu that opens at the pointer on right-click or long-press, with a highlight that glides between items and submenus that slide out."
-  ),
-  motionComponent(
     "nightfall",
     "Nightfall",
     "A pinned section where night falls over the page as you scroll. A dark curve comes down through an amber dusk, stars come out, then it sinks away like a sunrise.",
