@@ -331,7 +331,7 @@ const Select = ({
                           choose(option.value);
                         }
                       }}
-                      className="aria-selected:font-medium relative flex h-8 shrink-0 cursor-pointer items-center justify-between gap-3 rounded-md px-2 select-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+                      className="aria-selected:font-medium relative z-10 data-[active]:z-0 flex h-8 shrink-0 cursor-pointer items-center justify-between gap-3 rounded-md px-2 select-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
                     >
                       {index === active ? (
                         <motion.span

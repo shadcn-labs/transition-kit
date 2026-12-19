@@ -536,7 +536,7 @@ const PromptInputTool = ({
           checked ? { rotate: [0, -14, 8, 0], scale: 1 } : { scale: 0.92 }
         }
         transition={checked ? { duration: 0.45 } : SPRING}
-        className="relative grid place-items-center"
+        className="relative z-10 grid place-items-center"
       >
         {children}
       </motion.span>

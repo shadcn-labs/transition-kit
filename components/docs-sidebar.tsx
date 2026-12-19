@@ -34,8 +34,7 @@ const activeSectionHref = (pathname: string) =>
 
 const MENU_BUTTON_CLS =
   "relative h-8 w-full overflow-visible rounded-md px-2.5 text-sm font-normal text-muted-foreground transition-colors duration-150 ease-out hover:bg-muted/60 hover:text-foreground active:bg-muted/60 motion-reduce:transition-none data-[active=true]:bg-transparent data-[active=true]:font-medium data-[active=true]:text-foreground";
-const GROUP_LABEL_CLS =
-  "text-muted-foreground h-7 justify-between px-2.5 text-xs font-medium";
+const GROUP_LABEL_CLS = "text-muted-foreground h-7 px-2.5 text-xs font-medium";
 
 const MENU_CLS = "gap-px";
 
@@ -92,12 +91,7 @@ const SidebarPageGroup = ({
 
   return (
     <SidebarGroup>
-      <SidebarGroupLabel className={GROUP_LABEL_CLS}>
-        {label}
-        <span className="text-muted-foreground/70 font-normal tabular-nums">
-          {pages.length}
-        </span>
-      </SidebarGroupLabel>
+      <SidebarGroupLabel className={GROUP_LABEL_CLS}>{label}</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu className={MENU_CLS}>
           {pages.map((page) => (

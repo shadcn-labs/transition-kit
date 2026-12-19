@@ -349,7 +349,11 @@ export const MorphSelectItem = ({
   const active = ctx.active === value;
 
   return (
-    <motion.li role="none" variants={ctx.still ? undefined : ITEM}>
+    <motion.li
+      role="none"
+      variants={ctx.still ? undefined : ITEM}
+      className={cn("relative", active ? "z-0" : "z-10")}
+    >
       <button
         type="button"
         role="option"
