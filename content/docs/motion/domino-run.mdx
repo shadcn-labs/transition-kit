@@ -1,0 +1,102 @@
+---
+title: "Domino Run"
+seoTitle: "Domino Run: 3D Scroll Image Gallery for React"
+description: "A pinned scroll scene where loose prints gather into a winding line of dominoes, topple one after another and end as a fallen path seen from above, curving around your copy. A React component built with Motion, installed with the shadcn CLI."
+---
+
+<ProPreview fill name="motion/domino-run" />
+
+## Installation
+
+<ProInstall name="motion/domino-run" title="Domino Run" />
+
+## Usage
+
+```tsx
+import {
+  DominoRun,
+  DominoRunFade,
+  DominoRunScene,
+  DominoRunTitle,
+} from "@/components/motion/domino-run";
+```
+
+```tsx
+const prints = [
+  { src: "/prints/harbour.webp", alt: "Boats resting in a harbour" },
+  { src: "/prints/cliffs.webp", alt: "Cliffs dropping into the sea" },
+];
+
+<DominoRun items={prints} aria-label="From loose prints to one line">
+  <DominoRunScene phase="intro">
+    <DominoRunTitle lines={["Nine years", "of loose prints"]} />
+  </DominoRunScene>
+  <DominoRunScene phase="outro">
+    <DominoRunTitle lines={["Now one", "long line"]} />
+    <DominoRunFade>Every photo, laid out by the day you took it.</DominoRunFade>
+  </DominoRunScene>
+</DominoRun>;
+```
+
+Use it to open a landing page for anything with a lot of pictures: templates, portfolios, photo libraries. Eight to twelve different images are enough, since they repeat until there are `count` prints. They are cropped to about 3:4, so portrait images work best.
+
+The section pins with `position: sticky`, so none of its parents can have `overflow: hidden`; use `overflow: clip` instead. The background is your `background` colour, so it works in light and dark themes.
+
+The prints are drawn on a canvas with a small WebGL shader and no extra library. In browsers without hardware WebGL, a 2D canvas draws the same scene without the soft focus. Images from another domain must be served with CORS headers, or their prints stay blank.
+
+Screen readers get a list of each image's `alt`. Focusing a link or button in a hidden scene scrolls to that scene. With reduced motion nothing falls: the scattered prints are replaced by the finished path halfway through the scroll.
+
+### Inside a scrolling element
+
+Pass the scrolling element as `container`, give it `position: relative`, and set `--domino-run-height` to its height.
+
+```tsx
+const scroller = useRef<HTMLDivElement>(null);
+
+<div ref={scroller} className="relative h-120 overflow-y-auto">
+  <DominoRun
+    items={prints}
+    container={scroller}
+    className="[--domino-run-height:30rem]"
+  >
+    ...
+  </DominoRun>
+</div>;
+```
+
+## API Reference
+
+### DominoRun
+
+| Prop        | Type                             | Default | Description                                                    |
+| ----------- | -------------------------------- | ------- | -------------------------------------------------------------- |
+| `items`     | `DominoRunItem[]`                | -       | The images, each with a `src` and `alt`.                       |
+| `count`     | `number`                         | `48`    | Prints in the line, from 8 to 120.                             |
+| `length`    | `number`                         | `5`     | Screens of scrolling from scattered prints to the fallen line. |
+| `container` | `RefObject<HTMLElement \| null>` | -       | The scrolling element, when it isn't the page.                 |
+
+All other props are passed to the root `section`. Give it an `aria-label`.
+
+### DominoRunScene
+
+| Prop    | Type                 | Default | Description                                                           |
+| ------- | -------------------- | ------- | --------------------------------------------------------------------- |
+| `phase` | `"intro" \| "outro"` | -       | Over the scattered prints, or in the clearing beside the fallen line. |
+
+### DominoRunTitle
+
+| Prop    | Type          | Default | Description                                  |
+| ------- | ------------- | ------- | -------------------------------------------- |
+| `lines` | `ReactNode[]` | -       | Heading lines, revealed one after the other. |
+
+Renders an `h2`.
+
+### DominoRunFade
+
+| Prop    | Type     | Default | Description                              |
+| ------- | -------- | ------- | ---------------------------------------- |
+| `delay` | `number` | `0.2`   | Seconds to wait after the scene appears. |
+
+## Credits
+
+Inspired by [premotio.com](https://premotio.com/).

@@ -1,4 +1,7 @@
-export const PRO_SALES_OPEN = false;
+export const PRO_SALES_OPEN = true;
+
+/** The release promise, shown on the pricing page, the home page and the unlock dialog. */
+export const PRO_RELEASES = "New components every day";
 
 export const TEAM = {
   defaultSeats: 10,

@@ -1,0 +1,113 @@
+---
+title: "Map Fold"
+seoTitle: "Map Fold: Folding Map Page Viewer for React"
+description: "A page viewer drawn as one folded map: step back to see every page pinned to an island between the creases, drag to fold it up, and fly down to a pin to read it. A React component built with Motion, installed with the shadcn CLI."
+---
+
+<ProPreview fill name="motion/map-fold" />
+
+## Installation
+
+<ProInstall name="motion/map-fold" title="Map Fold" />
+
+## Usage
+
+```tsx
+import { MapFold } from "@/components/motion/map-fold";
+```
+
+```tsx
+<MapFold
+  aria-label="Travel guide"
+  className="h-dvh"
+  pages={[
+    {
+      id: "cover",
+      title: "Salt Road",
+      image: "/cliffs.webp",
+      content: <Cover />,
+    },
+    {
+      id: "harbour",
+      title: "Harbour",
+      image: "/harbour.webp",
+      content: <Harbour />,
+    },
+    { id: "tides", title: "Tides", content: <Tides /> },
+  ]}
+/>
+```
+
+Use it for guides, case studies, menus or an onboarding tour: four to nine pages that belong together. Each page is ordinary React content that scrolls when it is taller than the frame. The map button steps back to show the whole sheet.
+
+The map is drawn for you from the number of pages and the shape of the frame: an island with coast, contours, spot heights and woods, a road between neighbours and a dashed trail through every page in order. Each page gets a numbered pin, with a photo if you pass `image`. Where the grid has a spare place, the map adds a legend and a compass.
+
+Pick a panel and the camera flies down, the print fades and the page fills the frame. Pick another name from the row while reading, and it travels across the map to that page. Drag the sheet sideways to fold it into a packet or open it out again.
+
+Every page is rendered once and only moved with CSS transforms, so text stays sharp, page state is kept, and there is no WebGL. Set the component's height with `className`.
+
+### Controlled
+
+```tsx
+const [page, setPage] = useState("cover");
+const [open, setOpen] = useState(false);
+
+<MapFold
+  pages={pages}
+  value={page}
+  onValueChange={setPage}
+  open={open}
+  onOpenChange={setOpen}
+/>;
+```
+
+### Keyboard
+
+| Key          | Action                          |
+| ------------ | ------------------------------- |
+| Arrow keys   | Move between panels             |
+| `Home` `End` | First or last panel             |
+| `Enter`      | Read the focused panel          |
+| `Escape`     | Go back to the page you were on |
+
+These keys work on the panels while the whole map is in view. With reduced motion, the view changes without flying or folding.
+
+### Map colours
+
+The map has its own light and dark inks. Change any of them on the stage with CSS variables:
+
+```tsx
+<MapFold className="*:data-[slot=map-fold-stage]:[--map-sea:#9ec5e8]" />
+```
+
+The variables are `--map-sea`, `--map-deep`, `--map-shallows`, `--map-coast`, `--map-lowland`, `--map-meadow`, `--map-hill`, `--map-summit`, `--map-contour`, `--map-tree`, `--map-grid`, `--map-road`, `--map-road-edge`, `--map-trail`, `--map-trail-edge`, `--map-peak`, `--map-margin` and `--map-frame`.
+
+## API Reference
+
+### MapFold
+
+| Prop            | Type                      | Default       | Description                                   |
+| --------------- | ------------------------- | ------------- | --------------------------------------------- |
+| `pages`         | `MapFoldPage[]`           | -             | The pages, in order. Keep the array stable.   |
+| `value`         | `string`                  | -             | Id of the current page, when controlled.      |
+| `defaultValue`  | `string`                  | first page    | Id of the page shown first.                   |
+| `onValueChange` | `(id: string) => void`    | -             | Called when another page is picked.           |
+| `open`          | `boolean`                 | -             | Whether the whole map is in view.             |
+| `defaultOpen`   | `boolean`                 | `false`       | Starts with the whole map in view.            |
+| `onOpenChange`  | `(open: boolean) => void` | -             | Called when the map opens or closes.          |
+| `openLabel`     | `string`                  | `"All pages"` | Label of the button that shows the whole map. |
+
+All other props are passed to the root `div`.
+
+### MapFoldPage
+
+| Field     | Type        | Description                                     |
+| --------- | ----------- | ----------------------------------------------- |
+| `id`      | `string`    | Stable id, unique within the map.               |
+| `title`   | `string`    | Shown in the row of names and announced.        |
+| `content` | `ReactNode` | The page. It is at least as tall as the frame.  |
+| `image`   | `string`    | Photo pinned to the map at this page. Optional. |
+
+## Credits
+
+Inspired by [thefold.news](https://thefold.news/).

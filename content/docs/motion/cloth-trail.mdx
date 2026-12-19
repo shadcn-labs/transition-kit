@@ -1,0 +1,77 @@
+---
+title: "Cloth Trail"
+seoTitle: "Cloth Trail: Scroll-Driven Cloth Image Effect for React"
+description: "One photo follows the reader down the page as a piece of cloth, curling with the scroll and changing picture as a fold runs through it. A React component built with Motion, installed with the shadcn CLI."
+---
+
+<ProPreview fill name="motion/cloth-trail" />
+
+## Installation
+
+<ProInstall name="motion/cloth-trail" title="Cloth Trail" />
+
+## Usage
+
+```tsx
+import { ClothTrail, ClothTrailStop } from "@/components/motion/cloth-trail";
+```
+
+```tsx
+<ClothTrail>
+  <header className="flex h-svh flex-col items-center justify-center gap-6">
+    <h1>Three days to the sunset</h1>
+    <ClothTrailStop
+      src="/harbour.webp"
+      alt="Boats resting in a harbour"
+      className="aspect-4/3 h-1/2"
+    />
+  </header>
+  <section className="grid grid-cols-2 items-center gap-16">
+    <p>...</p>
+    <ClothTrailStop src="/cliffs.webp" alt="Cliffs dropping into the sea" />
+  </section>
+</ClothTrail>
+```
+
+Use it for travel stories, case studies and product pages. Put a `ClothTrailStop` wherever a picture should rest, at any size. A single photo glides between them as the page scrolls, in the order they appear. Leave room for each stop in the layout, because the cloth passes in front of the text on its way.
+
+The cloth is drawn with a small WebGL shader and no extra library, and it stops drawing while nothing moves. Each stop is also a normal image: without WebGL, with reduced motion or if a picture fails to load, they all show in place. Images from another domain must be served with CORS headers for the effect to run.
+
+### Inside a scrolling element
+
+Pass the scrolling element as `container` and set `--cloth-trail-height` to its height.
+
+```tsx
+const scroller = useRef<HTMLDivElement>(null);
+
+<div ref={scroller} className="h-120 overflow-y-auto">
+  <ClothTrail container={scroller} className="[--cloth-trail-height:30rem]">
+    ...
+  </ClothTrail>
+</div>;
+```
+
+## API Reference
+
+### ClothTrail
+
+| Prop        | Type                             | Default | Description                                     |
+| ----------- | -------------------------------- | ------- | ----------------------------------------------- |
+| `container` | `RefObject<HTMLElement \| null>` | -       | The scrolling element, when it isn't the page.  |
+| `radius`    | `number`                         | `8`     | Corner radius of the cloth, in pixels.          |
+| `curl`      | `number`                         | `1`     | How far scrolling curls the cloth. `0` is flat. |
+
+All other props are passed to the root `div`.
+
+### ClothTrailStop
+
+| Prop  | Type     | Default | Description                              |
+| ----- | -------- | ------- | ---------------------------------------- |
+| `src` | `string` | -       | The picture shown while the cloth rests. |
+| `alt` | `string` | -       | Describes the picture.                   |
+
+All other props are passed to the stop's `div`. It is 3:4 by default; size it with `className`.
+
+## Credits
+
+Inspired by the scrolling photo on [quynh.moe](https://quynh.moe/).

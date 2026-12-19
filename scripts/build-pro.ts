@@ -17,7 +17,7 @@ interface ProSource {
 
 const PEER_PACKAGES = new Set(["react", "react-dom"]);
 const SHADCN_UI_IMPORT = "@/components/ui/";
-const IMPORT_SPECIFIER = /(\bfrom\s*|\bimport\s*\(?\s*)(["'])([^"']+)\2/g;
+const IMPORT_SPECIFIER = /(\bfrom\s*|\bimport\s*\(?\s*)(["'])([^"'\s]+)\2/g;
 
 const proDir = path.resolve(process.argv[2] ?? "../transition-kit-pro");
 

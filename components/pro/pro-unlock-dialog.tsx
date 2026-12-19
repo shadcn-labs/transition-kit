@@ -14,13 +14,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ROUTES } from "@/constants/routes";
-import { PRO_SALES_OPEN } from "@/lib/plans";
-import { PRO_CATALOG } from "@/registry/pro-catalog";
+import { PRO_RELEASES, PRO_SALES_OPEN } from "@/lib/plans";
 
 const FEATURES = [
   "Full source, installed with the shadcn CLI",
   "Commercial and client use",
-  "Every Pro component we add next",
+  PRO_RELEASES,
 ];
 
 export const ProUnlockDialog = ({
@@ -40,10 +39,8 @@ export const ProUnlockDialog = ({
           Unlock {title}
         </DialogTitle>
         <DialogDescription>
-          {PRO_CATALOG.length > 1
-            ? `${title} is one of ${PRO_CATALOG.length} Pro components.`
-            : `${title} is a Pro component.`}{" "}
-          Pay once or yearly, and the source is yours.
+          {title} is a Pro component, and new ones launch every day. Pay once or
+          yearly, and the source is yours.
         </DialogDescription>
       </DialogHeader>
       <Frame label="Included" innerClassName="p-4">

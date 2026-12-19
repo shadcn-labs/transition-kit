@@ -4,9 +4,13 @@ import { useMemo, useState } from "react";
 
 import { CATALOG_ENTRIES, DemoCard } from "@/components/component-catalog";
 import type { Entry } from "@/components/component-catalog";
-import { MOTION_CATALOG_ENTRIES } from "@/components/motion-catalog";
+import {
+  MOTION_CATALOG_ENTRIES,
+  ProDemoCard,
+} from "@/components/motion-catalog";
 import type { SiteSectionItem } from "@/lib/sections";
 import { cn } from "@/lib/utils";
+import { PRO_CATALOG } from "@/registry/pro-catalog";
 
 const ENTRIES = new Map<string, Entry>(
   [...CATALOG_ENTRIES, ...MOTION_CATALOG_ENTRIES].map((entry) => [
@@ -76,7 +80,11 @@ export const SectionGallery = ({ items }: { items: SiteSectionItem[] }) => {
         <div className="not-prose grid grid-flow-row-dense gap-4 sm:grid-cols-2">
           {visible.map((item) => {
             const entry = ENTRIES.get(item.name);
-            return entry ? <DemoCard key={item.name} {...entry} /> : null;
+            if (entry) {
+              return <DemoCard key={item.name} {...entry} />;
+            }
+            const pro = PRO_CATALOG.find(({ name }) => name === item.name);
+            return pro ? <ProDemoCard key={item.name} item={pro} /> : null;
           })}
         </div>
       ) : (

@@ -1,6 +1,8 @@
 import { ROUTES } from "../constants/routes";
 import { getItem, items } from "../registry/items";
+import { PRO_CATALOG } from "../registry/pro-catalog";
 import { docsUrlForItem } from "./docs";
+import { PRO_SALES_OPEN } from "./plans";
 
 export type SiteSectionId = "interactions" | "components" | "transitions";
 
@@ -13,9 +15,13 @@ export interface SiteSectionItem {
 
 /** Driven by a gesture, such as a hold, a drag or a scroll. Everything else is a component. */
 const INTERACTION_CATEGORIES: Record<string, string> = {
+  "motion/cloth-trail": "Scroll",
+  "motion/domino-run": "Scroll",
   "motion/elastic-slider": "Drag",
   "motion/hold-button": "Hold",
+  "motion/map-fold": "Drag",
   "motion/nightfall": "Scroll",
+  "motion/page-fold": "Drag",
   "motion/parallax-carousel": "Drag",
 };
 
@@ -29,6 +35,7 @@ const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/notification-center": "Overlays",
   "motion/prompt-composer": "Inputs",
   "motion/prompt-input": "Inputs",
+  "motion/rip-open": "Overlays",
   "motion/search-modal": "Overlays",
   "motion/select": "Inputs",
   "theme-mode-switch": "Theme",
@@ -47,7 +54,11 @@ const toSectionItem = (
   name: string,
   category: string
 ): SiteSectionItem | null => {
-  const item = getItem(name);
+  const item =
+    getItem(name) ??
+    (PRO_SALES_OPEN
+      ? PRO_CATALOG.find((entry) => entry.name === name)
+      : undefined);
   if (!item) {
     return null;
   }

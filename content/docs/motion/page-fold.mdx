@@ -1,0 +1,108 @@
+---
+title: "Page Fold"
+seoTitle: "Page Fold: Folded Paper Page Viewer for React"
+description: "A page viewer that joins every page into one sheet of paper folded over the edge of a sideboard: pull the sheet to bring the next page round, jump to one by name, and tap to read it flat. A React component built with Motion, installed with the shadcn CLI."
+---
+
+<ProPreview fill name="motion/page-fold" />
+
+## Installation
+
+<ProInstall name="motion/page-fold" title="Page Fold" />
+
+## Usage
+
+```tsx
+import { PageFold } from "@/components/motion/page-fold";
+```
+
+```tsx
+<PageFold
+  aria-label="Selected work"
+  className="h-dvh"
+  pages={[
+    { id: "about", title: "Mira Holt", content: <About /> },
+    { id: "pier", title: "Pier Hotel", content: <PierHotel /> },
+    { id: "records", title: "Slow Records", content: <SlowRecords /> },
+  ]}
+/>
+```
+
+Use it for a portfolio, a lookbook, a menu, an annual report or an event site: four to eight designed pages that people browse for pleasure. Give it a tall frame. For pages people open every day, or ones with forms and video, use something quieter.
+
+It starts with the pages joined into one sheet that hangs over the front edge of a sideboard. Set `defaultOpen={false}` to start on a flat page instead, with an **All pages** button that steps back to the sheet. While the sheet is out, vertical swipes pull the paper, so on phones leave room around it to scroll the rest of the page.
+
+Drag the sheet to pull it round the fold. It keeps its momentum and settles on a page. The marks on the right jump to a page the short way round, and show its name on hover or focus. Tap the sheet, or the button with the page's title, and the page in front flattens out to be read.
+
+The bend is built from real DOM with CSS 3D transforms, so text stays sharp and there is no WebGL. That means each page is drawn several times while the scene is ready. Keep pages mostly static, and avoid autoplaying video and fixed `id` attributes inside them.
+
+### Surface
+
+`surface` changes what the sheet hangs over.
+
+| Value   | Look                                                               |
+| ------- | ------------------------------------------------------------------ |
+| `wood`  | A wooden sideboard in window light, or lamp light in dark mode.    |
+| `plain` | A smooth neutral block, light or dark with your theme.             |
+| `none`  | Only the sheet and its shadow. Add your background in `className`. |
+
+```tsx
+<PageFold pages={pages} surface="none" className="h-dvh bg-rose-200" />
+```
+
+### Controlled
+
+```tsx
+const [page, setPage] = useState("about");
+const [open, setOpen] = useState(true);
+
+<PageFold
+  pages={pages}
+  value={page}
+  onValueChange={setPage}
+  open={open}
+  onOpenChange={setOpen}
+/>;
+```
+
+### Keyboard
+
+| Key                      | Action                         |
+| ------------------------ | ------------------------------ |
+| `ArrowDown` `ArrowRight` | Next page                      |
+| `ArrowUp` `ArrowLeft`    | Previous page                  |
+| `Home` `End`             | First or last page             |
+| `Escape`                 | Flatten the front page to read |
+
+The keys work while the pages are on the sideboard. With reduced motion, pages change without the tilt or travel.
+
+## API Reference
+
+### PageFold
+
+| Prop            | Type                          | Default       | Description                                                       |
+| --------------- | ----------------------------- | ------------- | ----------------------------------------------------------------- |
+| `pages`         | `PageFoldPage[]`              | -             | The pages, in order. Keep the array stable.                       |
+| `value`         | `string`                      | -             | Id of the current page, when controlled.                          |
+| `defaultValue`  | `string`                      | first page    | Id of the page shown first.                                       |
+| `onValueChange` | `(id: string) => void`        | -             | Called when the sheet settles toward another page.                |
+| `open`          | `boolean`                     | -             | Whether the pages are out on the sideboard.                       |
+| `defaultOpen`   | `boolean`                     | `true`        | Starts with the sheet out.                                        |
+| `surface`       | `"wood" \| "plain" \| "none"` | `"wood"`      | What the sheet hangs over.                                        |
+| `onOpenChange`  | `(open: boolean) => void`     | -             | Called when the camera steps back or in.                          |
+| `openLabel`     | `string`                      | `"All pages"` | Label of the button that steps back.                              |
+| `readLabel`     | `string`                      | `"Read"`      | Shown before the page title while the pages are on the sideboard. |
+
+All other props are passed to the root `div`. Set its height with `className`.
+
+### PageFoldPage
+
+| Field     | Type        | Description                                    |
+| --------- | ----------- | ---------------------------------------------- |
+| `id`      | `string`    | Stable id, unique within the sheet.            |
+| `title`   | `string`    | Shown in the read button and announced.        |
+| `content` | `ReactNode` | The page. It is at least as tall as the frame. |
+
+## Credits
+
+Inspired by [thefold.news](https://thefold.news/).

@@ -5,6 +5,7 @@ import { NEUTRAL_BUTTON } from "@/components/landing/button-styles";
 import { SectionHeading } from "@/components/landing/section-heading";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
+import { PRO_RELEASES } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import { Button3D } from "@/registry/motion/button-3d";
 
@@ -12,14 +13,14 @@ const PERKS = [
   "Every Pro component, as source",
   "Installs with the shadcn CLI or MCP",
   "Commercial and client use",
-  "Every Pro component we add next",
+  PRO_RELEASES,
 ];
 
 export const Pro = () => (
   <section className="rail">
     <SectionHeading
       title="Need more? Go Pro."
-      description="Premium components on the same cores. Preview every one free in the docs; buy once you want the source."
+      description="Premium components for pages people remember. Preview every one free in the docs; buy once you want the source."
     />
     <div className="flex flex-col gap-8 px-4 py-10 md:flex-row md:items-center md:justify-between md:px-8">
       <ul className="grid gap-3 text-sm sm:grid-cols-2 sm:gap-x-10">

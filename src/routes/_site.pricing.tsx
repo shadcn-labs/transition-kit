@@ -24,12 +24,28 @@ import {
   getBillingConfigurationError,
   missingPlanProduct,
 } from "@/lib/billing";
-import { formatUsd, PLANS, PRO_SALES_OPEN, TEAM, teamPrice } from "@/lib/plans";
+import { docsUrlForItem } from "@/lib/docs";
+import {
+  formatUsd,
+  PLANS,
+  PRO_RELEASES,
+  PRO_SALES_OPEN,
+  TEAM,
+  teamPrice,
+} from "@/lib/plans";
 import type { PlanSlug } from "@/lib/plans";
+import { items } from "@/registry/items";
+import { PRO_CATALOG } from "@/registry/pro-catalog";
 import { FaqJsonLd } from "@/seo/json-ld";
 import { createPageMetadata } from "@/seo/metadata";
 
 const [ANNUAL, LIFETIME] = PLANS;
+
+const FREE_COMPONENTS = items.filter(
+  (item) => item.kind === "component"
+).length;
+const countStyles = (group: "theme" | "page") =>
+  items.filter((item) => item.kind === "style" && item.group === group).length;
 
 const metadata = createPageMetadata({
   description: `transition-kit is free to use. Pro is ${ANNUAL.price} a year or ${LIFETIME.price} lifetime. Team is a one-time license for ${TEAM.minSeats} to ${TEAM.maxSeats} seats, ${formatUsd(teamPrice(TEAM.defaultSeats))} for ${TEAM.defaultSeats}.`,
@@ -40,7 +56,7 @@ const metadata = createPageMetadata({
 const FAQ = [
   {
     answer:
-      "The source. Every Pro component as the file it was built from, installed into components/transitions with the shadcn CLI, plus every Pro component we ship after you buy.",
+      "The source. Every Pro component as the file it was built from, installed into your project with the shadcn CLI. We launch new Pro components every day, and they're included too: for good with Lifetime and Team, and while you're subscribed with Pro.",
     question: "What am I actually buying?",
   },
   {
@@ -50,7 +66,7 @@ const FAQ = [
   },
   {
     answer:
-      "Pro if you have one project in sight. Lifetime if you'll build more than one. Lifetime costs less than two years of Pro and includes everything we ship after.",
+      "Pro if you have one project in sight. Lifetime if you'll build more than one. Lifetime costs less than two years of Pro and includes every Pro component we add, with nothing to renew. If you cancel Pro, you keep what you installed but can't install anything new.",
     question: "Pro or Lifetime?",
   },
   {
@@ -59,7 +75,7 @@ const FAQ = [
   },
   {
     answer:
-      "React 19.3 or later with Tailwind CSS and the shadcn CLI, which installs Motion for the components that use it.",
+      "React 19 with Tailwind CSS and the shadcn CLI, which installs Motion for the components that use it. Theme and page transitions, and the Pro Lightbox, need React 19.3 or later.",
     question: "What do I need installed?",
   },
   {
@@ -145,11 +161,33 @@ const PlanCard = ({
   </Frame>
 );
 
+const FREE_FEATURES = [
+  `${FREE_COMPONENTS} animated components`,
+  `${countStyles("theme")} theme and ${countStyles("page")} page transitions`,
+  "Installs with the shadcn CLI or MCP",
+  "MIT license, client work included",
+];
+
 const PRO_FEATURES = [
   "Every Pro component, as source",
-  "Installs with the shadcn CLI or MCP",
+  PRO_RELEASES,
+  "Personal key for CLI and MCP",
   "Commercial and client use",
-  "Every Pro component we add next",
+  "Keep what you installed if you cancel",
+];
+
+const LIFETIME_FEATURES = [
+  "Everything in Pro",
+  "Every new component, forever",
+  "Access that never expires",
+  "Costs less than two years of Pro",
+];
+
+const TEAM_FEATURES = [
+  "Everything in Lifetime, for every seat",
+  `${TEAM.minSeats} to ${TEAM.maxSeats} people`,
+  "One shared API key for CI and env",
+  `${formatUsd(TEAM.seatPrice)} a person instead of ${LIFETIME.price}`,
 ];
 
 const Cta = ({
@@ -217,12 +255,8 @@ const TeamCard = ({
       name="Team"
       price={formatUsd(teamPrice(seats))}
       interval="once"
-      note={`${formatUsd(TEAM.seatPrice)} per seat. One shared team key.`}
-      features={[
-        "Everything in Lifetime",
-        `${TEAM.minSeats} to ${TEAM.maxSeats} seats`,
-        "One API key for CI and env",
-      ]}
+      note={`For ${seats} people. One-time payment.`}
+      features={TEAM_FEATURES}
     >
       <div className="grid gap-3">
         <div className="flex items-center justify-between gap-3">
@@ -292,7 +326,7 @@ const PricingPage = () => {
             </h1>
             <p className="text-muted-foreground text-base text-balance">
               Every free component stays free and MIT. Pro adds premium
-              components as source you keep, paid yearly or once.
+              components as source you keep, with new ones launching every day.
             </p>
             {pro ? (
               <p className="text-sm">
@@ -311,12 +345,8 @@ const PricingPage = () => {
               name="Free"
               price="$0"
               interval="forever"
-              note="Every free component, theme and page transition."
-              features={[
-                "All free components",
-                "Theme and page transitions",
-                "MIT license",
-              ]}
+              note="For any project. No account needed."
+              features={FREE_FEATURES}
             >
               <Button asChild variant="outline" className="w-full">
                 <Link to="/docs/$" params={{ _splat: "components" }}>
@@ -328,7 +358,7 @@ const PricingPage = () => {
               name="Pro"
               price={ANNUAL.price}
               interval="/ year"
-              note="Per year. Cancel anytime."
+              note="For one person. Cancel anytime."
               features={PRO_FEATURES}
             >
               <Cta plan="annual" unavailable={unavailable.annual} pro={pro}>
@@ -340,8 +370,8 @@ const PricingPage = () => {
               name="Lifetime"
               price={LIFETIME.price}
               interval="once"
-              note="One-time payment. No renewal."
-              features={PRO_FEATURES}
+              note="For one person. One-time payment."
+              features={LIFETIME_FEATURES}
             >
               <Cta plan="lifetime" unavailable={unavailable.lifetime} pro={pro}>
                 Get Lifetime
@@ -349,6 +379,30 @@ const PricingPage = () => {
             </PlanCard>
             <TeamCard unavailable={unavailable.team} pro={pro} />
           </div>
+          <section
+            aria-labelledby="included-title"
+            className="mx-auto grid max-w-3xl gap-4 text-center"
+          >
+            <h2
+              id="included-title"
+              className="text-2xl font-semibold tracking-tight"
+            >
+              {PRO_RELEASES}
+            </h2>
+            <p className="text-muted-foreground text-sm">
+              {PRO_CATALOG.length} are ready today, and every paid plan gets the
+              new ones as they launch. Try the live previews before you buy.
+            </p>
+            <ul className="flex flex-wrap justify-center gap-2">
+              {PRO_CATALOG.map((item) => (
+                <li key={item.name}>
+                  <Button asChild size="sm" variant="outline">
+                    <a href={docsUrlForItem(item.name)}>{item.title}</a>
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </section>
           <section
             aria-labelledby="faq-title"
             className="mx-auto w-full max-w-3xl"
