@@ -43,7 +43,9 @@ const redirectLegacyRequest = async (
     return undefined;
   }
 
-  const location = new URL(target ?? url.pathname, url);
+  // `target` is always a site path. Without one, keep the request URL as is so
+  // a path like `//example.org` can't change the host.
+  const location = target ? new URL(target, url) : new URL(url);
   location.search = url.search;
   if (insecure) {
     location.protocol = "https:";

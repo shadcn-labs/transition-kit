@@ -89,10 +89,12 @@ export const Route = createRootRoute({
   component: RootDocument,
   head: ({ matches }) => {
     // A missing page keeps the 404 status; give it its own title and noindex
-    // instead of the homepage's head.
-    const head = matches.some((match) => isNotFound(match.error))
-      ? notFoundMetadata
-      : baseMetadata;
+    // instead of the homepage's head. `_notFound` marks a URL no route
+    // matched, and a loader's notFound() sets `error`.
+    const missing = matches.some(
+      (match) => match._notFound || isNotFound(match.error)
+    );
+    const head = missing ? notFoundMetadata : baseMetadata;
     return {
       ...head,
       links: [

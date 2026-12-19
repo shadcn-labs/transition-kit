@@ -19,16 +19,15 @@ const TOGGLE_BUTTON = `${COMPONENTS}/theme-toggle-button`;
 const MODE_SWITCH = `${COMPONENTS}/theme-mode-switch`;
 
 /** Theme controls that were renamed or merged into today's two. */
-const THEME_CONTROLS: Record<string, string> = {
-  "animated-theme-toggler": TOGGLE_BUTTON,
-  "theme-morph-button": TOGGLE_BUTTON,
-  "theme-switcher": MODE_SWITCH,
-  "theme-toggle-switch": MODE_SWITCH,
-};
+// Maps, not object literals, so slugs like `constructor` don't match inherited keys.
+const THEME_CONTROLS = new Map<string, string>([
+  ["animated-theme-toggler", TOGGLE_BUTTON],
+  ["theme-morph-button", TOGGLE_BUTTON],
+  ["theme-switcher", MODE_SWITCH],
+  ["theme-toggle-switch", MODE_SWITCH],
+]);
 
-const TEMPLATES: Record<string, string> = {
-  "theme-toggles": TOGGLE_BUTTON,
-};
+const TEMPLATES = new Map<string, string>([["theme-toggles", TOGGLE_BUTTON]]);
 
 const REMOVED_DOCS = new Set(["browser-support", "edge-cases"]);
 
@@ -46,7 +45,7 @@ const firstExisting = (
   ) ?? fallback;
 
 const themeTarget = (exists: DocExists, slug?: string) =>
-  (slug && THEME_CONTROLS[slug]) ||
+  (slug && THEME_CONTROLS.get(slug)) ||
   firstExisting(
     exists,
     [slug && `${THEME}/${slug}`, slug && `${COMPONENTS}/${slug}`],
@@ -57,7 +56,7 @@ const pageTarget = (exists: DocExists, slug?: string) =>
   firstExisting(exists, [slug && `${PAGE}/${slug}`], PAGE);
 
 const componentTarget = (exists: DocExists, slug?: string) =>
-  (slug && THEME_CONTROLS[slug]) ||
+  (slug && THEME_CONTROLS.get(slug)) ||
   firstExisting(
     exists,
     [slug && `${MOTION}/${slug}`, slug && `${COMPONENTS}/${slug}`],
@@ -121,7 +120,7 @@ export const legacyRedirectTarget = (
   if (first === "transition") {
     const [slug] = segments;
     target = slug
-      ? (THEME_CONTROLS[slug] ??
+      ? (THEME_CONTROLS.get(slug) ??
         firstExisting(
           exists,
           [`${THEME}/${slug}`, `${PAGE}/${slug}`, `${MOTION}/${slug}`],
@@ -130,7 +129,7 @@ export const legacyRedirectTarget = (
       : COMPONENTS;
   } else if (first === "templates") {
     const [slug] = segments;
-    target = (slug && TEMPLATES[slug]) || COMPONENTS;
+    target = (slug && TEMPLATES.get(slug)) || COMPONENTS;
   } else if (first === "docs" && segments.length && !exists(path)) {
     target = docsTarget(exists, segments);
   }
