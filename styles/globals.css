@@ -499,6 +499,12 @@ html:active-view-transition-type(nav-sidebar) [data-sidebar-indicator="page"] {
 ::view-transition-group(sidebar-indicator) {
   animation-duration: 350ms;
   animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  /* It paints above the page snapshot, so blend it to keep the labels readable. */
+  mix-blend-mode: darken;
+}
+
+.dark::view-transition-group(sidebar-indicator) {
+  mix-blend-mode: lighten;
 }
 
 ::view-transition-group(site-header),

@@ -1061,7 +1061,11 @@ const PromptComposerMentions = ({
                 </span>
                 {heading}
               </span>
-              <motion.div layout="size" transition={SPRING} className="p-1">
+              <motion.div
+                layout="size"
+                transition={SPRING}
+                className="isolate p-1"
+              >
                 {options.map((option, index) => (
                   <div
                     key={option.value}
@@ -1072,7 +1076,7 @@ const PromptComposerMentions = ({
                     onPointerDown={(event) => event.preventDefault()}
                     onPointerMove={() => setActive(index)}
                     onClick={() => choose(option)}
-                    className="relative flex h-9 cursor-default items-center gap-2.5 rounded-xl px-2.5 text-sm select-none"
+                    className="relative z-10 aria-selected:z-0 flex h-9 cursor-default items-center gap-2.5 rounded-xl px-2.5 text-sm select-none"
                   >
                     {index === active && (
                       <motion.span

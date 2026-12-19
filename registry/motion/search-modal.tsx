@@ -544,7 +544,7 @@ const SearchModalFilters = ({
             aria-label="Filter results"
             data-slot="search-modal-filters"
             className={cn(
-              "mt-2 flex h-8 gap-1 overflow-x-auto [scrollbar-width:none]",
+              "isolate mt-2 flex h-8 gap-1 overflow-x-auto [scrollbar-width:none]",
               className
             )}
             {...props}
@@ -569,7 +569,7 @@ const SearchModalFilters = ({
                   onClick={() => active || onValueChange(filter.value)}
                   onKeyDown={(event) => onKeyDown(event, index)}
                   className={cn(
-                    "focus-visible:ring-ring/50 relative flex h-full min-w-fit shrink-0 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium outline-none transition-colors duration-200 focus-visible:ring-[3px] disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+                    "focus-visible:ring-ring/50 relative z-10 aria-selected:z-0 flex h-full min-w-fit shrink-0 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium outline-none transition-colors duration-200 focus-visible:ring-[3px] disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
                     active
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"

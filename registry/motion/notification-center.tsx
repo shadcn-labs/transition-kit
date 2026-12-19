@@ -126,7 +126,7 @@ const NotificationFilter = ({
       role="radiogroup"
       aria-label="Show"
       data-slot="notification-center-filter"
-      className="border-border/60 bg-muted/70 inline-flex h-7 items-center rounded-lg border p-0.5 dark:border-white/[0.06] dark:bg-white/[0.04]"
+      className="border-border/60 bg-muted/70 isolate inline-flex h-7 items-center rounded-lg border p-0.5 dark:border-white/[0.06] dark:bg-white/[0.04]"
     >
       {(["all", "unread"] as const).map((option) => {
         const active = value === option;
@@ -138,7 +138,7 @@ const NotificationFilter = ({
             aria-checked={active}
             onClick={() => onValueChange(option)}
             className={cn(
-              "focus-visible:ring-ring/50 relative h-full rounded-md px-2 text-xs font-medium transition-colors outline-none focus-visible:ring-[3px]",
+              "focus-visible:ring-ring/50 relative z-10 aria-checked:z-0 h-full rounded-md px-2 text-xs font-medium transition-colors outline-none focus-visible:ring-[3px]",
               active
                 ? "text-foreground"
                 : "text-muted-foreground hover:text-foreground"

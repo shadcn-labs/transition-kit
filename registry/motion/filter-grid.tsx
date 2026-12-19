@@ -246,7 +246,7 @@ const FilterGridFilters = ({
       aria-label="Filter"
       data-slot="filter-grid-filters"
       onKeyDown={handleKeyDown}
-      className={cn("flex flex-wrap items-center gap-1.5", className)}
+      className={cn("isolate flex flex-wrap items-center gap-1.5", className)}
       {...props}
     />
   );
@@ -278,7 +278,7 @@ const FilterGridFilter = ({
         }
       }}
       className={cn(
-        "border-border/60 text-muted-foreground hover:text-foreground data-[state=on]:text-primary-foreground focus-visible:ring-ring/50 relative inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "border-border/60 text-muted-foreground hover:text-foreground data-[state=on]:text-primary-foreground focus-visible:ring-ring/50 relative z-10 aria-checked:z-0 inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -345,7 +345,7 @@ const FilterGridLayoutToggle = ({
       data-slot="filter-grid-layout"
       onKeyDown={handleKeyDown}
       className={cn(
-        "border-border/60 bg-muted/70 text-muted-foreground inline-flex h-8 w-fit shrink-0 items-center rounded-lg border p-0.5 dark:border-white/[0.06] dark:bg-white/[0.04]",
+        "border-border/60 bg-muted/70 text-muted-foreground isolate inline-flex h-8 w-fit shrink-0 items-center rounded-lg border p-0.5 dark:border-white/[0.06] dark:bg-white/[0.04]",
         className
       )}
       {...props}
@@ -364,7 +364,7 @@ const FilterGridLayoutToggle = ({
             data-value={option}
             data-state={checked ? "on" : "off"}
             onClick={() => setLayout(option)}
-            className="hover:text-foreground focus-visible:ring-ring/50 data-[state=on]:text-foreground relative inline-flex h-full cursor-pointer items-center justify-center rounded-md px-2 transition-colors outline-none focus-visible:ring-[3px]"
+            className="hover:text-foreground focus-visible:ring-ring/50 data-[state=on]:text-foreground relative z-10 aria-checked:z-0 inline-flex h-full cursor-pointer items-center justify-center rounded-md px-2 transition-colors outline-none focus-visible:ring-[3px]"
           >
             {checked ? (
               <motion.span
