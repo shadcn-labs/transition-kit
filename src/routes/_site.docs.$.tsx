@@ -141,11 +141,11 @@ const DocPage = () => {
           className="flex items-stretch text-[1.05rem] sm:text-[15px] xl:w-full"
         >
           <div className="flex min-w-0 flex-1 flex-col">
-            <div className="border-b">
-              <div className="mx-auto flex w-full max-w-2xl flex-col gap-2 px-4 py-8 md:px-0 lg:py-10">
+            <div>
+              <div className="mx-auto flex w-full max-w-2xl flex-col gap-2 px-4 pt-8 md:px-0 lg:pt-10">
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center justify-between">
-                    <h1 className="scroll-m-20 text-4xl font-semibold tracking-tight sm:text-3xl xl:text-4xl">
+                    <h1 className="scroll-m-20 text-3xl font-normal tracking-tight sm:text-4xl">
                       {doc.title}
                     </h1>
                     <div className="docs-nav flex items-center gap-2">
@@ -164,7 +164,7 @@ const DocPage = () => {
                           <DocsNavLink
                             href={neighbours.previous.url}
                             direction="previous"
-                            className="extend-touch-target size-8 md:size-7"
+                            className="extend-touch-target size-8 sm:hidden"
                             tooltip={{
                               icon: <ArrowLeftIcon />,
                               title: "Previous Page",
@@ -177,7 +177,7 @@ const DocPage = () => {
                           <DocsNavLink
                             href={neighbours.next.url}
                             direction="next"
-                            className="extend-touch-target size-8 md:size-7"
+                            className="extend-touch-target size-8 sm:hidden"
                             tooltip={{
                               icon: <ArrowRightIcon />,
                               title: "Next Page",
@@ -222,8 +222,8 @@ const DocPage = () => {
                 </ComponentSourceProvider>
               </div>
             </div>
-            <div className="mt-8 hidden border-t sm:grid sm:grid-cols-2 sm:divide-x">
-              <div className="flex items-center px-6 py-4">
+            <div className="mx-auto mb-8 hidden w-full max-w-2xl px-4 sm:grid sm:grid-cols-2 md:px-0">
+              <div className="flex items-center">
                 {neighbours.previous && (
                   <DocsNavLink
                     href={neighbours.previous.url}
@@ -234,7 +234,7 @@ const DocPage = () => {
                   </DocsNavLink>
                 )}
               </div>
-              <div className="flex items-center justify-end px-6 py-4">
+              <div className="flex items-center justify-end">
                 {neighbours.next && (
                   <DocsNavLink
                     href={neighbours.next.url}
