@@ -4,11 +4,59 @@ seoTitle: "AI Prompt Composer with File Attachments for React"
 description: "An AI prompt box with rich attachment cards, @ mentions, / commands and a context window meter. Drop or paste files and a fan of file tiles springs up, uploads blur in with live progress, and the meter fills as the prompt grows. A React component built with Motion, installed with the shadcn CLI."
 ---
 
-<ProPreview name="motion/prompt-composer" />
+import { PromptComposerDemo } from "@/examples/motion/prompt-composer-demo";
+
+<ComponentPreview
+  name="motion/prompt-composer"
+  src="examples/motion/prompt-composer-demo.tsx"
+>
+  <PromptComposerDemo />
+</ComponentPreview>
 
 ## Installation
 
-<ProInstall name="motion/prompt-composer" title="Prompt Composer" />
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/prompt-composer" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/prompt-input.tsx"
+  title="components/motion/prompt-input.tsx"
+/>
+
+<ComponentSource
+  src="registry/motion/prompt-composer.tsx"
+  title="components/motion/prompt-composer.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
 
 ## Usage
 

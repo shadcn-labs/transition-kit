@@ -15,7 +15,7 @@ export const buildOpenApiDocument = (
       url: LINK.SHADCN_MCP_DOCS,
     },
     info: {
-      description: `Read-only HTTP surfaces for the ${SITE.NAME} documentation site and its shadcn registry of theme, page and UI transitions. ${SITE.DESCRIPTION.LONG}`,
+      description: `Read-only HTTP surfaces for the ${SITE.NAME} documentation site and its shadcn registry. ${SITE.DESCRIPTION.LONG}`,
       title: `${SITE.NAME} public HTTP API`,
       version: "0.1.0",
     },

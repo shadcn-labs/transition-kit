@@ -1,7 +1,7 @@
 ---
 title: "Page Transitions in React: Next.js, React Router and TanStack Router"
 seoTitle: "React Page Transitions with View Transitions (2026 Guide)"
-description: Animate route changes in React with the View Transitions API. Slide, fade or flip between pages in Next.js, React Router and TanStack Router, with a reversed animation for the back button.
+description: Animate route changes in React with the View Transitions API. Fade, blur or wipe between pages in Next.js, React Router and TanStack Router, and reverse your own styles for the back button.
 date: "2026-12-13"
 author: Abdullah Mukadam
 ---
@@ -10,10 +10,10 @@ import { PageTransitionDemo } from "@/examples/page/page-transition-demo";
 
 Single-page apps swap routes instantly. That is fast, but it can be disorienting: the content changes under the user with no hint of where they went or how to get back.
 
-A page transition fixes that. The old page slides, fades or folds away while the new one comes in, and going back plays the animation in reverse. In 2026 you don't need an animation library for this. The browser's [View Transitions API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) does the animating and React 19.3's `<ViewTransition>` decides when.
+A page transition fixes that. The old page slides, fades or blurs away while the new one comes in, and going back can play the animation in reverse. In 2026 you don't need an animation library for this. The browser's [View Transitions API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) does the animating and React 19.3's `<ViewTransition>` decides when.
 
 <ComponentPreview bare name="page-transition">
-  <PageTransitionDemo transition="slide" />
+  <PageTransitionDemo transition="blur" />
 </ComponentPreview>
 
 This guide shows how to add page transitions to the three most common React routers, using [transition-kit](/docs)'s [page transition](/docs/components/page-transition):
@@ -31,17 +31,17 @@ Two things have to be true for React to animate a route change:
 1. **The navigation runs as a Transition.** React only animates updates inside `startTransition`, `useDeferredValue` or a Suspense reveal.
 2. **The page is wrapped in a keyed `<ViewTransition>`.** When the key changes, React treats it as one page leaving and another arriving, so it runs the `exit` animation on the old snapshot and `enter` on the new one.
 
-transition-kit's `PageTransition` component is that keyed boundary, plus CSS for 18 styles:
+transition-kit's `PageTransition` component is that keyed boundary, plus CSS for three styles:
 
 ```tsx
-<PageTransition id={pathname} transition="slide">
+<PageTransition id={pathname} transition="blur">
   {children}
 </PageTransition>
 ```
 
 Install the core and a style with the shadcn CLI. Add the [transition-kit registry](/docs/registry) to `components.json` first:
 
-<InstallCommand name="page/slide" />
+<InstallCommand name="page/blur" />
 
 The [React `<ViewTransition>` guide](/blog/react-viewtransition) covers the underlying API if you want to build this yourself.
 
@@ -61,7 +61,7 @@ export const PageTransitions = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
 
   return (
-    <PageTransition id={pathname} transition="slide" className="bg-background">
+    <PageTransition id={pathname} transition="blur" className="bg-background">
       {children}
     </PageTransition>
   );
@@ -105,7 +105,7 @@ export const Layout = () => {
   const { pathname } = useLocation();
 
   return (
-    <PageTransition id={pathname} transition="slide" className="bg-background">
+    <PageTransition id={pathname} transition="blur" className="bg-background">
       <Outlet />
     </PageTransition>
   );
@@ -176,13 +176,33 @@ For state that isn't a route, like tabs or a wizard inside a TanStack page, `Pag
 
 ## Animate the back button in reverse
 
-Going back should look like going back. Pass `direction: "back"` and directional styles like Slide, Cube or Book Flip play in reverse:
+If your animation has a direction, going back should look like going back. Pass `direction: "back"`:
 
 ```tsx
 navigateWithTransition(() => navigate(-1), { direction: "back" });
 ```
 
-This adds the `page-back` transition type, so both the exiting and entering page agree on the direction. In Next.js, pass the same type to the router's own API:
+This adds the `page-back` transition type, so both the exiting and entering page get the `tk-page-back` class and agree on the direction. The built-in styles look the same both ways; in a style of your own, target that class to reverse it. Here is the entering half of a slide:
+
+```css title="globals.css"
+::view-transition-new(.tk-page-slide.tk-page-enter) {
+  --from: 60px;
+  animation: tk-page-slide-in 300ms ease-out both;
+}
+
+::view-transition-new(.tk-page-slide.tk-page-back) {
+  --from: -60px;
+}
+
+@keyframes tk-page-slide-in {
+  from {
+    transform: translateX(var(--from));
+    opacity: 0;
+  }
+}
+```
+
+In Next.js, pass the same type to the router's own API:
 
 ```tsx
 <Link href="/" transitionTypes={["page-back"]}>
@@ -192,11 +212,11 @@ This adds the `page-back` transition type, so both the exiting and entering page
 
 ## Choose a style
 
-There are [18 page styles](/docs/components/page-transition): Fade, Slide, Scale, Flip, Blur, Rotate, Zoom, Curtain, Cube, Skew Slide, Page Curl, Accordion, Doorway, Book Flip, Roll, Fold, Glitch and Iris Wipe. Each is one small CSS file. A few rules of thumb:
+There are three [page styles](/docs/components/page-transition), each one small CSS file:
 
-- **Fade** or **Blur** for content sites and docs, where navigation is frequent
-- **Slide** for apps with a clear hierarchy and a back button
-- **Cube**, **Book Flip** or **Page Curl** for portfolios and storytelling, where the transition is part of the experience
+- **Fade** for content sites and docs, where navigation is frequent
+- **Blur** for apps and marketing pages that want a softer change
+- **Iris Wipe** for portfolios and storytelling, where the transition is part of the experience
 
 Keep durations short, 250 to 400ms, for anything users navigate often. Set `duration` on `PageTransition` to override a style's timing.
 
@@ -212,7 +232,7 @@ TanStack Router commits navigations through `useSyncExternalStore`, which React 
 
 ### Does the scroll position jump during the transition?
 
-Each snapshot is taken at the current scroll position, and transition-kit pivots 3D styles around the centre of the viewport, not the middle of a long page, so the animation stays where the user is looking.
+Each snapshot is taken at the current scroll position, and transition-kit centres styles like Iris Wipe on the viewport, not the middle of a long page, so the animation stays where the user is looking.
 
 ### What about browsers without view transitions?
 
@@ -220,4 +240,4 @@ Navigation works normally and the new page appears instantly. Nothing breaks.
 
 ### Can I use different transitions for different routes?
 
-Yes. `transition` is a prop, so compute it from the route: a slide inside a section and a fade between sections, for example.
+Yes. `transition` is a prop, so compute it from the route: a fade inside a section and a blur between sections, for example.

@@ -128,8 +128,8 @@ export const CommandMenu = ({
 
   const treeGroups = useMemo(
     () => [
-      ...getTreeGroups(tree, "view-transitions"),
       ...getTreeGroups(tree, "motion"),
+      ...getTreeGroups(tree, "transitions"),
     ],
     [tree]
   );

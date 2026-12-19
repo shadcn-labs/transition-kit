@@ -68,18 +68,15 @@ const BrowseComponentsButton = () => {
       onMouseLeave={handleMouseLeave}
     >
       <Link
-        to="/docs/$"
+        to={ROUTES.INTERACTIONS}
         viewTransition={{ types: ["nav-forward"] }}
-        params={{
-          _splat: ROUTES.DOCS_COMPONENTS.slice(ROUTES.DOCS.length + 1),
-        }}
       >
         <ComponentIcon
           className="hidden sm:inline"
           ref={componentIconRef}
           size={22}
         />
-        Browse Components
+        Browse Interactions
       </Link>
     </Button>
   );

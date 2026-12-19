@@ -10,19 +10,13 @@ export const DOCS_DIR = `content${ROUTES.DOCS}`;
 export const EXCLUDED_SECTIONS = new Set(["installation", "(root)"]);
 
 export const isComponentsFolder = (folder: PageTreeFolder) =>
-  folder.$id === "components" || folder.name === "Components";
+  folder.$id === "components";
 
 export const isMotionFolder = (folder: PageTreeFolder) =>
   folder.$id === "motion";
 
-/** The two component libraries the docs switch between. */
-export type DocsLibrary = "view-transitions" | "motion";
-
-export const docsLibraryForPath = (pathname: string): DocsLibrary =>
-  pathname === ROUTES.DOCS_COMPONENTS ||
-  pathname.startsWith(`${ROUTES.DOCS_COMPONENTS}/`)
-    ? "view-transitions"
-    : "motion";
+/** The docs folders: Motion components, and transitions with their theme controls. */
+export type DocsLibrary = "transitions" | "motion";
 
 const TITLE_OVERRIDES: Record<string, string> = {
   "page-transition": "Page Transitions",

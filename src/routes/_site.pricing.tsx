@@ -1,4 +1,9 @@
-import { createFileRoute, Link, useLoaderData } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Link,
+  redirect,
+  useLoaderData,
+} from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { Check, Minus, Plus } from "lucide-react";
 import { useState } from "react";
@@ -17,16 +22,17 @@ import { ROUTES } from "@/constants/routes";
 import { useAccount } from "@/hooks/use-account";
 import {
   getBillingConfigurationError,
-  getPlanOffers,
   missingPlanProduct,
 } from "@/lib/billing";
 import { formatUsd, PLANS, PRO_SALES_OPEN, TEAM, teamPrice } from "@/lib/plans";
-import type { PlanOffer, PlanSlug } from "@/lib/plans";
+import type { PlanSlug } from "@/lib/plans";
 import { FaqJsonLd } from "@/seo/json-ld";
 import { createPageMetadata } from "@/seo/metadata";
 
+const [ANNUAL, LIFETIME] = PLANS;
+
 const metadata = createPageMetadata({
-  description: `transition-kit is free to use. Pro is $179 a year or $249 lifetime, with early-bird pricing of $149 a year or $199 lifetime for the first 50 buyers. Team is a one-time license for ${TEAM.minSeats} to ${TEAM.maxSeats} seats, ${formatUsd(teamPrice(TEAM.defaultSeats))} for ${TEAM.defaultSeats}.`,
+  description: `transition-kit is free to use. Pro is ${ANNUAL.price} a year or ${LIFETIME.price} lifetime. Team is a one-time license for ${TEAM.minSeats} to ${TEAM.maxSeats} seats, ${formatUsd(teamPrice(TEAM.defaultSeats))} for ${TEAM.defaultSeats}.`,
   path: ROUTES.PRICING,
   title: "Pricing",
 });
@@ -48,12 +54,12 @@ const FAQ = [
     question: "Pro or Lifetime?",
   },
   {
-    answer: `A seat is a person. Team is a ${formatUsd(TEAM.basePrice)} license plus ${formatUsd(TEAM.seatPrice)} a seat, ${TEAM.minSeats} to ${TEAM.maxSeats} seats, paid once. Everyone shares one team API key, usually stored in CI or your env. Over ${TEAM.maxSeats} people? Email us and we'll quote it.`,
+    answer: `A seat is a person. Team is ${formatUsd(TEAM.seatPrice)} a seat, ${TEAM.minSeats} to ${TEAM.maxSeats} seats, paid once. Everyone shares one team API key, usually stored in CI or your env. Over ${TEAM.maxSeats} people? Email us and we'll quote it.`,
     question: "How do team seats work?",
   },
   {
     answer:
-      "React 19.3 or later with Tailwind CSS and the shadcn CLI. Components animate with React's <ViewTransition>, so there's no animation library to install.",
+      "React 19.3 or later with Tailwind CSS and the shadcn CLI, which installs Motion for the components that use it.",
     question: "What do I need installed?",
   },
   {
@@ -68,7 +74,7 @@ const FAQ = [
   },
 ];
 
-const loadPricing = createServerFn({ method: "GET" }).handler(async () => {
+const loadPricing = createServerFn({ method: "GET" }).handler(() => {
   const configurationError = getBillingConfigurationError();
   const reason = (slug: PlanSlug) => {
     if (!PRO_SALES_OPEN) {
@@ -82,7 +88,7 @@ const loadPricing = createServerFn({ method: "GET" }).handler(async () => {
   const unavailable = Object.fromEntries(
     PLANS.map((plan) => [plan.slug, reason(plan.slug)])
   ) as Record<PlanSlug, string | null>;
-  return { offers: await getPlanOffers(), unavailable };
+  return { unavailable };
 });
 
 const Feature = ({ children }: { children: React.ReactNode }) => (
@@ -99,8 +105,6 @@ const PlanCard = ({
   note,
   features,
   highlight = false,
-  earlyBird,
-  regularPrice,
   children,
 }: {
   name: string;
@@ -109,8 +113,6 @@ const PlanCard = ({
   note: string;
   features: string[];
   highlight?: boolean;
-  earlyBird?: number | null;
-  regularPrice?: string;
   children: React.ReactNode;
 }) => (
   <Frame
@@ -123,13 +125,6 @@ const PlanCard = ({
         ) : null}
       </>
     }
-    action={
-      earlyBird ? (
-        <span className="bg-brand/15 text-brand-text rounded-full px-2 py-0.5 font-medium tabular-nums">
-          {earlyBird} early-bird left
-        </span>
-      ) : null
-    }
     innerClassName="gap-6"
   >
     <div className="grid gap-1.5">
@@ -137,11 +132,6 @@ const PlanCard = ({
         <span className="text-4xl font-semibold tracking-tight tabular-nums">
           {price}
         </span>
-        {earlyBird && regularPrice !== price ? (
-          <span className="text-muted-foreground text-sm tabular-nums line-through">
-            {regularPrice}
-          </span>
-        ) : null}
         <span className="text-muted-foreground text-sm">{interval}</span>
       </p>
       <p className="text-muted-foreground text-sm">{note}</p>
@@ -227,7 +217,7 @@ const TeamCard = ({
       name="Team"
       price={formatUsd(teamPrice(seats))}
       interval="once"
-      note={`${formatUsd(TEAM.basePrice)} + ${formatUsd(TEAM.seatPrice)} per seat. One shared team key.`}
+      note={`${formatUsd(TEAM.seatPrice)} per seat. One shared team key.`}
       features={[
         "Everything in Lifetime",
         `${TEAM.minSeats} to ${TEAM.maxSeats} seats`,
@@ -287,11 +277,9 @@ const TeamCard = ({
 };
 
 const PricingPage = () => {
-  const { offers, unavailable } = useLoaderData({ from: "/_site/pricing" });
+  const { unavailable } = useLoaderData({ from: "/_site/pricing" });
   const { account } = useAccount();
   const pro = Boolean(account?.pro);
-  const annual: PlanOffer = offers.annual;
-  const lifetime: PlanOffer = offers.lifetime;
 
   return (
     <PageTransition>
@@ -338,9 +326,7 @@ const PricingPage = () => {
             </PlanCard>
             <PlanCard
               name="Pro"
-              price={annual.price}
-              regularPrice={annual.regularPrice}
-              earlyBird={annual.earlyBirdLeft}
+              price={ANNUAL.price}
               interval="/ year"
               note="Per year. Cancel anytime."
               features={PRO_FEATURES}
@@ -352,9 +338,7 @@ const PricingPage = () => {
             <PlanCard
               highlight
               name="Lifetime"
-              price={lifetime.price}
-              regularPrice={lifetime.regularPrice}
-              earlyBird={lifetime.earlyBirdLeft}
+              price={LIFETIME.price}
               interval="once"
               note="One-time payment. No renewal."
               features={PRO_FEATURES}
@@ -414,6 +398,11 @@ const PricingPage = () => {
 };
 
 export const Route = createFileRoute("/_site/pricing")({
+  beforeLoad: () => {
+    if (!PRO_SALES_OPEN) {
+      throw redirect({ href: ROUTES.DOCS });
+    }
+  },
   component: PricingPage,
   head: () => metadata,
   headers: () => ({

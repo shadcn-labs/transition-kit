@@ -1,16 +1,8 @@
 {
-  "title": "Components",
+  "title": "Transitions",
   "pages": [
     "index",
-    "accordion",
-    "animated-list",
-    "filter-grid",
     "lightbox",
-    "morphing-popover",
-    "pagination",
-    "product-gallery",
-    "select",
-    "status-button",
     "theme-mode-switch",
     "theme-toggle-button",
     "theme-transition",

@@ -13,7 +13,7 @@ import { createPageMetadata } from "@/seo/metadata";
 
 const metadata = createPageMetadata({
   description:
-    "Support transition-kit, open-source theme, page and UI transitions for React. Sponsor tiers, stargazers, and how to contribute.",
+    "Support transition-kit, open-source animated components and theme and page transitions for React. Sponsor tiers, stargazers, and how to contribute.",
   path: ROUTES.SPONSOR,
   title: "Sponsor",
 });

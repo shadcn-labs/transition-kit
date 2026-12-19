@@ -203,7 +203,7 @@ const SignInPage = () => {
 export const Route = createFileRoute("/_site/sign-in")({
   beforeLoad: () => {
     if (!PRO_SALES_OPEN) {
-      throw redirect({ to: ROUTES.PRICING });
+      throw redirect({ href: ROUTES.DOCS });
     }
   },
   component: SignInPage,

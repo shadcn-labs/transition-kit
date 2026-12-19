@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ui-transition",
   "title": "UI Transition",
-  "description": "The tk() class helper, useTransitionNames and the tk-* View Transition Classes every UI component composes with React's <ViewTransition>.",
+  "description": "Legacy core: the tk() class helper, useTransitionNames and the tk-* View Transition Classes. New components are built with Motion.",
   "files": [
     {
       "path": ".registry-build/registry/ui/ui-transition.ts",

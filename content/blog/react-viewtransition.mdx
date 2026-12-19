@@ -6,17 +6,9 @@ date: "2026-12-13"
 author: Abdullah Mukadam
 ---
 
-import { FilterGridDemo } from "@/examples/ui/filter-grid-demo";
-
 React 19.3 ships [`<ViewTransition>`](https://react.dev/reference/react/ViewTransition), a component that animates React updates with the browser's [View Transitions API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API). You mark which parts of the tree should animate, React snapshots them before and after an update, and the browser cross-fades or morphs between the two.
 
 There is no animation library and no manual `document.startViewTransition` call. React decides when a transition runs and what goes into it.
-
-<ComponentPreview name="filter-grid">
-  <FilterGridDemo />
-</ComponentPreview>
-
-The grid above is one example: the highlight glides between filters and the cards reflow into place, all with `<ViewTransition>` and a few lines of CSS.
 
 In this guide you'll learn:
 
@@ -116,7 +108,7 @@ The string you pass to a prop becomes a [View Transition Class](https://develope
 }
 ```
 
-You can pass several classes separated by spaces and combine them, which is how [transition-kit](/docs/components)'s `tk-*` classes work: `tk-slide tk-forward` is a slide that moves forward.
+You can pass several classes separated by spaces and combine them, which is how [transition-kit](/docs)'s page transitions work: `tk-page tk-page-blur tk-page-enter` is a page entering with the Blur style.
 
 ## Shared elements: move one thing between two places
 
@@ -146,7 +138,7 @@ When `active` changes inside a Transition, the old pill unmounts and the new one
 }
 ```
 
-Names must be unique on the page. If a component can render twice, build the name from `useId()` so two instances never pair up. transition-kit's `useTransitionNames()` does this for you.
+Names must be unique on the page. If a component can render twice, build the name from `useId()` so two instances never pair up.
 
 ## Add direction with addTransitionType
 
@@ -187,9 +179,9 @@ Changing the `key` makes the old slide exit and the new one enter. Both read the
 
 ## Skip the setup with transition-kit
 
-[transition-kit](/docs) is a shadcn registry built on exactly these APIs. It has a [theme transition](/docs/components/theme-transition) for dark mode, a [page transition](/docs/components/page-transition) for route changes and animated components, from a [Select](/docs/components/select) to a [Filter Grid](/docs/components/filter-grid). Each one installs with a single command and lands in your project as code you own:
+[transition-kit](/docs) builds its theme and page transitions on exactly these APIs: a [theme transition](/docs/components/theme-transition) for dark mode and a [page transition](/docs/components/page-transition) for route changes. Its [components](/docs/motion) are built with Motion instead. Each one installs with a single command and lands in your project as code you own:
 
-<InstallCommand name="select" />
+<InstallCommand name="theme-transition" />
 
 ## FAQ
 

@@ -1,31 +1,26 @@
 ---
-title: Motion Components
-seoTitle: "Motion Components for React and shadcn/ui"
+title: Components
+seoTitle: "Animated React Components for shadcn/ui, Built with Motion"
 description: "A library of animated React components built with Motion (formerly Framer Motion): springs, gestures and layout animation, installed with the shadcn CLI."
 ---
 
-import {
-  MotionCatalogSection,
-  MotionProSection,
-} from "@/components/motion-catalog";
+import { MotionCatalogSection } from "@/components/motion-catalog";
 
-The Motion library is a second set of transition-kit components, built with [Motion](https://motion.dev), the animation library formerly known as Framer Motion. It's the right pick for projects that already use Motion, or for animation that needs springs, gestures and layout transitions. Pro components and blocks are on the way. If you'd rather ship no animation library, use the [View Transition components](/docs/components).
-
-Each one installs to `components/motion/` and needs nothing but `motion` and React (3D Button also uses `radix-ui` for `asChild`). Every component respects the user's reduced-motion setting without a provider.
+Components built with [Motion](https://motion.dev) for springs, gestures and layout animation. They install to `components/motion/` and respect reduced motion without a provider. To animate theme switches and route changes, see the [transitions](/docs/components).
 
 <InstallCommand name="motion/search-modal" />
 
-## Pro
+## Morphs
 
-Larger components for real product surfaces, installed with a [Pro plan](/pricing).
+Surfaces that grow open and reshape into the next.
 
-<MotionProSection />
+<MotionCatalogSection section="morphs" />
 
-## Drag and drop
+## Collections
 
-Reorder lists with physics that carry your velocity.
+Grids and lists that filter, search and change layout.
 
-<MotionCatalogSection section="drag-and-drop" />
+<MotionCatalogSection section="collections" />
 
 ## Inputs
 
@@ -33,8 +28,14 @@ Prompt boxes, sliders and buttons that feel physical.
 
 <MotionCatalogSection section="inputs" />
 
+## Media
+
+Carousels, galleries and scroll scenes for photos and featured content.
+
+<MotionCatalogSection section="media" />
+
 ## Navigation
 
-Search, tabs and sheets for moving around an app.
+Search, tabs and notifications for moving around an app.
 
 <MotionCatalogSection section="navigation" />

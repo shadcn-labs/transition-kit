@@ -1,6 +1,7 @@
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
 import { getBlogPosts } from "@/lib/blog";
+import { PRO_SALES_OPEN } from "@/lib/plans";
 import { source } from "@/lib/source";
 
 interface SitemapEntry {
@@ -24,12 +25,24 @@ export const sitemap = (): SitemapEntry[] => {
       priority: 0.5,
       url: `${SITE.URL}${ROUTES.SPONSOR}`,
     },
-    {
-      changeFrequency: "monthly",
-      lastModified: new Date(),
-      priority: 0.7,
-      url: `${SITE.URL}${ROUTES.PRICING}`,
-    },
+    ...[ROUTES.INTERACTIONS, ROUTES.COMPONENTS, ROUTES.TRANSITIONS].map(
+      (path) => ({
+        changeFrequency: "weekly" as const,
+        lastModified: new Date(),
+        priority: 0.9,
+        url: `${SITE.URL}${path}`,
+      })
+    ),
+    ...(PRO_SALES_OPEN
+      ? [
+          {
+            changeFrequency: "monthly" as const,
+            lastModified: new Date(),
+            priority: 0.7,
+            url: `${SITE.URL}${ROUTES.PRICING}`,
+          },
+        ]
+      : []),
     {
       changeFrequency: "monthly",
       lastModified: new Date(),
@@ -42,12 +55,16 @@ export const sitemap = (): SitemapEntry[] => {
       priority: 0.2,
       url: `${SITE.URL}${ROUTES.TERMS}`,
     },
-    {
-      changeFrequency: "monthly",
-      lastModified: new Date(),
-      priority: 0.2,
-      url: `${SITE.URL}${ROUTES.REFUNDS}`,
-    },
+    ...(PRO_SALES_OPEN
+      ? [
+          {
+            changeFrequency: "monthly" as const,
+            lastModified: new Date(),
+            priority: 0.2,
+            url: `${SITE.URL}${ROUTES.REFUNDS}`,
+          },
+        ]
+      : []),
     {
       changeFrequency: "monthly",
       lastModified: new Date(),

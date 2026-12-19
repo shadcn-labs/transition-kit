@@ -23,7 +23,10 @@ pnpm dev
 
 This starts the TanStack Start (Vite) dev server with the documentation site at [http://localhost:3000](http://localhost:3000). Docs pages live in `content/docs/` (Fumadocs MDX).
 
-Read [AGENTS.md](./AGENTS.md) before touching registry code: it describes the theme, page and UI cores, the CSS class names, and the geometry variables every style must use. Registry code is built on React's `<ViewTransition>`, `startTransition`, and `addTransitionType`; never call `document.startViewTransition` directly. Motion components in `registry/motion/` are the exception to the no-animation-library rule: they are built with `motion/react`, are self-contained, and respect reduced motion.
+Read [AGENTS.md](./AGENTS.md) before touching registry code: it covers how components are built, the theme and page cores, the CSS class names, and the geometry variables every style must use.
+
+- **Components** (`registry/motion/`) are built with `motion/react`, are self-contained, and respect reduced motion. New components go here.
+- **Theme and page transitions** (`registry/theme/`, `registry/page/`) are built on React's `<ViewTransition>`, `startTransition`, and `addTransitionType`, with no animation library; never call `document.startViewTransition` directly.
 
 ## Building
 
@@ -33,7 +36,7 @@ pnpm build
 
 This builds the shadcn registry first, then the Vite app for Cloudflare Workers.
 
-When changing a registry item, run `pnpm registry:build` (`scripts/build-registry.ts`). The item catalog is `registry/items.ts`; the build generates `registry.json`, rewrites source-only `@/registry/` imports to the installed `@/components/transitions/` targets, and publishes `public/r/*.json`. Do not edit the generated JSON by hand.
+When changing a registry item, run `pnpm registry:build` (`scripts/build-registry.ts`). The item catalog is `registry/items.ts`; the build generates `registry.json`, rewrites source-only `@/registry/` imports to the installed `@/components/motion/` and `@/components/transitions/` targets, and publishes `public/r/*.json`. Do not edit the generated JSON by hand.
 
 ## Deploying
 
@@ -49,7 +52,7 @@ This builds the site and deploys it to Cloudflare Workers with Wrangler (`wrangl
 pnpm typecheck     # TypeScript type checking
 ```
 
-View transitions are visual: check your change in a supported browser (see the README), including with the page scrolled, and confirm unsupported browsers still switch instantly.
+Animation is visual, so check your change in the browser. For components, try rapid clicks, keyboard only and reduced motion. For theme and page transitions, use a supported browser (see the README), test with the page scrolled, and confirm unsupported browsers still switch instantly.
 
 ## Linting and formatting
 

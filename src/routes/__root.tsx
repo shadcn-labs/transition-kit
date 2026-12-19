@@ -1,3 +1,4 @@
+import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import {
   createRootRoute,
   HeadContent,
@@ -7,8 +8,8 @@ import {
 } from "@tanstack/react-router";
 import { SoundProvider } from "@web-kits/audio/react";
 
+import { DeferredToaster } from "@/components/deferred-toaster";
 import { NotFound } from "@/components/not-found";
-import { Toaster } from "@/components/ui/sonner";
 import { ROUTES } from "@/constants/routes";
 import { META_THEME_COLORS } from "@/constants/site";
 import "@/lib/fonts";
@@ -74,7 +75,7 @@ const RootDocument = () => {
             transition={themeTransitionForPathname(pathname)}
           >
             <Outlet />
-            <Toaster position="top-center" />
+            <DeferredToaster />
           </ThemeTransitionProvider>
         </SoundProvider>
         <Scripts />
@@ -85,6 +86,18 @@ const RootDocument = () => {
 
 export const Route = createRootRoute({
   component: RootDocument,
-  head: () => baseMetadata,
+  head: () => ({
+    ...baseMetadata,
+    links: [
+      {
+        as: "font",
+        crossOrigin: "anonymous",
+        href: geistLatin,
+        rel: "preload",
+        type: "font/woff2",
+      },
+      ...(baseMetadata.links ?? []),
+    ],
+  }),
   notFoundComponent: NotFound,
 });

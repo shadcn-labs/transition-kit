@@ -1,14 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { HomeGallery } from "@/components/home-gallery";
-import { HomeGroups } from "@/components/home-groups";
-import { BuiltOn } from "@/components/landing/built-on";
 import { Faq } from "@/components/landing/faq";
-import { Features } from "@/components/landing/features";
 import { Hero } from "@/components/landing/hero";
 import { Install } from "@/components/landing/install";
 import { Pro } from "@/components/landing/pro";
-import { SectionDivider } from "@/components/landing/section-divider";
+import { Sponsors } from "@/components/landing/sponsors";
 import { PageTransition } from "@/components/page-transition";
 import { ROUTES } from "@/constants/routes";
 import { PRO_SALES_OPEN } from "@/lib/plans";
@@ -23,16 +20,10 @@ const IndexPage = () => (
     <PageTransition>
       <Hero />
     </PageTransition>
-    <SectionDivider />
-    <BuiltOn />
     <Rule />
-    <HomeGroups />
-    <SectionDivider />
     <HomeGallery />
     <Rule />
     <Install />
-    <SectionDivider />
-    <Features />
     {PRO_SALES_OPEN ? (
       <>
         <Rule />
@@ -40,8 +31,9 @@ const IndexPage = () => (
       </>
     ) : null}
     <Rule />
+    <Sponsors />
+    <Rule />
     <Faq />
-    <SectionDivider />
   </>
 );
 

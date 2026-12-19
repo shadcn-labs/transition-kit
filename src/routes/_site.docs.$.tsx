@@ -11,13 +11,12 @@ import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import browserCollections from "@/.source/browser";
 import { ComponentSourceProvider } from "@/components/component-source";
 import { DocsCopyPage } from "@/components/docs-copy-page";
+import { DocsEditorcnCard } from "@/components/docs-editorcn-card";
 import { DocsKeyboardShortcuts } from "@/components/docs-keyboard-shortcuts";
 import { DocsLayout } from "@/components/docs-layout";
 import { DocsNavLink } from "@/components/docs-nav-link";
 import { DocsShareMenu } from "@/components/docs-share-menu";
-import { DocsSponsorCard } from "@/components/docs-sponsor-card";
 import { DocsTableOfContents } from "@/components/docs-toc";
-import { DocsTocFooter } from "@/components/docs-toc-footer";
 import { PageTransition } from "@/components/page-transition";
 import { ScrollFade } from "@/components/scroll-fade";
 import { Badge } from "@/components/ui/badge";
@@ -253,11 +252,7 @@ const DocPage = () => {
               <ScrollFade className="flex-1">
                 <TocContent />
               </ScrollFade>
-              <DocsTocFooter
-                docId={page.path}
-                className="shrink-0 border-t px-3 py-3"
-              />
-              <DocsSponsorCard className="shrink-0 border-t" />
+              <DocsEditorcnCard className="shrink-0 border-t" />
             </div>
           </div>
         </div>

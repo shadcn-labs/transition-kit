@@ -16,7 +16,8 @@ ${AGENT_DOCS_DIRECTIVE_MARKDOWN}
 ## Quick links
 
 - [Get started](${base}${ROUTES.DOCS_INSTALLATION}.md)
-- [Browse components](${base}${ROUTES.DOCS_COMPONENTS}.md)
+- [Browse components](${base}${ROUTES.DOCS_MOTION}.md)
+- [Browse theme and page transitions](${base}${ROUTES.DOCS_COMPONENTS}.md)
 - [Documentation](${base}${ROUTES.DOCS}.md)
 - [LLM index (llms.txt)](${base}${ROUTES.LLMS})
 - [API catalog](${base}${ROUTES.API_CATALOG})

@@ -1,12 +1,14 @@
 ---
 title: Installation
 seoTitle: "Install transition-kit with the shadcn CLI"
-description: "Install transition-kit components from the registry with the shadcn CLI. Works in any React 19.3 app that uses shadcn/ui and Tailwind CSS."
+description: "Install transition-kit components from the registry with the shadcn CLI. Components work on React 19; theme and page transitions need React 19.3."
 ---
 
 ## Prerequisites
 
-The View Transition components, theme transitions and page transitions need **React 19.3** or later for `<ViewTransition>` and `addTransitionType`. [Motion components](/docs/motion) work on React 19 and need the `motion` package, which the shadcn CLI installs with them.
+[Components](/docs/motion) work on **React 19** and need the `motion` package, which the shadcn CLI installs with them.
+
+[Theme and page transitions](/docs/components) need **React 19.3** or later for `<ViewTransition>` and `addTransitionType`:
 
 ```bash
 npm install react@19.3 react-dom@19.3
@@ -34,7 +36,7 @@ npm install react@19.3 react-dom@19.3
   </TabsContent>
 </Tabs>
 
-In browsers without the View Transitions API, React applies every update instantly with no errors. With `prefers-reduced-motion`, nothing travels. Page transitions only animate when their `id` changes inside a React Transition.
+In browsers without the View Transitions API, theme and page changes apply instantly with no errors. With `prefers-reduced-motion`, nothing travels. Page transitions only animate when their `id` changes inside a React Transition.
 
 ## Setup
 
@@ -54,14 +56,20 @@ npx shadcn@latest init
 
 ## Components
 
-Pick what you need. Each command installs the component and pulls in its core automatically.
+Components need no setup. Install one and import it from `components/motion/`:
+
+<InstallCommand name="motion/select" />
+
+<InstallCommand name="motion/search-modal" />
+
+See all [components](/docs/motion).
+
+## Transitions
+
+Theme and page transitions each have a small core, installed with a default style:
 
 <InstallCommand name="theme-transition" />
 
 <InstallCommand name="page-transition" />
 
-<InstallCommand name="select" />
-
-<InstallCommand name="motion/search-modal" />
-
-Setup — wrapping your app, toggling the theme, navigating — lives on each component's page: [Theme Transition](/docs/components/theme-transition), [Page Transition](/docs/components/page-transition), or any [component](/docs/components). Motion components need no setup: see the [Motion components](/docs/motion).
+Then wrap your app as shown on the [Theme Transition](/docs/components/theme-transition) and [Page Transition](/docs/components/page-transition) pages.

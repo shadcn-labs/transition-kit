@@ -6,15 +6,9 @@ date: "2026-12-13"
 author: Abdullah Mukadam
 ---
 
-import { MorphingPopoverDemo } from "@/examples/ui/morphing-popover-demo";
-
 For years, animating a shadcn/ui component meant adding [Motion](https://motion.dev) (formerly Framer Motion): `AnimatePresence` for enter and exit, `layout` for size changes, `layoutId` for shared elements.
 
-React 19.3 changes that. Its `<ViewTransition>` component hands those same jobs to the browser's View Transitions API, and the animations are written in plain CSS. The button below grows into a popover and folds back with no animation library on the page.
-
-<ComponentPreview name="morphing-popover">
-  <MorphingPopoverDemo />
-</ComponentPreview>
+React 19.3 changes that. Its `<ViewTransition>` component hands those same jobs to the browser's View Transitions API, and the animations are written in plain CSS.
 
 This post compares the two honestly. Motion is still the right tool for some jobs. For many of the animations shadcn apps actually need, it no longer has to be.
 
@@ -40,7 +34,7 @@ The browser takes snapshots and animates them on its own. Your animation is a `@
 
 ### Layout and shared elements across the tree
 
-Motion's `layoutId` measures both elements in JavaScript and animates between them. With `<ViewTransition name="...">`, React and the browser pair the two elements by name, wherever they are in the tree, and the browser animates position and size from snapshots. That's how a filter chip's [active highlight](/docs/components/filter-grid) glides, or a [Morphing Popover](/docs/components/morphing-popover) grows out of its trigger.
+Motion's `layoutId` measures both elements in JavaScript and animates between them. With `<ViewTransition name="...">`, React and the browser pair the two elements by name, wherever they are in the tree, and the browser animates position and size from snapshots. That's enough to glide a tab's active pill, or to grow a card into its detail view.
 
 ### Whole-page transitions
 
@@ -127,9 +121,9 @@ Keep it if your product depends on drag and drop with physics, gesture-driven sh
 
 ## Get the components
 
-[transition-kit](/docs/components) has shadcn components built this way, including [Select](/docs/components/select), [Morphing Popover](/docs/components/morphing-popover), [Product Gallery](/docs/components/product-gallery), [Animated List](/docs/components/animated-list) and [Filter Grid](/docs/components/filter-grid). Each installs with the shadcn CLI:
+[transition-kit](/docs/components) uses View Transitions where they shine, for [theme transitions](/docs/components/theme-transition) and [page transitions](/docs/components/page-transition), and Motion for its [components](/components), such as the [Morphing Popover](/docs/motion/morphing-popover) and [Select](/docs/motion/select). Each installs with the shadcn CLI:
 
-<InstallCommand name="morphing-popover" />
+<InstallCommand name="theme-transition" />
 
 ## FAQ
 
@@ -151,4 +145,4 @@ Yes. You style the `::view-transition-*` pseudo-elements in your global styleshe
 
 ### Which browsers support View Transitions?
 
-Chrome and Edge 125+, Safari 18.2+ and Firefox 144+ support what these components use. Other browsers update instantly without animation.
+Chrome and Edge 125+, Safari 18.2+ and Firefox 144+ support what transition-kit's theme and page transitions use. Other browsers update instantly without animation.

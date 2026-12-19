@@ -1,35 +1,109 @@
 "use client";
 
 import { Lock } from "lucide-react";
-import { Suspense } from "react";
+import { lazy, Suspense } from "react";
 
-import { DemoCard, useSeen } from "@/components/component-catalog";
+import { DemoCard } from "@/components/component-catalog";
 import type { Entry } from "@/components/component-catalog";
 import { ItemCard } from "@/components/item-grid";
-import { Button3DDemo } from "@/examples/motion/button-3d-demo";
-import { ContextMenuDemo } from "@/examples/motion/context-menu-demo";
-import { ElasticSliderDemo } from "@/examples/motion/elastic-slider-demo";
-import { ExpandableTabsDemo } from "@/examples/motion/expandable-tabs-demo";
-import { HoldButtonDemo } from "@/examples/motion/hold-button-demo";
-import { NotificationCenterDemo } from "@/examples/motion/notification-center-demo";
-import { PromptInputDemo } from "@/examples/motion/prompt-input-demo";
-import { SearchModalDemo } from "@/examples/motion/search-modal-demo";
-import { SnapSheetDemo } from "@/examples/motion/snap-sheet-demo";
-import { SortableListDemo } from "@/examples/motion/sortable-list-demo";
+import { useSeen } from "@/hooks/use-seen";
 import { PRO_CATALOG } from "@/registry/pro-catalog";
 import type { ProCatalogItem } from "@/registry/pro-catalog";
 import { PRO_DEMOS } from "@/registry/pro/__index__";
 
+const AccordionDemo = lazy(async () => {
+  const module = await import("@/examples/motion/accordion-demo");
+  return { default: module.AccordionDemo };
+});
+const AttachmentsDemo = lazy(async () => {
+  const module = await import("@/examples/motion/attachments-demo");
+  return { default: module.AttachmentsDemo };
+});
+const Button3DDemo = lazy(async () => {
+  const module = await import("@/examples/motion/button-3d-demo");
+  return { default: module.Button3DDemo };
+});
+const ContextMenuDemo = lazy(async () => {
+  const module = await import("@/examples/motion/context-menu-demo");
+  return { default: module.ContextMenuDemo };
+});
+const ElasticSliderDemo = lazy(async () => {
+  const module = await import("@/examples/motion/elastic-slider-demo");
+  return { default: module.ElasticSliderDemo };
+});
+const ExpandableTabsDemo = lazy(async () => {
+  const module = await import("@/examples/motion/expandable-tabs-demo");
+  return { default: module.ExpandableTabsDemo };
+});
+const FilterGridDemo = lazy(async () => {
+  const module = await import("@/examples/motion/filter-grid-demo");
+  return { default: module.FilterGridDemo };
+});
+const HoldButtonDemo = lazy(async () => {
+  const module = await import("@/examples/motion/hold-button-demo");
+  return { default: module.HoldButtonDemo };
+});
+const NightfallDemo = lazy(async () => {
+  const module = await import("@/examples/motion/nightfall-demo");
+  return { default: module.NightfallDemo };
+});
+const MorphingPopoverDemo = lazy(async () => {
+  const module = await import("@/examples/motion/morphing-popover-demo");
+  return { default: module.MorphingPopoverDemo };
+});
+const NotificationCenterDemo = lazy(async () => {
+  const module = await import("@/examples/motion/notification-center-demo");
+  return { default: module.NotificationCenterDemo };
+});
+const ParallaxCarouselDemo = lazy(async () => {
+  const module = await import("@/examples/motion/parallax-carousel-demo");
+  return { default: module.ParallaxCarouselDemo };
+});
+const PromptComposerDemo = lazy(async () => {
+  const module = await import("@/examples/motion/prompt-composer-demo");
+  return { default: module.PromptComposerDemo };
+});
+const PromptInputDemo = lazy(async () => {
+  const module = await import("@/examples/motion/prompt-input-demo");
+  return { default: module.PromptInputDemo };
+});
+const SearchModalDemo = lazy(async () => {
+  const module = await import("@/examples/motion/search-modal-demo");
+  return { default: module.SearchModalDemo };
+});
+const SelectDemo = lazy(async () => {
+  const module = await import("@/examples/motion/select-demo");
+  return { default: module.SelectDemo };
+});
+
 /** Sections of the Motion components index. Each one is a heading in content/docs/motion/index.mdx. */
 const SECTIONS = {
-  "drag-and-drop": [
+  collections: [
     {
-      Demo: SortableListDemo,
-      hint: "Drag a row by its handle",
-      name: "motion/sortable-list",
+      Demo: FilterGridDemo,
+      hint: "Filter, search or switch to list",
+      name: "motion/filter-grid",
+      wide: true,
     },
   ],
   inputs: [
+    {
+      Demo: PromptComposerDemo,
+      hint: "Drop a file, type @ or /",
+      name: "motion/prompt-composer",
+      wide: true,
+    },
+    {
+      Demo: AttachmentsDemo,
+      hint: "Drag a file in or remove one",
+      name: "motion/attachments",
+      wide: true,
+    },
+    {
+      Demo: SelectDemo,
+      hint: "Pick an option",
+      name: "motion/select",
+    },
     {
       Demo: PromptInputDemo,
       hint: "Remove a chip or pick a model",
@@ -51,6 +125,28 @@ const SECTIONS = {
       name: "motion/button-3d",
     },
   ],
+  media: [
+    {
+      Demo: ParallaxCarouselDemo,
+      hint: "Click a card, drag, or wait",
+      name: "motion/parallax-carousel",
+      wide: true,
+    },
+    {
+      Demo: NightfallDemo,
+      hint: "Scroll inside the frame",
+      name: "motion/nightfall",
+      wide: true,
+    },
+  ],
+  morphs: [
+    {
+      Demo: MorphingPopoverDemo,
+      hint: "Open the popover",
+      name: "motion/morphing-popover",
+    },
+    { Demo: AccordionDemo, hint: "Open a section", name: "motion/accordion" },
+  ],
   navigation: [
     {
       Demo: NotificationCenterDemo,
@@ -58,29 +154,26 @@ const SECTIONS = {
       name: "motion/notification-center",
     },
     {
+      Demo: ContextMenuDemo,
+      hint: "Right-click the box",
+      name: "motion/context-menu",
+    },
+    {
       Demo: ExpandableTabsDemo,
       hint: "Pick a tab",
       name: "motion/expandable-tabs",
-    },
-    {
-      Demo: SnapSheetDemo,
-      hint: "Open the sheet and drag it",
-      name: "motion/snap-sheet",
     },
     {
       Demo: SearchModalDemo,
       hint: "Open it and start typing",
       name: "motion/search-modal",
     },
-    {
-      Demo: ContextMenuDemo,
-      hint: "Right-click the box",
-      name: "motion/context-menu",
-    },
   ],
 } satisfies Record<string, Entry[]>;
 
 export type MotionCatalogSectionId = keyof typeof SECTIONS;
+
+export const MOTION_CATALOG_ENTRIES: Entry[] = Object.values(SECTIONS).flat();
 
 export const MotionCatalogSection = ({
   section,

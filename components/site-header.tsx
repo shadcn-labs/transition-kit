@@ -17,14 +17,18 @@ import { Button } from "@/components/ui/button";
 import { LINK } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
 import { PRO_SALES_OPEN } from "@/lib/plans";
+import { SITE_SECTIONS } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: ROUTES.DOCS, label: "Docs" },
-  { href: ROUTES.DOCS_MOTION, label: "Components" },
-  { href: ROUTES.BLOG, label: "Blog" },
-  { href: ROUTES.PRICING, label: "Pricing" },
-  { href: ROUTES.SPONSOR, label: "Sponsors" },
+  ...SITE_SECTIONS.map(({ docs, href, label }) => ({
+    href,
+    label,
+    match: [href, ...docs],
+  })),
+  { href: ROUTES.DOCS, label: "Docs", match: [ROUTES.DOCS] },
+  { href: ROUTES.BLOG, label: "Blog", match: [ROUTES.BLOG] },
+  ...(PRO_SALES_OPEN ? [{ href: ROUTES.PRICING, label: "Pricing" }] : []),
 ];
 
 const CELL = "flex items-center border-l";
@@ -47,7 +51,7 @@ export const SiteHeader = () => {
         )}
       >
         <div className="flex items-center border-r px-3 lg:hidden">
-          <MobileNav items={navItems} tree={tree} />
+          <MobileNav items={navItems} />
         </div>
         <div className="flex min-w-0 items-center border-r pr-3 pl-1.5">
           <BrandContextMenu>

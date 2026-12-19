@@ -1,0 +1,127 @@
+---
+title: "Parallax Carousel"
+seoTitle: "Parallax Carousel Component for React"
+description: "A looping row of portrait cards that glides one card at a time. Each photo drifts slower than its card, and the progress bar fills while the front card waits. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { ParallaxCarouselDemo } from "@/examples/motion/parallax-carousel-demo";
+
+<ComponentPreview
+  name="motion/parallax-carousel"
+  src="examples/motion/parallax-carousel-demo.tsx"
+>
+  <ParallaxCarouselDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/parallax-carousel" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/parallax-carousel.tsx"
+  title="components/motion/parallax-carousel.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ParallaxCarousel } from "@/components/motion/parallax-carousel";
+```
+
+```tsx
+const trips = [
+  {
+    id: "big-sur",
+    src: "/big-sur.jpg",
+    alt: "A cliff road",
+  },
+  {
+    id: "brighton",
+    src: "/brighton.jpg",
+    alt: "Beach huts",
+  },
+  {
+    id: "positano",
+    src: "/positano.jpg",
+    alt: "A town at sunset",
+  },
+];
+
+<ParallaxCarousel items={trips} aria-label="Trips" />;
+```
+
+The row loops, so the card after the last is the first. Use five or more items so the wrap happens out of sight. Clicking a side card, dragging, the arrow keys and the progress segments all glide to a card the short way round.
+
+With a mouse, the front photo shifts as the pointer moves, like looking through a window, and side cards lift and brighten on hover. The whole row squeezes slightly while you hold it. Reduced motion turns these off.
+
+Autoplay pauses while the pointer is over the carousel, while it has focus, while it's dragged and while it's off screen. The pause button stops it for good, and with reduced motion it never starts.
+
+```tsx
+const [index, setIndex] = useState(0);
+
+<ParallaxCarousel
+  items={trips}
+  index={index}
+  onIndexChange={setIndex}
+  autoplay={false}
+  parallax={0.5}
+  arc={0}
+  cardClassName="w-64"
+/>;
+```
+
+## API Reference
+
+### ParallaxCarousel
+
+| Prop            | Type                      | Default | Description                                                          |
+| --------------- | ------------------------- | ------- | -------------------------------------------------------------------- |
+| `items`         | `ParallaxCarouselItem[]`  | -       | The cards, in order.                                                 |
+| `index`         | `number`                  | -       | Controlled index of the front card.                                  |
+| `defaultIndex`  | `number`                  | `0`     | Front card when uncontrolled.                                        |
+| `onIndexChange` | `(index: number) => void` | -       | Called when a new card heads to the front.                           |
+| `autoplay`      | `number \| false`         | `4500`  | Milliseconds each card stays in front, or `false` to stay put.       |
+| `parallax`      | `number`                  | `0.3`   | How far each photo drifts against its card, from `0` to `1`.         |
+| `arc`           | `number`                  | `9`     | Degrees between neighbouring cards on their arc; `0` for a flat row. |
+| `cardClassName` | `string`                  | -       | Card size classes, e.g. `"w-60"`. Cards keep a 3:4 ratio.            |
+
+All other props are passed to the root `div`. Give it an `aria-label`.
+
+### ParallaxCarouselItem
+
+| Field | Type     | Default | Description                                        |
+| ----- | -------- | ------- | -------------------------------------------------- |
+| `id`  | `string` | -       | Stable identity.                                   |
+| `src` | `string` | -       | Image URL, cropped to cover the card.              |
+| `alt` | `string` | -       | Image description, also used for the progress bar. |

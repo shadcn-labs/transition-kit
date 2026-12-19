@@ -1,18 +1,22 @@
 {
-  "title": "Motion",
+  "title": "Components",
   "pages": [
     "index",
+    "accordion",
     "attachments",
     "button-3d",
     "context-menu",
     "elastic-slider",
     "expandable-tabs",
+    "filter-grid",
     "hold-button",
+    "morphing-popover",
+    "nightfall",
     "notification-center",
+    "parallax-carousel",
     "prompt-composer",
     "prompt-input",
     "search-modal",
-    "snap-sheet",
-    "sortable-list"
+    "select"
   ]
 }
