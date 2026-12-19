@@ -23,6 +23,10 @@ const Button3DDemo = lazy(async () => {
   const module = await import("@/examples/motion/button-3d-demo");
   return { default: module.Button3DDemo };
 });
+const ContextMenuDemo = lazy(async () => {
+  const module = await import("@/examples/motion/context-menu-demo");
+  return { default: module.ContextMenuDemo };
+});
 const ElasticSliderDemo = lazy(async () => {
   const module = await import("@/examples/motion/elastic-slider-demo");
   return { default: module.ElasticSliderDemo };
@@ -148,6 +152,11 @@ const SECTIONS = {
       Demo: NotificationCenterDemo,
       hint: "Send a test, then read or dismiss",
       name: "motion/notification-center",
+    },
+    {
+      Demo: ContextMenuDemo,
+      hint: "Right-click the box",
+      name: "motion/context-menu",
     },
     {
       Demo: ExpandableTabsDemo,
