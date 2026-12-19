@@ -1409,6 +1409,25 @@
       "categories": [
         "motion"
       ]
+    },
+    {
+      "name": "motion/magnify-dock",
+      "type": "registry:component",
+      "title": "Magnifying Dock",
+      "description": "An application dock where icons scale and lift based on pointer distance while neighbours make room, with tooltips, active dots, and keyboard support.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/magnify-dock.tsx",
+          "target": "components/motion/magnify-dock.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
     }
   ],
   "name": "transition-kit"

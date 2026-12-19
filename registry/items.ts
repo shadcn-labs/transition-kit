@@ -350,6 +350,11 @@ export const items: ItemSource[] = [
     "Prompt Input",
     "An AI prompt box with attachment chips, a tool switcher, a model menu and a send button. Chips spring in and fold away, the textarea grows as you type and send turns into stop."
   ),
+  motionComponent(
+    "magnify-dock",
+    "Magnifying Dock",
+    "An application dock where icons scale and lift based on pointer distance while neighbours make room, with tooltips, active dots, and keyboard support."
+  ),
 ];
 
 export const getItem = (name: string) =>
