@@ -15,10 +15,10 @@
   "scripts": {
     "predev": "node scripts/sync-pro.mjs",
     "dev": "vite dev --port 3000",
-    "prebuild": "node scripts/sync-pro.mjs",
+    "prebuild": "node scripts/sync-pro.mjs && node scripts/check-pro.ts --production-only",
     "build": "pnpm registry:build && vite build",
     "preview": "vite preview",
-    "deploy": "pnpm build && wrangler deploy",
+    "deploy": "pnpm build && node scripts/check-pro.ts && wrangler deploy",
     "test:e2e": "playwright test",
     "pretypecheck": "node scripts/sync-pro.mjs --if-missing",
     "typecheck": "tsc --noEmit",

@@ -46,6 +46,8 @@ pnpm deploy
 
 This builds the site and deploys it to Cloudflare Workers with Wrangler (`wrangler.jsonc`). Maintainers only.
 
+Deploying needs `TRANSITION_KIT_PRO_GITHUB_TOKEN`, in `.dev.vars` locally or as a build variable in Cloudflare Workers Builds. `scripts/check-pro.ts` stops the deploy if any Pro component has no live preview. Other builds work without the token; their Pro previews stay locked.
+
 ## Testing
 
 ```bash
