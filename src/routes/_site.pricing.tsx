@@ -75,7 +75,7 @@ const FAQ = [
   },
   {
     answer:
-      "React 19 with Tailwind CSS and the shadcn CLI, which installs Motion for the components that use it. Theme and page transitions, and the Pro Lightbox, need React 19.3 or later.",
+      "React 19 with Tailwind CSS and the shadcn CLI, which installs Motion for the components that use it. Theme and page transitions need React 19.3 or later.",
     question: "What do I need installed?",
   },
   {
@@ -85,8 +85,13 @@ const FAQ = [
   },
   {
     answer:
-      "Dodo Payments is our merchant of record: they handle checkout, invoices, sales tax and VAT. Refunds follow our refund policy, and Pro can be cancelled anytime from billing.",
-    question: "Who handles billing, tax and refunds?",
+      "No. Pro gives you source code you keep, so all sales are final. Try the live previews first: they show the full component, free and without an account.",
+    question: "Do you offer refunds?",
+  },
+  {
+    answer:
+      "Dodo Payments is our merchant of record: they handle checkout, invoices, sales tax and VAT. You can cancel Pro anytime from billing, and it stays active until the end of the year you paid for.",
+    question: "Who handles billing and tax?",
   },
 ];
 
@@ -318,7 +323,7 @@ const PricingPage = () => {
   return (
     <PageTransition>
       <FaqJsonLd faqs={FAQ} />
-      <section className="container-wrapper">
+      <section className="rail-wide flex-1">
         <div className="container mx-auto flex flex-col gap-12 py-12 md:py-16">
           <div className="mx-auto grid max-w-2xl gap-4 text-center">
             <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -424,7 +429,7 @@ const PricingPage = () => {
               </Accordion>
             </Frame>
             <p className="text-muted-foreground mt-6 text-center text-xs">
-              See the{" "}
+              All sales are final. See the{" "}
               <Link
                 to={ROUTES.LICENSE}
                 className="underline underline-offset-4"

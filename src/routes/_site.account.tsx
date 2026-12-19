@@ -162,7 +162,7 @@ const AccountPage = () => {
 
   if (loading || !account) {
     return (
-      <section className="container-wrapper">
+      <section className="rail-wide flex-1">
         <div className="container mx-auto grid w-full max-w-2xl gap-4 py-12">
           <Skeleton className="h-9 w-40" />
           <Skeleton className="h-40 w-full" />
@@ -173,7 +173,7 @@ const AccountPage = () => {
 
   if (!account.signedIn) {
     return (
-      <section className="container-wrapper">
+      <section className="rail-wide flex-1">
         <div className="container mx-auto grid w-full max-w-md justify-items-center gap-4 py-16 text-center">
           <h1 className="text-2xl font-semibold tracking-tight">Account</h1>
           <p className="text-muted-foreground text-sm">
@@ -194,7 +194,7 @@ const AccountPage = () => {
 
   return (
     <PageTransition>
-      <section className="container-wrapper">
+      <section className="rail-wide flex-1">
         <div className="container mx-auto grid w-full max-w-2xl gap-6 py-12">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="grid gap-1">

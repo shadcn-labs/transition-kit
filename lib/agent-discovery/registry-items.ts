@@ -11,7 +11,7 @@ export const ITEM_GROUPS: { group: ItemGroup; title: string }[] = [
   { group: "page", title: "Page Transitions (View Transitions)" },
 ];
 
-/** Legacy core kept only for the hidden Pro Lightbox; it has no docs page. */
+/** Legacy core with no docs page. */
 const LEGACY_ITEM = "ui-transition";
 
 export const groupItems = (group: ItemGroup) =>

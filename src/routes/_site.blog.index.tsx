@@ -22,7 +22,7 @@ const BlogIndexPage = () => {
   const posts = useLoaderData({ from: "/_site/blog/" });
 
   return (
-    <div className="rail flex flex-1 flex-col">
+    <div className="rail-wide flex flex-1 flex-col">
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: ROUTES.HOME },

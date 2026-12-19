@@ -17,7 +17,7 @@ const TermsPage = () => (
   <LegalPage
     path={ROUTES.TERMS}
     title="Terms of Service"
-    updated={PRO_SALES_OPEN ? "Nov 19, 2026" : "Dec 17, 2026"}
+    updated={PRO_SALES_OPEN ? "Dec 19, 2026" : "Dec 17, 2026"}
     intro={
       <p>
         {SITE.NAME} is operated by {SITE.AUTHOR.NAME} (&ldquo;we&rdquo;,
@@ -71,7 +71,7 @@ const TermsPage = () => (
             methods, and its own terms apply to the transaction. Prices are
             shown on the <Link to={ROUTES.PRICING}>pricing page</Link> and may
             change for future purchases; changes never affect a period
-            you&apos;ve already paid for. Refunds follow our{" "}
+            you&apos;ve already paid for. All sales are final, as set out in our{" "}
             <Link to={ROUTES.REFUNDS}>refund policy</Link>.
           </p>
         </LegalSection>

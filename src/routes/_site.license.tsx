@@ -19,7 +19,7 @@ const LicensePage = () => (
   <LegalPage
     path={ROUTES.LICENSE}
     title="License"
-    updated={PRO_SALES_OPEN ? "Nov 19, 2026" : "Dec 17, 2026"}
+    updated={PRO_SALES_OPEN ? "Dec 19, 2026" : "Dec 17, 2026"}
     intro={
       <p>
         The {SITE.NAME} component library is open source under the MIT License.
@@ -85,7 +85,7 @@ const LicensePage = () => (
             </li>
           </ul>
           <p>
-            Refunds and cancellations are covered in the{" "}
+            All sales are final. Cancellations are covered in the{" "}
             <Link to={ROUTES.REFUNDS}>refund policy</Link> and{" "}
             <Link to={ROUTES.TERMS}>terms</Link>.
           </p>

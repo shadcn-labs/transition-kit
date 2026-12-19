@@ -42,7 +42,7 @@ export const LegalPage = ({
       ]}
     />
     <PageTransition>
-      <article className="container-wrapper">
+      <article className="rail-wide flex-1">
         <div className="container mx-auto w-full max-w-2xl py-12 md:py-16">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             {title}

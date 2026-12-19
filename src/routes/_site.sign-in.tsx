@@ -1,5 +1,6 @@
 import {
   createFileRoute,
+  Link,
   redirect,
   useLoaderData,
   useNavigate,
@@ -10,6 +11,7 @@ import { useState } from "react";
 
 import { Frame } from "@/components/frame";
 import { PageTransition } from "@/components/page-transition";
+import { ProBadge } from "@/components/pro-badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ROUTES } from "@/constants/routes";
@@ -94,20 +96,29 @@ const SignInPage = () => {
 
   return (
     <PageTransition>
-      <section className="container-wrapper flex flex-1">
+      <section className="rail-wide flex flex-1">
         <div className="container mx-auto flex flex-1 items-center justify-center py-16">
           <Frame
-            label="transition-kit Pro"
+            label={
+              <>
+                <h1 className="text-foreground text-sm font-semibold">
+                  Sign in
+                </h1>
+                <ProBadge />
+              </>
+            }
+            action={
+              <Button asChild size="xs" variant="ghost">
+                <Link to={ROUTES.PRICING}>See plans</Link>
+              </Button>
+            }
             className="w-full max-w-sm"
-            innerClassName="gap-6 p-6"
+            innerClassName="gap-5"
           >
-            <div className="grid gap-1.5">
-              <h1 className="text-xl font-semibold tracking-tight">Sign in</h1>
-              <p className="text-muted-foreground text-sm">
-                Pro follows the email you paid with. Sign in with it to get your
-                API key.
-              </p>
-            </div>
+            <p className="text-muted-foreground text-sm">
+              Use the email you paid with to get your API key and manage
+              billing.
+            </p>
             {configurationError ? (
               <p role="alert" className="text-muted-foreground text-sm">
                 {configurationError}

@@ -7,12 +7,6 @@ export interface ProCatalogItem {
 export const PRO_CATALOG: ProCatalogItem[] = [
   {
     description:
-      "A photo grid whose thumbnail grows into a full-screen viewer with an ambient backdrop, a filmstrip, slideshow, zoom and download, swipe and keyboard navigation that slide the way you move, and a fold back into place.",
-    name: "lightbox",
-    title: "Lightbox",
-  },
-  {
-    description:
       "Pages pinned to one printed map. Step back to see the whole island between its creases, drag to fold the sheet up or open it out, and pick a pin to fly down until its page fills the frame.",
     name: "motion/map-fold",
     title: "Map Fold",
