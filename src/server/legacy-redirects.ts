@@ -9,6 +9,7 @@ import { ROUTES } from "@/constants/routes";
  * - `/docs/components/<slug>`: View Transition UI components, rebuilt in
  *   Motion (`/docs/motion/<slug>`) or removed on 2026-12-17.
  * - Removed theme and page styles: their transition's overview.
+ * - Removed Motion components (`REMOVED_MOTION`): the Motion index.
  */
 
 const THEME = ROUTES.DOCS_THEME;
@@ -30,6 +31,24 @@ const THEME_CONTROLS = new Map<string, string>([
 const TEMPLATES = new Map<string, string>([["theme-toggles", TOGGLE_BUTTON]]);
 
 const REMOVED_DOCS = new Set(["browser-support", "edge-cases"]);
+
+/**
+ * Motion components that were removed. Listed by name, so an unknown or
+ * temporarily hidden `/docs/motion/<slug>` (a Pro page while sales are closed)
+ * still returns 404 instead of a permanent redirect.
+ */
+const REMOVED_MOTION = new Set([
+  "bloom-menu",
+  "kanban-board",
+  "magnetic-button",
+  "pull-to-refresh",
+  "snap-sheet",
+  "sortable-list",
+  "swipe-actions",
+  "swipe-deck",
+  "tilt-card",
+  "wheel-picker",
+]);
 
 /** Whether `path` (no trailing slash) is a docs page today. */
 export type DocExists = (path: string) => boolean;
@@ -70,7 +89,7 @@ const docsTarget = (
   if (section === "theme") {
     return themeTarget(exists, group);
   }
-  if (section === "motion" && group) {
+  if (section === "motion" && group && REMOVED_MOTION.has(group)) {
     return MOTION;
   }
   if (REMOVED_DOCS.has(section) && !group) {

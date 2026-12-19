@@ -12,6 +12,15 @@ import { homepageLinkHeader, routeRequest } from "@/src/server/request-routing";
 const handle = createStartHandler(defaultStreamHandler);
 
 const SITE_HOST = new URL(FALLBACK_SITE_ORIGIN).hostname;
+
+/** Decode like the router decodes the docs splat, keeping malformed escapes. */
+const decodeSegment = (segment: string) => {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+};
 const LEGACY_PREFIXES = [`${ROUTES.DOCS}/`, "/transition/", "/templates/"];
 
 /**
@@ -32,7 +41,11 @@ const redirectLegacyRequest = async (
     target = legacyRedirectTarget(url.pathname, (path) =>
       Boolean(
         source.getPage(
-          path.slice(ROUTES.DOCS.length).split("/").filter(Boolean)
+          path
+            .slice(ROUTES.DOCS.length)
+            .split("/")
+            .filter(Boolean)
+            .map(decodeSegment)
         )
       )
     );
