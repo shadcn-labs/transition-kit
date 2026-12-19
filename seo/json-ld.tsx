@@ -136,6 +136,32 @@ export const BlogPostingJsonLd = ({
   />
 );
 
+export const TechArticleJsonLd = ({
+  description,
+  path,
+  title,
+}: {
+  description?: string;
+  path: string;
+  title: string;
+}) => (
+  <JsonLdScript
+    data={{
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      author: AUTHOR,
+      description,
+      headline: title,
+      image: SITE.OG_IMAGE,
+      inLanguage: "en-US",
+      isPartOf: { "@type": "WebSite", name: SITE.NAME, url: SITE.URL },
+      mainEntityOfPage: `${SITE.URL}${path}`,
+      publisher: PUBLISHER,
+      url: `${SITE.URL}${path}`,
+    }}
+  />
+);
+
 export const JsonLdScripts = () => (
   <>
     <WebsiteJsonLd />

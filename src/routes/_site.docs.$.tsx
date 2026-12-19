@@ -27,7 +27,7 @@ import { getRawDoc } from "@/lib/docs.server";
 import { getPageMarkdownUrl, source } from "@/lib/source";
 import { absoluteUrl } from "@/lib/utils";
 import { mdxComponents } from "@/mdx-components";
-import { BreadcrumbJsonLd } from "@/seo/json-ld";
+import { BreadcrumbJsonLd, TechArticleJsonLd } from "@/seo/json-ld";
 import { createPageMetadata } from "@/seo/metadata";
 
 const mdxLoader = browserCollections.docs.createClientLoader<
@@ -129,6 +129,11 @@ const DocPage = () => {
   return (
     <DocsLayout>
       <BreadcrumbJsonLd items={breadcrumbs} />
+      <TechArticleJsonLd
+        description={doc.description}
+        path={page.url}
+        title={doc.seoTitle ?? doc.title}
+      />
 
       <DocsKeyboardShortcuts
         previous={neighbours.previous ? neighbours.previous.url : null}

@@ -11,7 +11,7 @@ const DESCRIPTION =
 
 const ComponentsPage = () => (
   <SectionPage
-    title="Components"
+    title="Animated UI Components"
     description={DESCRIPTION}
     path={ROUTES.COMPONENTS}
   >
@@ -25,6 +25,6 @@ export const Route = createFileRoute("/_site/components")({
     createPageMetadata({
       description: DESCRIPTION,
       path: ROUTES.COMPONENTS,
-      title: "Animated React Components",
+      title: "Animated UI Component Examples for shadcn/ui (Live Demos)",
     }),
 });
