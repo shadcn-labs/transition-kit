@@ -564,6 +564,17 @@ html:active-view-transition-type(nav-back)::view-transition-new(page) {
   }
 }
 
+/*
+ * Hero text: movement only. It stays at full opacity with no blur from the
+ * first paint, so the headline counts as painted (Largest Contentful Paint)
+ * immediately instead of after the fade.
+ */
+@keyframes rise-text {
+  from {
+    transform: translateY(14px);
+  }
+}
+
 @keyframes reveal {
   from {
     opacity: 0;
@@ -580,6 +591,11 @@ html:active-view-transition-type(nav-back)::view-transition-new(page) {
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 100ms);
+  }
+
+  .rise-text {
+    animation: rise-text 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: calc(var(--i, 0) * 90ms + 100ms);
   }
 

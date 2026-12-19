@@ -4,95 +4,45 @@ import { getBlogPosts } from "@/lib/blog";
 import { PRO_SALES_OPEN } from "@/lib/plans";
 import { source } from "@/lib/source";
 
+/**
+ * `lastModified` is set only where the real date is known (blog frontmatter).
+ * A request-time date tells Google that `lastmod` means nothing on this site,
+ * and Google ignores `changefreq` and `priority`, so neither is emitted.
+ */
 interface SitemapEntry {
-  changeFrequency: "monthly" | "weekly";
-  lastModified: Date;
-  priority: number;
+  lastModified?: Date;
   url: string;
 }
 
 export const sitemap = (): SitemapEntry[] => {
   const staticPages: SitemapEntry[] = [
-    {
-      changeFrequency: "monthly",
-      lastModified: new Date(),
-      priority: 1,
-      url: SITE.URL,
-    },
-    {
-      changeFrequency: "monthly",
-      lastModified: new Date(),
-      priority: 0.5,
-      url: `${SITE.URL}${ROUTES.SPONSOR}`,
-    },
-    ...[ROUTES.INTERACTIONS, ROUTES.COMPONENTS, ROUTES.TRANSITIONS].map(
-      (path) => ({
-        changeFrequency: "weekly" as const,
-        lastModified: new Date(),
-        priority: 0.9,
-        url: `${SITE.URL}${path}`,
-      })
-    ),
-    ...(PRO_SALES_OPEN
-      ? [
-          {
-            changeFrequency: "monthly" as const,
-            lastModified: new Date(),
-            priority: 0.7,
-            url: `${SITE.URL}${ROUTES.PRICING}`,
-          },
-        ]
-      : []),
-    {
-      changeFrequency: "monthly",
-      lastModified: new Date(),
-      priority: 0.3,
-      url: `${SITE.URL}${ROUTES.LICENSE}`,
-    },
-    {
-      changeFrequency: "monthly",
-      lastModified: new Date(),
-      priority: 0.2,
-      url: `${SITE.URL}${ROUTES.TERMS}`,
-    },
-    ...(PRO_SALES_OPEN
-      ? [
-          {
-            changeFrequency: "monthly" as const,
-            lastModified: new Date(),
-            priority: 0.2,
-            url: `${SITE.URL}${ROUTES.REFUNDS}`,
-          },
-        ]
-      : []),
-    {
-      changeFrequency: "monthly",
-      lastModified: new Date(),
-      priority: 0.2,
-      url: `${SITE.URL}${ROUTES.PRIVACY}`,
-    },
-  ];
+    ROUTES.HOME,
+    ROUTES.SPONSOR,
+    ROUTES.INTERACTIONS,
+    ROUTES.COMPONENTS,
+    ROUTES.TRANSITIONS,
+    ...(PRO_SALES_OPEN ? [ROUTES.PRICING] : []),
+    ROUTES.LICENSE,
+    ROUTES.TERMS,
+    ...(PRO_SALES_OPEN ? [ROUTES.REFUNDS] : []),
+    ROUTES.PRIVACY,
+  ].map((path) => ({
+    url: path === ROUTES.HOME ? SITE.URL : `${SITE.URL}${path}`,
+  }));
 
   const docPages: SitemapEntry[] = source.getPages().map((page) => ({
-    changeFrequency: "weekly",
-    lastModified: new Date(),
-    priority: page.url === ROUTES.DOCS ? 0.9 : 0.8,
     url: `${SITE.URL}${page.url}`,
   }));
 
   const posts = getBlogPosts();
   const blogPages: SitemapEntry[] = [
     {
-      changeFrequency: "weekly",
-      lastModified: posts[0] ? new Date(posts[0].data.date) : new Date(),
-      priority: 0.7,
+      lastModified: posts[0] ? new Date(posts[0].data.date) : undefined,
       url: `${SITE.URL}${ROUTES.BLOG}`,
     },
     ...posts.map(
       (post): SitemapEntry => ({
-        changeFrequency: "monthly",
         lastModified: new Date(post.data.updated ?? post.data.date),
-        priority: 0.8,
         url: `${SITE.URL}${post.url}`,
       })
     ),
@@ -126,10 +76,11 @@ export const GET = () => {
   const entries = sitemap()
     .map(
       (entry) => `<url>
-<loc>${escapeXml(entry.url)}</loc>
-<lastmod>${entry.lastModified.toISOString()}</lastmod>
-<changefreq>${entry.changeFrequency}</changefreq>
-<priority>${entry.priority}</priority>
+<loc>${escapeXml(entry.url)}</loc>${
+        entry.lastModified
+          ? `\n<lastmod>${entry.lastModified.toISOString()}</lastmod>`
+          : ""
+      }
 </url>`
     )
     .join("\n");

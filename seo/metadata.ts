@@ -90,7 +90,7 @@ export const createPageMetadata = ({
   };
 };
 
-const HOME_TITLE = `Animated shadcn Components for React, Built with Motion | ${SITE.NAME}`;
+const HOME_TITLE = `${SITE.NAME}: Animated shadcn/ui Components and View Transitions for React`;
 
 const siteHead = createPageMetadata({
   description: SITE.DESCRIPTION.LONG,
@@ -142,5 +142,16 @@ export const baseMetadata: PageHead = {
     { content: "yes", name: "apple-mobile-web-app-capable" },
     { content: "default", name: "apple-mobile-web-app-status-bar-style" },
     { content: SITE.NAME, name: "apple-mobile-web-app-title" },
+  ],
+};
+
+/** Head for the not-found page: no homepage title, canonical or social tags. */
+export const notFoundMetadata: PageHead = {
+  links: baseMetadata.links,
+  meta: [
+    { charSet: "utf-8" },
+    { content: "width=device-width, initial-scale=1", name: "viewport" },
+    { title: `Page not found | ${SITE.NAME}` },
+    { content: "noindex", name: "robots" },
   ],
 };
