@@ -62,7 +62,7 @@ export const NotFound = () => {
   const gameTransition = shouldReduceMotion ? { duration: 0 } : GAME_TRANSITION;
 
   return (
-    <main className="relative grid min-h-svh place-items-center overflow-hidden p-6 md:p-8">
+    <main className="rail-wide relative grid min-h-svh place-items-center overflow-hidden p-6 md:p-8">
       <Empty className="w-full max-w-md gap-6 p-0 md:hidden">
         <EmptyHeader className="w-full max-w-md">
           <EmptyMedia className="mb-3 w-full">

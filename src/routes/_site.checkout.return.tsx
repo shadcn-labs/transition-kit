@@ -87,7 +87,7 @@ const CheckoutReturnPage = () => {
 
   return (
     <PageTransition>
-      <section className="container-wrapper flex flex-1">
+      <section className="rail-wide flex flex-1">
         <div className="container mx-auto flex flex-1 items-center justify-center py-16">
           <Frame
             label="Checkout"

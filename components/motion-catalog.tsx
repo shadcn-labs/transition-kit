@@ -178,7 +178,7 @@ export const MotionCatalogSection = ({
   </div>
 );
 
-const ProDemoCard = ({ item }: { item: ProCatalogItem }) => {
+export const ProDemoCard = ({ item }: { item: ProCatalogItem }) => {
   const [ref, seen] = useSeen();
   const Demo = PRO_DEMOS[item.name];
   return (

@@ -2,7 +2,6 @@
   "title": "Transitions",
   "pages": [
     "index",
-    "lightbox",
     "theme-mode-switch",
     "theme-toggle-button",
     "theme-transition",

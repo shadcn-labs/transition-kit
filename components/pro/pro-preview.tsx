@@ -6,10 +6,16 @@ import { Suspense } from "react";
 import { ComponentPreview } from "@/components/component-preview";
 import { PRO_DEMOS } from "@/registry/pro/__index__";
 
-export const ProPreview = ({ name }: { name: string }) => {
+export const ProPreview = ({
+  name,
+  fill,
+}: {
+  name: string;
+  fill?: boolean;
+}) => {
   const Demo = PRO_DEMOS[name];
   return (
-    <ComponentPreview name={name}>
+    <ComponentPreview name={name} fill={fill}>
       {Demo ? (
         <Suspense fallback={null}>
           <Demo />

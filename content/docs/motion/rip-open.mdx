@@ -1,0 +1,104 @@
+---
+title: "Rip Open"
+seoTitle: "Rip Open: Torn Paper Preloader and Site Intro for React"
+description: "A site intro where an owl brings the two halves of your title together, then the whole screen tears in two like paper to show the page. A React component built with Motion, installed with the shadcn CLI."
+---
+
+<ProPreview fill name="motion/rip-open" />
+
+## Installation
+
+<ProInstall name="motion/rip-open" title="Rip Open" />
+
+## Usage
+
+```tsx
+import {
+  RipOpen,
+  RipOpenReveal,
+  RipOpenTitle,
+} from "@/components/motion/rip-open";
+```
+
+```tsx
+<RipOpen title={["Night", "Shift"]} caption={["Issue", "No. 12"]}>
+  <main>
+    <RipOpenTitle lines={["Harbours", "after dark"]} />
+    <RipOpenReveal>
+      <img src="/harbour.webp" alt="Boats resting in a harbour" />
+    </RipOpenReveal>
+  </main>
+</RipOpen>
+```
+
+Wrap a page in it to open a portfolio, a launch or a magazine issue. The intro plays once each time `RipOpen` mounts, so keep it in a layout that stays mounted, or render it only on a visitor's first page.
+
+The title is printed on the sheet, so it tears with the paper. `RipOpenTitle` and `RipOpenReveal` wait for the tear before they enter. For your own entrances, `useRipOpen()` turns `true` when the tear starts.
+
+The page behind is rendered from the start, but it can't be focused or scrolled until the sheet tears. Clicking anywhere, or pressing Enter on the focused sheet, skips to the tear. With reduced motion, the title shows briefly and the sheet fades.
+
+### Wait for loading
+
+Pass `ready` to hold the sheet closed. The owl keeps looking around until it turns `true`.
+
+```tsx
+<RipOpen title={["Night", "Shift"]} ready={!isLoading}>
+  ...
+</RipOpen>
+```
+
+### Colours
+
+```tsx
+<RipOpen
+  title={["Night", "Shift"]}
+  className="[--rip-open-core:#fff] [--rip-open-night:#10131f] [--rip-open-paper:#ff6f61]"
+/>
+```
+
+### Your own mascot
+
+`mascot` is called with where to look: `-1` for the left word, `1` for the right one. `awake` turns `false` when the two halves meet.
+
+```tsx
+<RipOpen
+  title={["Night", "Shift"]}
+  mascot={({ look, awake }) => <Logo tilt={look * 10} open={awake} />}
+/>
+```
+
+## API Reference
+
+### RipOpen
+
+| Prop        | Type                                       | Default        | Description                                        |
+| ----------- | ------------------------------------------ | -------------- | -------------------------------------------------- |
+| `title`     | `[string, string]`                         | -              | The two halves of the title.                       |
+| `caption`   | `[string, string]`                         | -              | A small line above the title, split the same way.  |
+| `ready`     | `boolean`                                  | `true`         | The sheet stays whole until this is `true`.        |
+| `contained` | `boolean`                                  | `false`        | Covers the parent box instead of the whole screen. |
+| `mascot`    | `(state: RipOpenMascotState) => ReactNode` | owl            | Replaces the owl.                                  |
+| `skipLabel` | `string`                                   | `"Skip intro"` | Label of the button that skips to the tear.        |
+| `onTear`    | `() => void`                               | -              | Called when the sheet starts to tear.              |
+| `onOpen`    | `() => void`                               | -              | Called when the page is fully uncovered.           |
+
+All other props are passed to the root `div`.
+
+### RipOpenTitle
+
+| Prop    | Type          | Default | Description                                  |
+| ------- | ------------- | ------- | -------------------------------------------- |
+| `lines` | `ReactNode[]` | -       | Heading lines, revealed one after the other. |
+| `delay` | `number`      | `0.75`  | Seconds to wait after the tear starts.       |
+
+Renders an `h1`.
+
+### RipOpenReveal
+
+| Prop    | Type     | Default | Description                            |
+| ------- | -------- | ------- | -------------------------------------- |
+| `delay` | `number` | `0.9`   | Seconds to wait after the tear starts. |
+
+## Credits
+
+Inspired by the opening transition of [quynh.moe](https://quynh.moe/).

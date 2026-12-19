@@ -10,31 +10,30 @@ import { createPageMetadata } from "@/seo/metadata";
 
 const metadata = createPageMetadata({
   description:
-    "Refunds for transition-kit Pro: a full refund within 14 days if no Pro source has been installed, and how to request one.",
+    "All transition-kit Pro sales are final. How cancelling works, and what to do about a billing mistake.",
   path: ROUTES.REFUNDS,
   title: "Refund Policy",
 });
 
-const refundSubject = encodeURIComponent("Refund request");
+const billingSubject = encodeURIComponent("Billing mistake");
 
 const RefundsPage = () => (
   <LegalPage
     path={ROUTES.REFUNDS}
     title="Refund Policy"
-    updated="Nov 19, 2026"
+    updated="Dec 19, 2026"
     intro={
       <p>
         transition-kit Pro is sold by {SITE.AUTHOR.NAME}, with Dodo Payments as
-        merchant of record. Because Pro gives you source code you keep, refunds
-        depend on whether you&apos;ve installed it yet.
+        merchant of record. Because Pro gives you source code you keep, we
+        don&apos;t offer refunds.
       </p>
     }
   >
     <Frame label="The short version" innerClassName="text-foreground">
       <p>
-        Full refund within 14 days of a payment, as long as you haven&apos;t
-        installed any Pro source since that payment. Billing mistakes and
-        duplicate charges are always refunded.
+        All sales are final. We don&apos;t offer refunds on Pro, Lifetime or
+        Team, so try the free live previews before you buy.
       </p>
     </Frame>
     <LegalSection title="Pro Annual (subscription)">
@@ -46,10 +45,9 @@ const RefundsPage = () => (
           for.
         </li>
         <li>
-          Cancelling doesn&apos;t refund the current period. If you ask within
-          14 days of the first payment or a renewal and haven&apos;t installed
-          Pro source since that payment, we&apos;ll refund it in full and end
-          Pro access.
+          Cancelling doesn&apos;t refund the current year, and renewals
+          aren&apos;t refunded. Cancel before your renewal date to avoid the
+          next charge.
         </li>
         <li>
           Pro components you installed while subscribed stay in your projects.
@@ -58,38 +56,20 @@ const RefundsPage = () => (
       </ul>
     </LegalSection>
     <LegalSection title="Lifetime and Team (one-time)">
-      <ul>
-        <li>
-          Request a refund within 14 days of purchase. It&apos;s granted in full
-          if no Pro source has been installed with your account&apos;s API key
-          (or, for Team, the shared team key).
-        </li>
-        <li>
-          After 14 days, or once Pro source has been installed, one-time
-          purchases are final.
-        </li>
-        <li>
-          A refund ends Pro access for you, or for everyone on a Team license,
-          and the API key stops installing Pro components.
-        </li>
-      </ul>
+      <p>
+        One-time purchases are final, whether or not you&apos;ve installed any
+        Pro source. This includes unused Team seats.
+      </p>
     </LegalSection>
-    <LegalSection title="How to request a refund">
-      <ol>
-        <li>
-          Email{" "}
-          <a href={`mailto:${LINK.EMAIL}?subject=${refundSubject}`}>
-            {LINK.EMAIL}
-          </a>{" "}
-          from your account&apos;s email address, with your order or invoice ID
-          from the Dodo Payments receipt.
-        </li>
-        <li>We reply within 3 business days.</li>
-        <li>
-          Approved refunds are issued through Dodo Payments to your original
-          payment method and usually arrive within 5–10 business days.
-        </li>
-      </ol>
+    <LegalSection title="Billing mistakes">
+      <p>
+        If you were charged twice or charged the wrong amount, email{" "}
+        <a href={`mailto:${LINK.EMAIL}?subject=${billingSubject}`}>
+          {LINK.EMAIL}
+        </a>{" "}
+        with your order or invoice ID from the Dodo Payments receipt, and
+        we&apos;ll correct it.
+      </p>
     </LegalSection>
     <LegalSection title="Chargebacks">
       <p>
@@ -101,7 +81,7 @@ const RefundsPage = () => (
     <LegalSection title="Your consumer rights">
       <p>
         Nothing here limits rights you have under the consumer laws where you
-        live.
+        live, including any right to a refund the law gives you.
       </p>
     </LegalSection>
   </LegalPage>

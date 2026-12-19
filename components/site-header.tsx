@@ -12,7 +12,6 @@ import { MobileNav } from "@/components/mobile-nav";
 import { NavItemGithub } from "@/components/nav-item-github";
 import { useSiteData } from "@/components/site-data";
 import { SiteSettings } from "@/components/site-settings";
-import { SponsorLink } from "@/components/sponsor-link";
 import { Button } from "@/components/ui/button";
 import { LINK } from "@/constants/links";
 import { ROUTES } from "@/constants/routes";
@@ -21,13 +20,14 @@ import { SITE_SECTIONS } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  ...SITE_SECTIONS.map(({ docs, href, label }) => ({
-    href,
-    label,
-    match: [href, ...docs],
-  })),
+  ...SITE_SECTIONS.filter(({ href }) => href !== ROUTES.TRANSITIONS).map(
+    ({ docs, href, label }) => ({
+      href,
+      label,
+      match: [href, ...docs],
+    })
+  ),
   { href: ROUTES.DOCS, label: "Docs", match: [ROUTES.DOCS] },
-  { href: ROUTES.BLOG, label: "Blog", match: [ROUTES.BLOG] },
   ...(PRO_SALES_OPEN ? [{ href: ROUTES.PRICING, label: "Pricing" }] : []),
 ];
 
@@ -94,9 +94,6 @@ export const SiteHeader = () => {
               <AccountButton />
             </div>
           ) : null}
-          <div className={cn(CELL, "hidden px-2 sm:flex")}>
-            <SponsorLink />
-          </div>
         </div>
       </div>
     </header>
