@@ -1,0 +1,270 @@
+---
+title: "Framer Motion with shadcn/ui: A Guide to Motion for React"
+seoTitle: "Framer Motion and shadcn/ui: Motion for React Guide"
+description: Use Framer Motion, now Motion, with shadcn/ui. Migrate to motion/react, respect reduced motion, and animate exits, layout and shared elements with layoutId.
+date: "2026-12-20"
+author: Abdullah Mukadam
+---
+
+import { MorphingPopoverDemo } from "@/examples/motion/morphing-popover-demo";
+
+shadcn/ui gives you accessible, unstyled-by-default components that you own. What it doesn't give you is much motion: dialogs fade, accordions slide, and that's about it. For anything richer, most shadcn projects reach for **Framer Motion**.
+
+Framer Motion has a new name, though. In late 2024 it became [Motion](https://motion.dev), an independent library published as the `motion` package and imported from `motion/react`. The API you know is the same.
+
+<ComponentPreview name="motion/morphing-popover">
+  <MorphingPopoverDemo />
+</ComponentPreview>
+
+This guide covers using Motion with shadcn/ui in 2026:
+
+1. Migrate from Framer Motion to Motion
+2. Add Motion to a shadcn/ui project
+3. Respect reduced motion with `MotionConfig`
+4. Animate enter and exit with `AnimatePresence`
+5. Animate size and position with `layout`
+6. Move shared elements with `layoutId`
+7. The pattern transition-kit's components follow
+
+## Framer Motion to Motion migration
+
+For most apps the migration is a package swap and a find-and-replace on imports:
+
+```bash
+npm uninstall framer-motion
+npm install motion
+```
+
+```tsx
+// Before
+import { AnimatePresence, motion } from "framer-motion";
+
+// After
+import { AnimatePresence, motion } from "motion/react";
+```
+
+`motion.div`, `AnimatePresence`, `MotionConfig`, `LayoutGroup`, `useMotionValue`, `useTransform`, `useReducedMotion` and `animate` all keep their names. Search your codebase for `"framer-motion"`, swap it for `"motion/react"`, and run your type checker.
+
+## Add Motion to a shadcn/ui project
+
+Motion components use browser APIs and React state, so any file that renders them needs `"use client"` in frameworks with Server Components, such as the Next.js App Router.
+
+You don't need to rewrite shadcn components to animate them. Reuse their styles on a `motion` element. shadcn's `button.tsx` exports `buttonVariants`, so a pressable button is a few lines:
+
+```tsx title="components/pressable-button.tsx"
+"use client";
+
+import { motion } from "motion/react";
+import type { HTMLMotionProps } from "motion/react";
+
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+export const PressableButton = ({
+  className,
+  ...props
+}: HTMLMotionProps<"button">) => (
+  <motion.button
+    type="button"
+    whileTap={{ scale: 0.96 }}
+    className={cn(buttonVariants({ variant: "outline" }), className)}
+    {...props}
+  />
+);
+```
+
+The styles stay in Tailwind and your theme tokens. Motion only adds the press.
+
+## Respect reduced motion with MotionConfig
+
+Some users ask their operating system for less motion. Motion can honour that for every animation below it in the tree:
+
+```tsx title="components/providers.tsx"
+"use client";
+
+import { MotionConfig } from "motion/react";
+import type { ReactNode } from "react";
+
+export const Providers = ({ children }: { children: ReactNode }) => (
+  <MotionConfig reducedMotion="user">{children}</MotionConfig>
+);
+```
+
+With `reducedMotion="user"`, Motion turns off transform and layout animations when the user's reduced motion setting is on. Opacity, colour and other animations still run, so things fade rather than fly.
+
+That covers declarative animations. Motion values you set yourself, and calls to `animate()`, don't go through `MotionConfig`, so check the setting with `useReducedMotion`:
+
+```tsx
+import { animate, useReducedMotion } from "motion/react";
+
+const reduceMotion = useReducedMotion();
+
+const shake = (element: HTMLElement) => {
+  if (!reduceMotion) {
+    animate(element, { x: [0, -7, 6, -4, 3, 0] }, { duration: 0.4 });
+  }
+};
+```
+
+That snippet is the rejected-file shake from transition-kit's [Prompt Composer](/docs/motion/prompt-composer), which skips it for users who prefer reduced motion.
+
+## Animate enter and exit with AnimatePresence
+
+React removes an element as soon as it leaves the tree, so there's nothing left to animate out. `AnimatePresence` keeps its direct children mounted until their `exit` animation finishes:
+
+```tsx
+<AnimatePresence>
+  {open && (
+    <motion.div
+      key="panel"
+      initial={{ opacity: 0, y: -4 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -4 }}
+      className="bg-popover rounded-lg border p-4"
+    >
+      Saved to your drafts.
+    </motion.div>
+  )}
+</AnimatePresence>
+```
+
+Changing a child's `key` also counts as one leaving and another entering, which is how to swap content. With `mode="popLayout"`, the old one is taken out of the layout straight away, so the new one doesn't wait or get pushed:
+
+```tsx
+<AnimatePresence initial={false} mode="popLayout">
+  <motion.span
+    key={saved ? "saved" : "save"}
+    initial={{ filter: "blur(4px)", opacity: 0, y: 10 }}
+    animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+    exit={{ filter: "blur(4px)", opacity: 0, y: -10 }}
+  >
+    {saved ? "Saved" : "Save"}
+  </motion.span>
+</AnimatePresence>
+```
+
+`initial={false}` skips the enter animation on first render. transition-kit's [Hold Button](/docs/motion/hold-button) swaps its label this way when a hold completes.
+
+## Animate size and position with layout
+
+Add the `layout` prop and Motion animates any change to an element's size or position, however it was caused: new content, a class change or a sibling being removed.
+
+```tsx
+<motion.div layout style={{ borderRadius: 12 }} className="bg-card border p-4">
+  {expanded ? <FullDetails /> : <Summary />}
+</motion.div>
+```
+
+Layout animations use transforms, which would stretch corners mid-animation. Setting `borderRadius` in `style`, as above, lets Motion correct it. transition-kit's sliding pills and its Morphing Popover surface set their radius this way.
+
+For the common case of opening and closing a panel, you don't need `layout` at all. Motion can animate `height` to `"auto"`:
+
+```tsx
+<motion.div
+  initial={false}
+  animate={open ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+  className="overflow-hidden"
+>
+  {children}
+</motion.div>
+```
+
+That's the core of transition-kit's [Accordion](/docs/motion/accordion). The [shadcn accordion animation guide](/blog/shadcn-accordion-animation) compares it with the default keyframe approach.
+
+## Move shared elements with layoutId
+
+Give two elements the same `layoutId`, render only one at a time, and Motion animates from the old one to the new one. It's the classic sliding tab indicator:
+
+```tsx
+const id = useId();
+
+<LayoutGroup id={id}>
+  <div role="tablist" className="bg-muted inline-flex rounded-lg p-0.5">
+    {tabs.map((tab) => (
+      <button
+        key={tab}
+        type="button"
+        role="tab"
+        aria-selected={tab === active}
+        onClick={() => setActive(tab)}
+        className="relative px-3 py-1.5 text-sm font-medium"
+      >
+        {tab === active && (
+          <motion.span
+            layoutId="pill"
+            style={{ borderRadius: 6 }}
+            className="bg-background absolute inset-0 shadow-sm"
+          />
+        )}
+        <span className="relative">{tab}</span>
+      </button>
+    ))}
+  </div>
+</LayoutGroup>;
+```
+
+`layoutId`s are global. Two tab bars on one page would both use `"pill"` and the indicator would jump between them. Wrapping each instance in `<LayoutGroup id={...}>` with a value from `useId()` namespaces its ids. That's exactly what transition-kit's [Expandable Tabs](/docs/motion/expandable-tabs), [Filter Grid](/docs/motion/filter-grid) and [Morphing Popover](/docs/motion/morphing-popover) do.
+
+## How transition-kit components use Motion
+
+Each Motion component in [transition-kit](/docs/motion) is a single file (Prompt Composer builds on Prompt Input) that follows shadcn's conventions and the same few Motion rules:
+
+```tsx
+"use client";
+
+import { MotionConfig, motion } from "motion/react";
+import * as React from "react";
+
+import { cn } from "@/lib/utils";
+
+const SPRING = { bounce: 0.2, duration: 0.4, type: "spring" } as const;
+
+const Example = ({ className, ...props }: React.ComponentProps<"div">) => (
+  <MotionConfig reducedMotion="user" transition={SPRING}>
+    <div
+      data-slot="example"
+      className={cn("rounded-lg", className)}
+      {...props}
+    />
+  </MotionConfig>
+);
+
+export { Example };
+```
+
+- **A named spring at the top.** Springs are described by `duration` and `bounce`, which are easier to tune than stiffness and damping. To change a component's feel, edit that constant.
+- **Its own `MotionConfig`.** Components wrap themselves in `reducedMotion="user"`, so they behave even if your app has no provider, and set their default transition there.
+- **`useReducedMotion` for pointer-driven motion.** Drag stretch, shakes and other motion values check the setting directly.
+- **shadcn conventions.** `"use client"`, `cn`, theme tokens, `data-slot` on parts, props spread onto the root and named exports.
+
+Install one to see the pattern in your own project. The CLI adds `motion` for you:
+
+<InstallCommand name="motion/morphing-popover" />
+
+Set up the [registry](/docs/registry) first if you haven't, as described in the [installation guide](/docs/installation).
+
+## Motion or View Transitions?
+
+Motion isn't the only way to animate shadcn/ui anymore. React 19.3's `<ViewTransition>` handles enter, exit and shared elements with plain CSS and no runtime, and it's the better fit for theme switches and page transitions. Motion still wins for gestures, interruptible springs and scroll-linked effects. [shadcn animations without Framer Motion](/blog/shadcn-animations-without-framer-motion) compares the two side by side.
+
+## FAQ
+
+### Is Framer Motion the same as Motion?
+
+Yes. Framer Motion was renamed Motion. Install the `motion` package and import from `motion/react`; the components and hooks have the same names.
+
+### Do I have to change my animations when migrating?
+
+Usually not. For most code, changing the import path is the whole migration.
+
+### Does Motion work with React 19?
+
+Yes. transition-kit's Motion components run on React 19, and the shadcn CLI installs `motion` alongside them.
+
+### Why does my layoutId animation jump between components?
+
+Two mounted elements share a `layoutId`. Render only one at a time, and wrap each component instance in a `LayoutGroup` with a unique `id`.
+
+### Does MotionConfig reducedMotion disable all animation?
+
+No. With `"user"`, it disables transform and layout animations when the user prefers reduced motion. Opacity and colour changes still play.
