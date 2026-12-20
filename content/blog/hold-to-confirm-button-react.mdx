@@ -1,0 +1,201 @@
+---
+title: "Hold to Confirm Button in React: Press and Hold to Delete"
+seoTitle: "Hold to Confirm Button in React: shadcn Hold Button"
+description: Build a hold to confirm button in React and shadcn/ui. Press and hold to delete, with keyboard support, a screen reader announcement and reduced motion.
+date: "2026-12-20"
+author: Abdullah Mukadam
+---
+
+import { HoldButtonDemo } from "@/examples/motion/hold-button-demo";
+
+Destructive actions need friction. The usual answer is a confirmation dialog: click Delete, read "Are you sure?", click Delete again. It works, but it interrupts the user, and people learn to click through it without reading.
+
+A **hold to confirm button** puts the friction in the gesture instead. The user presses and holds, a fill sweeps across the button, and the action only runs once the fill completes. Let go early and nothing happens.
+
+<ComponentPreview name="motion/hold-button">
+  <HoldButtonDemo />
+</ComponentPreview>
+
+This guide shows how to add one to a React and shadcn/ui app with transition-kit's [Hold Button](/docs/motion/hold-button):
+
+1. When to use hold to confirm instead of a dialog
+2. Install the shadcn hold button
+3. Press and hold to delete
+4. Run an async action when the hold completes
+5. Keyboard access, screen readers and reduced motion
+
+## Hold to confirm or a confirm dialog?
+
+Both protect against accidents. They suit different situations:
+
+| Situation                                                  | Hold to confirm | Confirm dialog |
+| ---------------------------------------------------------- | --------------- | -------------- |
+| The action is clear from the button label                  | Yes             | Overkill       |
+| The user needs to read consequences or type a name         | No              | Yes            |
+| The action sits in a dense list, like deleting a row       | Yes             | Interrupts     |
+| The action is irreversible and affects other people        | Not alone       | Yes            |
+| You want the user to stay in context                       | Yes             | No             |
+
+A good rule: if the label says everything the user needs to know ("Hold to delete draft"), a hold is enough. If they need to read something first, such as how many files will go or who loses access, use a dialog. And wherever you can, offer an undo as well. Neither pattern replaces it.
+
+## Prerequisites
+
+- React and React DOM **19** or later
+- A project with shadcn/ui and Tailwind CSS
+- The [transition-kit registry](/docs/registry) in `components.json`. The [installation guide](/docs/installation) walks through it.
+
+## Install the shadcn hold button
+
+The Hold Button is built with [Motion](https://motion.dev). The shadcn CLI copies it to `components/motion/hold-button.tsx` and adds the `motion` package:
+
+<InstallCommand name="motion/hold-button" />
+
+## Press and hold to delete
+
+The minimum is a label, a variant and what to run on completion:
+
+```tsx
+import { HoldButton } from "@/components/motion/hold-button";
+
+<HoldButton variant="destructive" onComplete={deleteProject}>
+  Hold to delete
+</HoldButton>;
+```
+
+Holding wipes a filled copy of the label across the button from left to right. Because the fill is a second copy of the label rather than a bar behind it, the text stays readable right over the edge of the fill. Let go before the end and the fill springs back to empty.
+
+When the hold completes, `onComplete` runs and the label changes to `completedChildren`, which defaults to `"Done"`. After `resetAfter` milliseconds, 2000 by default, the button is ready again.
+
+### Tune the hold
+
+Four props cover most needs:
+
+| Prop                | Default     | What it does                                        |
+| ------------------- | ----------- | --------------------------------------------------- |
+| `holdDuration`      | `1200`      | How long to hold, in ms                             |
+| `completedChildren` | `"Done"`    | The label once the hold completes                   |
+| `resetAfter`        | `2000`      | Ms before it resets; `false` keeps it done          |
+| `variant`           | `"default"` | `"default"` or `"destructive"` colours for the fill |
+
+Icons work in both labels:
+
+```tsx
+import { CheckIcon, Trash2Icon } from "lucide-react";
+
+<HoldButton
+  variant="destructive"
+  holdDuration={1000}
+  completedChildren={
+    <>
+      <CheckIcon />
+      Deleted
+    </>
+  }
+  onComplete={deleteProject}
+>
+  <Trash2Icon />
+  Hold to delete
+</HoldButton>;
+```
+
+Pick a duration that feels deliberate without being a chore. Around one second works for most destructive actions. Much shorter and it's easy to trigger by accident; much longer and users let go, thinking it's broken.
+
+Use the `"default"` variant for confirmations that aren't destructive, such as "Hold to publish". All other props, including `className`, go to the underlying `motion.button`.
+
+## Run an async action when the hold completes
+
+`onComplete` takes no arguments and returns nothing, so you start your own async work from it. This is your app code, not part of the component. Here `deleteProject` is a server action or API call that returns a promise:
+
+```tsx title="components/delete-project-button.tsx"
+"use client";
+
+import { useTransition } from "react";
+
+import { HoldButton } from "@/components/motion/hold-button";
+import { deleteProject } from "@/lib/projects";
+
+export const DeleteProjectButton = ({ id }: { id: string }) => {
+  const [pending, startTransition] = useTransition();
+
+  return (
+    <HoldButton
+      variant="destructive"
+      disabled={pending}
+      resetAfter={false}
+      completedChildren="Deleting..."
+      onComplete={() => {
+        startTransition(async () => {
+          await deleteProject(id);
+        });
+      }}
+    >
+      Hold to delete project
+    </HoldButton>
+  );
+};
+```
+
+`resetAfter={false}` keeps the button in its completed state, so nobody can start a second delete while the first is in flight. If the button becomes `disabled` during a hold, the hold is cancelled and the fill springs back, and a hold that completes while the button is disabled doesn't call `onComplete`.
+
+## How the hold works
+
+Under the hood, the progress is a Motion value animated from 0 to 1 with linear easing over `holdDuration`. That value drives a `clip-path: inset(...)` on the filled copy of the label, so no layout changes while the user holds. The button also scales down slightly while held, which makes the press feel physical.
+
+A hold starts on the primary pointer button and captures the pointer. It's cancelled when the pointer is released, leaves the button, or is cancelled by the browser, and when the button loses focus. The button uses `touch-none` and `select-none`, so a long press on a touch screen doesn't scroll the page or select the label.
+
+## Keyboard access for a hold button
+
+A press-and-hold gesture has to work without a mouse. Holding **Space** or **Enter** works the same as holding the pointer: key-down starts the hold, key-up before the end cancels it, and auto-repeat from a held key is ignored, so the hold doesn't restart. The button keeps the standard visible focus ring.
+
+## Screen readers
+
+When the hold completes, a visually hidden live region announces "Confirmed", so screen reader users hear that the action went through.
+
+The button can't announce that it needs holding, though: to assistive technology it's an ordinary button. Say it in the label ("Hold to delete") and, for extra clarity, link a visible hint with `aria-describedby`:
+
+```tsx
+<div className="flex flex-col items-start gap-1.5">
+  <HoldButton
+    variant="destructive"
+    aria-describedby="delete-hint"
+    onComplete={deleteProject}
+  >
+    Hold to delete
+  </HoldButton>
+  <p id="delete-hint" className="text-muted-foreground text-xs">
+    Press and hold, or hold Space, for one second.
+  </p>
+</div>
+```
+
+## Reduced motion
+
+The component is wrapped in `<MotionConfig reducedMotion="user">`. When a user asks their OS for less motion, Motion skips the transform animations: the press scale and the label sliding between its idle and completed text.
+
+The fill keeps running. It isn't decoration: it's the progress indicator that tells the user how long to keep holding, and it doesn't move anything across the screen, it only reveals the filled label in place.
+
+## More interactions
+
+The Hold Button sits in transition-kit's [Interactions](/interactions), components driven by a gesture. For animated controls elsewhere in your app, see the [shadcn accordion animation guide](/blog/shadcn-accordion-animation), and [Framer Motion with shadcn/ui](/blog/framer-motion-shadcn) for the Motion patterns behind all of them.
+
+## FAQ
+
+### How do I make a press and hold button in React?
+
+Animate a progress value while the pointer or key is down, cancel it on release, and run the action when it reaches the end. transition-kit's Hold Button does this with Motion, and installs with `npx shadcn@latest add @transition-kit/motion/hold-button`.
+
+### Is hold to confirm accessible?
+
+It can be. This one works with Space and Enter, keeps a visible focus ring and announces completion to screen readers. Make the hold requirement clear in the label or a described-by hint.
+
+### Can I change how long the user has to hold?
+
+Yes, with `holdDuration` in milliseconds. The default is 1200.
+
+### Can the button stay in its confirmed state?
+
+Pass `resetAfter={false}`. The button keeps showing `completedChildren` until it remounts.
+
+### Does it work on mobile?
+
+Yes. It listens to pointer events, which cover touch, and blocks scrolling and text selection while you hold it.

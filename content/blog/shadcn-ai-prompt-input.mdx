@@ -1,0 +1,305 @@
+---
+title: "shadcn AI Prompt Input: An Animated Chat Input Component for React"
+seoTitle: "shadcn AI Prompt Input: Chat Input Component for React"
+description: Add a shadcn AI prompt input to a React chat app: an auto-growing textarea, attachments, a model picker and a send button that becomes stop.
+date: "2026-12-20"
+author: Abdullah Mukadam
+---
+
+import { PromptInputDemo } from "@/examples/motion/prompt-input-demo";
+
+Every AI app ends up building the same box: a textarea that grows as you type, a send button, somewhere to attach files and a way to pick the model. Then the details pile up. Enter should send but Shift+Enter shouldn't. The send button has to become a stop button while the reply streams. Removing an attachment shouldn't drop keyboard focus on the floor.
+
+shadcn/ui doesn't ship an **AI chat input component**, so most teams hand-roll one from a `Textarea` and a `Button`. This guide uses transition-kit's [Prompt Input](/docs/motion/prompt-input) instead, a set of composable parts in the shadcn style, built with Motion.
+
+<ComponentPreview name="motion/prompt-input">
+  <PromptInputDemo />
+</ComponentPreview>
+
+You'll learn how to:
+
+1. Install the shadcn AI prompt input
+2. Build a minimal chat input
+3. Wire it to a streaming submit handler
+4. Add attachments, tools and a model picker
+5. Upgrade to drag and drop with Prompt Composer
+6. Keep it accessible
+
+## What an AI chat input needs
+
+Before writing code, here is the checklist a production prompt box has to meet:
+
+- A textarea that grows with its content up to a limit, then scrolls
+- Enter to send, Shift+Enter for a new line, and no accidental send while an IME is composing text
+- A send button that's disabled for an empty prompt
+- A loading state where send turns into stop
+- Attachments that can be added and removed with the keyboard
+- An optional model picker and tool switcher
+
+Prompt Input covers all of these. What it doesn't do is talk to a model: it gives you the text in `onSubmit` and leaves the request to your app.
+
+## Prerequisites
+
+- React and React DOM **19** or later
+- A project with shadcn/ui and Tailwind CSS
+- The [transition-kit registry](/docs/registry) in `components.json`, as described in the [installation guide](/docs/installation)
+
+## Install the shadcn AI prompt input
+
+<InstallCommand name="motion/prompt-input" />
+
+The CLI copies the parts to `components/motion/prompt-input.tsx` and adds the `motion` and `lucide-react` packages.
+
+## A minimal AI chat input
+
+The smallest useful input is a root, a body, a textarea and a submit button:
+
+```tsx
+import {
+  PromptInput,
+  PromptInputBody,
+  PromptInputSubmit,
+  PromptInputTextarea,
+  PromptInputToolbar,
+} from "@/components/motion/prompt-input";
+
+<PromptInput onSubmit={(prompt) => console.log(prompt)}>
+  <PromptInputBody>
+    <PromptInputTextarea aria-label="Message" placeholder="Ask anything..." />
+    <PromptInputToolbar>
+      <PromptInputSubmit />
+    </PromptInputToolbar>
+  </PromptInputBody>
+</PromptInput>;
+```
+
+`PromptInput` renders a `<form>`. Pressing Enter or the send button calls `onSubmit` with the prompt, and because this input is uncontrolled, it clears itself afterwards. The textarea grows up to `maxHeight` (240px by default) and then scrolls.
+
+Pass `value` and `onValueChange` to control it instead. A controlled input doesn't clear itself, so reset your state in `onSubmit`.
+
+## Wire it to a streaming handler
+
+The component is not tied to any AI SDK. It needs three things from you: a function to call on submit, a `loading` flag and an `onStop` callback. Any client that gives you those fits.
+
+The hook below is **your app code, not part of the component**. It posts the prompt to your own `/api/chat` route, reads the response as a text stream and cancels it with an `AbortController`:
+
+```tsx title="hooks/use-chat-stream.ts"
+import { useRef, useState } from "react";
+
+export const useChatStream = () => {
+  const [reply, setReply] = useState("");
+  const [loading, setLoading] = useState(false);
+  const controller = useRef<AbortController | null>(null);
+
+  const send = async (prompt: string) => {
+    controller.current = new AbortController();
+    setReply("");
+    setLoading(true);
+    try {
+      const response = await fetch("/api/chat", {
+        body: JSON.stringify({ prompt }),
+        headers: { "Content-Type": "application/json" },
+        method: "POST",
+        signal: controller.current.signal,
+      });
+      if (!response.body) {
+        return;
+      }
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) {
+          break;
+        }
+        setReply((text) => text + decoder.decode(value, { stream: true }));
+      }
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === "AbortError")) {
+        throw error;
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const stop = () => controller.current?.abort();
+
+  return { loading, reply, send, stop };
+};
+```
+
+Connect it to the input:
+
+```tsx title="components/chat.tsx"
+"use client";
+
+import { useState } from "react";
+
+import {
+  PromptInput,
+  PromptInputBody,
+  PromptInputSubmit,
+  PromptInputTextarea,
+  PromptInputToolbar,
+} from "@/components/motion/prompt-input";
+import { useChatStream } from "@/hooks/use-chat-stream";
+
+export const Chat = () => {
+  const [prompt, setPrompt] = useState("");
+  const { loading, reply, send, stop } = useChatStream();
+
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="whitespace-pre-wrap">{reply}</p>
+      <PromptInput
+        value={prompt}
+        onValueChange={setPrompt}
+        loading={loading}
+        onStop={stop}
+        onSubmit={(value) => {
+          setPrompt("");
+          send(value);
+        }}
+      >
+        <PromptInputBody>
+          <PromptInputTextarea
+            aria-label="Message"
+            placeholder="Ask anything..."
+          />
+          <PromptInputToolbar>
+            <PromptInputSubmit />
+          </PromptInputToolbar>
+        </PromptInputBody>
+      </PromptInput>
+    </div>
+  );
+};
+```
+
+While `loading` is true, the send arrow turns into a stop square with a spinner around it, and pressing it calls `onStop`. If you pass `loading` without `onStop`, the button stays disabled until loading ends. Submitting is blocked while loading, so a second Enter can't start a second request.
+
+## Add attachments, tools and a model picker
+
+The toolbar takes more parts. They're all optional:
+
+```tsx
+<PromptInput
+  value={prompt}
+  onValueChange={setPrompt}
+  onSubmit={submit}
+  loading={loading}
+  onStop={stop}
+  allowEmpty={files.length > 0}
+>
+  <PromptInputAttachments>
+    {files.map((file) => (
+      <PromptInputAttachment
+        key={file.id}
+        name={file.name}
+        icon={<FileTextIcon />}
+        onRemove={() => remove(file.id)}
+      />
+    ))}
+  </PromptInputAttachments>
+  <PromptInputBody>
+    <PromptInputTextarea aria-label="Message" placeholder="Ask anything..." />
+    <PromptInputToolbar>
+      <PromptInputFileButton onFiles={addFiles} />
+      <PromptInputTools aria-label="Task" value={tool} onValueChange={setTool}>
+        <PromptInputTool value="summarize" label="Summarize">
+          <ListChecksIcon />
+        </PromptInputTool>
+        <PromptInputTool value="translate" label="Translate">
+          <LanguagesIcon />
+        </PromptInputTool>
+      </PromptInputTools>
+      <PromptInputModelSelect
+        models={models}
+        value={model}
+        onValueChange={setModel}
+      />
+      <PromptInputSubmit />
+    </PromptInputToolbar>
+  </PromptInputBody>
+</PromptInput>
+```
+
+You own `files`, `tool` and `model` in state, and send them along with the prompt in your own `submit`. A few details worth knowing:
+
+- **Attachments** need a stable `key` so they can fold away when removed. The row opens with the first chip and closes after the last.
+- **`allowEmpty`** lets the user send files with no text.
+- **`PromptInputFileButton`** opens a file picker and calls `onFiles` with an array of `File` objects. It also takes `accept` and `multiple`.
+- **`PromptInputModelSelect`** takes options with a `value` and `label`, plus an optional `group`, `icon`, `description`, `context` (such as `"200K"`) and `tags`. Models that share a `group` are listed under one heading, and the menu is searchable.
+
+## Upgrade to Prompt Composer
+
+When you need drag and drop, pasted files, upload progress or `@` mentions, install [Prompt Composer](/docs/motion/prompt-composer). It's built on Prompt Input, which installs with it, and takes every `PromptInput` prop:
+
+<InstallCommand name="motion/prompt-composer" />
+
+```tsx
+<PromptComposer
+  value={prompt}
+  onValueChange={setPrompt}
+  onSubmit={submit}
+  maxSize={25 * 1024 * 1024}
+  onFiles={addFiles}
+  onReject={showError}
+>
+  <PromptComposerTray>
+    {files.map((file) => (
+      <PromptComposerFile
+        key={file.id}
+        name={file.name}
+        icon={<FileTextIcon />}
+        progress={file.progress}
+        onRemove={() => remove(file.id)}
+      />
+    ))}
+  </PromptComposerTray>
+  <PromptInputBody>
+    <PromptInputTextarea aria-label="Message" placeholder="Ask anything..." />
+    <PromptInputToolbar>
+      <PromptComposerAttach />
+      <PromptComposerUsage used={tokens} limit={200_000} />
+      <PromptInputSubmit />
+    </PromptInputToolbar>
+  </PromptInputBody>
+</PromptComposer>
+```
+
+Dropped, pasted and picked files go to `onFiles`. Files over `maxSize`, or outside `accept`, go to `onReject` instead and the box gives a short shake. File cards show `progress` from 0 to 100, `PromptComposerImage` shows photo previews, and `PromptComposerUsage` draws how much of the context window the prompt and files use. `PromptComposerMentions` adds `@` mentions and `/` commands.
+
+## Keep the AI prompt input accessible
+
+The parts handle most of the accessibility work:
+
+- The root is a real `<form>` with `aria-busy` while loading, and the submit button's accessible name switches between "Send" and "Stop".
+- Enter doesn't send while an IME is composing, so Chinese, Japanese and Korean input works.
+- Every icon button takes a `label` that becomes its accessible name and its tooltip.
+- `PromptInputTools` is a radio group with a roving focus, so the arrow keys move between tools.
+- The model picker's search field is a combobox over a listbox, driven by the arrow keys and Enter.
+- Removing an attachment moves focus to the next chip, or back to the textarea.
+
+Give the textarea an `aria-label`, since a prompt box rarely has a visible label. The whole input is wrapped in `<MotionConfig reducedMotion="user">`, so users who ask for reduced motion don't get the travelling and scaling animations.
+
+For the Motion patterns behind these parts, read [Framer Motion with shadcn/ui](/blog/framer-motion-shadcn). For a gesture-based control to pair with it, such as clearing a conversation, see the [hold to confirm button guide](/blog/hold-to-confirm-button-react).
+
+## FAQ
+
+### Does the prompt input work with the Vercel AI SDK or other SDKs?
+
+It doesn't depend on any SDK. `onSubmit` gives you a string, and `loading` and `onStop` take whatever your client exposes, so any SDK with a send function, a busy state and a way to stop fits.
+
+### How do I clear the input after sending?
+
+An uncontrolled `PromptInput` clears itself. A controlled one doesn't: set your `value` back to an empty string in `onSubmit`.
+
+### Can users send only an attachment?
+
+Yes. Set `allowEmpty` to true while there are files, and an empty prompt can be submitted.
+
+### Can I build my own toolbar buttons?
+
+Yes. `PromptInputButton` is the square toolbar button with a tooltip, and the `usePromptInput` hook reads the input's `value`, `setValue`, `submit`, `loading` and `textareaRef` from any part inside `PromptInput`.
