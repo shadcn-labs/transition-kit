@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/og-image.jpg" alt="transition-kit banner" />
+  <img src="./public/android-chrome-512x512.png" alt="transition-kit icon" width="96" height="96" />
 </p>
 
 <h1 align="center">transition-kit</h1>
