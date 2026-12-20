@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "accordion",
+    "app-directory",
     "attachments",
     "button-3d",
     "cloth-trail",
@@ -11,6 +12,7 @@
     "expandable-tabs",
     "filter-grid",
     "hold-button",
+    "light-table",
     "map-fold",
     "morphing-popover",
     "nightfall",
@@ -21,6 +23,8 @@
     "prompt-input",
     "rip-open",
     "search-modal",
-    "select"
+    "select",
+    "traffic-globe",
+    "warp-grid"
   ]
 }

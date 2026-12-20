@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRightIcon, CheckIcon } from "lucide-react";
 
 import { NEUTRAL_BUTTON } from "@/components/landing/button-styles";
+import { ProShowcase } from "@/components/landing/pro-showcase";
 import { SectionHeading } from "@/components/landing/section-heading";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
@@ -22,6 +23,7 @@ export const Pro = () => (
       title="Need more? Go Pro."
       description="Premium components for pages people remember. Preview every one free in the docs; buy once you want the source."
     />
+    <ProShowcase />
     <div className="flex flex-col gap-8 px-4 py-10 md:flex-row md:items-center md:justify-between md:px-8">
       <ul className="grid gap-3 text-sm sm:grid-cols-2 sm:gap-x-10">
         {PERKS.map((perk) => (

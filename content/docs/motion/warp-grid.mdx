@@ -1,0 +1,80 @@
+---
+title: "Warp Grid"
+seoTitle: "Warp Grid: Infinite Draggable Image Grid for React"
+description: "An endless, draggable wall of photos that bends like glass as it moves, with colour fringes at the edges. A React component built with Motion, installed with the shadcn CLI."
+---
+
+<ProPreview fill name="motion/warp-grid" />
+
+## Installation
+
+<ProInstall name="motion/warp-grid" title="Warp Grid" />
+
+## Usage
+
+```tsx
+import { WarpGrid } from "@/components/motion/warp-grid";
+```
+
+```tsx
+<WarpGrid
+  frames={[
+    {
+      src: "/harbour.webp",
+      alt: "Boats resting in a harbour",
+      title: "Before the ferry",
+      note: "1/250 at f/8",
+    },
+    {
+      src: "/cliffs.webp",
+      alt: "Cliffs dropping into the sea",
+      title: "From the lighthouse",
+    },
+  ]}
+/>
+```
+
+Use it for portfolios, galleries and landing pages. The photos repeat in every direction, in staggered columns. Drag to move the wall: it bends with your speed and relaxes when you let go. Hover to dim everything but one photo, and press it to flatten the wall and open it. While a photo is open, drag or use the arrows to go to the next one.
+
+The wall is drawn with a WebGL shader and no extra library, and it stops drawing while nothing moves. Without WebGL, the photos show as a plain grid. Images from another domain must be served with CORS headers. Keep a wall to around 30 photos, because each one is held in graphics memory.
+
+On touch screens the wall moves sideways, so the page can still scroll. Add `*:data-[slot=warp-grid-surface]:touch-none` to drag in every direction.
+
+### Shape
+
+Photos are cropped to one `ratio`. The gaps take the background colour of the wall.
+
+```tsx
+<WarpGrid ratio={3 / 4} radius={12} className="bg-black" frames={frames} />
+```
+
+### Controlled
+
+```tsx
+const [photo, setPhoto] = useState<number | null>(null);
+
+<WarpGrid frames={frames} value={photo} onValueChange={setPhoto} />;
+```
+
+## Keyboard
+
+| Key                | Action                               |
+| ------------------ | ------------------------------------ |
+| `Tab`              | Moves to the wall.                   |
+| Arrow keys         | Move to the photo in that direction. |
+| `Enter` or `Space` | Opens the photo, or closes it.       |
+| `Escape`           | Closes the open photo.               |
+
+## API Reference
+
+| Prop            | Type                              | Default | Description                                     |
+| --------------- | --------------------------------- | ------- | ----------------------------------------------- |
+| `frames`        | `WarpGridFrame[]`                 | -       | The photos: `src`, `alt`, `title?` and `note?`. |
+| `value`         | `number \| null`                  | -       | Index of the open photo, or `null` when closed. |
+| `defaultValue`  | `number \| null`                  | `null`  | The photo open at first, when uncontrolled.     |
+| `onValueChange` | `(value: number \| null) => void` | -       | Called when a photo opens, changes or closes.   |
+| `bend`          | `number`                          | `1`     | How strongly the wall bends. `0` keeps it flat. |
+| `ratio`         | `number`                          | `4 / 3` | Width of a photo divided by its height.         |
+| `radius`        | `number`                          | `0`     | Corner radius of the photos, in pixels.         |
+
+All other props are passed to the root `div`. It is 30rem tall by default; size it with `className`.

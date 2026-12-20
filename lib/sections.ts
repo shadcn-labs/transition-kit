@@ -19,14 +19,17 @@ const INTERACTION_CATEGORIES: Record<string, string> = {
   "motion/domino-run": "Scroll",
   "motion/elastic-slider": "Drag",
   "motion/hold-button": "Hold",
+  "motion/light-table": "Drag",
   "motion/map-fold": "Drag",
   "motion/nightfall": "Scroll",
   "motion/page-fold": "Drag",
   "motion/parallax-carousel": "Drag",
+  "motion/warp-grid": "Drag",
 };
 
 const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/accordion": "Lists",
+  "motion/app-directory": "Overlays",
   "motion/attachments": "Inputs",
   "motion/button-3d": "Buttons",
   "motion/expandable-tabs": "Navigation",
@@ -38,6 +41,7 @@ const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/rip-open": "Overlays",
   "motion/search-modal": "Overlays",
   "motion/select": "Inputs",
+  "motion/traffic-globe": "Data",
   "theme-mode-switch": "Theme",
   "theme-toggle-button": "Theme",
 };
@@ -81,13 +85,14 @@ export const INTERACTIONS: SiteSectionItem[] = Object.entries(
   .toSorted(byTitle);
 
 /** Every UI and Motion component that isn't an interaction. */
-export const COMPONENTS: SiteSectionItem[] = items
-  .filter(
-    (item) => isComponent(item.name) && !(item.name in INTERACTION_CATEGORIES)
-  )
-  .map((item) =>
-    toSectionItem(item.name, COMPONENT_CATEGORIES[item.name] ?? "Other")
-  )
+export const COMPONENTS: SiteSectionItem[] = [
+  ...items.map(({ name }) => name).filter(isComponent),
+  ...PRO_CATALOG.map(({ name }) => name).filter(
+    (name) => name in COMPONENT_CATEGORIES && !getItem(name)
+  ),
+]
+  .filter((name) => !(name in INTERACTION_CATEGORIES))
+  .map((name) => toSectionItem(name, COMPONENT_CATEGORIES[name] ?? "Other"))
   .filter((item): item is SiteSectionItem => item !== null)
   .toSorted(byTitle);
 
