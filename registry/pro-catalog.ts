@@ -35,6 +35,24 @@ export const PRO_CATALOG: ProCatalogItem[] = [
     name: "motion/cloth-trail",
     title: "Cloth Trail",
   },
+  {
+    description:
+      "Endless strips of film negatives on a lit table. Drag to slide them, and move a magnifying glass across to develop each frame into full colour. Press a frame and the magnifier opens until the photo fills the view.",
+    name: "motion/light-table",
+    title: "Light Table",
+  },
+  {
+    description:
+      "An endless wall of photos that bends like glass. Drag in any direction and it curves with your speed, fringing with colour at the edges. Hover to single out a photo, or press one to flatten the wall and open it.",
+    name: "motion/warp-grid",
+    title: "Warp Grid",
+  },
+  {
+    description:
+      "An integrations dialog that grows out of its button. Two rows of apps drift past, spin to the category you pick and dim the rest, and each app you connect flies up into the Connected tab.",
+    name: "motion/app-directory",
+    title: "App Directory",
+  },
 ];
 
 export const isProItem = (name: string) =>

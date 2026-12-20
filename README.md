@@ -27,7 +27,7 @@
 
 ## Features
 
-- 🌀 **Motion components** — 15 free components built with [Motion](https://motion.dev) (formerly Framer Motion): selects, popovers, accordions, filterable grids, prompt boxes, notifications, sliders, carousels and scroll scenes
+- 🌀 **Motion components** — 16 free components built with [Motion](https://motion.dev) (formerly Framer Motion): selects, popovers, accordions, filterable grids, prompt boxes, notifications, sliders, carousels and scroll scenes
 - 🖐️ **Interactions** — Pieces you hold, drag and scroll, like a hold-to-confirm button, a stretchy slider and a scroll-driven nightfall scene
 - 🌗 **Theme transitions** — Animate light/dark switches from the click point, a control, or the viewport centre
 - 🧭 **Page transitions** — Animate route changes in Next.js, React Router or any keyed state
@@ -49,7 +49,7 @@ Built with `motion/react`, driven by a hold, a drag or a scroll. Each one is a s
 - **Drag:** Elastic Slider, Parallax Carousel
 - **Scroll:** Nightfall
 
-### Components (11 free)
+### Components (12 free)
 
 Built with `motion/react`. Each one is a single self-contained file.
 
@@ -58,10 +58,11 @@ Built with `motion/react`. Each one is a single self-contained file.
 - **Lists:** Accordion, Filter Grid
 - **Buttons:** 3D Button
 - **Navigation:** Expandable Tabs
+- **Data:** Traffic Globe
 
-### Pro (5)
+### Pro (8)
 
-Larger pieces included with [transition-kit Pro](https://transition-kit.space/pricing): Map Fold, Page Fold, Domino Run, Cloth Trail and Rip Open.
+Larger pieces included with [transition-kit Pro](https://transition-kit.space/pricing): Map Fold, Page Fold, Domino Run, Cloth Trail, Rip Open, Light Table, Warp Grid and App Directory.
 
 ### Theme transitions (16 styles)
 

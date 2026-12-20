@@ -29,6 +29,10 @@ export interface Entry {
   compact?: boolean;
 }
 
+/** Preview height shared by every card in the section galleries. */
+export const FIXED_PREVIEW = "h-[35rem] flex-none";
+const FIXED_STAGE = "min-h-0 items-center-safe overflow-y-auto";
+
 /** Sections of the components index. Each one is a heading in index.mdx. */
 const SECTIONS = {
   "theme-switches": [
@@ -58,7 +62,8 @@ export const DemoCard = memo(function DemoCard({
   wide,
   compact,
   meta,
-}: Entry & { meta?: string }) {
+  fixed,
+}: Entry & { meta?: string; fixed?: boolean }) {
   const item = getItem(name);
   const [ref, seen] = useSeen();
   if (!item) {
@@ -69,16 +74,17 @@ export const DemoCard = memo(function DemoCard({
     <ItemCard
       item={item}
       meta={meta}
-      className={cn(wide && "sm:col-span-2")}
+      className={cn(wide && !fixed && "sm:col-span-2")}
       preview={
-        <div className="flex flex-1 flex-col">
+        <div className={cn("flex flex-1 flex-col", fixed && FIXED_PREVIEW)}>
           <div
             ref={ref}
             className={cn(
               "@container flex flex-1 items-center justify-center px-6 pt-6",
               "min-h-64",
               compact && "min-h-36",
-              wide && "min-h-80"
+              wide && "min-h-80",
+              fixed && FIXED_STAGE
             )}
           >
             {seen && (

@@ -201,11 +201,7 @@ const incoming: Omit<NotificationItem, "id" | "time">[] = [
   },
 ];
 
-export const NotificationCenterDemo = ({
-  alwaysOpen = false,
-}: {
-  alwaysOpen?: boolean;
-}) => {
+export const NotificationCenterDemo = () => {
   const [notifications, setNotifications] = useState(initial);
   const [sent, setSent] = useState(0);
 
@@ -254,8 +250,7 @@ export const NotificationCenterDemo = ({
   return (
     <div className="@container flex min-h-[29rem] w-full max-w-[22rem] items-start justify-end">
       <NotificationCenter
-        defaultOpen
-        open={alwaysOpen || undefined}
+        open
         notifications={items}
         onNotificationsChange={(next) =>
           setNotifications(
