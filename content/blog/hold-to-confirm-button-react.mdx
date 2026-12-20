@@ -28,13 +28,13 @@ This guide shows how to add one to a React and shadcn/ui app with transition-kit
 
 Both protect against accidents. They suit different situations:
 
-| Situation                                                  | Hold to confirm | Confirm dialog |
-| ---------------------------------------------------------- | --------------- | -------------- |
-| The action is clear from the button label                  | Yes             | Overkill       |
-| The user needs to read consequences or type a name         | No              | Yes            |
-| The action sits in a dense list, like deleting a row       | Yes             | Interrupts     |
-| The action is irreversible and affects other people        | Not alone       | Yes            |
-| You want the user to stay in context                       | Yes             | No             |
+| Situation                                            | Hold to confirm | Confirm dialog |
+| ---------------------------------------------------- | --------------- | -------------- |
+| The action is clear from the button label            | Yes             | Overkill       |
+| The user needs to read consequences or type a name   | No              | Yes            |
+| The action sits in a dense list, like deleting a row | Yes             | Interrupts     |
+| The action is irreversible and affects other people  | Not alone       | Yes            |
+| You want the user to stay in context                 | Yes             | No             |
 
 A good rule: if the label says everything the user needs to know ("Hold to delete draft"), a hold is enough. If they need to read something first, such as how many files will go or who loses access, use a dialog. And wherever you can, offer an undo as well. Neither pattern replaces it.
 
