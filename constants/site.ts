@@ -16,7 +16,7 @@ export const SITE = {
     TWITTER: "@shadcnlabs",
   },
   DESCRIPTION: {
-    LONG: "Animated React components for shadcn/ui built with Motion (formerly Framer Motion), plus theme and page transitions built on React 19.3's <ViewTransition>. Installed with the shadcn CLI.",
+    LONG: "Animated React components for shadcn/ui built with Motion (formerly Framer Motion), plus theme and page transitions built on React 19.3's <ViewTransition>. Installed with the shadcn CLI or the transition-kit CLI.",
     SHORT: "Animated React components for shadcn/ui, built with Motion",
   },
   KEYWORDS: [

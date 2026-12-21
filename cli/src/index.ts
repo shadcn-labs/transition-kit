@@ -42,7 +42,7 @@ ${bold("Options")}
   -h, --help          Show this help
   -v, --version       Show the version
 
-Pro components read your key from ${bold("TRANSITION_KIT_API_KEY")}.`;
+Pro components read your key from ${bold("TRANSITION_KIT_API_KEY")} (environment, .env.local or .env).`;
 
 const UTILS_SOURCE = `import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -277,7 +277,7 @@ const add = async (inputs: string[], options: Options) => {
     );
   }
   const project = loadProject(options.cwd, options.css);
-  const registry = createRegistry(options.registry);
+  const registry = createRegistry(options.registry, project.root);
 
   log.step(`Resolving ${inputs.map((input) => cyan(input)).join(", ")}`);
   const items = await registry.resolveTree(inputs);

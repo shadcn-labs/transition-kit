@@ -1,20 +1,29 @@
 ---
 title: CLI
 seoTitle: "transition-kit CLI: install components without the shadcn CLI"
-description: "Add transition-kit components, theme transitions and page transitions to any React project with npx @transition-kit/cli. No components.json needed."
+description: "Add transition-kit components and transitions to any React project with npx @transition-kit/cli. No components.json or shadcn setup needed."
 ---
 
-The transition-kit CLI copies items from the registry into your project, installs their packages and adds their CSS to your global stylesheet. It doesn't need the shadcn CLI or a `components.json`, so it works in any React project with Tailwind CSS.
+`@transition-kit/cli` is our own installer. It does the same job as the shadcn CLI for transition-kit items, without needing shadcn/ui or a `components.json`.
 
 ```bash
 npx @transition-kit/cli add select
 ```
 
+## transition-kit CLI or shadcn CLI?
+
+Both install the same files to the same places, so pick whichever fits your project:
+
+- **transition-kit CLI**: works in any React project with Tailwind CSS. No setup.
+- **shadcn CLI**: best if you already use shadcn/ui. Needs the `@transition-kit` registry in `components.json` (see [Installation](/docs/installation#shadcn-cli)).
+
+Every install command in these docs has a **shadcn CLI / transition-kit CLI** switch under it.
+
 ## Commands
 
 ### add
 
-Copies one or more items into your project, along with every item they depend on.
+Adds one or more items, along with everything they depend on.
 
 ```bash
 npx @transition-kit/cli add select hold-button
@@ -22,20 +31,22 @@ npx @transition-kit/cli add theme-transition theme/circle-reveal
 npx @transition-kit/cli add page-transition page/blur
 ```
 
-Components can be named with or without the `motion/` prefix. Components land in `components/motion/`, and cores and theme controls land in `components/transitions/`, under your import alias's folder. These are the same paths the shadcn CLI uses, so the docs' import paths work either way.
+Components can be named with or without the `motion/` prefix: `select` and `motion/select` are the same.
 
-The CLI also:
+For each item, the CLI:
 
-- adds the `cn()` helper at `lib/utils` (plus `clsx` and `tailwind-merge`) if it's missing.
-- adds shadcn/ui primitives a component needs, such as `input`, unless you already have them.
-- appends each transition's CSS to your global stylesheet between `/* @transition-kit/<name> */` markers.
-- installs missing npm packages with the package manager your lockfile points to.
+1. Copies its files into your project: components into `components/motion/`, transition cores and theme switches into `components/transitions/`.
+2. Rewrites `@/` imports to your project's import alias.
+3. Adds what it depends on: the transition core for a style, and shadcn/ui primitives such as `input` if you don't have them yet.
+4. Adds the `cn()` helper at `lib/utils` if it's missing.
+5. Appends transition CSS to your global stylesheet, between `/* @transition-kit/<name> */` comments.
+6. Installs missing npm packages with your package manager.
 
-Running `add` again is safe. Files you've edited are left alone and reported as skipped; pass `--overwrite` to replace them.
+Running `add` again is safe. Files you've changed are left alone and reported as skipped; pass `--overwrite` to replace them.
 
 ### list
 
-Lists every item in the registry.
+Lists every item you can add.
 
 ```bash
 npx @transition-kit/cli list
@@ -43,7 +54,7 @@ npx @transition-kit/cli list
 
 ### init
 
-Shows what the CLI detected (import alias, stylesheet, package manager, React version) and adds the `cn()` helper if it's missing.
+Shows what the CLI detected in your project and adds the `cn()` helper if it's missing. You don't need to run it before `add`.
 
 ```bash
 npx @transition-kit/cli init
@@ -51,25 +62,27 @@ npx @transition-kit/cli init
 
 ## Options
 
-| Option             | Description                                                      |
-| ------------------ | ---------------------------------------------------------------- |
-| `--cwd <path>`     | Project directory. Defaults to the current directory.            |
-| `--css <path>`     | Stylesheet that receives transition CSS. Detected by default.    |
-| `--overwrite`      | Replace files and CSS blocks that differ from the registry.      |
-| `--dry-run`        | Show what would change without writing or installing anything.   |
-| `--no-install`     | Write files but skip installing packages.                        |
-| `--registry <url>` | Registry base URL. Defaults to `https://transition-kit.space/r`. |
+| Option             | Description                                                         |
+| ------------------ | ------------------------------------------------------------------- |
+| `--overwrite`      | Replace files and CSS that differ from the registry.                |
+| `--dry-run`        | Show what would change without writing or installing anything.      |
+| `--no-install`     | Write files but don't install npm packages.                         |
+| `--css <path>`     | The stylesheet to add transition CSS to, if it isn't found.         |
+| `--cwd <path>`     | Run in another directory.                                           |
+| `--registry <url>` | Use another registry. Defaults to `https://transition-kit.space/r`. |
 
-## How it finds your project
+## How it reads your project
 
-- **Import alias**: the first `paths` entry in `tsconfig.json`, `tsconfig.app.json` or `jsconfig.json`, preferring `@/*` and then `~/*`. Imports in the copied files are rewritten to match your alias.
-- **Stylesheet**: `tailwind.css` from `components.json` if you have one, otherwise the usual locations such as `app/globals.css`, `src/index.css` and `src/styles.css`.
-- **Package manager**: the nearest lockfile (pnpm, bun, yarn or npm).
+- **Import alias**: from `paths` in `tsconfig.json`, `tsconfig.app.json` or `jsconfig.json`, preferring `@/*`, then `~/*`.
+- **Global stylesheet**: `tailwind.css` from `components.json` if there is one, otherwise a common location such as `app/globals.css`, `src/index.css` or `src/styles.css`.
+- **Package manager**: from your lockfile (pnpm, bun, yarn or npm).
 
 ## Pro components
 
-Set `TRANSITION_KIT_API_KEY` to your Pro key and install Pro components the same way:
+If you have Pro, add your API key to `.env.local` (or `.env`) in your project:
 
-```bash
-TRANSITION_KIT_API_KEY=... npx @transition-kit/cli add domino-run
+```bash title=".env.local"
+TRANSITION_KIT_API_KEY=your-api-key
 ```
+
+Then add Pro components with the same `add` command. The shadcn CLI reads the same variable, so one key works for both.

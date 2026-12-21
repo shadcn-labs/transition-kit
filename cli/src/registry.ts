@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { CliError } from "./log.js";
 
 export const DEFAULT_REGISTRY = "https://transition-kit.space/r";
@@ -37,11 +40,36 @@ interface RegistryIndex {
   items: RegistryItem[];
 }
 
+const ENV_FILES = [".env.local", ".env"];
+
+const readApiKey = (root?: string) => {
+  const fromEnvironment = process.env[API_KEY_ENV];
+  if (fromEnvironment || !root) {
+    return fromEnvironment;
+  }
+  const pattern = new RegExp(
+    `^\\s*(?:export\\s+)?${API_KEY_ENV}\\s*=\\s*(.*)$`,
+    "m"
+  );
+  for (const name of ENV_FILES) {
+    const file = join(root, name);
+    if (existsSync(file)) {
+      const value = readFileSync(file, "utf-8").match(pattern)?.[1]?.trim();
+      if (value) {
+        return value.replace(/^(["'])(.*)\1$/, "$2");
+      }
+    }
+  }
+};
+
 const trimSlash = (url: string) => url.replace(/\/+$/, "");
 
-export const createRegistry = (registryUrl = DEFAULT_REGISTRY) => {
+export const createRegistry = (
+  registryUrl = DEFAULT_REGISTRY,
+  root?: string
+) => {
   const base = trimSlash(registryUrl);
-  const apiKey = process.env[API_KEY_ENV];
+  const apiKey = readApiKey(root);
   const cache = new Map<string, Promise<unknown>>();
   let index: Promise<RegistryIndex> | undefined;
 
@@ -67,7 +95,7 @@ export const createRegistry = (registryUrl = DEFAULT_REGISTRY) => {
       throw new CliError(
         apiKey
           ? `${label} isn't a free item and your key wasn't accepted. Check ${API_KEY_ENV}, or run "transition-kit list" for the free items.`
-          : `${label} isn't a free item. If it's a Pro component, set ${API_KEY_ENV} to your Pro key; otherwise run "transition-kit list" to check the name.`
+          : `${label} isn't a free item. If it's a Pro component, add ${API_KEY_ENV} to your .env file; otherwise run "transition-kit list" to check the name.`
       );
     }
     if (response.status === 404) {

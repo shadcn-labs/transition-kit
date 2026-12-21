@@ -1,6 +1,6 @@
 {
   "name": "@transition-kit/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Add transition-kit components, theme transitions and page transitions to your React project.",
   "keywords": [
     "cli",

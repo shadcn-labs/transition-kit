@@ -31,8 +31,13 @@ Source: ${LINK.GITHUB}
 ## Requirements
 
 - Theme and page transitions and the theme controls: React 19.3 or newer (\`<ViewTransition>\`, \`startTransition\`, \`addTransitionType\`).
-- Components (\`motion/<slug>\`): React 19 and the \`motion\` package, installed as a dependency by the shadcn CLI.
-- A project initialised with the shadcn CLI (\`npx shadcn@latest init\`) and Tailwind CSS.
+- Components (\`motion/<slug>\`): React 19 and the \`motion\` package, installed as a dependency by either CLI.
+- Tailwind CSS. The shadcn CLI also needs a \`components.json\` (\`npx shadcn@latest init\`); the transition-kit CLI needs no setup.
+
+## Installing
+
+- transition-kit CLI, no setup: \`npx @transition-kit/cli add <name>\` (for example \`npx @transition-kit/cli add select theme-transition\`). Same files and paths as the shadcn CLI. Docs: ${SITE.URL}${ROUTES.DOCS_CLI}
+- shadcn CLI: register the namespace below, then \`npx shadcn@latest add ${SITE.REGISTRY_NAMESPACE}/<name>\`.
 
 ## Registry
 
@@ -67,6 +72,7 @@ ${itemList}
 ## Docs
 
 - Installation: ${SITE.URL}${ROUTES.DOCS_INSTALLATION}
+- CLI: ${SITE.URL}${ROUTES.DOCS_CLI}
 - Components: ${SITE.URL}${ROUTES.DOCS_MOTION}
 - Theme and page transitions, theme controls: ${SITE.URL}${ROUTES.DOCS_COMPONENTS}
 - LLM index: ${SITE.URL}${ROUTES.LLMS}
