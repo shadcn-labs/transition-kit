@@ -41,6 +41,7 @@ const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/rip-open": "Overlays",
   "motion/search-modal": "Overlays",
   "motion/select": "Inputs",
+  "motion/toaster": "Overlays",
   "motion/traffic-globe": "Data",
   "theme-mode-switch": "Theme",
   "theme-toggle-button": "Theme",
