@@ -15,6 +15,7 @@ export default defineConfig({
     "audio/**",
     ".output/**",
     "dist/**",
+    "cli/dist/**",
     ".source/**",
     "src/routeTree.gen.ts",
     "worker-configuration.d.ts",

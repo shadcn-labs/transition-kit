@@ -11,7 +11,7 @@ export const PACKAGE_RUNNERS: Record<PackageManager, string> = {
   yarn: "yarn",
 };
 
-export type CommandTab = PackageManager | "shadcn" | "prompt";
+export type CommandTab = PackageManager | "shadcn" | "cli" | "prompt";
 
 const packageManagerAtom = atomWithStorage<{
   packageManager: PackageManager;

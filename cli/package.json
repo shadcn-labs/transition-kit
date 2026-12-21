@@ -1,0 +1,42 @@
+{
+  "name": "@transition-kit/cli",
+  "version": "0.1.0",
+  "description": "Add transition-kit components, theme transitions and page transitions to your React project.",
+  "keywords": [
+    "cli",
+    "components",
+    "motion",
+    "react",
+    "transition-kit",
+    "view-transitions"
+  ],
+  "homepage": "https://transition-kit.space/docs/cli",
+  "bugs": {
+    "url": "https://github.com/shadcn-labs/transition-kit/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shadcn-labs/transition-kit.git",
+    "directory": "cli"
+  },
+  "bin": {
+    "transition-kit": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "pnpm build"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}

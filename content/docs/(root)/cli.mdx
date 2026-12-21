@@ -1,0 +1,75 @@
+---
+title: CLI
+seoTitle: "transition-kit CLI: install components without the shadcn CLI"
+description: "Add transition-kit components, theme transitions and page transitions to any React project with npx @transition-kit/cli. No components.json needed."
+---
+
+The transition-kit CLI copies items from the registry into your project, installs their packages and adds their CSS to your global stylesheet. It doesn't need the shadcn CLI or a `components.json`, so it works in any React project with Tailwind CSS.
+
+```bash
+npx @transition-kit/cli add select
+```
+
+## Commands
+
+### add
+
+Copies one or more items into your project, along with every item they depend on.
+
+```bash
+npx @transition-kit/cli add select hold-button
+npx @transition-kit/cli add theme-transition theme/circle-reveal
+npx @transition-kit/cli add page-transition page/blur
+```
+
+Components can be named with or without the `motion/` prefix. Components land in `components/motion/`, and cores and theme controls land in `components/transitions/`, under your import alias's folder. These are the same paths the shadcn CLI uses, so the docs' import paths work either way.
+
+The CLI also:
+
+- adds the `cn()` helper at `lib/utils` (plus `clsx` and `tailwind-merge`) if it's missing.
+- adds shadcn/ui primitives a component needs, such as `input`, unless you already have them.
+- appends each transition's CSS to your global stylesheet between `/* @transition-kit/<name> */` markers.
+- installs missing npm packages with the package manager your lockfile points to.
+
+Running `add` again is safe. Files you've edited are left alone and reported as skipped; pass `--overwrite` to replace them.
+
+### list
+
+Lists every item in the registry.
+
+```bash
+npx @transition-kit/cli list
+```
+
+### init
+
+Shows what the CLI detected (import alias, stylesheet, package manager, React version) and adds the `cn()` helper if it's missing.
+
+```bash
+npx @transition-kit/cli init
+```
+
+## Options
+
+| Option             | Description                                                      |
+| ------------------ | ---------------------------------------------------------------- |
+| `--cwd <path>`     | Project directory. Defaults to the current directory.            |
+| `--css <path>`     | Stylesheet that receives transition CSS. Detected by default.    |
+| `--overwrite`      | Replace files and CSS blocks that differ from the registry.      |
+| `--dry-run`        | Show what would change without writing or installing anything.   |
+| `--no-install`     | Write files but skip installing packages.                        |
+| `--registry <url>` | Registry base URL. Defaults to `https://transition-kit.space/r`. |
+
+## How it finds your project
+
+- **Import alias**: the first `paths` entry in `tsconfig.json`, `tsconfig.app.json` or `jsconfig.json`, preferring `@/*` and then `~/*`. Imports in the copied files are rewritten to match your alias.
+- **Stylesheet**: `tailwind.css` from `components.json` if you have one, otherwise the usual locations such as `app/globals.css`, `src/index.css` and `src/styles.css`.
+- **Package manager**: the nearest lockfile (pnpm, bun, yarn or npm).
+
+## Pro components
+
+Set `TRANSITION_KIT_API_KEY` to your Pro key and install Pro components the same way:
+
+```bash
+TRANSITION_KIT_API_KEY=... npx @transition-kit/cli add domino-run
+```

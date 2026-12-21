@@ -22,5 +22,5 @@
     "allowImportingTsExtensions": true
   },
   "include": ["**/*.ts", "**/*.tsx", "**/*.mts"],
-  "exclude": ["node_modules", ".output", ".registry-build", "dist"]
+  "exclude": ["node_modules", ".output", ".registry-build", "dist", "cli"]
 }

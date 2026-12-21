@@ -6,7 +6,10 @@ import { CopyButton } from "@/components/copy-button";
 import { getIconForCommandTab } from "@/components/icons";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import type { CommandTab } from "@/hooks/use-package-manager";
-import { usePackageManager } from "@/hooks/use-package-manager";
+import {
+  PACKAGE_RUNNERS,
+  usePackageManager,
+} from "@/hooks/use-package-manager";
 import { cn } from "@/lib/utils";
 
 const PROMPT_TEMPLATE = (cmd: string) =>
@@ -42,12 +45,20 @@ export const CodeBlockCommand = ({
     [__npm__]
   );
 
+  const cliItems = useMemo(
+    () => __npm__?.match(/^npx shadcn@latest add (@transition-kit\/.+)$/)?.[1],
+    [__npm__]
+  );
+
   const allTabs = useMemo(() => {
     if (!isShadcnCommand) {
       return ["bun", "npm", "pnpm", "yarn"];
     }
+    if (cliItems) {
+      return ["bun", "npm", "pnpm", "yarn", "shadcn", "cli", "prompt"];
+    }
     return ["bun", "npm", "pnpm", "yarn", "shadcn", "prompt"];
-  }, [isShadcnCommand]);
+  }, [isShadcnCommand, cliItems]);
 
   const handleCommandTabChange = useCallback(
     (value: string) => {
@@ -55,7 +66,7 @@ export const CodeBlockCommand = ({
       setPreferences((preferences) => ({
         commandTab: tab,
         packageManager:
-          tab === "shadcn" || tab === "prompt"
+          tab === "shadcn" || tab === "cli" || tab === "prompt"
             ? preferences.packageManager
             : tab,
       }));
@@ -68,6 +79,14 @@ export const CodeBlockCommand = ({
     [__npm__]
   );
 
+  const cliCommand = useMemo(
+    () =>
+      cliItems
+        ? `${PACKAGE_RUNNERS[packageManager]} @transition-kit/cli add ${cliItems.replaceAll("@transition-kit/", "")}`
+        : "",
+    [cliItems, packageManager]
+  );
+
   const promptCommand = useMemo(
     () => (__npm__ ? PROMPT_TEMPLATE(__npm__) : ""),
     [__npm__]
@@ -77,11 +96,21 @@ export const CodeBlockCommand = ({
     if (commandTab === "shadcn") {
       return shadcnCommand;
     }
+    if (commandTab === "cli") {
+      return cliCommand;
+    }
     if (commandTab === "prompt") {
       return promptCommand;
     }
     return commandTabs[packageManager] || "";
-  }, [commandTab, shadcnCommand, promptCommand, commandTabs, packageManager]);
+  }, [
+    commandTab,
+    shadcnCommand,
+    cliCommand,
+    promptCommand,
+    commandTabs,
+    packageManager,
+  ]);
 
   return (
     <div
@@ -140,6 +169,22 @@ export const CodeBlockCommand = ({
                   </code>
                 </pre>
               </TabsContent>
+              {cliItems && (
+                <TabsContent className="mt-0 px-4 py-3.5" value="cli">
+                  <pre>
+                    <code
+                      data-slot="code-block"
+                      data-language="bash"
+                      className="font-mono text-sm/none"
+                    >
+                      <span className="text-muted-foreground select-none">
+                        ${" "}
+                      </span>
+                      {cliCommand}
+                    </code>
+                  </pre>
+                </TabsContent>
+              )}
               <TabsContent className="mt-0 px-4 py-3.5" value="prompt">
                 <p className="whitespace-normal text-sm leading-relaxed">
                   {promptCommand}
