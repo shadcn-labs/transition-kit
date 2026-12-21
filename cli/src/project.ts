@@ -50,6 +50,31 @@ const CSS_CANDIDATES = [
 
 const TSCONFIGS = ["tsconfig.json", "tsconfig.app.json", "jsconfig.json"];
 
+const stripTrailingCommas = (json: string) => {
+  let output = "";
+  let inString = false;
+  for (let index = 0; index < json.length; index += 1) {
+    const char = json[index];
+    if (inString) {
+      output += char;
+      if (char === "\\") {
+        output += json[index + 1] ?? "";
+        index += 1;
+      } else if (char === '"') {
+        inString = false;
+      }
+      continue;
+    }
+    if (char === '"') {
+      inString = true;
+    } else if (char === "," && /^\s*[}\]]/.test(json.slice(index + 1))) {
+      continue;
+    }
+    output += char;
+  }
+  return output;
+};
+
 export const readJsonc = <T>(file: string): T | undefined => {
   if (!existsSync(file)) {
     return undefined;
@@ -86,7 +111,7 @@ export const readJsonc = <T>(file: string): T | undefined => {
     }
   }
   try {
-    return JSON.parse(output.replaceAll(/,(\s*[}\]])/g, "$1")) as T;
+    return JSON.parse(stripTrailingCommas(output)) as T;
   } catch {
     throw new CliError(`Couldn't parse ${file}.`);
   }
@@ -135,11 +160,18 @@ const findAlias = (root: string) => {
         if (key) {
           const configDir = dirname(file);
           const baseUrl = config.compilerOptions?.baseUrl ?? ".";
-          const target = paths[key]?.[0]?.slice(0, -2) ?? ".";
-          return {
-            baseDir: resolve(configDir, baseUrl, target),
-            prefix: key.slice(0, -2),
-          };
+          const all = new Map(
+            keys.map((candidate) => [
+              candidate.slice(0, -2),
+              resolve(
+                configDir,
+                baseUrl,
+                paths[candidate]?.[0]?.slice(0, -2) ?? "."
+              ),
+            ])
+          );
+          const prefix = key.slice(0, -2);
+          return { all, baseDir: all.get(prefix) ?? configDir, prefix };
         }
       }
       const parent: string | undefined = Array.isArray(config.extends)
@@ -272,12 +304,20 @@ export const loadProject = (cwd: string, cssOverride?: string): Project => {
   const utilsImport = components?.aliases?.utils ?? `${aliasPrefix}/lib/utils`;
   const uiImport = components?.aliases?.ui ?? `${componentsImport}/ui`;
 
+  const aliases = alias?.all ?? new Map([[aliasPrefix, baseDir]]);
   const toPath = (importPath: string) => {
-    if (
-      importPath === aliasPrefix ||
-      importPath.startsWith(`${aliasPrefix}/`)
-    ) {
-      return join(baseDir, importPath.slice(aliasPrefix.length + 1));
+    let match: string | undefined;
+    for (const prefix of aliases.keys()) {
+      const fits = importPath === prefix || importPath.startsWith(`${prefix}/`);
+      if (fits && prefix.length > (match?.length ?? -1)) {
+        match = prefix;
+      }
+    }
+    if (match !== undefined) {
+      return join(
+        aliases.get(match) ?? baseDir,
+        importPath.slice(match.length + 1)
+      );
     }
     return join(root, importPath);
   };

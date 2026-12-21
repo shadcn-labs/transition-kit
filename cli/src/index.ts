@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, isAbsolute, join, relative } from "node:path";
 import { parseArgs } from "node:util";
 
 import { mergeCss } from "./css.js";
 import type { CssResult } from "./css.js";
-import { installCommand, runInstall } from "./install.js";
+import { assertPackageSpecs, installCommand, runInstall } from "./install.js";
 import { CliError, bold, cyan, dim, green, log, yellow } from "./log.js";
 import { loadProject, supportsViewTransition } from "./project.js";
 import type { Project } from "./project.js";
@@ -44,13 +44,20 @@ ${bold("Options")}
 
 Pro components read your key from ${bold("TRANSITION_KIT_API_KEY")} (environment, .env.local or .env).`;
 
-const UTILS_SOURCE = `import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+const UTILS_IMPORTS = {
+  js: `import { clsx } from "clsx";\nimport { twMerge } from "tailwind-merge";\n`,
+  ts: `import { clsx, type ClassValue } from "clsx";\nimport { twMerge } from "tailwind-merge";\n`,
+};
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
-`;
+const UTILS_FUNCTION = {
+  js: `export function cn(...inputs) {\n  return twMerge(clsx(inputs));\n}\n`,
+  ts: `export function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n`,
+};
+
+const UTILS_PACKAGES = ["clsx", "tailwind-merge"];
+
+const EXPORTS_CN =
+  /\bexport\s+(?:(?:async\s+)?function|const|let|var)\s+cn\b|\bexport\s*\{[^}]*\bcn\b[^}]*\}/;
 
 const SCRIPT_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mts", ".mjs"];
 
@@ -80,6 +87,62 @@ const findUtils = (project: Project) => {
   };
 };
 
+const languageOf = (file: string) =>
+  /\.(?:jsx?|mjs)$/.test(file) ? "js" : "ts";
+
+interface UtilsPlan {
+  write?: Write;
+  result?: FileResult;
+  packages: string[];
+}
+
+const planUtils = (project: Project): UtilsPlan => {
+  const utils = findUtils(project);
+  if (!utils.existing) {
+    const language = languageOf(utils.target);
+    return {
+      packages: UTILS_PACKAGES,
+      result: "created",
+      write: {
+        content: `${UTILS_IMPORTS[language]}\n${UTILS_FUNCTION[language]}`,
+        create: true,
+        path: utils.target,
+      },
+    };
+  }
+  const current = readFileSync(utils.existing, "utf-8");
+  if (EXPORTS_CN.test(current)) {
+    return {
+      packages: UTILS_PACKAGES.filter((name) => current.includes(name)),
+    };
+  }
+  if (/\b(?:clsx|twMerge)\b/.test(current)) {
+    throw new CliError(
+      `${project.display(utils.existing)} doesn't export cn(). Add one that returns twMerge(clsx(inputs)), then run this again.`
+    );
+  }
+  const language = languageOf(utils.existing);
+  return {
+    packages: UTILS_PACKAGES,
+    result: "updated",
+    write: {
+      content: `${UTILS_IMPORTS[language]}${current.trimEnd()}\n\n${UTILS_FUNCTION[language]}`,
+      create: false,
+      path: utils.existing,
+    },
+  };
+};
+
+const insideProject = (project: Project, path: string) => {
+  const fromRoot = relative(project.root, path);
+  if (fromRoot.startsWith("..") || isAbsolute(fromRoot)) {
+    throw new CliError(
+      `The registry tried to write ${path}, outside ${project.root}. Nothing was written.`
+    );
+  }
+  return path;
+};
+
 const fileTarget = (
   project: Project,
   item: ResolvedItem,
@@ -87,29 +150,51 @@ const fileTarget = (
 ) => {
   if (item.source === "shadcn") {
     if (file.type === "registry:ui") {
-      return join(project.toPath(project.uiImport), basename(file.path));
+      return insideProject(
+        project,
+        join(project.toPath(project.uiImport), basename(file.path))
+      );
     }
-    return join(project.baseDir, file.path.replace(/^registry\/[^/]+\//, ""));
+    return insideProject(
+      project,
+      join(project.baseDir, file.path.replace(/^registry\/[^/]+\//, ""))
+    );
   }
-  return join(project.baseDir, file.target ?? file.path);
+  return insideProject(
+    project,
+    join(project.baseDir, file.target ?? file.path)
+  );
 };
 
-type FileResult = "created" | "updated" | "unchanged" | "skipped" | "kept";
+type FileResult =
+  | "created"
+  | "updated"
+  | "unchanged"
+  | "skipped"
+  | "kept"
+  | "appeared";
 
 interface Write {
   path: string;
   content: string;
+  create: boolean;
+}
+
+interface FileEntry {
+  path: string;
+  result: FileResult;
 }
 
 interface Plan {
   writes: Write[];
-  files: { path: string; result: FileResult }[];
+  files: FileEntry[];
   css: { name: string; result: CssResult }[];
   dependencies: Set<string>;
   devDependencies: Set<string>;
 }
 
 const FILE_LABELS: Record<FileResult, string> = {
+  appeared: yellow("skipped (created by something else meanwhile)"),
   created: green("created"),
   kept: dim("kept (already there)"),
   skipped: yellow("skipped (differs, use --overwrite)"),
@@ -149,6 +234,7 @@ const planFiles = (
   plan: Plan
 ) => {
   let needsUtils = false;
+  const planned = new Set<string>();
   for (const item of items) {
     for (const dependency of item.dependencies ?? []) {
       if (dependency !== "cn") {
@@ -163,21 +249,29 @@ const planFiles = (
         continue;
       }
       const path = fileTarget(project, item, file);
+      if (planned.has(path)) {
+        continue;
+      }
+      planned.add(path);
       const content = project.rewriteImports(file.content);
       needsUtils ||= content.includes(project.utilsImport);
       const result = fileResult(item, path, content, options.overwrite);
       plan.files.push({ path, result });
       if (result === "created" || result === "updated") {
-        plan.writes.push({ content, path });
+        plan.writes.push({ content, create: result === "created", path });
       }
     }
   }
-  const utils = findUtils(project);
-  if (needsUtils && !utils.existing) {
-    plan.writes.push({ content: UTILS_SOURCE, path: utils.target });
-    plan.files.push({ path: utils.target, result: "created" });
-    plan.dependencies.add("clsx");
-    plan.dependencies.add("tailwind-merge");
+  if (!needsUtils) {
+    return;
+  }
+  const utils = planUtils(project);
+  if (utils.write && utils.result) {
+    plan.writes.push(utils.write);
+    plan.files.push({ path: utils.write.path, result: utils.result });
+  }
+  for (const name of utils.packages) {
+    plan.dependencies.add(name);
   }
 };
 
@@ -212,7 +306,11 @@ const planCss = (
     plan.css.push({ name: item.name, result: merged.result });
   }
   if (stylesheet !== before) {
-    plan.writes.push({ content: stylesheet, path: project.cssFile });
+    plan.writes.push({
+      content: stylesheet,
+      create: false,
+      path: project.cssFile,
+    });
   }
 };
 
@@ -261,6 +359,7 @@ const installMissing = async (
   if (missing.length === 0) {
     return;
   }
+  assertPackageSpecs(missing);
   const command = installCommand(project.packageManager, missing, dev);
   if (options.dryRun || !options.install) {
     log.info(`  ${dim("would run")} ${command.join(" ")}`);
@@ -268,6 +367,27 @@ const installMissing = async (
   }
   log.step(command.join(" "));
   await runInstall(project.root, project.packageManager, missing, dev);
+};
+
+const commit = (plan: Plan) => {
+  for (const write of plan.writes) {
+    mkdirSync(dirname(write.path), { recursive: true });
+    try {
+      writeFileSync(write.path, write.content, {
+        flag: write.create ? "wx" : "w",
+      });
+    } catch (error) {
+      if (
+        !(error instanceof Error && "code" in error && error.code === "EEXIST")
+      ) {
+        throw error;
+      }
+      const entry = plan.files.find((file) => file.path === write.path);
+      if (entry) {
+        entry.result = "appeared";
+      }
+    }
+  }
 };
 
 const add = async (inputs: string[], options: Options) => {
@@ -293,10 +413,7 @@ const add = async (inputs: string[], options: Options) => {
   planCss(project, items, options, plan);
 
   if (!options.dryRun) {
-    for (const write of plan.writes) {
-      mkdirSync(dirname(write.path), { recursive: true });
-      writeFileSync(write.path, write.content);
-    }
+    commit(plan);
   }
   report(project, plan, options.dryRun);
   warnAboutProject(project, items);
@@ -383,30 +500,23 @@ const init = async (options: Options) => {
     );
   }
 
-  const utils = findUtils(project);
-  const packages = ["clsx", "tailwind-merge"].filter(
-    (name) => !project.installed.has(name)
-  );
-  if (utils.existing) {
-    log.success(`cn() helper found at ${project.display(utils.existing)}`);
+  const utils = planUtils(project);
+  if (!utils.write) {
+    log.success("cn() helper found");
   } else if (options.dryRun) {
     log.info(
-      `  ${dim("[dry run]")} would create ${project.display(utils.target)}`
+      `  ${dim("[dry run]")} would ${utils.result === "created" ? "create" : "add cn() to"} ${project.display(utils.write.path)}`
     );
   } else {
-    mkdirSync(dirname(utils.target), { recursive: true });
-    writeFileSync(utils.target, UTILS_SOURCE);
-    log.success(`Created ${project.display(utils.target)}`);
+    mkdirSync(dirname(utils.write.path), { recursive: true });
+    writeFileSync(utils.write.path, utils.write.content, {
+      flag: utils.write.create ? "wx" : "w",
+    });
+    log.success(
+      `${utils.result === "created" ? "Created" : "Added cn() to"} ${project.display(utils.write.path)}`
+    );
   }
-  if (packages.length > 0 && !utils.existing) {
-    const command = installCommand(project.packageManager, packages);
-    if (options.dryRun || !options.install) {
-      log.info(`  ${dim("would run")} ${command.join(" ")}`);
-    } else {
-      log.step(command.join(" "));
-      await runInstall(project.root, project.packageManager, packages);
-    }
-  }
+  await installMissing(project, utils.packages, false, options);
   log.info(`\n${dim("Next:")} npx @transition-kit/cli add select`);
 };
 

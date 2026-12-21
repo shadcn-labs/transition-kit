@@ -62,6 +62,14 @@ const readApiKey = (root?: string) => {
   }
 };
 
+const originOf = (url: string) => {
+  try {
+    return new URL(url).origin;
+  } catch {
+    throw new CliError(`--registry must be a full URL, got "${url}".`);
+  }
+};
+
 const trimSlash = (url: string) => url.replace(/\/+$/, "");
 
 export const createRegistry = (
@@ -69,7 +77,9 @@ export const createRegistry = (
   root?: string
 ) => {
   const base = trimSlash(registryUrl);
-  const apiKey = readApiKey(root);
+  const trusted = originOf(base) === originOf(DEFAULT_REGISTRY);
+  const apiKey = trusted ? readApiKey(root) : undefined;
+  const indexUrl = `${base}/registry.json`;
   const cache = new Map<string, Promise<unknown>>();
   let index: Promise<RegistryIndex> | undefined;
 
@@ -80,7 +90,7 @@ export const createRegistry = (
 
   const load = async (url: string, label: string): Promise<unknown> => {
     const headers: Record<string, string> = { accept: "application/json" };
-    if (apiKey && url.startsWith(`${base}/`)) {
+    if (apiKey && url.startsWith(`${base}/`) && url !== indexUrl) {
       headers.authorization = `Bearer ${apiKey}`;
     }
     let response: Response;
@@ -121,7 +131,7 @@ export const createRegistry = (
   };
 
   const getIndex = () => {
-    index ??= fetchJson<RegistryIndex>(`${base}/registry.json`, "The index");
+    index ??= fetchJson<RegistryIndex>(indexUrl, "The index");
     return index;
   };
 
@@ -143,6 +153,7 @@ export const createRegistry = (
       if (match) {
         return `${base}/${match.name}.json`;
       }
+      return `${base}/motion/${name}.json`;
     }
     return `${base}/${name}.json`;
   };

@@ -53,8 +53,9 @@ export const mergeCss = (
       stylesheet: stylesheet.replace(existing, () => block),
     };
   }
-  const [firstKey] = Object.keys(css);
-  if (firstKey && stylesheet.includes(firstKey)) {
+  const uncommented = stylesheet.replaceAll(/\/\*[\s\S]*?\*\//g, "");
+  const keys = Object.keys(css);
+  if (keys.length > 0 && keys.every((key) => uncommented.includes(key))) {
     return { result: "unchanged", stylesheet };
   }
   return {
