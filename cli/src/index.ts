@@ -1,5 +1,12 @@
 #!/usr/bin/env node
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+} from "node:fs";
 import { basename, dirname, isAbsolute, join, relative } from "node:path";
 import { parseArgs } from "node:util";
 
@@ -128,6 +135,7 @@ const planUtils = (project: Project): UtilsPlan => {
     write: {
       content: `${UTILS_IMPORTS[language]}${current.trimEnd()}\n\n${UTILS_FUNCTION[language]}`,
       create: false,
+      expected: current,
       path: utils.existing,
     },
   };
@@ -172,12 +180,14 @@ type FileResult =
   | "unchanged"
   | "skipped"
   | "kept"
-  | "appeared";
+  | "changed";
 
 interface Write {
   path: string;
   content: string;
   create: boolean;
+  expected?: string;
+  append?: string;
 }
 
 interface FileEntry {
@@ -194,7 +204,7 @@ interface Plan {
 }
 
 const FILE_LABELS: Record<FileResult, string> = {
-  appeared: yellow("skipped (created by something else meanwhile)"),
+  changed: yellow("skipped (changed while installing, run again)"),
   created: green("created"),
   kept: dim("kept (already there)"),
   skipped: yellow("skipped (differs, use --overwrite)"),
@@ -257,8 +267,15 @@ const planFiles = (
       needsUtils ||= content.includes(project.utilsImport);
       const result = fileResult(item, path, content, options.overwrite);
       plan.files.push({ path, result });
-      if (result === "created" || result === "updated") {
-        plan.writes.push({ content, create: result === "created", path });
+      if (result === "created") {
+        plan.writes.push({ content, create: true, path });
+      } else if (result === "updated") {
+        plan.writes.push({
+          content,
+          create: false,
+          expected: readFileSync(path, "utf-8"),
+          path,
+        });
       }
     }
   }
@@ -291,9 +308,8 @@ const planCss = (
     );
     return;
   }
-  const before = existsSync(project.cssFile)
-    ? readFileSync(project.cssFile, "utf-8")
-    : "";
+  const exists = existsSync(project.cssFile);
+  const before = exists ? readFileSync(project.cssFile, "utf-8") : "";
   let stylesheet = before;
   for (const item of cssItems) {
     const merged = mergeCss(
@@ -307,8 +323,12 @@ const planCss = (
   }
   if (stylesheet !== before) {
     plan.writes.push({
+      append: stylesheet.startsWith(before)
+        ? stylesheet.slice(before.length)
+        : undefined,
       content: stylesheet,
-      create: false,
+      create: !exists,
+      expected: before,
       path: project.cssFile,
     });
   }
@@ -369,23 +389,51 @@ const installMissing = async (
   await runInstall(project.root, project.packageManager, missing, dev);
 };
 
-const commit = (plan: Plan) => {
-  for (const write of plan.writes) {
-    mkdirSync(dirname(write.path), { recursive: true });
+const isExistError = (error: unknown) =>
+  error instanceof Error && "code" in error && error.code === "EEXIST";
+
+const writeOne = (write: Write) => {
+  mkdirSync(dirname(write.path), { recursive: true });
+  if (write.create) {
     try {
-      writeFileSync(write.path, write.content, {
-        flag: write.create ? "wx" : "w",
-      });
+      writeFileSync(write.path, write.content, { flag: "wx" });
+      return true;
     } catch (error) {
-      if (
-        !(error instanceof Error && "code" in error && error.code === "EEXIST")
-      ) {
-        throw error;
+      if (isExistError(error)) {
+        return false;
       }
-      const entry = plan.files.find((file) => file.path === write.path);
-      if (entry) {
-        entry.result = "appeared";
-      }
+      throw error;
+    }
+  }
+  const current = existsSync(write.path)
+    ? readFileSync(write.path, "utf-8")
+    : undefined;
+  if (current !== write.expected) {
+    return false;
+  }
+  if (write.append !== undefined) {
+    appendFileSync(write.path, write.append);
+    return true;
+  }
+  const temporary = `${write.path}.transition-kit-${process.pid}.tmp`;
+  writeFileSync(temporary, write.content, { flag: "wx" });
+  renameSync(temporary, write.path);
+  return true;
+};
+
+const commit = (project: Project, plan: Plan) => {
+  for (const write of plan.writes) {
+    if (writeOne(write)) {
+      continue;
+    }
+    const entry = plan.files.find((file) => file.path === write.path);
+    if (entry) {
+      entry.result = "changed";
+    } else {
+      plan.css = [];
+      log.warn(
+        `${project.display(write.path)} changed while installing, so its CSS wasn't added. Run the command again.`
+      );
     }
   }
 };
@@ -413,7 +461,7 @@ const add = async (inputs: string[], options: Options) => {
   planCss(project, items, options, plan);
 
   if (!options.dryRun) {
-    commit(plan);
+    commit(project, plan);
   }
   report(project, plan, options.dryRun);
   warnAboutProject(project, items);
@@ -509,9 +557,11 @@ const init = async (options: Options) => {
     );
   } else {
     mkdirSync(dirname(utils.write.path), { recursive: true });
-    writeFileSync(utils.write.path, utils.write.content, {
-      flag: utils.write.create ? "wx" : "w",
-    });
+    if (!writeOne(utils.write)) {
+      throw new CliError(
+        `${project.display(utils.write.path)} changed while running. Run the command again.`
+      );
+    }
     log.success(
       `${utils.result === "created" ? "Created" : "Added cn() to"} ${project.display(utils.write.path)}`
     );

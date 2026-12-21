@@ -42,21 +42,32 @@ interface RegistryIndex {
 
 const ENV_FILES = [".env.local", ".env"];
 
+const parseEnvValue = (raw: string) => {
+  const value = raw.trim();
+  const [quote] = value;
+  if (quote === '"' || quote === "'") {
+    const end = value.indexOf(quote, 1);
+    return end === -1 ? undefined : value.slice(1, end);
+  }
+  return value.replace(/\s+#.*$/, "").replace(/^#.*$/, "");
+};
+
 const readApiKey = (root?: string) => {
   const fromEnvironment = process.env[API_KEY_ENV];
   if (fromEnvironment || !root) {
     return fromEnvironment;
   }
   const pattern = new RegExp(
-    `^\\s*(?:export\\s+)?${API_KEY_ENV}\\s*=\\s*(.*)$`,
+    `^[ \\t]*(?:export[ \\t]+)?${API_KEY_ENV}[ \\t]*=([^\\r\\n]*)$`,
     "m"
   );
   for (const name of ENV_FILES) {
     const file = join(root, name);
     if (existsSync(file)) {
-      const value = readFileSync(file, "utf-8").match(pattern)?.[1]?.trim();
+      const raw = readFileSync(file, "utf-8").match(pattern)?.[1];
+      const value = raw === undefined ? undefined : parseEnvValue(raw);
       if (value) {
-        return value.replace(/^(["'])(.*)\1$/, "$2");
+        return value;
       }
     }
   }

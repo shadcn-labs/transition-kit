@@ -42,17 +42,17 @@ In browsers without the View Transitions API, theme and page changes apply insta
 
 Every item installs two ways. Both copy the same files to the same places (`components/motion/` and `components/transitions/`), so the rest of the docs work whichever you pick.
 
-|          | transition-kit CLI                   | shadcn CLI                                              |
-| -------- | ------------------------------------ | ------------------------------------------------------- |
-| Setup    | None                                 | A `components.json` with the `@transition-kit` registry |
-| Command  | `npx @transition-kit/cli add select` | `npx shadcn@latest add @transition-kit/motion/select`   |
-| Best for | Any React project with Tailwind CSS  | Projects that already use shadcn/ui                     |
+|          | transition-kit CLI                                   | shadcn CLI                                              |
+| -------- | ---------------------------------------------------- | ------------------------------------------------------- |
+| Setup    | A path alias such as `@/*` (most templates have one) | A `components.json` with the `@transition-kit` registry |
+| Command  | `npx @transition-kit/cli add select`                 | `npx shadcn@latest add @transition-kit/motion/select`   |
+| Best for | Any React project with Tailwind CSS                  | Projects that already use shadcn/ui                     |
 
 Every install command in these docs has a **shadcn CLI / transition-kit CLI** switch under it. Your choice is remembered across pages.
 
 ### transition-kit CLI
 
-Nothing to set up. Run it in your project:
+No `components.json` needed. It only needs a path alias such as `@/*` in your `tsconfig.json`, which most React templates already have. Run it in your project:
 
 ```bash
 npx @transition-kit/cli add select
