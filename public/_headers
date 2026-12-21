@@ -3,6 +3,3 @@
 
 /images/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-
-/demos/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

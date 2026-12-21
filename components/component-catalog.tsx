@@ -5,6 +5,7 @@ import { lazy, memo, Suspense } from "react";
 import type { ComponentType, LazyExoticComponent } from "react";
 
 import { ItemCard } from "@/components/item-grid";
+import { TransitionStylePreview } from "@/components/transition-preview";
 import { useSeen } from "@/hooks/use-seen";
 import { cn } from "@/lib/utils";
 import { getItem, items } from "@/registry/items";
@@ -156,7 +157,6 @@ export const TransitionHubs = () => (
       ] as const
     ).map(([name, group, preview]) => {
       const item = getItem(name);
-      const video = getItem(preview)?.video;
       if (!item) {
         return null;
       }
@@ -164,7 +164,7 @@ export const TransitionHubs = () => (
         <ItemCard
           key={name}
           item={item}
-          video={video}
+          preview={<TransitionStylePreview name={preview} />}
           meta={`${styleCount(group)} styles`}
         />
       );

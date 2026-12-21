@@ -39,13 +39,13 @@ const TransitionsPage = () => (
     </Section>
     <Section
       title="Theme transitions"
-      description="Hover a card to preview it. Each style is one stylesheet."
+      description="Click a preview to switch its theme. Each style is one stylesheet."
     >
       <ItemGrid group="theme" kind="style" className="lg:grid-cols-3" />
     </Section>
     <Section
       title="Page transitions"
-      description="One boundary around your routes. Each style is one stylesheet."
+      description="Click a preview to navigate. Each style is one stylesheet."
     >
       <ItemGrid group="page" kind="style" className="lg:grid-cols-3" />
     </Section>

@@ -1,0 +1,78 @@
+---
+title: "Ink Bleed"
+seoTitle: "Ink Bleed Dark Mode Transition for React"
+description: "Ink splashes out from the click point and soaks across the page, with feathered runs and droplets ahead of the edge. A React dark mode transition built on View Transitions, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { ThemeTransitionDemo } from "@/examples/theme/theme-transition-demo";
+
+<ComponentPreview name="theme/ink-bleed">
+  <ThemeTransitionDemo transition="ink-bleed" />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="theme/ink-bleed" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/theme/theme-transition.tsx"
+  title="components/transitions/theme-transition.tsx"
+/>
+
+<ComponentSource
+  src="registry/theme/theme-transition.css + registry/theme/styles/ink-bleed.css"
+  title="styles/globals.css"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+<ThemeTransitionProvider transition="ink-bleed">
+  {children}
+</ThemeTransitionProvider>
+```
+
+```tsx
+const { toggleTheme } = useThemeTransition();
+
+<button
+  type="button"
+  onClick={(event) => toggleTheme({ transition: "ink-bleed", origin: event })}
+>
+  Toggle theme
+</button>;
+```
+
+## API Reference
+
+| Prop         | Type                                              | Default                     | Description                                                                                                                                                 |
+| ------------ | ------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `transition` | `string`                                          | The provider's `transition` | `"ink-bleed"` for this style: on the provider for every change, or per change with `setTheme` / `toggleTheme`.                                              |
+| `duration`   | `number`                                          | `1400`                      | Milliseconds on the provider. Overrides this style's `1400ms` timing. Edit `var(--tk-theme-duration, 1400ms)` in the style's CSS to change only this style. |
+| `easing`     | `string`                                          | `linear`                    | Easing on the provider. Overrides this style's easing. Edit `var(--tk-theme-easing, linear)` in the style's CSS to change only this style.                  |
+| `origin`     | `{ clientX: number; clientY: number } \| Element` | Viewport centre             | Where the ink lands: the click event or the control element.                                                                                                |
