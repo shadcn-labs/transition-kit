@@ -1,7 +1,7 @@
 ---
 title: "Magnifying Dock"
 seoTitle: "Magnifying Dock Component for React"
-description: "An application dock where icons scale and lift based on pointer distance while neighbours make room. Built with Motion, installed with the shadcn CLI."
+description: "An app dock whose icons swell under the pointer while their neighbours slide aside and the tray stretches to fit. A React component built with Motion, installed with the shadcn CLI."
 ---
 
 import { MagnifyDockDemo } from "@/examples/motion/magnify-dock-demo";
@@ -61,7 +61,13 @@ import { MagnifyDock } from "@/components/motion/magnify-dock";
 
 ```tsx
 const items = [
-  { value: "browser", label: "Browser", icon: <CompassIcon /> },
+  {
+    value: "browser",
+    label: "Browser",
+    icon: <CompassIcon />,
+    className:
+      "border-transparent bg-linear-to-b from-sky-400 to-blue-600 text-white",
+  },
   { value: "terminal", label: "Terminal", icon: <TerminalIcon /> },
   { value: "settings", label: "Settings", icon: <SettingsIcon /> },
 ];
@@ -69,18 +75,18 @@ const items = [
 <MagnifyDock items={items} aria-label="Applications" />;
 ```
 
-Use arrow keys, `Home`, and `End` to move focus across items; focused items magnify just like pointer hover. Magnification automatically disables for touch pointers and `prefers-reduced-motion`.
+Icons grow by size, not by scale, so they stay crisp, and every neighbour moves aside by exactly the room the others take: nothing overlaps. Opening a different item hops it twice before its dot appears. Arrow keys, `Home` and `End` move focus, and a keyboard-focused item magnifies like a hovered one. Touch pointers and `prefers-reduced-motion` skip the magnification.
 
 ## API Reference
 
 ### MagnifyDock
 
-| Prop            | Type                                          | Default          | Description                             |
-| --------------- | --------------------------------------------- | ---------------- | --------------------------------------- |
-| `items`         | `{ value, label, icon, active?, onClick? }[]` | -                | Dock items rendered in order.           |
-| `value`         | `string`                                      | -                | Controlled active item value.           |
-| `defaultValue`  | `string`                                      | first item value | Initial active item when uncontrolled.  |
-| `onValueChange` | `(value: string) => void`                     | -                | Called when an item is selected.        |
-| `baseSize`      | `number`                                      | `44`             | Resting icon button size in pixels.     |
-| `magnifiedSize` | `number`                                      | `68`             | Peak magnified icon size under pointer. |
-| `distance`      | `number`                                      | `140`            | Pointer influence radius in pixels.     |
+| Prop            | Type                                             | Default          | Description                              |
+| --------------- | ------------------------------------------------ | ---------------- | ---------------------------------------- |
+| `items`         | `{ value, label, icon, className?, onClick? }[]` | -                | Dock items; `className` styles the tile. |
+| `value`         | `string`                                         | -                | Controlled active item value.            |
+| `defaultValue`  | `string`                                         | first item value | Initial active item when uncontrolled.   |
+| `onValueChange` | `(value: string) => void`                        | -                | Called when an item is selected.         |
+| `baseSize`      | `number`                                         | `44`             | Resting icon button size in pixels.      |
+| `magnifiedSize` | `number`                                         | `72`             | Peak magnified icon size under pointer.  |
+| `distance`      | `number`                                         | `140`            | Pointer influence radius in pixels.      |

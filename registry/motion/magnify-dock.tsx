@@ -3,6 +3,7 @@
 import {
   AnimatePresence,
   MotionConfig,
+  animate,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -14,14 +15,13 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-const MAGNIFY_SPRING = { damping: 16, mass: 0.12, stiffness: 220 } as const;
-const TOOLTIP_SPRING = { bounce: 0, duration: 0.22, type: "spring" } as const;
+const SPRING = { damping: 28, mass: 0.4, stiffness: 300 } as const;
 
 interface MagnifyDockItem {
   value: string;
   label: string;
   icon: React.ReactNode;
-  active?: boolean;
+  className?: string;
   onClick?: () => void;
 }
 
@@ -38,148 +38,170 @@ type MagnifyDockProps = Omit<
   distance?: number;
 };
 
-interface DockButtonProps {
-  item: MagnifyDockItem;
-  index: number;
-  active: boolean;
-  selected: boolean;
-  mouseX: MotionValue<number>;
-  baseSize: number;
-  magnifiedSize: number;
-  distance: number;
-  disabledMagnify: boolean;
-  buttonRef: (node: HTMLButtonElement | null) => void;
-  onSelect: () => void;
-  onFocusIndex: (node: HTMLButtonElement | null) => void;
-  onBlurReset: () => void;
-  onKeyDown: (event: React.KeyboardEvent, index: number) => void;
+interface DockFrame {
+  sizes: number[];
+  offsets: number[];
+  spread: number;
 }
 
-const DockButton = ({
+const measureFrame = (
+  pointer: number,
+  strength: number,
+  centers: number[],
+  baseSize: number,
+  magnifiedSize: number,
+  distance: number
+): DockFrame => {
+  const growth = centers.map((center) => {
+    const d = Math.abs(pointer - center);
+    if (strength <= 0 || d >= distance) {
+      return 0;
+    }
+    const falloff = (1 + Math.cos((Math.PI * d) / distance)) / 2;
+    return (magnifiedSize - baseSize) * falloff * strength;
+  });
+  const offsets = growth.map((_, i) => {
+    let offset = 0;
+    for (let j = 0; j < growth.length; j += 1) {
+      if (j < i) {
+        offset += growth[j] / 2;
+      } else if (j > i) {
+        offset -= growth[j] / 2;
+      }
+    }
+    return offset;
+  });
+  const total = growth.reduce((sum, g) => sum + g, 0);
+  return {
+    offsets,
+    sizes: growth.map((g) => baseSize + g),
+    spread: total / 2,
+  };
+};
+
+interface DockItemProps {
+  item: MagnifyDockItem;
+  index: number;
+  frame: MotionValue<DockFrame>;
+  baseSize: number;
+  active: boolean;
+  tabbable: boolean;
+  hovered: boolean;
+  hop: number;
+  reducedMotion: boolean;
+  slotRef: (node: HTMLDivElement | null) => void;
+  buttonRef: (node: HTMLButtonElement | null) => void;
+  onSelect: () => void;
+  onHover: (hovered: boolean) => void;
+  onFocusItem: () => void;
+  onBlurItem: () => void;
+  onKeyDown: (event: React.KeyboardEvent) => void;
+}
+
+const DockItem = ({
   item,
   index,
-  active,
-  selected,
-  mouseX,
+  frame,
   baseSize,
-  magnifiedSize,
-  distance,
-  disabledMagnify,
+  active,
+  tabbable,
+  hovered,
+  hop,
+  reducedMotion,
+  slotRef,
   buttonRef,
   onSelect,
-  onFocusIndex,
-  onBlurReset,
+  onHover,
+  onFocusItem,
+  onBlurItem,
   onKeyDown,
-}: DockButtonProps) => {
-  const localRef = React.useRef<HTMLButtonElement | null>(null);
-  const [hovered, setHovered] = React.useState(false);
-  const [focused, setFocused] = React.useState(false);
+}: DockItemProps) => {
+  const size = useTransform(frame, (f) => f.sizes[index] ?? baseSize);
+  const x = useTransform(frame, (f) => f.offsets[index] ?? 0);
+  const y = useMotionValue(0);
+  const lift = useTransform(() => baseSize - size.get() + y.get());
 
-  const delta = useTransform(mouseX, (val) => {
-    if (disabledMagnify || !Number.isFinite(val)) {
-      return distance + 1;
+  React.useEffect(() => {
+    if (hop === 0 || reducedMotion) {
+      return;
     }
-    const rect = localRef.current?.getBoundingClientRect();
-    if (!rect) {
-      return distance + 1;
-    }
-    return val - (rect.left + rect.width / 2);
-  });
-
-  const targetSize = useTransform(
-    delta,
-    [-distance, 0, distance],
-    [baseSize, disabledMagnify ? baseSize : magnifiedSize, baseSize]
-  );
-  const size = useSpring(targetSize, MAGNIFY_SPRING);
-
-  const iconScale = useTransform(
-    size,
-    [baseSize, magnifiedSize],
-    [1, disabledMagnify ? 1 : magnifiedSize / baseSize]
-  );
-  const liftY = useTransform(
-    size,
-    [baseSize, magnifiedSize],
-    [0, disabledMagnify ? 0 : -(magnifiedSize - baseSize) * 0.35]
-  );
-
-  const showTooltip = hovered || focused;
+    const height = baseSize * 0.4;
+    const controls = animate(y, [0, -height, 0, -height * 0.35, 0], {
+      duration: 0.85,
+      ease: ["easeOut", "easeIn", "easeOut", "easeIn"],
+      times: [0, 0.32, 0.64, 0.82, 1],
+    });
+    return () => controls.stop();
+  }, [hop, baseSize, reducedMotion, y]);
 
   return (
-    <div
+    <motion.div
+      ref={slotRef}
       data-slot="magnify-dock-item"
-      className="relative flex flex-col items-center"
+      style={{ height: baseSize, width: baseSize, x }}
+      className="relative z-10 flex shrink-0 items-end justify-center"
     >
       <AnimatePresence>
-        {showTooltip && (
+        {hovered && (
           <motion.span
             role="tooltip"
             data-slot="magnify-dock-tooltip"
-            initial={{ opacity: 0, scale: 0.92, y: 4 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 2 }}
-            transition={TOOLTIP_SPRING}
-            className="bg-popover text-popover-foreground border-border/70 pointer-events-none absolute -top-9 z-20 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium shadow-sm"
+            style={{ y: lift }}
+            className="pointer-events-none absolute bottom-full z-20 mb-3 whitespace-nowrap"
           >
-            {item.label}
+            <motion.span
+              initial={{ filter: "blur(2px)", opacity: 0, y: 4 }}
+              animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+              exit={{ opacity: 0, transition: { duration: 0.1 }, y: 2 }}
+              className="block rounded-md border border-border/60 bg-popover px-2 py-1 text-xs font-medium text-popover-foreground shadow-[0_4px_12px_-4px_rgb(0_0_0/0.2)] dark:border-white/[0.08]"
+            >
+              {item.label}
+            </motion.span>
           </motion.span>
         )}
       </AnimatePresence>
 
       <motion.button
-        ref={(node) => {
-          localRef.current = node;
-          buttonRef(node);
-        }}
+        ref={buttonRef}
         type="button"
         aria-label={item.label}
         aria-pressed={active}
-        tabIndex={selected ? 0 : -1}
+        tabIndex={tabbable ? 0 : -1}
         data-slot="magnify-dock-button"
         data-state={active ? "active" : "inactive"}
-        style={{ height: size, width: size, y: liftY }}
+        style={{ height: size, width: size, y }}
         onPointerEnter={(event) => {
           if (event.pointerType !== "touch") {
-            setHovered(true);
+            onHover(true);
           }
         }}
-        onPointerLeave={() => setHovered(false)}
-        onFocus={() => {
-          setFocused(true);
-          onFocusIndex(localRef.current);
-        }}
-        onBlur={() => {
-          setFocused(false);
-          onBlurReset();
-        }}
+        onPointerLeave={() => onHover(false)}
+        onFocus={onFocusItem}
+        onBlur={onBlurItem}
         onClick={() => {
           item.onClick?.();
           onSelect();
         }}
-        onKeyDown={(event) => onKeyDown(event, index)}
+        onKeyDown={onKeyDown}
         className={cn(
-          "bg-card text-foreground border-border/70 focus-visible:ring-ring/50 relative flex shrink-0 items-center justify-center rounded-xl border shadow-xs outline-none transition-colors focus-visible:ring-[3px] dark:border-white/[0.08] dark:bg-neutral-900"
+          "relative flex shrink-0 items-center justify-center rounded-[26%] border border-border/60 bg-card text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_2px_6px_-2px_rgb(0_0_0/0.25)] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:border-white/[0.08] [&_svg]:pointer-events-none [&_svg]:size-[46%] [&_svg]:shrink-0",
+          item.className
         )}
       >
-        <motion.span
-          aria-hidden="true"
-          style={{ scale: iconScale }}
-          className="flex items-center justify-center [&_svg]:pointer-events-none [&_svg]:size-5"
-        >
-          {item.icon}
-        </motion.span>
+        {item.icon}
       </motion.button>
 
       <span
         aria-hidden="true"
         data-slot="magnify-dock-dot"
         className={cn(
-          "bg-foreground mt-1.5 size-1 rounded-full transition-opacity duration-200",
-          active ? "opacity-80" : "opacity-0"
+          "absolute -bottom-[7px] size-1 rounded-full bg-foreground/70 transition-opacity",
+          active
+            ? "opacity-100 delay-500 duration-300"
+            : "opacity-0 duration-150"
         )}
       />
-    </div>
+    </motion.div>
   );
 };
 
@@ -189,25 +211,93 @@ const MagnifyDock = ({
   defaultValue,
   onValueChange,
   baseSize = 44,
-  magnifiedSize = 68,
+  magnifiedSize = 72,
   distance = 140,
   className,
   ...props
 }: MagnifyDockProps) => {
-  const reducedMotion = useReducedMotion();
-  const mouseX = useMotionValue(Number.POSITIVE_INFINITY);
+  const reducedMotion = Boolean(useReducedMotion());
   const [uncontrolled, setUncontrolled] = React.useState(
     defaultValue ?? items[0]?.value
   );
-  const [focusIndex, setFocusIndex] = React.useState(0);
-  const [isTouch, setIsTouch] = React.useState(false);
-  const buttonRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
-
   const value = valueProp ?? uncontrolled;
-  const disabledMagnify = Boolean(reducedMotion) || isTouch;
+  const [focusIndex, setFocusIndex] = React.useState(() =>
+    Math.max(
+      0,
+      items.findIndex((item) => item.value === value)
+    )
+  );
+  const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);
+  const [focusedIndex, setFocusedIndex] = React.useState<number | null>(null);
+  const [hops, setHops] = React.useState<Record<string, number>>({});
 
-  const select = (next: string) => {
-    setUncontrolled(next);
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const slotRefs = React.useRef<(HTMLDivElement | null)[]>([]);
+  const buttonRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
+  const centers = React.useRef<number[]>([]);
+  const valueRef = React.useRef(value);
+  React.useEffect(() => {
+    valueRef.current = value;
+  }, [value]);
+
+  const pointerTarget = useMotionValue(0);
+  const strengthTarget = useMotionValue(0);
+  const pointer = useSpring(pointerTarget, SPRING);
+  const strength = useSpring(strengthTarget, SPRING);
+
+  const measure = React.useCallback(() => {
+    centers.current = slotRefs.current
+      .slice(0, items.length)
+      .map((slot) => (slot ? slot.offsetLeft + slot.offsetWidth / 2 : 0));
+  }, [items.length]);
+
+  React.useLayoutEffect(() => {
+    measure();
+    const root = rootRef.current;
+    if (!root) {
+      return;
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [measure]);
+
+  const frame = useTransform(() =>
+    measureFrame(
+      pointer.get(),
+      strength.get(),
+      centers.current,
+      baseSize,
+      magnifiedSize,
+      distance
+    )
+  );
+  const shellInset = useTransform(frame, (f) => -f.spread);
+
+  const magnifyAt = (x: number) => {
+    if (reducedMotion) {
+      return;
+    }
+    if (strength.get() < 0.02) {
+      pointer.jump(x);
+    }
+    pointerTarget.set(x);
+    strengthTarget.set(1);
+  };
+
+  const release = () => strengthTarget.set(0);
+
+  const select = (index: number) => {
+    const next = items[index]?.value;
+    setFocusIndex(index);
+    if (next === undefined || next === valueRef.current) {
+      return;
+    }
+    valueRef.current = next;
+    setHops((current) => ({ ...current, [next]: (current[next] ?? 0) + 1 }));
+    if (valueProp === undefined) {
+      setUncontrolled(next);
+    }
     onValueChange?.(next);
   };
 
@@ -227,67 +317,87 @@ const MagnifyDock = ({
     buttonRefs.current[target]?.focus();
   };
 
-  const focusMagnify = (node: HTMLButtonElement | null) => {
-    if (disabledMagnify || !node) {
-      return;
-    }
-    const rect = node.getBoundingClientRect();
-    mouseX.set(rect.left + rect.width / 2);
-  };
-
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="user" transition={SPRING}>
       <div
+        ref={rootRef}
         role="toolbar"
         aria-orientation="horizontal"
         data-slot="magnify-dock"
         onPointerMove={(event) => {
           if (event.pointerType === "touch") {
-            setIsTouch(true);
-            mouseX.set(Number.POSITIVE_INFINITY);
             return;
           }
-          setIsTouch(false);
-          mouseX.set(event.clientX);
+          const rect = event.currentTarget.getBoundingClientRect();
+          magnifyAt(event.clientX - rect.left);
         }}
         onPointerLeave={() => {
-          mouseX.set(Number.POSITIVE_INFINITY);
+          release();
+          setHoveredIndex(null);
         }}
         className={cn(
-          "border-border/60 bg-muted/70 inline-flex items-end gap-2 rounded-2xl border px-3 pt-2.5 pb-1.5 backdrop-blur-md dark:border-white/[0.08] dark:bg-white/[0.04]",
+          "relative isolate inline-flex items-end gap-2 px-2 pt-2 pb-3",
           className
         )}
         {...props}
       >
-        {items.map((item, index) => {
-          const isActive = item.active ?? item.value === value;
-          return (
-            <DockButton
-              key={item.value}
-              item={item}
-              index={index}
-              active={isActive}
-              selected={index === focusIndex}
-              mouseX={mouseX}
-              baseSize={baseSize}
-              magnifiedSize={magnifiedSize}
-              distance={distance}
-              disabledMagnify={disabledMagnify}
-              buttonRef={(node) => {
-                buttonRefs.current[index] = node;
-              }}
-              onSelect={() => {
-                setFocusIndex(index);
-                select(item.value);
-              }}
-              onFocusIndex={focusMagnify}
-              onBlurReset={() => {
-                mouseX.set(Number.POSITIVE_INFINITY);
-              }}
-              onKeyDown={handleKeyDown}
-            />
-          );
-        })}
+        <motion.div
+          aria-hidden="true"
+          data-slot="magnify-dock-shell"
+          style={{ left: shellInset, right: shellInset }}
+          className="absolute inset-y-0 z-0 rounded-[20px] border border-border/60 bg-muted/60 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.25)] backdrop-blur-xl dark:border-white/[0.08] dark:bg-card/80"
+        />
+        {items.map((item, index) => (
+          <DockItem
+            key={item.value}
+            item={item}
+            index={index}
+            frame={frame}
+            baseSize={baseSize}
+            active={item.value === value}
+            tabbable={index === focusIndex}
+            hovered={
+              hoveredIndex === null
+                ? focusedIndex === index
+                : hoveredIndex === index
+            }
+            hop={hops[item.value] ?? 0}
+            reducedMotion={reducedMotion}
+            slotRef={(node) => {
+              slotRefs.current[index] = node;
+            }}
+            buttonRef={(node) => {
+              buttonRefs.current[index] = node;
+            }}
+            onSelect={() => select(index)}
+            onHover={(isHovered) => {
+              if (isHovered) {
+                setHoveredIndex(index);
+                return;
+              }
+              setHoveredIndex((current) =>
+                current === index ? null : current
+              );
+            }}
+            onFocusItem={() => {
+              setFocusIndex(index);
+              const node = buttonRefs.current[index];
+              if (node?.matches(":focus-visible")) {
+                setFocusedIndex(index);
+                magnifyAt(centers.current[index] ?? 0);
+              }
+            }}
+            onBlurItem={() => {
+              setFocusedIndex((current) =>
+                current === index ? null : current
+              );
+              if (hoveredIndex === null) {
+                release();
+              }
+            }}
+            onKeyDown={(event) => handleKeyDown(event, index)}
+          />
+        ))}
       </div>
     </MotionConfig>
   );

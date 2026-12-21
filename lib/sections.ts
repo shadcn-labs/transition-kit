@@ -34,6 +34,7 @@ const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/button-3d": "Buttons",
   "motion/expandable-tabs": "Navigation",
   "motion/filter-grid": "Lists",
+  "motion/magnify-dock": "Navigation",
   "motion/morphing-popover": "Overlays",
   "motion/notification-center": "Overlays",
   "motion/prompt-composer": "Inputs",

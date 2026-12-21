@@ -359,7 +359,7 @@ export const items: ItemSource[] = [
   motionComponent(
     "magnify-dock",
     "Magnifying Dock",
-    "An application dock where icons scale and lift based on pointer distance while neighbours make room, with tooltips, active dots, and keyboard support."
+    "An app dock whose icons swell under the pointer while neighbours slide aside and the tray stretches, with tooltips, a launch hop and keyboard support."
   ),
 ];
 
