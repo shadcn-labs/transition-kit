@@ -49,7 +49,7 @@ export const getProRegistryItem = async (
         "User-Agent": "transition-kit",
         "X-GitHub-Api-Version": "2022-11-28",
       },
-      redirect: "error",
+      redirect: "manual",
     }
   );
   if (response.status === 404) {
