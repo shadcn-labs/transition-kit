@@ -48,6 +48,11 @@ const MorphingPopoverDemo = lazy(async () => {
   const module = await import("@/examples/motion/morphing-popover-demo");
   return { default: module.MorphingPopoverDemo };
 });
+const ToasterDemo = lazy(async () => {
+  const module = await import("@/examples/motion/toaster-demo");
+  return { default: module.ToasterDemo };
+});
+
 const NotificationCenterDemo = lazy(async () => {
   const module = await import("@/examples/motion/notification-center-demo");
   return { default: module.NotificationCenterDemo };
@@ -157,6 +162,11 @@ const SECTIONS = {
     { Demo: AccordionDemo, hint: "Open a section", name: "motion/accordion" },
   ],
   navigation: [
+    {
+      Demo: ToasterDemo,
+      hint: "Send a few notifications, then hover the stack",
+      name: "motion/toaster",
+    },
     {
       Demo: NotificationCenterDemo,
       hint: "Send a test, then read or dismiss",

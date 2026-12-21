@@ -1,0 +1,35 @@
+---
+title: "Toaster"
+seoTitle: "Toaster Component for React and shadcn/ui"
+description: "Stack swipeable notifications in any corner or at the top or bottom center. Follow a promise from loading to success or error."
+---
+
+import { ToasterDemo } from "@/examples/motion/toaster-demo";
+
+<ComponentPreview name="motion/toaster" src="examples/motion/toaster-demo.tsx">
+  <ToasterDemo />
+</ComponentPreview>
+
+## Installation
+
+<InstallCommand name="motion/toaster" />
+
+## Usage
+
+Import `Toaster` and `toast` from `@/components/motion/toaster`. Mount `<Toaster />` once near the root. Set `position` to `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center` or `bottom-right` (default).
+
+Call `toast("Draft saved")`, `toast.success(message)`, `toast.error(message)` or `toast.loading(message)` after mounting. Each returns an ID for `toast.dismiss(id)`.
+
+Track a promise to update the same notification when it settles.
+
+```tsx
+await toast.promise(saveDraft(), {
+  loading: "Saving draft…",
+  success: "Draft saved",
+  error: "Could not save draft",
+});
+```
+
+Loading notifications stay until dismissed or resolved. Other notifications close after four seconds. Hover or focus to expand the stack and pause the countdown. Switching tabs also pauses it.
+
+Swipe horizontally, click the close button or press Escape while it has focus to dismiss a notification. A polite live region announces updates.

@@ -330,6 +330,12 @@ export const items: ItemSource[] = [
     "A slider whose track stretches like a rubber band when you drag past either end, then snaps back."
   ),
   motionComponent(
+    "toaster",
+    "Toaster",
+    "A stack of swipeable notifications that expands on hover or focus. Track a promise from loading to success or error.",
+    true
+  ),
+  motionComponent(
     "notification-center",
     "Notification Center",
     "A bell with an unread badge that opens a panel of grouped notifications. New ones drop in and ring the bell, read dots shrink away, and dismissed rows slide out while the rest close the gap."
