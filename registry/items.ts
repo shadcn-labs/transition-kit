@@ -346,6 +346,12 @@ export const items: ItemSource[] = [
     "A search palette with category filters and grouped results. Filters and results animate as you type, and the arrow keys move through the rows."
   ),
   motionComponent(
+    "traffic-globe",
+    "Traffic Globe",
+    "A dotted globe for analytics where the land is the chart. Dots swell and take colour around your busiest places, a ripple spreads out when a number goes up, and picking a place turns the globe to face it.",
+    true
+  ),
+  motionComponent(
     "prompt-input",
     "Prompt Input",
     "An AI prompt box with attachment chips, a tool switcher, a model menu and a send button. Chips spring in and fold away, the textarea grows as you type and send turns into stop."

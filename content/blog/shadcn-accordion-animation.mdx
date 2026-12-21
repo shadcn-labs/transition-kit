@@ -1,0 +1,213 @@
+---
+title: "shadcn Accordion Animation: Fix Choppy or Missing Height Animations"
+seoTitle: "shadcn Accordion Animation: Fix Choppy Height in React"
+description: Fix a shadcn accordion animation that's choppy or not running. See how the Radix height keyframes work, then drop in a spring-animated React accordion.
+date: "2026-12-20"
+author: Abdullah Mukadam
+---
+
+import { AccordionDemo } from "@/examples/motion/accordion-demo";
+
+The shadcn/ui accordion is one of the most copied components in the registry, and one of the most common sources of "why isn't this animating?" questions. Sometimes the panel snaps open with no animation at all. Sometimes it animates, but the text pops in at full strength while the height is still catching up, or it jerks when you click a second time before the first animation ends.
+
+<ComponentPreview name="motion/accordion">
+  <AccordionDemo />
+</ComponentPreview>
+
+This guide explains how the default shadcn accordion animation works, why it breaks, and how to swap in an **animated accordion for React** that springs to its height instead:
+
+1. How the shadcn accordion animation works
+2. Why a shadcn accordion is not animating
+3. Why it can feel choppy
+4. Install a spring-animated accordion
+5. Customise the animation
+6. Accessibility and reduced motion
+
+## How the shadcn accordion animation works
+
+shadcn's accordion wraps the Radix Accordion primitive. Radix can't animate `height: auto` with CSS on its own, so it measures the open panel and exposes the result as a CSS variable, `--radix-accordion-content-height`. shadcn then plays a keyframe animation that runs from `0` to that variable:
+
+```tsx title="components/ui/accordion.tsx"
+<AccordionPrimitive.Content
+  data-slot="accordion-content"
+  className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm"
+  {...props}
+>
+  <div className={cn("pt-0 pb-4", className)}>{children}</div>
+</AccordionPrimitive.Content>
+```
+
+The `animate-accordion-down` and `animate-accordion-up` utilities aren't part of Tailwind itself. They come from an animation plugin, and they boil down to keyframes like these:
+
+```css
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+```
+
+So three pieces have to line up: Radix setting the variable, the `data-state` classes on the content, and the keyframes being in your CSS.
+
+## Why your shadcn accordion is not animating
+
+If the panel opens instantly, check these in order:
+
+- **The keyframes are missing.** On Tailwind v4, shadcn projects import `tw-animate-css` in `globals.css`. If that `@import "tw-animate-css";` line is gone, the utilities resolve to nothing. On older Tailwind v3 setups, the keyframes live in `tailwind.config` through the `tailwindcss-animate` plugin, and a hand-edited config often drops them.
+- **The classes were removed.** If you restyled `AccordionContent` and replaced its `className` instead of merging it, the `data-[state=...]` animation classes went with it.
+- **Padding moved onto the content element.** shadcn puts `pt-0 pb-4` on the inner `div` for a reason. Padding on the animated element itself can't shrink to zero height, so the panel jumps by that amount at the start and end.
+- **You're using a different primitive.** The variable is Radix-specific. Content from another headless library won't set `--radix-accordion-content-height`, so the keyframe animates to an empty value.
+
+## Why it can feel choppy
+
+Even when it runs, a keyframe height animation has limits:
+
+- **Interruptions restart it.** Click a trigger again mid-animation and the element switches from one keyframe animation to the other. The new one starts from its own `from` value, not from where the panel actually is, so it can jump.
+- **The height is measured up front.** If the panel's content changes size while it opens, for example an image loading, the target is out of date and the panel snaps at the end.
+- **Only the height moves.** The content is fully visible from the first frame, so text gets revealed by a moving clip edge rather than easing in.
+
+None of this is a bug in shadcn. It's what you get from fixed-duration CSS keyframes driven by a measured value.
+
+## Prerequisites
+
+- React and React DOM **19** or later
+- A project with shadcn/ui and Tailwind CSS
+- The [transition-kit registry](/docs/registry) in `components.json`:
+
+```json title="components.json"
+{
+  "registries": {
+    "@transition-kit": "https://transition-kit.space/r/{name}.json"
+  }
+}
+```
+
+The [installation guide](/docs/installation) covers the rest of the setup.
+
+## Install the Motion Accordion
+
+transition-kit's [Accordion](/docs/motion/accordion) is built with [Motion](https://motion.dev). Install it with the shadcn CLI, which also adds the `motion` and `lucide-react` packages:
+
+<InstallCommand name="motion/accordion" />
+
+It lands in `components/motion/accordion.tsx` and keeps shadcn's part names, so moving over is mostly an import change:
+
+```tsx
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/motion/accordion";
+
+export const Faq = () => (
+  <Accordion type="single" collapsible defaultValue="shipping">
+    <AccordionItem value="shipping">
+      <AccordionTrigger>How long does shipping take?</AccordionTrigger>
+      <AccordionContent>Orders ship within two business days.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="returns">
+      <AccordionTrigger>Can I return an order?</AccordionTrigger>
+      <AccordionContent>Yes, within 30 days of delivery.</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+);
+```
+
+`type`, `collapsible`, `value`, `defaultValue`, `onValueChange` and an item's `value` and `disabled` work the way you're used to. It doesn't wrap Radix, so Radix-only props such as `asChild` aren't there, and no keyframes or CSS variables are needed.
+
+### What the animation does differently
+
+Motion animates the panel's `height` to `"auto"` directly, with a spring, and fades it from a slight blur to sharp. The content inside slides down a few pixels as it appears, and the chevron turns with Motion instead of a CSS transition.
+
+Because Motion always animates from the current value, an interrupted accordion animation reverses smoothly from wherever it is. And there's no measured height to go stale: the target is whatever `auto` is now.
+
+## Customise the accordion animation
+
+### Change the spring
+
+The timing is one constant at the top of the file you installed:
+
+```tsx title="components/motion/accordion.tsx"
+const EXPAND = { bounce: 0.1, duration: 0.42, type: "spring" } as const;
+```
+
+Raise `bounce` for a livelier panel, or lower `duration` for a snappier one. It's your code, so edit it in place.
+
+### Style the parts
+
+Every part takes a `className`. On `AccordionContent` it goes to the inner element, so padding there is safe to change. Each item, trigger and panel also carries `data-state="open"` or `"closed"`, so you can style the open state with Tailwind:
+
+```tsx
+<AccordionItem
+  value="billing"
+  className="data-[state=open]:bg-muted/40 rounded-lg px-3"
+>
+  <AccordionTrigger className="text-base">Billing</AccordionTrigger>
+  <AccordionContent className="text-muted-foreground">
+    Invoices are emailed on the first of each month.
+  </AccordionContent>
+</AccordionItem>
+```
+
+### Control it, or open several at once
+
+With `type="multiple"`, `value` is an array:
+
+```tsx
+const [open, setOpen] = useState<string[]>(["billing"]);
+
+<Accordion type="multiple" value={open} onValueChange={setOpen}>
+  {/* items */}
+</Accordion>;
+```
+
+## Accessibility and reduced motion
+
+An animated accordion still has to behave like an accordion:
+
+- Each trigger is a real `<button type="button">` inside an `h3`, with `aria-expanded` and `aria-controls`. Each panel is a `role="region"` labelled by its trigger.
+- Arrow Up and Arrow Down move focus between triggers, Home and End jump to the first and last, and disabled items are skipped.
+- A closed panel is `inert`, so nothing inside it can take focus. In browsers that support it, the panel is hidden with `hidden="until-found"`, so the browser's find-in-page can search closed panels and opens the one that matches.
+
+The whole component is wrapped in `<MotionConfig reducedMotion="user">`. When a user turns on reduced motion in their OS, Motion skips transform animations, which here means the content slide and the chevron turn. The height and fade still change, so the panel opens without anything travelling across the screen.
+
+## Related guides
+
+- [Animated tabs in shadcn/ui](/blog/shadcn-animated-tabs) uses the same sliding-pill idea for tab bars.
+- [Framer Motion with shadcn/ui](/blog/framer-motion-shadcn) explains the Motion patterns this accordion is built from.
+- [Select](/docs/motion/select) and [Morphing Popover](/docs/motion/morphing-popover) are other controls built the same way.
+
+## FAQ
+
+### Why is my shadcn accordion not animating?
+
+Usually the `accordion-down` and `accordion-up` keyframes aren't in your CSS. Check that `globals.css` imports `tw-animate-css` (Tailwind v4) or that your Tailwind config still loads its animation plugin (Tailwind v3).
+
+### Can I animate the shadcn accordion without Motion?
+
+Yes. The default keyframe approach works once the keyframes are present. Motion adds springs, smooth interruptions and the fade and slide on the content.
+
+### Does the Motion Accordion need Radix?
+
+No. It's a self-contained component in one file. Its only package dependencies are `motion` and `lucide-react`.
+
+### Can more than one panel be open?
+
+Yes. Use `type="multiple"`, and `value`, `defaultValue` and `onValueChange` take and return arrays of item values.
+
+### How do I make the accordion open faster?
+
+Lower `duration` in the `EXPAND` spring at the top of `components/motion/accordion.tsx`.

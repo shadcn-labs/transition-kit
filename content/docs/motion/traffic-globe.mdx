@@ -1,0 +1,116 @@
+---
+title: "Traffic Globe"
+seoTitle: "Interactive Globe Component for React Analytics Dashboards"
+description: "A dotted globe for analytics where the land is the chart: dots swell and take colour around your busiest places, and live visits ripple outwards. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { TrafficGlobeDemo } from "@/examples/motion/traffic-globe-demo";
+
+<ComponentPreview
+  name="motion/traffic-globe"
+  src="examples/motion/traffic-globe-demo.tsx"
+>
+  <TrafficGlobeDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/traffic-globe" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/traffic-globe.tsx"
+  title="components/motion/traffic-globe.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { TrafficGlobe } from "@/components/motion/traffic-globe";
+```
+
+```tsx
+const locations = [
+  { id: "lisbon", label: "Lisbon", lat: 38.7, lng: -9.1, value: 412 },
+  { id: "pune", label: "Pune", lat: 18.5, lng: 73.9, value: 341 },
+];
+
+<TrafficGlobe locations={locations} className="max-w-md" />;
+```
+
+Each location warms the land around it. The busiest one sets the scale, so you can pass visitors, orders or requests without normalising them. It draws on a canvas and needs no 3D library or map tiles.
+
+### Live data
+
+Pass a new `locations` array when your numbers change. The colour eases to the new values, and any location whose `value` went up sends a ripple across the land around it. Keep the array in state or memoise it, so it only changes when the data does.
+
+### Selecting a place
+
+Control the selection with `value` and `onValueChange` to connect the globe to a list or table. The globe turns the short way round to the selected place and shows its label.
+
+```tsx
+const [city, setCity] = useState<string | null>(null);
+
+<TrafficGlobe locations={locations} value={city} onValueChange={setCity} />;
+```
+
+### Colour
+
+The heat uses `--chart-2` from your theme. Set `--globe-accent` to change it, and a text colour to change the land.
+
+```tsx
+<TrafficGlobe
+  locations={locations}
+  className="[--globe-accent:var(--color-emerald-500)]"
+/>
+```
+
+### Accessibility
+
+Every location is a button that reads out its label and number. Tab moves between them and turns the globe to each one, Enter or Space selects, and Escape clears the selection. The globe stops turning while you hover over it, drag it or have a place selected. With reduced motion it doesn't turn by itself, ripples are off and selecting a place jumps straight to it.
+
+## API Reference
+
+### TrafficGlobe
+
+| Prop            | Type                              | Default          | Description                                              |
+| --------------- | --------------------------------- | ---------------- | -------------------------------------------------------- |
+| `locations`     | `GlobeLocation[]`                 | -                | Places to show: `id`, `label`, `lat`, `lng` and `value`. |
+| `value`         | `string \| null`                  | -                | Id of the selected location.                             |
+| `defaultValue`  | `string \| null`                  | `null`           | Selected location at first, when uncontrolled.           |
+| `onValueChange` | `(value: string \| null) => void` | -                | Called when the selection changes.                       |
+| `formatValue`   | `(value: number) => string`       | `toLocaleString` | Formats the number in the label and for screen readers.  |
+| `speed`         | `number`                          | `6`              | Idle rotation in degrees per second; `0` keeps it still. |
+| `center`        | `[lat: number, lng: number]`      | `[18, 10]`       | Point facing the viewer at first.                        |
+
+All other props are passed to the root `div`.

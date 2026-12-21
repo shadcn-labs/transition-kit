@@ -3,10 +3,11 @@
 import { Lock } from "lucide-react";
 import { lazy, Suspense } from "react";
 
-import { DemoCard } from "@/components/component-catalog";
+import { DemoCard, FIXED_PREVIEW } from "@/components/component-catalog";
 import type { Entry } from "@/components/component-catalog";
 import { ItemCard } from "@/components/item-grid";
 import { useSeen } from "@/hooks/use-seen";
+import { cn } from "@/lib/utils";
 import { PRO_CATALOG } from "@/registry/pro-catalog";
 import type { ProCatalogItem } from "@/registry/pro-catalog";
 import { PRO_DEMOS } from "@/registry/pro/__index__";
@@ -75,6 +76,10 @@ const SelectDemo = lazy(async () => {
   const module = await import("@/examples/motion/select-demo");
   return { default: module.SelectDemo };
 });
+const TrafficGlobeDemo = lazy(async () => {
+  const module = await import("@/examples/motion/traffic-globe-demo");
+  return { default: module.TrafficGlobeDemo };
+});
 
 /** Sections of the Motion components index. Each one is a heading in content/docs/motion/index.mdx. */
 const SECTIONS = {
@@ -83,6 +88,14 @@ const SECTIONS = {
       Demo: FilterGridDemo,
       hint: "Filter, search or switch to list",
       name: "motion/filter-grid",
+      wide: true,
+    },
+  ],
+  data: [
+    {
+      Demo: TrafficGlobeDemo,
+      hint: "Drag the globe or pick a city",
+      name: "motion/traffic-globe",
       wide: true,
     },
   ],
@@ -187,17 +200,26 @@ export const MotionCatalogSection = ({
   </div>
 );
 
-export const ProDemoCard = ({ item }: { item: ProCatalogItem }) => {
+export const ProDemoCard = ({
+  item,
+  fixed,
+}: {
+  item: ProCatalogItem;
+  fixed?: boolean;
+}) => {
   const [ref, seen] = useSeen();
   const Demo = PRO_DEMOS[item.name];
   return (
     <ItemCard
       item={{ ...item, pro: true }}
-      className="sm:col-span-2"
+      className={cn(!fixed && "sm:col-span-2")}
       preview={
         <div
           ref={ref}
-          className="@container flex min-h-80 flex-1 items-center justify-center p-6"
+          className={cn(
+            "@container flex min-h-80 flex-1 items-center justify-center p-6",
+            fixed && FIXED_PREVIEW
+          )}
         >
           {Demo ? (
             seen && (

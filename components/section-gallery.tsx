@@ -77,14 +77,16 @@ export const SectionGallery = ({ items }: { items: SiteSectionItem[] }) => {
         </div>
       </div>
       {visible.length > 0 ? (
-        <div className="not-prose grid grid-flow-row-dense gap-4 sm:grid-cols-2">
+        <div className="not-prose grid gap-4 sm:grid-cols-2">
           {visible.map((item) => {
             const entry = ENTRIES.get(item.name);
             if (entry) {
-              return <DemoCard key={item.name} {...entry} />;
+              return <DemoCard key={item.name} {...entry} fixed />;
             }
             const pro = PRO_CATALOG.find(({ name }) => name === item.name);
-            return pro ? <ProDemoCard key={item.name} item={pro} /> : null;
+            return pro ? (
+              <ProDemoCard key={item.name} item={pro} fixed />
+            ) : null;
           })}
         </div>
       ) : (

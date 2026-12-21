@@ -1,0 +1,158 @@
+---
+title: "App Directory"
+seoTitle: "App Directory: Integrations Marketplace Dialog for React"
+description: "An integrations dialog that grows out of its button, with drifting rows of apps that spin to the category you pick. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+<ProPreview name="motion/app-directory" />
+
+## Installation
+
+<ProInstall name="motion/app-directory" title="App Directory" />
+
+## Usage
+
+```tsx
+import {
+  AppDirectory,
+  AppDirectoryContent,
+  AppDirectoryTrigger,
+} from "@/components/motion/app-directory";
+```
+
+```tsx
+const apps = [
+  {
+    id: "tidepool",
+    name: "Tidepool",
+    description: "Store, search and share files with your team",
+    category: "Files",
+    icon: <img src="/apps/tidepool.png" alt="" />,
+    featured: true,
+  },
+];
+
+<AppDirectory apps={apps} onConnect={(app) => connect(app.id)}>
+  <AppDirectoryTrigger>Browse apps</AppDirectoryTrigger>
+  <AppDirectoryContent title="Integrations" />
+</AppDirectory>;
+```
+
+Use it for integrations, plugins, connectors or templates. The dialog grows out of the trigger that opened it and shrinks back into it. Picking a category spins both rows to the matching apps, and the dice button spins them to a random app you haven't connected.
+
+### Connecting
+
+`onConnect` can return a promise. The button shows a spinner until it resolves, then the app's icon flies into the Connected tab. If it rejects, the app stays disconnected.
+
+```tsx
+<AppDirectory
+  apps={apps}
+  connected={connected}
+  onConnectedChange={setConnected}
+  onConnect={async (app) => {
+    await startOAuth(app.id);
+  }}
+>
+```
+
+### Kits
+
+A kit is a ready-made set that brings several apps together. It gets a plain tile, an Add button, and small logos for the apps listed in `includes`.
+
+```tsx
+{
+  id: "launch-crew",
+  name: "Launch Crew",
+  description: "Posts, emails and campaign plans",
+  category: "Sales",
+  kind: "kit",
+  meta: "8 skills",
+  icon: <MegaphoneIcon />,
+  includes: ["postmill", "sluice", "swatch"],
+  includesCount: 12,
+}
+```
+
+### Connected apps
+
+The Connected view shows each app's `details`, `accounts` and `tools`, and leaves out whatever you don't pass. Tools are switches; save them with `disabledTools` and `onDisabledToolsChange`. For anything else, `renderDetails` adds your own settings underneath.
+
+```tsx
+<AppDirectory
+  apps={apps}
+  disabledTools={disabledTools}
+  onDisabledToolsChange={setDisabledTools}
+>
+  <AppDirectoryTrigger>Browse apps</AppDirectoryTrigger>
+  <AppDirectoryContent
+    note="Connections are shared across your workspace."
+    onAddCustom={openCustomAppForm}
+    onAddAccount={(app) => startOAuth(app.id)}
+    renderDetails={(app) => <AppPermissions appId={app.id} />}
+  />
+</AppDirectory>
+```
+
+### Colour
+
+Switches use `--chart-2` from your theme. Set `--app-directory-accent` on `AppDirectoryContent` to change it.
+
+### Accessibility
+
+It is a modal dialog: focus stays inside and returns to the trigger, and Escape clears the search, then closes. The moving rows are a shortcut for pointer users and are hidden from screen readers; every app in them is also in the list below. They pause on hover or with the pause button. With reduced motion they stay still, and the dialog fades instead of growing.
+
+## API Reference
+
+### AppDirectory
+
+| Prop                    | Type                                           | Default | Description                                               |
+| ----------------------- | ---------------------------------------------- | ------- | --------------------------------------------------------- |
+| `apps`                  | `DirectoryApp[]`                               | -       | The apps and kits to list.                                |
+| `connected`             | `string[]`                                     | -       | Ids of the connected apps.                                |
+| `defaultConnected`      | `string[]`                                     | `[]`    | Connected apps at first, when uncontrolled.               |
+| `onConnectedChange`     | `(connected: string[]) => void`                | -       | Called when an app is connected or disconnected.          |
+| `onConnect`             | `(app: DirectoryApp) => void \| Promise<void>` | -       | Runs before an app counts as connected. Reject to cancel. |
+| `disabledTools`         | `Record<string, string[]>`                     | -       | Ids of the tools that are off, by app id.                 |
+| `defaultDisabledTools`  | `Record<string, string[]>`                     | `{}`    | Tools that are off at first, when uncontrolled.           |
+| `onDisabledToolsChange` | `(disabledTools) => void`                      | -       | Called when a tool is switched on or off.                 |
+| `open`                  | `boolean`                                      | -       | Whether the dialog is open.                               |
+| `defaultOpen`           | `boolean`                                      | `false` | Whether it starts open, when uncontrolled.                |
+| `onOpenChange`          | `(open: boolean) => void`                      | -       | Called when the dialog opens or closes.                   |
+
+### DirectoryApp
+
+| Field                                   | Type                             | Description                                                  |
+| --------------------------------------- | -------------------------------- | ------------------------------------------------------------ |
+| `id`, `name`, `description`, `category` | `string`                         | Shown in the list and used by search.                        |
+| `icon`                                  | `ReactNode`                      | A logo, drawn on a white tile. For a kit, an outline icon.   |
+| `kind`                                  | `"app" \| "kit"`                 | Defaults to `"app"`.                                         |
+| `featured`                              | `boolean`                        | Lists it first, under its own heading.                       |
+| `meta`                                  | `string`                         | Short fact after the kind, such as `"12 skills"`. Kits only. |
+| `includes`                              | `string[]`                       | Ids of the apps shown as small logos.                        |
+| `includesCount`                         | `number`                         | Total number of apps, when `includes` only lists a few.      |
+| `tools`                                 | `{ id: string; name: string }[]` | Switches shown once connected.                               |
+| `accounts`                              | `string[]`                       | Names of the signed-in accounts.                             |
+| `details`                               | `ReactNode`                      | Opens under "View details".                                  |
+
+### AppDirectoryContent
+
+| Prop            | Type                               | Default  | Description                                               |
+| --------------- | ---------------------------------- | -------- | --------------------------------------------------------- |
+| `title`         | `string`                           | `"Apps"` | Heading and accessible name of the dialog.                |
+| `categories`    | `string[]`                         | -        | Order of the filter. Defaults to the order in `apps`.     |
+| `note`          | `ReactNode`                        | -        | A line under the first section.                           |
+| `connectedNote` | `ReactNode`                        | -        | A line under the list of connected apps.                  |
+| `onAddCustom`   | `() => void`                       | -        | Adds a button for connecting something that isn't listed. |
+| `onAddAccount`  | `(app: DirectoryApp) => void`      | -        | Adds an "Add another account" button.                     |
+| `renderDetails` | `(app: DirectoryApp) => ReactNode` | -        | Your own settings, under the tools.                       |
+| `labels`        | `Partial<AppDirectoryLabels>`      | -        | Replaces the headings and tab names.                      |
+
+All other props are passed to the dialog `div`.
+
+### AppDirectoryTrigger
+
+A `button` that opens the dialog. All props are passed to it.
+
+## Credits
+
+Inspired by the plugin directory in [Claude](https://claude.ai/).

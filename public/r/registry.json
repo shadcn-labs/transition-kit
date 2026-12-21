@@ -1391,6 +1391,25 @@
       ]
     },
     {
+      "name": "motion/traffic-globe",
+      "type": "registry:component",
+      "title": "Traffic Globe",
+      "description": "A dotted globe for analytics where the land is the chart. Dots swell and take colour around your busiest places, a ripple spreads out when a number goes up, and picking a place turns the globe to face it.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/traffic-globe.tsx",
+          "target": "components/motion/traffic-globe.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "motion/prompt-input",
       "type": "registry:component",
       "title": "Prompt Input",

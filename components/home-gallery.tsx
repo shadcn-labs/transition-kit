@@ -6,17 +6,15 @@ import type { ComponentType, LazyExoticComponent } from "react";
 import { SectionHeading } from "@/components/landing/section-heading";
 import { ROUTES } from "@/constants/routes";
 import { useSeen } from "@/hooks/use-seen";
-import { docsSplatForItem } from "@/lib/docs";
 import { cn } from "@/lib/utils";
-import { getItem } from "@/registry/items";
 
-const AttachmentsDemo = lazy(async () => {
-  const module = await import("@/examples/motion/attachments-demo");
-  return { default: module.AttachmentsDemo };
+const Button3DDemo = lazy(async () => {
+  const module = await import("@/examples/motion/button-3d-demo");
+  return { default: module.Button3DDemo };
 });
-const MorphingPopoverDemo = lazy(async () => {
-  const module = await import("@/examples/motion/morphing-popover-demo");
-  return { default: module.MorphingPopoverDemo };
+const ElasticSliderDemo = lazy(async () => {
+  const module = await import("@/examples/motion/elastic-slider-demo");
+  return { default: module.ElasticSliderDemo };
 });
 const ParallaxCarouselDemo = lazy(async () => {
   const module = await import("@/examples/motion/parallax-carousel-demo");
@@ -26,9 +24,9 @@ const PromptInputDemo = lazy(async () => {
   const module = await import("@/examples/motion/prompt-input-demo");
   return { default: module.PromptInputDemo };
 });
-const SelectDemo = lazy(async () => {
-  const module = await import("@/examples/motion/select-demo");
-  return { default: module.SelectDemo };
+const TrafficGlobeDemo = lazy(async () => {
+  const module = await import("@/examples/motion/traffic-globe-demo");
+  return { default: module.TrafficGlobeDemo };
 });
 
 const TILES: {
@@ -36,11 +34,11 @@ const TILES: {
   Demo: LazyExoticComponent<ComponentType>;
   wide?: boolean;
 }[] = [
-  { Demo: SelectDemo, name: "motion/select" },
-  { Demo: MorphingPopoverDemo, name: "motion/morphing-popover" },
+  { Demo: TrafficGlobeDemo, name: "motion/traffic-globe", wide: true },
   { Demo: PromptInputDemo, name: "motion/prompt-input" },
   { Demo: ParallaxCarouselDemo, name: "motion/parallax-carousel" },
-  { Demo: AttachmentsDemo, name: "motion/attachments", wide: true },
+  { Demo: ElasticSliderDemo, name: "motion/elastic-slider" },
+  { Demo: Button3DDemo, name: "motion/button-3d" },
 ];
 
 const LiveDemo = ({ Demo }: Pick<(typeof TILES)[number], "Demo">) => {
@@ -66,34 +64,17 @@ export const HomeGallery = () => (
       description="Every tile is the real component, running live. Nothing here is a recording."
     />
     <div className="bg-border grid gap-px lg:grid-cols-2">
-      {TILES.map(({ Demo, name, wide }) => {
-        const item = getItem(name);
-        return (
-          <article
-            key={name}
-            className={cn(
-              "bg-background flex min-w-0 flex-col",
-              wide && "lg:col-span-2"
-            )}
-          >
-            <LiveDemo Demo={Demo} />
-            <Link
-              to="/docs/$"
-              params={{ _splat: docsSplatForItem(name) }}
-              viewTransition={{ types: ["nav-forward"] }}
-              className="group hover:bg-muted/40 focus-visible:ring-ring/50 flex items-center justify-between gap-3 border-t px-4 py-3 text-sm transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-inset md:px-6"
-            >
-              <span className="min-w-0 truncate font-medium">
-                {item?.title ?? name}
-              </span>
-              <ArrowRightIcon
-                className="text-muted-foreground group-hover:text-foreground size-4 shrink-0 transition-[color,transform] group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          </article>
-        );
-      })}
+      {TILES.map(({ Demo, name, wide }) => (
+        <article
+          key={name}
+          className={cn(
+            "bg-background flex min-w-0 flex-col",
+            wide && "lg:col-span-2"
+          )}
+        >
+          <LiveDemo Demo={Demo} />
+        </article>
+      ))}
     </div>
     <Link
       to={ROUTES.COMPONENTS}

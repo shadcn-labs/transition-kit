@@ -1,0 +1,90 @@
+---
+title: "Light Table"
+seoTitle: "Light Table: Draggable Film Negative Gallery for React"
+description: "An endless, draggable table of film negatives with a magnifying glass that develops each photo into colour. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+<ProPreview fill name="motion/light-table" />
+
+## Installation
+
+<ProInstall name="motion/light-table" title="Light Table" />
+
+## Usage
+
+```tsx
+import { LightTable } from "@/components/motion/light-table";
+```
+
+```tsx
+<LightTable
+  label="COAST ROLL 14"
+  frames={[
+    {
+      src: "/harbour.webp",
+      alt: "Boats resting in a harbour",
+      title: "Before the ferry",
+      note: "1/250 at f/8",
+    },
+    {
+      src: "/cliffs.webp",
+      alt: "Cliffs dropping into the sea",
+      title: "From the lighthouse",
+    },
+  ]}
+/>
+```
+
+Use it for photo portfolios, case studies and landing pages. The photos repeat along endless strips of film. Drag to slide them, move the magnifier over a frame to see it in colour, and press a frame to open it. While a photo is open, drag or use the arrows to go to the next one.
+
+The table is drawn with a WebGL shader and no extra library, and it stops drawing while nothing moves. Without WebGL, the photos show as a plain grid. Images from another domain must be served with CORS headers. Keep a table to around 30 photos, because each one is held in graphics memory.
+
+On touch screens the magnifier stays in the middle and the film slides sideways under it, so the page can still scroll. Add `*:data-[slot=light-table-surface]:touch-none` to drag in every direction.
+
+### Film
+
+`film` sets how the strips look outside the magnifier: orange `color` negatives, grey `mono` negatives, or `slide` film that is already in colour.
+
+```tsx
+<LightTable film="mono" frames={frames} />
+```
+
+### Lamp colour
+
+The table takes its light from the background colour.
+
+```tsx
+<LightTable className="bg-sky-50 dark:bg-sky-200" frames={frames} />
+```
+
+### Controlled
+
+```tsx
+const [photo, setPhoto] = useState<number | null>(null);
+
+<LightTable frames={frames} value={photo} onValueChange={setPhoto} />;
+```
+
+## Keyboard
+
+| Key                | Action                                           |
+| ------------------ | ------------------------------------------------ |
+| `Tab`              | Moves to the table.                              |
+| Arrow keys         | Move along a strip, or to the strip above/below. |
+| `Enter` or `Space` | Opens the photo, or closes it.                   |
+| `Escape`           | Closes the open photo.                           |
+
+## API Reference
+
+| Prop            | Type                              | Default             | Description                                     |
+| --------------- | --------------------------------- | ------------------- | ----------------------------------------------- |
+| `frames`        | `LightTableFrame[]`               | -                   | The photos: `src`, `alt`, `title?` and `note?`. |
+| `value`         | `number \| null`                  | -                   | Index of the open photo, or `null` when closed. |
+| `defaultValue`  | `number \| null`                  | `null`              | The photo open at first, when uncontrolled.     |
+| `onValueChange` | `(value: number \| null) => void` | -                   | Called when a photo opens, changes or closes.   |
+| `film`          | `"color" \| "mono" \| "slide"`    | `"color"`           | How the strips look outside the magnifier.      |
+| `zoom`          | `number`                          | `1.7`               | How much the magnifier magnifies.               |
+| `ratio`         | `number`                          | `3 / 4`             | Width of a photo divided by its height.         |
+| `label`         | `string`                          | `"SAFETY FILM 400"` | Printed along the edge of the film.             |
+
+All other props are passed to the root `div`. It is 30rem tall by default; size it with `className`.

@@ -31,6 +31,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
     links: [
       { href: ROUTES.DOCS, label: "Documentation" },
       { href: ROUTES.DOCS_INSTALLATION, label: "Installation" },
+      { href: ROUTES.DOCS_CLI, label: "CLI" },
       { href: ROUTES.BLOG, label: "Blog" },
       { href: ROUTES.DOCS_CHANGELOG, label: "Changelog" },
       { href: ROUTES.SPONSOR, label: "Sponsor" },

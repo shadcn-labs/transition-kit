@@ -1,10 +1,10 @@
 ---
 title: "Introduction"
 seoTitle: "Animated shadcn Components for React, Built with Motion"
-description: "Animated React components for shadcn/ui built with Motion, plus theme and page transitions built on React's <ViewTransition>. Installed with the shadcn CLI."
+description: "Animated React components for shadcn/ui built with Motion, plus theme and page transitions built on React's <ViewTransition>. Installed with the shadcn CLI or the transition-kit CLI."
 ---
 
-**transition-kit** is a shadcn registry of animated React components and transitions, designed to work seamlessly with the [shadcn CLI](https://ui.shadcn.com):
+**transition-kit** is a shadcn registry of animated React components and transitions, installed with the [shadcn CLI](https://ui.shadcn.com) or our own [transition-kit CLI](/docs/cli):
 
 - **Components**: selects, popovers, accordions, prompt inputs and more, built with [Motion](https://motion.dev) (formerly Framer Motion) for springs, gestures and layout animation.
 - **Theme and page transitions**: light and dark switches and route changes built on React 19.3's [`<ViewTransition>`](https://react.dev/reference/react/ViewTransition). No animation library.
@@ -17,7 +17,7 @@ Each part uses the tool that fits it. **Components run on Motion**, because they
 
 **Theme and page transitions run on View Transitions**, because they change the whole page at once. These are often wired up by hand, with `document.startViewTransition` calls racing the framework's own rendering. Here, React owns the transition: every change runs inside `startTransition`, tagged with `addTransitionType`, and React decides what to snapshot and when. Each style is a few lines of plain CSS.
 
-The shadcn CLI adds the code to your project, where you can tweak timing, easing and keyframes like anything else you wrote.
+Either CLI adds the code to your project, where you can tweak timing, easing and keyframes like anything else you wrote.
 
 ## What's inside
 
@@ -61,7 +61,7 @@ Browse [Transitions](/docs/components) for [theme transitions](/docs/components/
   <FeatureCard
     icon={BlocksIcon}
     title="shadcn Compatible"
-    description="Uses the shadcn registry format — add any component or transition with one command."
+    description="Install any component or transition with one command, using the shadcn CLI or the transition-kit CLI."
   />
 </div>
 

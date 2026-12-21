@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/og-image.jpg" alt="transition-kit banner" />
+  <img src="./public/android-chrome-512x512.png" alt="transition-kit icon" width="96" height="96" />
 </p>
 
 <h1 align="center">transition-kit</h1>
@@ -21,13 +21,14 @@
   <a href="https://transition-kit.space/docs">Get Started</a> ·
   <a href="https://transition-kit.space/components">Components</a> ·
   <a href="https://transition-kit.space/interactions">Interactions</a> ·
-  <a href="https://transition-kit.space/docs/components/theme-transition">Theme transitions</a> ·
-  <a href="https://transition-kit.space/docs/components/page-transition">Page transitions</a>
+  <a href="https://transition-kit.space/transitions">Transitions</a> ·
+  <a href="https://transition-kit.space/pricing">Pro</a>
 </p>
 
 ## Features
 
-- 🌀 **Motion components** — 14 components built with [Motion](https://motion.dev) (formerly Framer Motion): selects, popovers, accordions, filterable grids, prompt inputs, notifications and more
+- 🌀 **Motion components** — 16 free components built with [Motion](https://motion.dev) (formerly Framer Motion): selects, popovers, accordions, filterable grids, prompt boxes, notifications, sliders, carousels and scroll scenes
+- 🖐️ **Interactions** — Pieces you hold, drag and scroll, like a hold-to-confirm button, a stretchy slider and a scroll-driven nightfall scene
 - 🌗 **Theme transitions** — Animate light/dark switches from the click point, a control, or the viewport centre
 - 🧭 **Page transitions** — Animate route changes in Next.js, React Router or any keyed state
 - ⚛️ **React owns the transition** — Theme and page transitions are driven by `<ViewTransition>`, `startTransition`, and `addTransitionType`; no animation library and no manual `document.startViewTransition`
@@ -40,16 +41,28 @@
 
 Browse everything with a live preview: [components](https://transition-kit.space/components), [interactions](https://transition-kit.space/interactions) and [transitions](https://transition-kit.space/transitions).
 
-### Components (14)
+### Interactions (4 free)
+
+Built with `motion/react`, driven by a hold, a drag or a scroll. Each one is a single self-contained file.
+
+- **Hold:** Hold Button
+- **Drag:** Elastic Slider, Parallax Carousel
+- **Scroll:** Nightfall
+
+### Components (12 free)
 
 Built with `motion/react`. Each one is a single self-contained file.
 
 - **Inputs:** Select, Prompt Input, Prompt Composer, Attachments
 - **Overlays:** Morphing Popover, Search Modal, Notification Center
 - **Lists:** Accordion, Filter Grid
-- **Buttons:** 3D Button, Hold Button
-- **Controls:** Elastic Slider, Expandable Tabs
-- **Media:** Parallax Carousel
+- **Buttons:** 3D Button
+- **Navigation:** Expandable Tabs
+- **Data:** Traffic Globe
+
+### Pro (8)
+
+Larger pieces included with [transition-kit Pro](https://transition-kit.space/pricing): Map Fold, Page Fold, Domino Run, Cloth Trail, Rip Open, Light Table, Warp Grid and App Directory.
 
 ### Theme transitions (16 styles)
 
@@ -158,7 +171,7 @@ navigateWithTransition(() => navigate("/about"));
 navigateWithTransition(() => history.back(), { direction: "back" });
 ```
 
-See the [docs](https://transition-kit.space/docs) for every component, style and customization option.
+See the [docs](https://transition-kit.space/docs) for every component, style and customization option. Once the registry is in `components.json`, AI assistants can browse and install items through the [shadcn MCP server](https://ui.shadcn.com/docs/mcp).
 
 ## Browser support
 
@@ -189,7 +202,7 @@ pnpm deploy          # build and deploy to Cloudflare Workers
 
 Before the first `pnpm test:e2e`, download the browser it runs in with `pnpm exec playwright install chromium`. On Linux, use `pnpm exec playwright install --with-deps chromium` to also install the system libraries Chromium needs.
 
-The site is built with TanStack Start, Vite, and Fumadocs and deployed to Cloudflare Workers. Registry source lives in `registry/` (`registry/motion/` for components, `registry/theme/` and `registry/page/` for transitions); [AGENTS.md](./AGENTS.md) documents the architecture.
+The site is built with TanStack Start, Vite, and Fumadocs and deployed to Cloudflare Workers. Registry source lives in `registry/` (`registry/motion/` for components and interactions, `registry/theme/` and `registry/page/` for transitions, `registry/ui/` for the theme controls); [AGENTS.md](./AGENTS.md) documents the architecture.
 
 ## Community
 
