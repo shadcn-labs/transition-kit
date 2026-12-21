@@ -5,13 +5,19 @@ import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
 
 interface CreatePageMetadataOptions {
+  /** Article author name; adds `article:author` when `ogType` is `article`. */
+  author?: string;
   description?: string;
+  /** ISO date the article was last changed (`article:modified_time`). */
+  modifiedTime?: string;
   noIndex?: boolean;
   ogDescription?: string;
   ogImageAlt?: string;
   ogTitle?: string;
   ogType?: "article" | "website";
   path: string;
+  /** ISO date the article was first published (`article:published_time`). */
+  publishedTime?: string;
   title: string;
 }
 
@@ -27,13 +33,16 @@ export interface PageHead {
 }
 
 export const createPageMetadata = ({
+  author,
   description,
+  modifiedTime,
   noIndex = false,
   ogDescription,
   ogImageAlt,
   ogTitle,
   ogType = "website",
   path,
+  publishedTime,
   title,
 }: CreatePageMetadataOptions): PageHead => {
   const canonical = path.startsWith(ROUTES.HOME)
@@ -45,6 +54,8 @@ export const createPageMetadata = ({
       : undefined;
   const resolvedTitle = ogTitle ?? title;
   const socialDescription = ogDescription ?? description;
+  const isArticle = ogType === "article";
+  const modified = modifiedTime ?? publishedTime;
 
   const meta: HeadMeta[] = [
     { title: `${title} | ${SITE.NAME}` },
@@ -59,9 +70,18 @@ export const createPageMetadata = ({
     { content: ogType, property: "og:type" },
     { content: SITE.OG_IMAGE, property: "og:image" },
     { content: "image/jpeg", property: "og:image:type" },
-    { content: "3840", property: "og:image:width" },
-    { content: "2880", property: "og:image:height" },
+    { content: "1200", property: "og:image:width" },
+    { content: "630", property: "og:image:height" },
     { content: ogImageAlt ?? resolvedTitle, property: "og:image:alt" },
+    ...(isArticle && publishedTime
+      ? [{ content: publishedTime, property: "article:published_time" }]
+      : []),
+    ...(isArticle && modified
+      ? [{ content: modified, property: "article:modified_time" }]
+      : []),
+    ...(isArticle && author
+      ? [{ content: author, property: "article:author" }]
+      : []),
     { content: "summary_large_image", name: "twitter:card" },
     { content: SITE.AUTHOR.TWITTER, name: "twitter:site" },
     { content: SITE.AUTHOR.TWITTER, name: "twitter:creator" },
@@ -90,7 +110,7 @@ export const createPageMetadata = ({
   };
 };
 
-const HOME_TITLE = `${SITE.NAME}: Animated shadcn/ui Components and View Transitions for React`;
+const HOME_TITLE = `${SITE.NAME}: Animated shadcn Components & View Transitions`;
 
 const siteHead = createPageMetadata({
   description: SITE.DESCRIPTION.LONG,

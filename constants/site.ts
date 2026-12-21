@@ -50,7 +50,7 @@ export const SITE = {
     "hold to confirm button",
   ] as const,
   NAME: "transition-kit",
-  OG_IMAGE: `${baseUrl}/og-image.jpg`,
+  OG_IMAGE: `${baseUrl}/og.jpg`,
   /** Base URL of the built registry items: `${REGISTRY}/<name>.json`. */
   REGISTRY: `${baseUrl}/r`,
   /** `shadcn registry add` value that maps `@transition-kit/<name>` to this site. */

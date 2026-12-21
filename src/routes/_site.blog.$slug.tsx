@@ -196,10 +196,13 @@ export const Route = createFileRoute("/_site/blog/$slug")({
   head: ({ loaderData }) =>
     loaderData
       ? createPageMetadata({
+          author: loaderData.post.author,
           description: loaderData.post.description,
+          modifiedTime: loaderData.post.updated,
           ogTitle: loaderData.post.title,
           ogType: "article",
           path: loaderData.url,
+          publishedTime: loaderData.post.date,
           title: loaderData.post.seoTitle ?? loaderData.post.title,
         })
       : {},
