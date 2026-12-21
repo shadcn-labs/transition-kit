@@ -10,6 +10,7 @@ export const ROUTES = {
   COMPONENTS: "/components",
   DOCS: "/docs",
   DOCS_CHANGELOG: "/docs/changelog",
+  DOCS_CLI: "/docs/cli",
   DOCS_COMPONENTS: "/docs/components",
   DOCS_INSTALLATION: "/docs/installation",
   DOCS_MOTION: "/docs/motion",
