@@ -28,12 +28,32 @@ interface ToasterProps extends ComponentProps<"section"> {
   position?: `${"top" | "bottom"}-${"left" | "center" | "right"}`;
 }
 
-const listeners = new Set<Dispatch<SetStateAction<Toast[]>>>();
+type Listener = Dispatch<SetStateAction<Toast[]>>;
+const listeners = new Set<Listener>();
+// Keep only the newest pending notifications when no toaster is mounted.
+const pendingLimit = 20;
+let pending: Toast[] = [];
 let nextId = 0;
 const update = (change: (items: Toast[]) => Toast[]) => {
+  if (!listeners.size && typeof window !== "undefined") {
+    pending = change(pending).slice(0, pendingLimit);
+    return;
+  }
   for (const listener of listeners) {
     listener(change);
   }
+};
+
+const subscribe = (listener: Listener) => {
+  listeners.add(listener);
+  if (pending.length) {
+    const queued = pending;
+    pending = [];
+    listener((current) => [...queued, ...current]);
+  }
+  return () => {
+    listeners.delete(listener);
+  };
 };
 
 const show = (message: string, kind: Toast["kind"]) => {
@@ -165,21 +185,17 @@ const Toaster = ({
 }: ToasterProps) => {
   const [items, setItems] = useState<Toast[]>([]);
   const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const [focusedId, setFocusedId] = useState<number | null>(null);
   const hidden = useSyncExternalStore<boolean | null>(
     subscribeVisibility,
     () => document.hidden,
     () => null
   );
-  const expanded = hovered || focused;
+  // Removing a focused button may skip blur. Only live cards can pause the stack.
+  const expanded = hovered || items.some((item) => item.id === focusedId);
   const top = position.startsWith("top");
 
-  useEffect(() => {
-    listeners.add(setItems);
-    return () => {
-      listeners.delete(setItems);
-    };
-  }, []);
+  useEffect(() => subscribe(setItems), []);
 
   return hidden === null
     ? null
@@ -204,17 +220,16 @@ const Toaster = ({
               className="grid gap-2 empty:hidden"
               onHoverStart={() => setHovered(true)}
               onHoverEnd={() => setHovered(false)}
-              onFocus={() => setFocused(true)}
               onBlur={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget)) {
-                  setFocused(false);
+                  setFocusedId(null);
                 }
               }}
             >
               <AnimatePresence
                 onExitComplete={() => {
                   if (!items.length) {
-                    setFocused(false);
+                    setFocusedId(null);
                     setHovered(false);
                   }
                 }}
@@ -224,6 +239,7 @@ const Toaster = ({
                   return (
                     <motion.div
                       key={item.id}
+                      onFocus={() => setFocusedId(item.id)}
                       layout="position"
                       style={{
                         alignSelf: top ? "start" : "end",
