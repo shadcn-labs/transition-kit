@@ -1,0 +1,92 @@
+---
+title: "Magnifying Dock"
+seoTitle: "Magnifying Dock Component for React"
+description: "An app dock whose icons swell under the pointer while their neighbours slide aside and the tray stretches to fit. A React component built with Motion, installed with the shadcn CLI."
+---
+
+import { MagnifyDockDemo } from "@/examples/motion/magnify-dock-demo";
+
+<ComponentPreview
+  name="motion/magnify-dock"
+  src="examples/motion/magnify-dock-demo.tsx"
+>
+  <MagnifyDockDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/magnify-dock" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/magnify-dock.tsx"
+  title="components/motion/magnify-dock.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { MagnifyDock } from "@/components/motion/magnify-dock";
+```
+
+```tsx
+const items = [
+  {
+    value: "browser",
+    label: "Browser",
+    icon: <CompassIcon />,
+    className:
+      "border-transparent bg-linear-to-b from-sky-400 to-blue-600 text-white",
+  },
+  { value: "terminal", label: "Terminal", icon: <TerminalIcon /> },
+  { value: "settings", label: "Settings", icon: <SettingsIcon /> },
+];
+
+<MagnifyDock items={items} aria-label="Applications" />;
+```
+
+Icons grow by size, not by scale, so they stay crisp, and every neighbour moves aside by exactly the room the others take: nothing overlaps. Opening a different item hops it twice before its dot appears. Arrow keys, `Home` and `End` move focus, and a keyboard-focused item magnifies like a hovered one. Touch pointers and `prefers-reduced-motion` skip the magnification.
+
+## API Reference
+
+### MagnifyDock
+
+| Prop            | Type                                             | Default          | Description                              |
+| --------------- | ------------------------------------------------ | ---------------- | ---------------------------------------- |
+| `items`         | `{ value, label, icon, className?, onClick? }[]` | -                | Dock items; `className` styles the tile. |
+| `value`         | `string`                                         | -                | Controlled active item value.            |
+| `defaultValue`  | `string`                                         | first item value | Initial active item when uncontrolled.   |
+| `onValueChange` | `(value: string) => void`                        | -                | Called when an item is selected.         |
+| `baseSize`      | `number`                                         | `44`             | Resting icon button size in pixels.      |
+| `magnifiedSize` | `number`                                         | `72`             | Peak magnified icon size under pointer.  |
+| `distance`      | `number`                                         | `140`            | Pointer influence radius in pixels.      |
