@@ -5,7 +5,7 @@ import { ArrowRightIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { NewBadge, ProBadge } from "@/components/pro-badge";
-import { useSeen } from "@/hooks/use-seen";
+import { TransitionStylePreview } from "@/components/transition-preview";
 import { docsSplatForItem } from "@/lib/docs";
 import { cn } from "@/lib/utils";
 import { items } from "@/registry/items";
@@ -22,64 +22,22 @@ const docsLink = (name: string) => ({
   viewTransition: { types: ["nav-forward"] },
 });
 
-const playPreview = (event: React.SyntheticEvent<HTMLElement>) => {
-  void event.currentTarget.querySelector("video")?.play();
-};
-
-const pausePreview = (event: React.SyntheticEvent<HTMLElement>) => {
-  event.currentTarget.querySelector("video")?.pause();
-};
-
-const PreviewVideo = ({ src }: { src: string }) => {
-  const [ref, seen] = useSeen<HTMLVideoElement>();
-  return (
-    <video
-      ref={ref}
-      src={seen ? `${src}#t=0.1` : undefined}
-      className="size-full object-cover"
-      muted
-      loop
-      playsInline
-      preload="metadata"
-    />
-  );
-};
-
 export const ItemCard = ({
   item,
   preview,
-  video,
   meta,
   className,
 }: {
   item: CardItem;
   /** Interactive, so it is rendered outside the docs link. */
   preview?: ReactNode;
-  video?: string;
   meta?: string;
   className?: string;
 }) => (
   <article
     data-slot="item-card"
     className={cn("preview-shell flex min-w-0 flex-col", className)}
-    {...(video && {
-      onBlur: pausePreview,
-      onFocus: playPreview,
-      onMouseEnter: playPreview,
-      onMouseLeave: pausePreview,
-    })}
   >
-    {video && (
-      <Link
-        {...docsLink(item.name)}
-        tabIndex={-1}
-        aria-hidden
-        data-slot="item-card-link"
-        className="preview-panel bg-muted aspect-video overflow-hidden"
-      >
-        <PreviewVideo src={video} />
-      </Link>
-    )}
     {preview && (
       <div className="preview-panel flex flex-1 flex-col overflow-hidden">
         {preview}
@@ -88,7 +46,7 @@ export const ItemCard = ({
     <div
       className={cn(
         "mt-auto rounded-[calc(var(--radius-xl)-4px)] transition-colors duration-150 has-[[data-slot=item-card-link]:hover]:bg-background/60",
-        !video && !preview && "preview-panel"
+        !preview && "preview-panel"
       )}
     >
       <Link
@@ -107,7 +65,7 @@ export const ItemCard = ({
               </span>
             )}
           </span>
-          {!video && !preview && (
+          {!preview && (
             <span className="text-muted-foreground line-clamp-2 text-sm">
               {item.description}
             </span>
@@ -143,7 +101,15 @@ export const ItemGrid = ({
       data-slot="item-grid"
     >
       {visible.map((item) => (
-        <ItemCard key={item.name} item={item} video={item.video} />
+        <ItemCard
+          key={item.name}
+          item={item}
+          preview={
+            item.kind === "style" ? (
+              <TransitionStylePreview name={item.name} />
+            ) : undefined
+          }
+        />
       ))}
     </div>
   );

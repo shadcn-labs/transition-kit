@@ -32,8 +32,6 @@ export interface ItemSource {
    * their default style's CSS so installing the core animates immediately.
    */
   css?: string | string[];
-  /** Preview video under public/. */
-  video?: string;
   isNew?: boolean;
   /**
    * Skip the automatic dependency on the item's group core. Used by components
@@ -47,7 +45,6 @@ const themeStyle = (
   slug: string,
   title: string,
   description: string,
-  video: string,
   isNew = false
 ): ItemSource => ({
   css: `registry/theme/styles/${slug}.css`,
@@ -58,14 +55,12 @@ const themeStyle = (
   kind: "style",
   name: `theme/${slug}`,
   title,
-  video: `/demos/theme-toggles/${video}`,
 });
 
 const pageStyle = (
   slug: string,
   title: string,
   description: string,
-  video: string,
   isNew = false
 ): ItemSource => ({
   css: `registry/page/styles/${slug}.css`,
@@ -76,7 +71,6 @@ const pageStyle = (
   kind: "style",
   name: `page/${slug}`,
   title,
-  video: `/demos/page-transitions/${video}`,
 });
 
 const uiToggle = (
@@ -125,99 +119,88 @@ export const items: ItemSource[] = [
   themeStyle(
     "circle-reveal",
     "Circle Reveal",
-    "An expanding circle reveals the new theme from the click point.",
-    "circle-reveal.webm"
+    "An expanding circle reveals the new theme from the click point."
   ),
   themeStyle(
     "circle-blur",
     "Circle Blur",
-    "A soft, blurred circle expands from the click point.",
-    "circle-blur.webm"
+    "A soft, blurred circle expands from the click point."
   ),
   themeStyle(
     "polygon-reveal",
     "Polygon Reveal",
-    "A geometric wipe sweeps across the viewport.",
-    "polygon-reveal.webm"
+    "A geometric wipe sweeps across the viewport."
   ),
   themeStyle(
     "diagonal-wipe",
     "Diagonal Wipe",
-    "A diagonal band sweeps across the viewport.",
-    "diagonal-wipe.webm"
+    "A diagonal band sweeps across the viewport."
   ),
   themeStyle(
     "checkerboard-reveal",
     "Checkerboard Reveal",
-    "A checkerboard of tiles grows to reveal the new theme.",
-    "checkerboard-reveal.webm"
+    "A checkerboard of tiles grows to reveal the new theme."
   ),
   themeStyle(
     "ripple-reveal",
     "Ripple Reveal",
-    "Concentric rings ripple outward from the click point.",
-    "ripple-reveal.webm"
+    "Concentric rings ripple outward from the click point."
   ),
   themeStyle(
     "venetian-blinds",
     "Venetian Blinds",
-    "Horizontal slats open one by one, like blinds.",
-    "venetian-blinds-theme.webm"
+    "Horizontal slats open one by one, like blinds."
   ),
   themeStyle(
     "wave-reveal",
     "Wave Reveal",
-    "A wavy edge sweeps across the viewport.",
-    "wave-reveal-theme.webm"
+    "A wavy edge sweeps across the viewport."
   ),
   themeStyle(
     "clock-wipe",
     "Clock Wipe",
-    "A wedge sweeps clockwise around the viewport centre, like a clock hand.",
-    "clock-wipe.mp4",
+    "A wedge sweeps clockwise around the viewport centre, like a clock hand."
+  ),
+  themeStyle(
+    "ink-bleed",
+    "Ink Bleed",
+    "Ink splashes out from the click point and soaks across the page.",
     true
   ),
   themeStyle(
     "gif-frog",
     "GIF Frog",
-    "A dancing frog reveals the new theme through an expanding mask.",
-    "gif-frog.webm"
+    "A dancing frog reveals the new theme through an expanding mask."
   ),
   themeStyle(
     "gif-penguin",
     "GIF Penguin",
-    "A dancing penguin reveals the new theme through an expanding mask.",
-    "gif-penguin.webm"
+    "A dancing penguin reveals the new theme through an expanding mask."
   ),
   themeStyle(
     "gif-cat",
     "GIF Cat",
-    "A dancing cat reveals the new theme through an expanding mask.",
-    "gif-cat.webm"
+    "A dancing cat reveals the new theme through an expanding mask."
   ),
   themeStyle(
     "gif-michael-jackson",
     "GIF Michael Jackson",
-    "A moonwalk reveals the new theme through an expanding mask.",
-    "gif-michael-jackson.webm"
+    "A moonwalk reveals the new theme through an expanding mask."
   ),
   themeStyle(
     "gif-deadpool",
     "GIF Deadpool",
-    "Deadpool breaks in through an expanding mask.",
-    "gif-deadpool.webm"
+    "Deadpool breaks in through an expanding mask."
   ),
   themeStyle(
     "gif-chika",
     "GIF Chika",
-    "Chika's dance reveals the new theme through an expanding mask.",
-    "gif-chika.webm"
+    "Chika's dance reveals the new theme through an expanding mask."
   ),
   themeStyle(
     "gif-hakari-dance",
     "GIF Hakari Dance",
-    "Hakari dances in through an expanding mask.",
-    "gif-hakari.webm"
+    "Hakari dances in through an expanding mask."
   ),
   {
     css: ["registry/page/page-transition.css", "registry/page/styles/fade.css"],
@@ -229,23 +212,16 @@ export const items: ItemSource[] = [
     name: "page-transition",
     title: "Page Transition",
   },
-  pageStyle(
-    "fade",
-    "Fade",
-    "The old page fades out as the new one fades in.",
-    "fade.webm"
-  ),
+  pageStyle("fade", "Fade", "The old page fades out as the new one fades in."),
   pageStyle(
     "blur",
     "Blur",
-    "The old page blurs away while the new one sharpens in.",
-    "blur.webm"
+    "The old page blurs away while the new one sharpens in."
   ),
   pageStyle(
     "iris-wipe",
     "Iris Wipe",
-    "An iris closes on the old page and opens on the new one.",
-    "iris-wipe.webm"
+    "An iris closes on the old page and opens on the new one."
   ),
   {
     css: "registry/ui/ui-transition.css",
