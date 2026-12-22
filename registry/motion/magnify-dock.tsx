@@ -214,6 +214,8 @@ const MagnifyDock = ({
   magnifiedSize = 72,
   distance = 140,
   className,
+  onPointerMove,
+  onPointerLeave,
   ...props
 }: MagnifyDockProps) => {
   const reducedMotion = Boolean(useReducedMotion());
@@ -221,12 +223,11 @@ const MagnifyDock = ({
     defaultValue ?? items[0]?.value
   );
   const value = valueProp ?? uncontrolled;
-  const [focusIndex, setFocusIndex] = React.useState(() =>
-    Math.max(
-      0,
-      items.findIndex((item) => item.value === value)
-    )
-  );
+  const [focusValue, setFocusValue] = React.useState(value);
+  const focusIndex =
+    [focusValue, value]
+      .map((target) => items.findIndex((item) => item.value === target))
+      .find((index) => index !== -1) ?? 0;
   const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);
   const [focusedIndex, setFocusedIndex] = React.useState<number | null>(null);
   const [hops, setHops] = React.useState<Record<string, number>>({});
@@ -236,13 +237,14 @@ const MagnifyDock = ({
   const buttonRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const centers = React.useRef<number[]>([]);
   const valueRef = React.useRef(value);
+  const pointerInside = React.useRef(false);
+  const focusVisibleIndex = React.useRef<number | null>(null);
   React.useEffect(() => {
     valueRef.current = value;
   }, [value]);
 
-  const pointerTarget = useMotionValue(0);
   const strengthTarget = useMotionValue(0);
-  const pointer = useSpring(pointerTarget, SPRING);
+  const pointer = useMotionValue(0);
   const strength = useSpring(strengthTarget, SPRING);
 
   const measure = React.useCallback(() => {
@@ -274,28 +276,45 @@ const MagnifyDock = ({
   );
   const shellInset = useTransform(frame, (f) => -f.spread);
 
-  const magnifyAt = (x: number) => {
+  const glide = React.useRef<ReturnType<typeof animate> | null>(null);
+
+  const magnifyAt = (x: number, smooth = false) => {
     if (reducedMotion) {
       return;
     }
-    if (strength.get() < 0.02) {
-      pointer.jump(x);
+    glide.current?.stop();
+    if (smooth && strength.get() >= 0.02) {
+      glide.current = animate(pointer, x, SPRING);
+    } else {
+      pointer.set(x);
     }
-    pointerTarget.set(x);
     strengthTarget.set(1);
   };
 
   const release = () => strengthTarget.set(0);
 
-  const select = (index: number) => {
-    const next = items[index]?.value;
-    setFocusIndex(index);
-    if (next === undefined || next === valueRef.current) {
+  const releaseUnlessFocused = () => {
+    const index = focusVisibleIndex.current;
+    if (index === null) {
+      release();
       return;
     }
-    valueRef.current = next;
-    setHops((current) => ({ ...current, [next]: (current[next] ?? 0) + 1 }));
+    magnifyAt(centers.current[index] ?? 0, true);
+  };
+
+  const select = (index: number) => {
+    const next = items[index]?.value;
+    setFocusValue(next);
+    const current = valueProp ?? valueRef.current;
+    if (next === undefined || next === current) {
+      return;
+    }
+    setHops((hopsState) => ({
+      ...hopsState,
+      [next]: (hopsState[next] ?? 0) + 1,
+    }));
     if (valueProp === undefined) {
+      valueRef.current = next;
       setUncontrolled(next);
     }
     onValueChange?.(next);
@@ -313,7 +332,7 @@ const MagnifyDock = ({
       return;
     }
     event.preventDefault();
-    setFocusIndex(target);
+    setFocusValue(items[target]?.value);
     buttonRefs.current[target]?.focus();
   };
 
@@ -325,15 +344,23 @@ const MagnifyDock = ({
         aria-orientation="horizontal"
         data-slot="magnify-dock"
         onPointerMove={(event) => {
+          onPointerMove?.(event);
           if (event.pointerType === "touch") {
+            pointerInside.current = false;
+            focusVisibleIndex.current = null;
+            setFocusedIndex(null);
+            release();
             return;
           }
+          pointerInside.current = true;
           const rect = event.currentTarget.getBoundingClientRect();
           magnifyAt(event.clientX - rect.left);
         }}
-        onPointerLeave={() => {
-          release();
+        onPointerLeave={(event) => {
+          onPointerLeave?.(event);
+          pointerInside.current = false;
           setHoveredIndex(null);
+          releaseUnlessFocused();
         }}
         className={cn(
           "relative isolate inline-flex items-end gap-2 px-2 pt-2 pb-3",
@@ -345,7 +372,7 @@ const MagnifyDock = ({
           aria-hidden="true"
           data-slot="magnify-dock-shell"
           style={{ left: shellInset, right: shellInset }}
-          className="absolute inset-y-0 z-0 rounded-[20px] border border-border/60 bg-muted/60 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.25)] backdrop-blur-xl dark:border-white/[0.08] dark:bg-card/80"
+          className="absolute inset-y-0 z-0 rounded-[20px] border border-border/60 bg-muted shadow-[0_10px_30px_-12px_rgb(0_0_0/0.25)] dark:border-white/[0.08] dark:bg-card"
         />
         {items.map((item, index) => (
           <DockItem
@@ -380,18 +407,24 @@ const MagnifyDock = ({
               );
             }}
             onFocusItem={() => {
-              setFocusIndex(index);
+              setFocusValue(item.value);
               const node = buttonRefs.current[index];
               if (node?.matches(":focus-visible")) {
+                focusVisibleIndex.current = index;
                 setFocusedIndex(index);
-                magnifyAt(centers.current[index] ?? 0);
+                if (!pointerInside.current) {
+                  magnifyAt(centers.current[index] ?? 0, true);
+                }
               }
             }}
             onBlurItem={() => {
+              if (focusVisibleIndex.current === index) {
+                focusVisibleIndex.current = null;
+              }
               setFocusedIndex((current) =>
                 current === index ? null : current
               );
-              if (hoveredIndex === null) {
+              if (!pointerInside.current) {
                 release();
               }
             }}

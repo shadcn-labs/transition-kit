@@ -175,6 +175,7 @@ const SECTIONS = {
       Demo: MagnifyDockDemo,
       hint: "Glide across the icons",
       name: "motion/magnify-dock",
+      wide: true,
     },
     {
       Demo: SearchModalDemo,
