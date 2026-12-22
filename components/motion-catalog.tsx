@@ -40,6 +40,10 @@ const HoldButtonDemo = lazy(async () => {
   const module = await import("@/examples/motion/hold-button-demo");
   return { default: module.HoldButtonDemo };
 });
+const MagnifyDockDemo = lazy(async () => {
+  const module = await import("@/examples/motion/magnify-dock-demo");
+  return { default: module.MagnifyDockDemo };
+});
 const NightfallDemo = lazy(async () => {
   const module = await import("@/examples/motion/nightfall-demo");
   return { default: module.NightfallDemo };
@@ -166,6 +170,12 @@ const SECTIONS = {
       Demo: ExpandableTabsDemo,
       hint: "Pick a tab",
       name: "motion/expandable-tabs",
+    },
+    {
+      Demo: MagnifyDockDemo,
+      hint: "Glide across the icons",
+      name: "motion/magnify-dock",
+      wide: true,
     },
     {
       Demo: SearchModalDemo,
