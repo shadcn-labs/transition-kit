@@ -1,0 +1,90 @@
+---
+title: "Melt Text"
+seoTitle: "Gooey Text Hover Effect for React"
+description: "A gooey text hover effect: letters swell and run into each other under the pointer, then set back into crisp type. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { MeltTextDemo } from "@/examples/motion/melt-text-demo";
+
+<ComponentPreview
+  name="motion/melt-text"
+  src="examples/motion/melt-text-demo.tsx"
+>
+  <MeltTextDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/melt-text" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/melt-text.tsx"
+  title="components/motion/melt-text.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { MeltText } from "@/components/motion/melt-text";
+```
+
+```tsx
+<h1 className="text-8xl font-medium tracking-tight">
+  <MeltText>Warm honey</MeltText>
+</h1>
+```
+
+Use it on a large headline, a footer wordmark or a hero title. The melted spot trails the pointer like thick liquid, and its edge blends into the sharp letters around it. It takes its font, size and colour from the parent, and it works best at 48px and up.
+
+`radius` and `melt` are in `em`, so the effect scales with the text. Raise `melt` for heavy fonts with wide gaps, and lower it for thin ones, which break up when it's too high.
+
+```tsx
+<MeltText radius={1.3} melt={0.1}>
+  Slow motion
+</MeltText>
+```
+
+The text stays real and selectable, and screen readers read it once. With reduced motion the letters don't melt.
+
+## API Reference
+
+### MeltText
+
+| Prop       | Type     | Default | Description                                     |
+| ---------- | -------- | ------- | ----------------------------------------------- |
+| `children` | `string` | -       | The text to melt.                               |
+| `radius`   | `number` | `1`     | Radius of the melted spot, in em.               |
+| `melt`     | `number` | `0.08`  | How far the letters run into each other, in em. |
+
+All other props are passed to the underlying `motion.span`.

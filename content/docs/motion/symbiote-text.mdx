@@ -1,0 +1,90 @@
+---
+title: "Symbiote Text"
+seoTitle: "Symbiote Text Hover Effect for React"
+description: "A living text hover effect: glossy goo crawls over the letters, strands bridge the gaps and tendrils grab the cursor. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { SymbioteTextDemo } from "@/examples/motion/symbiote-text-demo";
+
+<ComponentPreview
+  name="motion/symbiote-text"
+  src="examples/motion/symbiote-text-demo.tsx"
+>
+  <SymbioteTextDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/symbiote-text" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/symbiote-text.tsx"
+  title="components/motion/symbiote-text.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { SymbioteText } from "@/components/motion/symbiote-text";
+```
+
+```tsx
+<h1 className="text-8xl font-semibold tracking-tight">
+  <SymbioteText>Take hold</SymbioteText>
+</h1>
+```
+
+Use it on one large headline or wordmark. The letters are the host: goo seeps out of their real outlines, so it works with any font. Tendrils reach for the pointer, thin out as they stretch, and let go when you move too far away.
+
+It takes its font, size and colour from the parent, and the wet sheen uses your `--background` token. `reach` is in `em`, so it scales with the text.
+
+```tsx
+<SymbioteText reach={1.3} tendrils={34}>
+  Feed me
+</SymbioteText>
+```
+
+The text stays real and selectable, and screen readers read it once. Nothing runs until you hover, and with reduced motion the letters stay still.
+
+## API Reference
+
+### SymbioteText
+
+| Prop       | Type     | Default | Description                                               |
+| ---------- | -------- | ------- | --------------------------------------------------------- |
+| `children` | `string` | -       | The text to infect.                                       |
+| `reach`    | `number` | `0.95`  | How far from the pointer the letters are infected, in em. |
+| `tendrils` | `number` | `22`    | How many tendrils can be out at once.                     |
+
+All other props are passed to the underlying `span`.
