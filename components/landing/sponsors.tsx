@@ -41,7 +41,10 @@ const Tier = ({ tier }: { tier: (typeof tiers)[number] }) => {
               className="h-7 w-auto max-w-full object-contain opacity-75 transition-opacity group-hover:opacity-100"
             />
           ) : (
-            <span className="truncate text-sm font-medium">{sponsor.name}</span>
+            <span className="flex min-w-0 items-center gap-2 text-sm font-medium">
+              {sponsor.Mark ? <sponsor.Mark /> : null}
+              <span className="truncate">{sponsor.name}</span>
+            </span>
           )}
         </a>
       ))}

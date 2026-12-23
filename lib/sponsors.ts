@@ -1,7 +1,14 @@
+import type { ComponentType } from "react";
+
+import { EditorcnMark } from "@/components/editorcn-mark";
+import { LINK } from "@/constants/links";
+
 interface Sponsor {
   name: string;
+  description: string;
   href: string;
   logo?: string;
+  Mark?: ComponentType<{ className?: string }>;
 }
 
 export const tiers = [
@@ -15,7 +22,14 @@ export const tiers = [
     },
     name: "Gold",
     slots: 3,
-    sponsors: [] as Sponsor[],
+    sponsors: [
+      {
+        Mark: EditorcnMark,
+        description: "Rich text editor components for shadcn/ui",
+        href: LINK.EDITORCN,
+        name: "editorcn",
+      },
+    ] as Sponsor[],
   },
   {
     colors: {

@@ -131,8 +131,11 @@ const SponsorPage = () => {
                             className="h-6 w-auto opacity-70 transition-opacity group-hover:opacity-100"
                           />
                         ) : (
-                          <span className="truncate text-sm font-medium">
-                            {sponsor.name}
+                          <span className="flex min-w-0 items-center gap-2 text-sm font-medium">
+                            {sponsor.Mark ? (
+                              <sponsor.Mark className="size-5" />
+                            ) : null}
+                            <span className="truncate">{sponsor.name}</span>
                           </span>
                         )}
                       </a>
