@@ -339,7 +339,7 @@ export const items: ItemSource[] = [
   motionComponent(
     "symbiote-text",
     "Symbiote Text",
-    "A headline with something living in it. Hover and glossy goo crawls over the letters, strands bridge the gaps, and tendrils shoot out to grab the cursor, then snap back when you leave.",
+    "A headline with something living in it. Hover and black liquid metal creeps over the letters, then hair-thin tendrils strike at the cursor, hold, and let go.",
     true
   ),
 ];
