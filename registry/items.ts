@@ -246,32 +246,27 @@ export const items: ItemSource[] = [
   motionComponent(
     "accordion",
     "Accordion",
-    "Opening a panel springs it to its height while the text slides and sharpens in, and the chevron turns.",
-    true
+    "Opening a panel springs it to its height while the text slides and sharpens in, and the chevron turns."
   ),
   motionComponent(
     "attachments",
     "Attachments",
-    "A drop zone and attachment list for files, links, photos, voice notes and people. An outline marches while you drag, uploads show live progress, the waveform scrubs and removed items fold away.",
-    true
+    "A drop zone and attachment list for files, links, photos, voice notes and people. An outline marches while you drag, uploads show live progress, the waveform scrubs and removed items fold away."
   ),
   motionComponent(
     "filter-grid",
     "Filter Grid",
-    "Filter a grid with chips and search, and switch between grid and list. Matches reflow into place, the rest pop out, and cards glide into rows.",
-    true
+    "Filter a grid with chips and search, and switch between grid and list. Matches reflow into place, the rest pop out, and cards glide into rows."
   ),
   motionComponent(
     "morphing-popover",
     "Morphing Popover",
-    "A trigger that morphs into its popover surface and back, its label gliding into the title.",
-    true
+    "A trigger that morphs into its popover surface and back, its label gliding into the title."
   ),
   motionComponent(
     "select",
     "Select",
-    "A select whose trigger grows into the list, the chosen option gliding back into place as it folds shut.",
-    true
+    "A select whose trigger grows into the list, the chosen option gliding back into place as it folds shut."
   ),
   motionComponent(
     "expandable-tabs",
@@ -281,14 +276,12 @@ export const items: ItemSource[] = [
   motionComponent(
     "parallax-carousel",
     "Parallax Carousel",
-    "A looping row of portrait cards that glides one card at a time. Each photo drifts slower than its card, and the progress bar fills while the front card waits.",
-    true
+    "A looping row of portrait cards that glides one card at a time. Each photo drifts slower than its card, and the progress bar fills while the front card waits."
   ),
   motionComponent(
     "nightfall",
     "Nightfall",
-    "A pinned section where night falls over the page as you scroll. A dark curve comes down through an amber dusk, stars come out, then it sinks away like a sunrise.",
-    true
+    "A pinned section where night falls over the page as you scroll. A dark curve comes down through an amber dusk, stars come out, then it sinks away like a sunrise."
   ),
   motionComponent(
     "button-3d",
@@ -313,8 +306,7 @@ export const items: ItemSource[] = [
   motionComponent(
     "prompt-composer",
     "Prompt Composer",
-    "An AI prompt box with rich attachment cards, @ mentions, / commands and a context window meter. Drop or paste files and a fan of file tiles springs up, uploads blur in with live progress, and the meter fills as the prompt grows.",
-    true
+    "An AI prompt box with rich attachment cards, @ mentions, / commands and a context window meter. Drop or paste files and a fan of file tiles springs up, uploads blur in with live progress, and the meter fills as the prompt grows."
   ),
   motionComponent(
     "search-modal",
@@ -335,7 +327,20 @@ export const items: ItemSource[] = [
   motionComponent(
     "magnify-dock",
     "Magnifying Dock",
-    "An app dock whose icons swell under the pointer while neighbours slide aside and the tray stretches, with tooltips, a launch hop and keyboard support."
+    "An app dock whose icons swell under the pointer while neighbours slide aside and the tray stretches, with tooltips, a launch hop and keyboard support.",
+    true
+  ),
+  motionComponent(
+    "melt-text",
+    "Melt Text",
+    "A headline that melts under the pointer. Letters swell and run into each other in a soft spot that trails the cursor, then set back into crisp type.",
+    true
+  ),
+  motionComponent(
+    "symbiote-text",
+    "Symbiote Text",
+    "A headline with something living in it. Hover and black liquid metal creeps over the letters, then hair-thin tendrils strike at the cursor, hold, and let go.",
+    true
   ),
 ];
 

@@ -10,6 +10,7 @@ const githubUrl = `https://github.com/${GITHUB.org}/${GITHUB.repo}`;
 export const LINK = {
   DISCORD: "https://discord.gg/N6G36KhYK4",
   EDITORCN: "https://www.rtecn.space",
+  EDITORCN_PRO: "https://pro.rtecn.space",
   EMAIL: "support@transition-kit.space",
   GITHUB: githubUrl,
   LICENSE: `${githubUrl}/blob/${GITHUB.branch}/LICENSE`,

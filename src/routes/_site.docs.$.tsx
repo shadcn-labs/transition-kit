@@ -11,12 +11,11 @@ import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import browserCollections from "@/.source/browser";
 import { ComponentSourceProvider } from "@/components/component-source";
 import { DocsCopyPage } from "@/components/docs-copy-page";
-import { DocsEditorcnCard } from "@/components/docs-editorcn-card";
 import { DocsKeyboardShortcuts } from "@/components/docs-keyboard-shortcuts";
 import { DocsLayout } from "@/components/docs-layout";
 import { DocsNavLink } from "@/components/docs-nav-link";
 import { DocsShareMenu } from "@/components/docs-share-menu";
-import { DocsTableOfContents } from "@/components/docs-toc";
+import { DocsSponsors } from "@/components/docs-sponsors";
 import { PageTransition } from "@/components/page-transition";
 import { ScrollFade } from "@/components/scroll-fade";
 import { Badge } from "@/components/ui/badge";
@@ -34,13 +33,6 @@ const mdxLoader = browserCollections.docs.createClientLoader<
   Record<string, never>
 >({
   component: ({ default: Content }) => <Content components={mdxComponents} />,
-});
-
-const tocLoader = browserCollections.docs.createClientLoader<
-  Record<string, never>
->({
-  component: ({ toc }) =>
-    toc.length ? <DocsTableOfContents toc={toc} /> : null,
 });
 
 const loadDoc = createServerFn({ method: "GET" })
@@ -122,7 +114,6 @@ const DocPage = () => {
   const { doc, neighbours, markdownUrl, slugs, sources, ...page } =
     useLoaderData({ from: "/_site/docs/$" });
   const MdxContent = mdxLoader.getComponent(page.path);
-  const TocContent = tocLoader.getComponent(page.path);
   const { links } = doc;
   const breadcrumbs = buildBreadcrumbs(slugs, doc.title, page.url);
 
@@ -255,9 +246,8 @@ const DocPage = () => {
           <div className="hidden w-72 shrink-0 border-l xl:block">
             <div className="sticky top-(--header-height) z-30 flex h-[calc(100svh-var(--header-height))] flex-col overscroll-none">
               <ScrollFade className="flex-1">
-                <TocContent />
+                <DocsSponsors />
               </ScrollFade>
-              <DocsEditorcnCard className="shrink-0 border-t" />
             </div>
           </div>
         </div>

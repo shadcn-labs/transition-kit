@@ -113,6 +113,7 @@ interface SearchModalContextValue {
   listRef: React.RefObject<HTMLDivElement | null>;
   listId: string;
   optionId: (value: string) => string;
+  label: string;
 }
 
 const SearchModalContext = React.createContext<SearchModalContextValue | null>(
@@ -132,10 +133,15 @@ const presentItems = (list: HTMLElement | null) =>
 
 type SearchModalProps = Omit<HTMLMotionProps<"div">, "children"> & {
   children?: React.ReactNode;
+  /** Whether the modal is shown. */
   open: boolean;
+  /** Called on Escape, the close button and backdrop clicks. */
   onOpenChange: (open: boolean) => void;
+  /** The search text. You own it, and the filtering. */
   query: string;
+  /** Called as the user types or clears the field. */
   onQueryChange: (query: string) => void;
+  /** Accessible name of the dialog and its search field. */
   label?: string;
 };
 
@@ -157,6 +163,7 @@ const SearchModalPanel = ({
   const context = React.useMemo<SearchModalContextValue>(
     () => ({
       highlight,
+      label,
       listId,
       listRef,
       onOpenChange,
@@ -164,7 +171,7 @@ const SearchModalPanel = ({
       optionId: (value) => `${baseId}-option-${value.replaceAll(/\s+/g, "-")}`,
       query,
     }),
-    [baseId, highlight, listId, onOpenChange, onQueryChange, query]
+    [baseId, highlight, label, listId, onOpenChange, onQueryChange, query]
   );
 
   React.useEffect(() => {
@@ -180,6 +187,9 @@ const SearchModalPanel = ({
   }, []);
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.nativeEvent.isComposing) {
+      return;
+    }
     if (event.key === "Escape") {
       event.stopPropagation();
       onOpenChange(false);
@@ -190,14 +200,18 @@ const SearchModalPanel = ({
     }
     const focusable = [
       ...panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE),
-    ];
+    ].filter((element) => element.tabIndex >= 0);
     const [first] = focusable;
     const last = focusable.at(-1);
     if (!first || !last) {
       event.preventDefault();
       return;
     }
-    if (event.shiftKey && document.activeElement === first) {
+    if (
+      event.shiftKey &&
+      (document.activeElement === first ||
+        document.activeElement === panelRef.current)
+    ) {
       event.preventDefault();
       last.focus();
     } else if (!event.shiftKey && document.activeElement === last) {
@@ -211,7 +225,7 @@ const SearchModalPanel = ({
       <motion.div
         aria-hidden="true"
         data-slot="search-modal-backdrop"
-        className="fixed inset-0 z-50 bg-black/30"
+        className="bg-foreground/20 dark:bg-background/80 fixed inset-0 z-50"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -220,6 +234,7 @@ const SearchModalPanel = ({
       <motion.div
         ref={panelRef}
         role="dialog"
+        tabIndex={-1}
         aria-modal="true"
         aria-label={label}
         data-slot="search-modal"
@@ -229,7 +244,7 @@ const SearchModalPanel = ({
         exit="hidden"
         onKeyDown={onKeyDown}
         className={cn(
-          "bg-popover text-popover-foreground fixed inset-x-3 top-3 z-50 mx-auto flex max-w-[36rem] origin-top flex-col overflow-hidden rounded-xl border border-border/70 bg-clip-padding p-2 shadow-[0_24px_48px_-16px_rgb(0_0_0/0.18)] ring-4 ring-black/[0.03] sm:top-[14vh] dark:border-transparent dark:bg-neutral-900 dark:shadow-2xl dark:ring-neutral-800",
+          "bg-popover text-popover-foreground fixed inset-x-3 top-3 z-50 mx-auto flex max-w-[36rem] origin-top flex-col overflow-hidden rounded-xl border border-border/70 bg-clip-padding p-2 shadow-2xl ring-4 ring-foreground/[0.03] outline-none sm:top-[14vh] dark:border-transparent dark:ring-secondary",
           className
         )}
         {...props}
@@ -262,7 +277,7 @@ const SearchModal = ({ open, ...props }: SearchModalProps) => {
 const Kbd = ({ className, ...props }: React.ComponentProps<"kbd">) => (
   <kbd
     className={cn(
-      "text-muted-foreground inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm bg-black/5 px-1 font-sans text-xs/none font-normal shadow-[inset_0_-1px_2px] shadow-black/10 select-none dark:bg-white/10 dark:shadow-white/10 [&_svg:not([class*='size-'])]:size-3",
+      "text-muted-foreground inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-sm bg-foreground/5 px-1 font-sans text-xs/none font-normal shadow-[inset_0_-1px_2px] shadow-foreground/10 select-none dark:bg-foreground/10 [&_svg:not([class*='size-'])]:size-3",
       className
     )}
     {...props}
@@ -277,7 +292,7 @@ const SearchModalButton = ({
     type="button"
     data-slot="search-modal-button"
     className={cn(
-      "text-muted-foreground hover:bg-background hover:text-foreground focus-visible:ring-ring/50 aria-pressed:bg-background aria-pressed:text-foreground grid size-7 place-items-center rounded-sm outline-none transition-colors focus-visible:ring-[3px] dark:hover:bg-white/[0.06] dark:aria-pressed:bg-white/[0.08] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+      "text-muted-foreground hover:bg-background hover:text-foreground focus-visible:ring-ring/50 aria-pressed:bg-background aria-pressed:text-foreground grid size-7 place-items-center rounded-sm outline-none transition-colors focus-visible:ring-[3px] dark:hover:bg-foreground/[0.06] dark:aria-pressed:bg-foreground/[0.08] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
       className
     )}
     {...props}
@@ -296,10 +311,12 @@ const SearchModalInput = ({
   className,
   children,
   placeholder = "Search...",
+  onKeyDown: onKeyDownProp,
   ...props
 }: SearchModalInputProps) => {
   const {
     highlight,
+    label,
     listId,
     listRef,
     onOpenChange,
@@ -326,6 +343,10 @@ const SearchModalInput = ({
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    onKeyDownProp?.(event);
+    if (event.defaultPrevented || event.nativeEvent.isComposing) {
+      return;
+    }
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       move(event.key === "ArrowDown" ? 1 : -1);
@@ -340,7 +361,7 @@ const SearchModalInput = ({
   return (
     <div
       data-slot="search-modal-bar"
-      className="border-border/70 bg-muted/40 flex h-9 items-center gap-2 rounded-md border pr-1 pl-2.5 dark:border-input dark:bg-input/50"
+      className="border-border/70 bg-muted/40 focus-within:border-ring flex h-9 items-center transition-colors gap-2 rounded-md border pr-1 pl-2.5 dark:border-input dark:bg-input/50"
     >
       <SearchIcon
         aria-hidden="true"
@@ -349,6 +370,7 @@ const SearchModalInput = ({
       <input
         type="text"
         role="combobox"
+        aria-label={label}
         aria-expanded="true"
         aria-controls={listId}
         aria-autocomplete="list"
@@ -396,7 +418,7 @@ const SearchModalInput = ({
           type="button"
           aria-label="Close search"
           onClick={() => onOpenChange(false)}
-          className="focus-visible:ring-ring/50 rounded-sm outline-none focus-visible:ring-[3px]"
+          className="focus-visible:ring-ring/50 flex rounded-sm outline-none focus-visible:ring-[3px]"
         >
           <Kbd className="hover:text-foreground px-1.5 transition-colors">
             Esc
@@ -485,6 +507,7 @@ interface SearchModalFilter {
   value: string;
   label: string;
   icon?: React.ReactNode;
+  /** Matches in this category. 0 disables the chip unless `disabled` is set. */
   count?: number;
   disabled?: boolean;
 }
@@ -494,8 +517,10 @@ type SearchModalFiltersProps = Omit<
   "onChange" | "defaultValue" | "children"
 > & {
   filters: SearchModalFilter[];
+  /** Value of the active filter. */
   value: string;
   onValueChange: (value: string) => void;
+  /** Folds the chip row away. */
   collapsed?: boolean;
 };
 
@@ -507,6 +532,7 @@ const SearchModalFilters = ({
   className,
   ...props
 }: SearchModalFiltersProps) => {
+  const { listId } = useSearchModal();
   const refs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const enabled = filters
     .map((filter, index) => ({ filter, index }))
@@ -562,6 +588,7 @@ const SearchModalFilters = ({
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  aria-controls={listId}
                   tabIndex={active ? 0 : -1}
                   disabled={disabled}
                   data-slot="search-modal-filter"
@@ -644,6 +671,7 @@ const SearchModalList = ({
 };
 
 type SearchModalGroupProps = Omit<HTMLMotionProps<"div">, "children"> & {
+  /** Label above the group. */
   heading: React.ReactNode;
   children?: React.ReactNode;
 };
@@ -706,16 +734,21 @@ type SearchModalItemProps = Omit<
   HTMLMotionProps<"div">,
   "children" | "title" | "onSelect"
 > & {
+  /** Unique id of the row. */
   value: string;
+  /** Main text; the part matching the query is marked. */
   title: string;
+  /** A 28px tile: an image or an icon. */
   media?: React.ReactNode;
+  /** Shown after the title, e.g. a `SearchModalBadge`. */
   badge?: React.ReactNode;
-  /** One line under the title. Pass an array to join its parts with dots. */
+  /** One line under the title. Pass an array to join its parts with slashes. */
   description?: React.ReactNode | React.ReactNode[];
   /** Extra buttons revealed while the row is highlighted. */
   actions?: React.ReactNode;
   /** Shown at the end of the row until it is highlighted, e.g. a time. */
   trailing?: React.ReactNode;
+  /** Called on click or Enter. */
   onSelect?: () => void;
 };
 
@@ -763,12 +796,13 @@ const SearchModalItem = ({
       }}
       onClick={() => onSelect?.()}
       onKeyDown={(event) => {
-        if (event.key === "Enter") {
+        // Enter on a nested action button must not also open the row.
+        if (event.key === "Enter" && event.target === event.currentTarget) {
           onSelect?.();
         }
       }}
       className={cn(
-        "data-highlighted:border-border/50 data-highlighted:bg-muted/70 dark:data-highlighted:border-input dark:data-highlighted:bg-input/50 relative flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md border border-transparent px-2.5 py-1.5 outline-none select-none",
+        "focus-visible:ring-ring/50 focus-visible:ring-[3px] data-highlighted:border-border/50 data-highlighted:bg-muted/70 dark:data-highlighted:border-input dark:data-highlighted:bg-input/50 relative flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md border border-transparent px-2.5 py-1.5 outline-none select-none",
         className
       )}
       {...props}
@@ -776,7 +810,7 @@ const SearchModalItem = ({
       {media && (
         <span
           data-slot="search-modal-item-media"
-          className="relative grid size-7 shrink-0 place-items-center [&_img]:size-full [&_img]:object-cover"
+          className="relative flex size-7 shrink-0 items-center justify-center [&_img]:size-full [&_img]:object-cover"
         >
           {media}
         </span>
@@ -859,7 +893,7 @@ const SearchModalItemAction = ({
       onClick?.(event);
     }}
     className={cn(
-      "text-muted-foreground hover:bg-background hover:text-foreground focus-visible:ring-ring/50 grid size-7 place-items-center rounded-sm outline-none transition-colors focus-visible:ring-[3px] dark:hover:bg-white/10 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5",
+      "text-muted-foreground hover:bg-background hover:text-foreground focus-visible:ring-ring/50 grid size-7 place-items-center rounded-sm outline-none transition-colors focus-visible:ring-[3px] dark:hover:bg-foreground/10 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5",
       className
     )}
     {...props}
@@ -869,9 +903,10 @@ const SearchModalItemAction = ({
 const BADGE_TONES = {
   amber:
     "border-amber-500/15 bg-amber-500/10 text-amber-800 dark:text-amber-300",
-  danger: "border-rose-500/15 bg-rose-500/10 text-rose-800 dark:text-rose-300",
+  danger:
+    "border-destructive/15 bg-destructive/10 text-[color-mix(in_oklab,var(--color-destructive)_80%,var(--color-foreground))]",
   neutral:
-    "border-border/70 bg-muted/40 text-muted-foreground dark:border-transparent dark:bg-white/[0.07]",
+    "border-border/70 bg-muted/40 text-muted-foreground dark:border-transparent dark:bg-foreground/[0.07]",
   success:
     "border-emerald-500/15 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
 } as const;
@@ -904,7 +939,7 @@ const SearchModalFooter = ({
   <div
     data-slot="search-modal-footer"
     className={cn(
-      "text-muted-foreground -mx-2 mt-2 -mb-2 flex h-10 items-center gap-4 border-t border-t-border/60 bg-muted/40 px-4 text-xs font-medium dark:border-t-neutral-700 dark:bg-neutral-800",
+      "text-muted-foreground -mx-2 mt-2 -mb-2 flex h-10 items-center gap-4 border-t border-t-border/60 bg-muted/40 px-4 text-xs font-medium dark:border-t-input dark:bg-secondary",
       className
     )}
     {...props}
@@ -924,8 +959,13 @@ const SearchModalFooter = ({
       {children}
       {count !== undefined && (
         <>
-          <Roll value={count} className="text-foreground font-medium" />
-          {count === 1 ? "result" : "results"}
+          <span role="status" className="sr-only">
+            {count} {count === 1 ? "result" : "results"}
+          </span>
+          <span aria-hidden="true" className="flex items-center gap-1.5">
+            <Roll value={count} className="text-foreground font-medium" />
+            {count === 1 ? "result" : "results"}
+          </span>
         </>
       )}
     </span>

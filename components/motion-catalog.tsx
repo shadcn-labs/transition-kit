@@ -44,6 +44,10 @@ const MagnifyDockDemo = lazy(async () => {
   const module = await import("@/examples/motion/magnify-dock-demo");
   return { default: module.MagnifyDockDemo };
 });
+const MeltTextDemo = lazy(async () => {
+  const module = await import("@/examples/motion/melt-text-demo");
+  return { default: module.MeltTextDemo };
+});
 const NightfallDemo = lazy(async () => {
   const module = await import("@/examples/motion/nightfall-demo");
   return { default: module.NightfallDemo };
@@ -75,6 +79,10 @@ const SearchModalDemo = lazy(async () => {
 const SelectDemo = lazy(async () => {
   const module = await import("@/examples/motion/select-demo");
   return { default: module.SelectDemo };
+});
+const SymbioteTextDemo = lazy(async () => {
+  const module = await import("@/examples/motion/symbiote-text-demo");
+  return { default: module.SymbioteTextDemo };
 });
 const TrafficGlobeDemo = lazy(async () => {
   const module = await import("@/examples/motion/traffic-globe-demo");
@@ -181,6 +189,20 @@ const SECTIONS = {
       Demo: SearchModalDemo,
       hint: "Open it and start typing",
       name: "motion/search-modal",
+    },
+  ],
+  text: [
+    {
+      Demo: MeltTextDemo,
+      hint: "Sweep across the letters",
+      name: "motion/melt-text",
+      wide: true,
+    },
+    {
+      Demo: SymbioteTextDemo,
+      hint: "Hover and let it grab you",
+      name: "motion/symbiote-text",
+      wide: true,
     },
   ],
 } satisfies Record<string, Entry[]>;

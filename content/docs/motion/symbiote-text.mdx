@@ -1,0 +1,90 @@
+---
+title: "Symbiote Text"
+seoTitle: "Symbiote Text Hover Effect for React"
+description: "A living text hover effect: black liquid metal creeps over the letters and hair-thin tendrils strike at the cursor. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { SymbioteTextDemo } from "@/examples/motion/symbiote-text-demo";
+
+<ComponentPreview
+  name="motion/symbiote-text"
+  src="examples/motion/symbiote-text-demo.tsx"
+>
+  <SymbioteTextDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/symbiote-text" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/symbiote-text.tsx"
+  title="components/motion/symbiote-text.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { SymbioteText } from "@/components/motion/symbiote-text";
+```
+
+```tsx
+<h1 className="text-8xl font-semibold tracking-tight">
+  <SymbioteText>Take hold</SymbioteText>
+</h1>
+```
+
+Use it on one large headline or wordmark. The letters are the host: a WebGL shader reads their real shapes, so the liquid follows the strokes of any font. Tendrils strike at the pointer, hold, and let go when you move too far away.
+
+The text takes its font, size and colour from the parent. The liquid is always black, with a brighter edge when the text is light so it stands out on dark backgrounds. `reach` is in `em`, so it scales with the text.
+
+```tsx
+<SymbioteText reach={1.4} tendrils={5}>
+  Feed me
+</SymbioteText>
+```
+
+The text stays real and selectable, and screen readers read it once. Nothing runs until you hover, and with reduced motion, or without WebGL 2, the letters stay as they are.
+
+## API Reference
+
+### SymbioteText
+
+| Prop       | Type     | Default | Description                                           |
+| ---------- | -------- | ------- | ----------------------------------------------------- |
+| `children` | `string` | -       | The text to infect.                                   |
+| `reach`    | `number` | `1`     | How far the symbiote spreads from the pointer, in em. |
+| `tendrils` | `number` | `3`     | How many tendrils can be out at once, up to 6.        |
+
+All other props are passed to the underlying `span`.

@@ -123,7 +123,7 @@ The arrow keys move the highlight, Enter opens the highlighted row and Escape cl
 | `onOpenChange`  | `(open: boolean) => void` | -          | Called on Escape, the close button and backdrop clicks. |
 | `query`         | `string`                  | -          | The search text.                                        |
 | `onQueryChange` | `(query: string) => void` | -          | Called as the user types.                               |
-| `label`         | `string`                  | `"Search"` | Accessible name of the dialog.                          |
+| `label`         | `string`                  | `"Search"` | Accessible name of the dialog and its field.            |
 
 ### SearchModalInput
 
@@ -150,9 +150,9 @@ The search bar. Its children are extra buttons placed before the close button; u
 | ------------- | -------------------------- | ------- | ----------------------------------------------------------------- |
 | `value`       | `string`                   | -       | Unique id of the row.                                             |
 | `title`       | `string`                   | -       | Main text; the part matching the query is marked.                 |
-| `media`       | `ReactNode`                | -       | A 40px tile: an image or an icon.                                 |
+| `media`       | `ReactNode`                | -       | A 28px tile: an image or an icon.                                 |
 | `badge`       | `ReactNode`                | -       | Shown after the title, e.g. a `SearchModalBadge`.                 |
-| `description` | `ReactNode \| ReactNode[]` | -       | Line under the title; an array is joined with dots.               |
+| `description` | `ReactNode \| ReactNode[]` | -       | Line under the title; an array is joined with slashes.            |
 | `actions`     | `ReactNode`                | -       | `SearchModalItemAction` buttons shown on the highlighted row.     |
 | `trailing`    | `ReactNode`                | -       | Shown at the end of the row until it is highlighted, e.g. a time. |
 | `onSelect`    | `() => void`               | -       | Called on click or Enter.                                         |
@@ -167,4 +167,4 @@ The search bar. Its children are extra buttons placed before the close button; u
 
 The strip under the results with the arrow-key and Enter hints. Pass `count` to show a result count that rolls as it changes; children go at the right end.
 
-`SearchModalEmpty` is the message shown when nothing matches, under an icon tile; render it inside `SearchModalList` with a `key`. Each group heading shows how many rows it holds in a count chip.
+`SearchModalEmpty` is the message shown when nothing matches, under an icon tile; render it inside `SearchModalList` with a `key`.
