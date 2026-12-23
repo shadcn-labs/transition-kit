@@ -37,7 +37,7 @@ const EditorcnPro = () => {
   const saleLive = useSyncExternalStore(subscribe, isSaleLive, isSaleLive);
 
   return (
-    <section className="flex flex-col gap-4 border-b p-5">
+    <section className="flex flex-col gap-4 p-5">
       <div className="flex items-center gap-2">
         <EditorcnMark />
         <h2 className="text-sm font-medium">editorcn</h2>
@@ -73,75 +73,80 @@ const EditorcnPro = () => {
 };
 
 export const DocsSponsors = () => (
-  <aside aria-label="Sponsors">
+  <aside
+    aria-label="Sponsors"
+    className="flex min-h-[calc(100svh-var(--header-height))] flex-col"
+  >
     <EditorcnPro />
-    {sponsoredTiers.map((tier) => (
-      <section key={tier.name} className="flex flex-col gap-2 px-5 pt-5">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-medium">Sponsors</h2>
-          <span className="text-muted-foreground text-xs">{tier.name}</span>
-        </div>
-        <ul className="-mx-2 flex flex-col">
-          {tier.sponsors.map(({ Mark, description, href, logo, name }) => (
-            <li key={name}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener sponsored"
-                className="hover:bg-muted/50 focus-visible:ring-ring/50 flex items-start gap-3 rounded-lg p-2 transition-colors outline-none focus-visible:ring-[3px]"
-              >
-                {Mark ? <Mark className="size-8" /> : null}
-                {!Mark && logo ? (
-                  <img
-                    src={logo}
-                    alt=""
-                    className="size-8 shrink-0 object-contain"
+    <div className="mt-auto border-t">
+      {sponsoredTiers.map((tier) => (
+        <section key={tier.name} className="flex flex-col gap-2 px-5 pt-5">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-medium">Sponsors</h2>
+            <span className="text-muted-foreground text-xs">{tier.name}</span>
+          </div>
+          <ul className="-mx-2 flex flex-col">
+            {tier.sponsors.map(({ Mark, description, href, logo, name }) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener sponsored"
+                  className="hover:bg-muted/50 focus-visible:ring-ring/50 flex items-start gap-3 rounded-lg p-2 transition-colors outline-none focus-visible:ring-[3px]"
+                >
+                  {Mark ? <Mark className="size-8" /> : null}
+                  {!Mark && logo ? (
+                    <img
+                      src={logo}
+                      alt=""
+                      className="size-8 shrink-0 object-contain"
+                    />
+                  ) : null}
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-sm leading-tight font-medium">
+                      {name}
+                    </span>
+                    <span className="text-muted-foreground text-[0.8rem] leading-snug">
+                      {description}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-col gap-2">
+            {Array.from(
+              { length: Math.max(0, tier.slots - tier.sponsors.length) },
+              (_, index) => (
+                <Link
+                  key={`${tier.name}-${index}`}
+                  to={ROUTES.SPONSOR}
+                  viewTransition={{ types: ["nav-forward"] }}
+                  aria-label={`Your logo here: see the ${tier.name} tier`}
+                  className="group text-muted-foreground hover:border-brand/40 hover:bg-brand/5 hover:text-brand-text focus-visible:ring-ring/50 flex h-12 items-center justify-center gap-1.5 rounded-lg border border-dashed text-[0.8rem] transition-colors outline-none focus-visible:ring-[3px]"
+                >
+                  <PlusIcon
+                    aria-hidden="true"
+                    className="size-3.5 transition-transform duration-300 group-hover:rotate-90 motion-reduce:transition-none"
                   />
-                ) : null}
-                <span className="flex min-w-0 flex-col gap-0.5">
-                  <span className="text-sm leading-tight font-medium">
-                    {name}
-                  </span>
-                  <span className="text-muted-foreground text-[0.8rem] leading-snug">
-                    {description}
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-col gap-2">
-          {Array.from(
-            { length: Math.max(0, tier.slots - tier.sponsors.length) },
-            (_, index) => (
-              <Link
-                key={`${tier.name}-${index}`}
-                to={ROUTES.SPONSOR}
-                viewTransition={{ types: ["nav-forward"] }}
-                aria-label={`Your logo here: see the ${tier.name} tier`}
-                className="group text-muted-foreground hover:border-brand/40 hover:bg-brand/5 hover:text-brand-text focus-visible:ring-ring/50 flex h-12 items-center justify-center gap-1.5 rounded-lg border border-dashed text-[0.8rem] transition-colors outline-none focus-visible:ring-[3px]"
-              >
-                <PlusIcon
-                  aria-hidden="true"
-                  className="size-3.5 transition-transform duration-300 group-hover:rotate-90 motion-reduce:transition-none"
-                />
-                Your logo here
-              </Link>
-            )
-          )}
-        </div>
-      </section>
-    ))}
-    <Link
-      to={ROUTES.SPONSOR}
-      viewTransition={{ types: ["nav-forward"] }}
-      className="group text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 mx-3 mt-1 mb-5 flex items-center justify-between rounded-lg p-2 text-[0.8rem] transition-colors outline-none focus-visible:ring-[3px]"
-    >
-      Become a sponsor
-      <ArrowRightIcon
-        aria-hidden="true"
-        className="size-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
-      />
-    </Link>
+                  Your logo here
+                </Link>
+              )
+            )}
+          </div>
+        </section>
+      ))}
+      <Link
+        to={ROUTES.SPONSOR}
+        viewTransition={{ types: ["nav-forward"] }}
+        className="group text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 mx-3 mt-1 mb-5 flex items-center justify-between rounded-lg p-2 text-[0.8rem] transition-colors outline-none focus-visible:ring-[3px]"
+      >
+        Become a sponsor
+        <ArrowRightIcon
+          aria-hidden="true"
+          className="size-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+        />
+      </Link>
+    </div>
   </aside>
 );
