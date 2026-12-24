@@ -208,10 +208,12 @@ const DepthField = ({
   onPointerLeave,
   onPointerMove,
   onPointerUp,
+  ref,
   ...props
 }: DepthFieldProps) => {
   const still = useReducedMotion() ?? false;
   const rootRef = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
   const nodes = React.useRef<(HTMLImageElement | null)[]>([]);
   const flightRef = React.useRef<Flight | null>(null);
   const slots = photos.length

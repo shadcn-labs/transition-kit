@@ -485,17 +485,21 @@ const PatchBay = ({
   flow = true,
   className,
   "aria-label": ariaLabel = "Connections",
+  ref,
   ...props
 }: PatchBayProps) => {
   const reduced = useReducedMotion() ?? false;
   const helpId = React.useId();
   const rootRef = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
   const nodes = React.useRef(new Map<string, CableNodes>());
   const benchRef = React.useRef<Bench | null>(null);
   const [uncontrolled, setUncontrolled] = React.useState(defaultValue);
   const value = valueProp ?? uncontrolled;
   const [held, setHeld] = React.useState<Held | null>(null);
   const [status, setStatus] = React.useState("");
+  const askedRef = React.useRef<string | null>(null);
+  const announcedRef = React.useRef(value);
 
   const wiring = held ? { ...value, [held.id]: held.over ?? undefined } : value;
   const wiringKey = JSON.stringify([wiring, held]);
@@ -517,7 +521,6 @@ const PatchBay = ({
 
   const connect = (id: string, target: string | null) => {
     setHeld(null);
-    const source = nameOf(sources, id);
     if ((value[id] ?? null) === target) {
       return;
     }
@@ -527,11 +530,8 @@ const PatchBay = ({
     if (target && cable && !reduced) {
       jolt(cable);
     }
-    setStatus(
-      target
-        ? `${source} plugged into ${nameOf(targets, target)}`
-        : `${source} unplugged`
-    );
+    askedRef.current = id;
+    setStatus("");
     setUncontrolled(next);
     onValueChange?.(next);
   };
@@ -541,6 +541,7 @@ const PatchBay = ({
       connect(id, held.over ?? value[id] ?? null);
       return;
     }
+    askedRef.current = null;
     setHeld({ by: "lift", id, over: value[id] ?? null });
     setStatus(`${nameOf(sources, id)} picked up. Choose where to plug it in.`);
   };
@@ -585,7 +586,32 @@ const PatchBay = ({
 
   React.useEffect(() => {
     getBench().calm = 0;
-  }, [getBench, wiringKey]);
+  }, [flow, getBench, reduced, wiringKey]);
+
+  React.useEffect(() => {
+    const { cables } = getBench();
+    for (const id of cables.keys()) {
+      if (!sources.some((source) => source.id === id)) {
+        cables.delete(id);
+      }
+    }
+  }, [getBench, sources]);
+
+  React.useEffect(() => {
+    const { current: id } = askedRef;
+    const { current: before } = announcedRef;
+    announcedRef.current = value;
+    if (id === null || (before[id] ?? null) === (value[id] ?? null)) {
+      return;
+    }
+    askedRef.current = null;
+    const source = nameOf(sources, id);
+    setStatus(
+      value[id]
+        ? `${source} plugged into ${nameOf(targets, value[id])}`
+        : `${source} unplugged`
+    );
+  }, [sources, targets, value]);
 
   const goalFor = (id: string, jack: Point): Goal | null => {
     const { grip, ports } = getBench();

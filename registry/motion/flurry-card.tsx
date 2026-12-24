@@ -599,6 +599,9 @@ const FlurryCardGlobe = ({
   label,
   onShake,
   onClick,
+  onDragEnd,
+  onDragStart,
+  onPointerDown,
   onPointerMove,
   className,
   style,
@@ -793,19 +796,22 @@ const FlurryCardGlobe = ({
       dragConstraints={{ bottom: 0, left: 0, right: 0, top: 0 }}
       dragElastic={0.5}
       dragTransition={{ bounceDamping: 13, bounceStiffness: 320 }}
-      onPointerDown={() => {
+      {...props}
+      onPointerDown={(event) => {
+        onPointerDown?.(event);
         draggedRef.current = false;
       }}
-      onDragStart={() => {
+      onDragStart={(event, info) => {
         const globe = getGlobe();
         draggedRef.current = true;
         globe.held = true;
         globe.fired = false;
+        onDragStart?.(event, info);
       }}
-      onDragEnd={() => {
+      onDragEnd={(event, info) => {
         getGlobe().held = false;
+        onDragEnd?.(event, info);
       }}
-      {...props}
       onPointerMove={(event) => {
         onPointerMove?.(event);
         handlePointerMove(event);
