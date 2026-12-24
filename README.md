@@ -27,8 +27,8 @@
 
 ## Features
 
-- 🌀 **Motion components** — 16 free components built with [Motion](https://motion.dev) (formerly Framer Motion): selects, popovers, accordions, filterable grids, prompt boxes, notifications, sliders, carousels and scroll scenes
-- 🖐️ **Interactions** — Pieces you hold, drag and scroll, like a hold-to-confirm button, a stretchy slider and a scroll-driven nightfall scene
+- 🌀 **Motion components** — 18 free components built with [Motion](https://motion.dev) (formerly Framer Motion): selects, popovers, accordions, filterable grids, prompt boxes, notifications, sliders, carousels and scroll scenes
+- 🖐️ **Interactions** — Pieces you drag and scroll, like a parallax carousel, a patch bay and a nightfall scene
 - 🌗 **Theme transitions** — Animate light/dark switches from the click point, a control, or the viewport centre
 - 🧭 **Page transitions** — Animate route changes in Next.js, React Router or any keyed state
 - ⚛️ **React owns the transition** — Theme and page transitions are driven by `<ViewTransition>`, `startTransition`, and `addTransitionType`; no animation library and no manual `document.startViewTransition`
@@ -41,28 +41,26 @@
 
 Browse everything with a live preview: [components](https://transition-kit.space/components), [interactions](https://transition-kit.space/interactions) and [transitions](https://transition-kit.space/transitions).
 
-### Interactions (6 free)
+### Interactions (4 free)
 
-Built with `motion/react`, driven by a hold, a drag or a scroll. Each one is a single self-contained file.
+Built with `motion/react`, driven by a drag or a scroll. Each one is a single self-contained file.
 
-- **Hold:** Hold Button
-- **Drag:** Elastic Slider, Parallax Carousel, Patch Bay
+- **Drag:** Parallax Carousel, Patch Bay
 - **Scroll:** Depth Field, Nightfall
 
-### Components (13 free)
+### Components (14 free)
 
 Built with `motion/react`. Each one is a single self-contained file.
 
-- **Inputs:** Select, Prompt Input, Prompt Composer, Attachments
+- **Inputs:** Select, Prompt Input, Prompt Composer, Attachments, Elastic Slider
 - **Overlays:** Morphing Popover, Search Modal, Notification Center
-- **Lists:** Accordion, Filter Grid
-- **Buttons:** 3D Button
-- **Navigation:** Expandable Tabs
-- **Data:** Flurry Card, Traffic Globe
+- **Lists:** Accordion, Customer Stories, Filter Grid
+- **Buttons:** 3D Button, Hold Button
+- **Data:** Traffic Globe
 
-### Pro (10)
+### Pro (11)
 
-Larger pieces included with [transition-kit Pro](https://transition-kit.space/pricing): Map Fold, Page Fold, Domino Run, Cloth Trail, Rip Open, Light Table, Warp Grid, Archive Flight, Snowed In and App Directory.
+Larger pieces included with [transition-kit Pro](https://transition-kit.space/pricing): Map Fold, Page Fold, Domino Run, Cloth Trail, Rip Open, Light Table, Warp Grid, Archive Flight, Snowed In, Peel Pricing and App Directory.
 
 ### Theme transitions (16 styles)
 

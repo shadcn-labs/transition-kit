@@ -7,7 +7,7 @@ import { INTERACTIONS } from "@/lib/sections";
 import { createPageMetadata } from "@/seo/metadata";
 
 const DESCRIPTION =
-  "React interactions you hold, drag and scroll: a hold-to-confirm button, an elastic slider, a draggable carousel and a nightfall scene, built with Motion and installed with the shadcn CLI.";
+  "React interactions you drag and scroll: a parallax carousel, a patch bay, a photo flight and a nightfall scene, built with Motion and installed with the shadcn CLI.";
 
 const InteractionsPage = () => (
   <SectionPage

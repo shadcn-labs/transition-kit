@@ -31,12 +31,31 @@ type FilterGridMatch<T extends FilterGridItem> = (
   query: string
 ) => boolean;
 
+/** Rolls to its new value, blurring through the change. */
+const Roll = ({ value }: { value: number }) => (
+  <span className="relative inline-grid overflow-hidden tabular-nums">
+    <AnimatePresence initial={false}>
+      <motion.span
+        key={value}
+        initial={{ filter: "blur(2px)", opacity: 0, y: "60%" }}
+        animate={{ filter: "blur(0px)", opacity: 1, y: "0%" }}
+        exit={{ filter: "blur(2px)", opacity: 0, y: "-60%" }}
+        className="col-start-1 row-start-1 place-self-center"
+      >
+        {value}
+      </motion.span>
+    </AnimatePresence>
+  </span>
+);
+
 interface FilterGridContextValue {
   filter: string;
   query: string;
   layout: FilterGridLayout;
   visible: FilterGridItem[];
   total: number;
+  /** How many items a filter would show with the current search. */
+  countFor: (filter: string) => number;
   setFilter: (filter: string) => void;
   setQuery: (query: string) => void;
   setLayout: (layout: FilterGridLayout) => void;
@@ -123,6 +142,11 @@ const FilterGrid = <T extends FilterGridItem>({
     [select, filter, query]
   );
 
+  const countFor = React.useCallback(
+    (value: string) => select(value, query).length,
+    [select, query]
+  );
+
   const setFilter = React.useCallback(
     (next: string) => {
       if (next === filter) {
@@ -158,6 +182,7 @@ const FilterGrid = <T extends FilterGridItem>({
 
   const context = React.useMemo(
     () => ({
+      countFor,
       filter,
       layout,
       query,
@@ -168,6 +193,7 @@ const FilterGrid = <T extends FilterGridItem>({
       visible: visible as FilterGridItem[],
     }),
     [
+      countFor,
       filter,
       layout,
       query,
@@ -186,7 +212,10 @@ const FilterGrid = <T extends FilterGridItem>({
           <div
             data-slot="filter-grid"
             data-layout={layout}
-            className={cn("@container flex w-full flex-col gap-4", className)}
+            className={cn(
+              "bg-muted/60 ring-border/60 @container flex w-full flex-col rounded-[20px] p-1 ring-1 dark:bg-white/[0.03]",
+              className
+            )}
             {...props}
           >
             {children}
@@ -197,6 +226,45 @@ const FilterGrid = <T extends FilterGridItem>({
         </FilterGridContext.Provider>
       </LayoutGroup>
     </MotionConfig>
+  );
+};
+
+/** The strip above the items, for a title, search and the layout switch. */
+const FilterGridHeader = ({
+  className,
+  ...props
+}: React.ComponentProps<"div">) => (
+  <div
+    data-slot="filter-grid-header"
+    className={cn("flex min-h-10 items-center gap-2 py-1 pr-1 pl-3", className)}
+    {...props}
+  />
+);
+
+/** A heading with the number of items showing. */
+const FilterGridTitle = ({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"div">) => {
+  const { visible } = useFilterGrid();
+  return (
+    <div
+      data-slot="filter-grid-title"
+      className={cn(
+        "mr-auto flex min-w-0 items-center gap-2 text-sm font-medium",
+        className
+      )}
+      {...props}
+    >
+      <span className="truncate">{children}</span>
+      <span
+        aria-hidden
+        className="border-border/60 bg-background text-muted-foreground grid h-5 min-w-5 shrink-0 place-items-center rounded-md border px-1 text-xs font-normal dark:border-transparent dark:bg-white/[0.07]"
+      >
+        <Roll value={visible.length} />
+      </span>
+    </div>
   );
 };
 
@@ -246,7 +314,10 @@ const FilterGridFilters = ({
       aria-label="Filter"
       data-slot="filter-grid-filters"
       onKeyDown={handleKeyDown}
-      className={cn("isolate flex flex-wrap items-center gap-1.5", className)}
+      className={cn(
+        "isolate flex items-center gap-0.5 overflow-x-auto px-1 pt-0.5 pb-1.5 [scrollbar-width:none]",
+        className
+      )}
       {...props}
     />
   );
@@ -254,12 +325,17 @@ const FilterGridFilters = ({
 
 const FilterGridFilter = ({
   value,
+  count = true,
   className,
   children,
   onClick,
   ...props
-}: Omit<React.ComponentProps<"button">, "value"> & { value: string }) => {
-  const { filter, setFilter } = useFilterGrid();
+}: Omit<React.ComponentProps<"button">, "value"> & {
+  value: string;
+  /** Show how many items match, following the search. */
+  count?: boolean;
+}) => {
+  const { countFor, filter, setFilter } = useFilterGrid();
   const checked = value === filter;
 
   return (
@@ -278,7 +354,7 @@ const FilterGridFilter = ({
         }
       }}
       className={cn(
-        "border-border/60 text-muted-foreground hover:text-foreground data-[state=on]:text-primary-foreground focus-visible:ring-ring/50 relative z-10 aria-checked:z-0 inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "text-muted-foreground hover:text-foreground data-[state=on]:text-foreground focus-visible:ring-ring/50 relative z-10 aria-checked:z-0 inline-flex h-7 shrink-0 cursor-pointer items-center justify-center rounded-lg px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
         className
       )}
       {...props}
@@ -288,8 +364,8 @@ const FilterGridFilter = ({
           aria-hidden
           layoutId="indicator"
           data-slot="filter-grid-indicator"
-          style={{ borderRadius: 9999 }}
-          className="bg-primary absolute -inset-px"
+          style={{ borderRadius: 8 }}
+          className="bg-card absolute inset-0 shadow-[0_1px_2px_rgb(0_0_0/0.1)] dark:bg-white/[0.08] dark:shadow-none"
         />
       ) : null}
       <span
@@ -297,6 +373,14 @@ const FilterGridFilter = ({
         className="relative inline-flex items-center gap-1.5"
       >
         {children}
+        {count && (
+          <span
+            aria-hidden
+            className="text-muted-foreground text-xs font-normal"
+          >
+            <Roll value={countFor(value)} />
+          </span>
+        )}
       </span>
     </button>
   );
@@ -345,7 +429,7 @@ const FilterGridLayoutToggle = ({
       data-slot="filter-grid-layout"
       onKeyDown={handleKeyDown}
       className={cn(
-        "border-border/60 bg-muted/70 text-muted-foreground isolate inline-flex h-8 w-fit shrink-0 items-center rounded-lg border p-0.5 dark:border-white/[0.06] dark:bg-white/[0.04]",
+        "bg-foreground/[0.05] text-muted-foreground isolate inline-flex h-7.5 w-fit shrink-0 items-center rounded-[9px] p-0.5 dark:bg-white/[0.05]",
         className
       )}
       {...props}
@@ -371,11 +455,11 @@ const FilterGridLayoutToggle = ({
                 aria-hidden
                 layoutId="layout-indicator"
                 data-slot="filter-grid-layout-indicator"
-                style={{ borderRadius: 6 }}
+                style={{ borderRadius: 7 }}
                 className="bg-card absolute inset-0 shadow-[0_1px_2px_rgb(0_0_0/0.1)] dark:bg-neutral-800 dark:shadow-none"
               />
             ) : null}
-            <Icon aria-hidden className="relative size-4" />
+            <Icon aria-hidden className="relative size-3.5" />
           </button>
         );
       })}
@@ -470,11 +554,11 @@ const FilterGridSearch = ({
   return (
     <div
       data-slot="filter-grid-search"
-      className={cn("relative w-full @lg:w-56", className)}
+      className={cn("relative min-w-0 flex-1 @md:max-w-48", className)}
     >
       <SearchIcon
         aria-hidden
-        className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2"
+        className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 z-10 size-3.5 -translate-y-1/2"
       />
       <Input
         ref={inputRef}
@@ -499,7 +583,7 @@ const FilterGridSearch = ({
             clear();
           }
         }}
-        className="h-8 px-8 [&::-webkit-search-cancel-button]:appearance-none"
+        className="bg-card border-border/60 h-7.5 rounded-[9px] px-7.5 text-[13px] shadow-[0_1px_2px_rgb(0_0_0/0.04)] md:text-[13px] dark:border-white/[0.06] dark:bg-white/[0.04] [&::-webkit-search-cancel-button]:appearance-none"
         {...props}
       />
       {draft === "" ? null : (
@@ -586,9 +670,9 @@ const FilterGridItems = <T extends FilterGridItem = FilterGridItem>({
       data-layout={layout}
       data-empty={visible.length === 0 ? "" : undefined}
       className={cn(
-        "grid content-start gap-3 data-[empty]:content-stretch",
+        "bg-card ring-border/60 relative grid content-start overflow-hidden rounded-[16px] shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 data-[empty]:content-stretch dark:bg-neutral-950",
         layout === "grid"
-          ? "grid-cols-2 @sm:grid-cols-3 @lg:grid-cols-4"
+          ? "grid-cols-2 gap-x-3 gap-y-4 p-3 @md:grid-cols-3"
           : "grid-cols-1",
         className
       )}
@@ -615,7 +699,7 @@ const FilterGridItems = <T extends FilterGridItem = FilterGridItem>({
             data-filter-grid-cell
             data-slot="filter-grid-item"
             data-layout={layout}
-            className="min-w-0"
+            className="border-border/60 min-w-0 data-[layout=list]:border-t data-[layout=list]:first:border-t-transparent"
           >
             <FilterGridCellContext.Provider value={{ id: item.id }}>
               {children(item as T, index, layout)}
@@ -644,9 +728,11 @@ export {
   FilterGrid,
   FilterGridFilter,
   FilterGridFilters,
+  FilterGridHeader,
   FilterGridItemPart,
   FilterGridItems,
   FilterGridLayoutToggle,
   FilterGridSearch,
+  FilterGridTitle,
 };
 export type { FilterGridItem, FilterGridLayout, FilterGridMatch };

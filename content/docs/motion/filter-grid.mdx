@@ -1,7 +1,7 @@
 ---
 title: "Filter Grid"
 seoTitle: "Animated Filter Grid for React and shadcn/ui"
-description: "Filter a grid with chips and search, and switch between grid and list. Matches reflow into place, the rest pop out, and cards glide into rows. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+description: "A filterable library with live counts, search and a grid or list view. Matches reflow into place, the rest pop out, and cards glide into rows. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
 ---
 
 import { FilterGridDemo } from "@/examples/motion/filter-grid-demo";
@@ -61,10 +61,12 @@ import {
   FilterGrid,
   FilterGridFilter,
   FilterGridFilters,
+  FilterGridHeader,
   FilterGridItemPart,
   FilterGridItems,
   FilterGridLayoutToggle,
   FilterGridSearch,
+  FilterGridTitle,
 } from "@/components/motion/filter-grid";
 ```
 
@@ -76,15 +78,20 @@ const projects = [
 ];
 
 <FilterGrid items={projects}>
+  <FilterGridHeader>
+    <FilterGridTitle>Projects</FilterGridTitle>
+    <FilterGridSearch placeholder="Search projects…" />
+  </FilterGridHeader>
   <FilterGridFilters aria-label="Team">
     <FilterGridFilter value={FILTER_ALL}>All</FilterGridFilter>
     <FilterGridFilter value="Design">Design</FilterGridFilter>
     <FilterGridFilter value="Engineering">Engineering</FilterGridFilter>
     <FilterGridFilter value="Product">Product</FilterGridFilter>
   </FilterGridFilters>
-  <FilterGridSearch placeholder="Search projects…" />
   <FilterGridItems<(typeof projects)[number]>>
-    {(project) => <div className="rounded-lg border p-4">{project.title}</div>}
+    {(project) => (
+      <div className="bg-muted rounded-xl p-4">{project.title}</div>
+    )}
   </FilterGridItems>
 </FilterGrid>;
 ```
@@ -99,11 +106,14 @@ const [team, setTeam] = useState("all");
 
 ### Grid and list
 
-Add `FilterGridLayoutToggle`, and render each item for the current layout (the third argument). Wrap the parts both layouts share in `FilterGridItemPart` so they glide from the card into the row; pass `text` for labels so they keep their size.
+Add `FilterGridLayoutToggle` to the header, and render each item for the current layout (the third argument). Wrap the parts both layouts share in `FilterGridItemPart` so they glide from the card into the row; pass `text` for labels so they keep their size.
 
 ```tsx
 <FilterGrid items={projects}>
-  <FilterGridLayoutToggle />
+  <FilterGridHeader>
+    <FilterGridTitle>Projects</FilterGridTitle>
+    <FilterGridLayoutToggle />
+  </FilterGridHeader>
   <FilterGridItems<(typeof projects)[number]>>
     {(project, _index, layout) =>
       layout === "grid" ? (
@@ -120,7 +130,7 @@ Add `FilterGridLayoutToggle`, and render each item for the current layout (the t
           </FilterGridItemPart>
         </article>
       ) : (
-        <article className="flex items-center gap-3">
+        <article className="flex items-center gap-3 px-3 py-2">
           <FilterGridItemPart part="media">
             <img
               src={project.image}
@@ -157,11 +167,20 @@ Add `FilterGridLayoutToggle`, and render each item for the current layout (the t
 | `match`          | `(item: T, query: string) => boolean`        | words in string fields, tags | Tests an item against the query.                           |
 | `status`         | `(shown: number, total: number) => string`   | `"Showing 4 of 12"`          | Live-region message built from the shown and total counts. |
 
+### FilterGridHeader
+
+The strip above the items, for a title, search and the layout toggle. Takes any `div` props.
+
+### FilterGridTitle
+
+A heading followed by the number of items showing. Takes any `div` props.
+
 ### FilterGridFilter
 
-| Prop    | Type     | Default | Description                         |
-| ------- | -------- | ------- | ----------------------------------- |
-| `value` | `string` | -       | Filter value selected by this chip. |
+| Prop    | Type      | Default | Description                                       |
+| ------- | --------- | ------- | ------------------------------------------------- |
+| `value` | `string`  | -       | Filter value selected by this tab.                |
+| `count` | `boolean` | `true`  | Shows how many items match, following the search. |
 
 ### FilterGridSearch
 

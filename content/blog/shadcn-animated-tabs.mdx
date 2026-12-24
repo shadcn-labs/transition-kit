@@ -1,63 +1,89 @@
 ---
 title: How to Build Animated Tabs in shadcn/ui
 seoTitle: "Animated Tabs in shadcn/ui: Sliding Indicator in React"
-description: Build shadcn/ui tabs where the active pill glides to the selected tab and the panel slides in the direction you moved. Install ready-made animated tabs, or build them with React's <ViewTransition> and no animation library.
+description: Build shadcn/ui tabs where the active pill glides to the selected tab and the panel slides in the direction you moved. Build it with Motion, or with React's <ViewTransition> and no animation library.
 date: "2026-12-13"
 author: Abdullah Mukadam
 ---
 
-import { ExpandableTabsDemo } from "@/examples/motion/expandable-tabs-demo";
+import { PillTabsDemo } from "@/examples/blog/pill-tabs-demo";
 
 shadcn/ui's Tabs switch instantly: the highlight jumps from one trigger to the next and the panel swaps in place. Animated tabs feel more connected. The active pill **glides** to the tab you picked, and the panel **slides** in from the side you moved toward, so users can tell where they went.
 
-<ComponentPreview name="motion/expandable-tabs">
-  <ExpandableTabsDemo />
+<ComponentPreview>
+  <PillTabsDemo />
 </ComponentPreview>
 
 This guide covers both ways to get there:
 
-1. Install ready-made animated tabs with the shadcn CLI
-2. Build a sliding indicator yourself with React's `<ViewTransition>`
+1. Glide the pill with Motion
+2. Build the same indicator with React's `<ViewTransition>` and no library
 3. Make the panel slide in the right direction
 4. Keep it accessible
 
 ## Prerequisites
 
-- React and React DOM **19.3** or later
+- React and React DOM **19.3** or later for Option 2. Motion works with React 18 too.
 - A project with shadcn/ui and Tailwind CSS
 - For Option 2, a browser with the View Transitions API (Chrome and Edge 125+, Safari 18.2+, Firefox 144+). Other browsers switch tabs instantly, with no errors.
 
-## Option 1: Install animated tabs
+## Option 1: Glide the pill with Motion
 
-Add the [transition-kit registry](/docs/registry) to `components.json`, then install [Expandable Tabs](/docs/motion/expandable-tabs). They're built with [Motion](https://motion.dev), which the CLI adds for you:
+[Motion](https://motion.dev) (formerly Framer Motion) needs the least code. Install it:
 
-<InstallCommand name="motion/expandable-tabs" />
+```bash
+npm install motion
+```
 
-Each tab is an icon; the active one stretches open to show its label while the pill glides over:
+Render the pill only inside the active trigger and give it a `layoutId`. When the active tab changes, Motion sees the same `layoutId` in a new place and moves the pill there with a spring:
 
-```tsx
-import { BellIcon, HouseIcon, SettingsIcon } from "lucide-react";
-import { useState } from "react";
+```tsx title="components/motion-tabs.tsx"
+"use client";
 
-import { ExpandableTabs } from "@/components/motion/expandable-tabs";
+import { MotionConfig, motion } from "motion/react";
+import { useId, useState } from "react";
 
-const tabs = [
-  { icon: <HouseIcon />, label: "Home", value: "home" },
-  { icon: <BellIcon />, label: "Activity", value: "activity" },
-  { icon: <SettingsIcon />, label: "Settings", value: "settings" },
-];
+const TABS = ["Overview", "Activity", "Settings"];
 
-export const AppTabs = () => {
-  const [tab, setTab] = useState("home");
-  return <ExpandableTabs tabs={tabs} value={tab} onValueChange={setTab} />;
+export const MotionTabs = () => {
+  const id = useId();
+  const [active, setActive] = useState(TABS[0]);
+
+  return (
+    <MotionConfig
+      reducedMotion="user"
+      transition={{ type: "spring", bounce: 0.15, duration: 0.4 }}
+    >
+      <div role="tablist" className="bg-muted inline-flex rounded-lg p-0.5">
+        {TABS.map((tab) => (
+          <button
+            key={tab}
+            type="button"
+            role="tab"
+            aria-selected={tab === active}
+            onClick={() => setActive(tab)}
+            className="relative rounded-md px-3 py-1.5 text-sm font-medium"
+          >
+            {tab === active && (
+              <motion.span
+                layoutId={`${id}-pill`}
+                className="bg-background absolute inset-0 rounded-md shadow-sm"
+              />
+            )}
+            <span className="relative">{tab}</span>
+          </button>
+        ))}
+      </div>
+    </MotionConfig>
+  );
 };
 ```
 
-Arrow keys, Home and End move between tabs, and the motion follows the user's reduced-motion setting.
+Build the `layoutId` from `useId()`, because it is global: two tab bars that share one would trade pills. `reducedMotion="user"` turns the glide off for people who ask for less motion.
 
 If that's all you need, you're done. To build tabs with no animation library at all, the rest of this guide shows how with React's `<ViewTransition>`.
 
-## Option 2: Build the sliding indicator yourself
+## Option 2: Build it with ViewTransition
 
 The trick is a **shared element transition**. Render the pill only inside the active trigger and give it a `name`. When the active tab changes inside a Transition, React sees the named pill unmount from one trigger and mount in another, and the browser animates it between the two positions.
 
@@ -200,7 +226,7 @@ Animation shouldn't cost accessibility. A complete tabs component needs:
 - Visible focus rings
 - Less motion for users who set `prefers-reduced-motion`
 
-transition-kit's Expandable Tabs handle all of these for the tab bar, so the animation is the only thing that changes.
+The snippets above leave most of these out to stay short, so add them before you ship. If you use shadcn's Radix-based Tabs, the keyboard and ARIA parts are done for you, and you only add the pill.
 
 ## More animated controls
 
@@ -210,20 +236,20 @@ transition-kit has more animated controls in the same spirit: a [Filter Grid](/d
 
 ### Can I use these tabs with Radix?
 
-transition-kit's Expandable Tabs are their own tab bar and don't need Radix. The sliding indicator from Option 2 also works inside shadcn's Radix-based Tabs: render the named pill inside the active `TabsTrigger` and change the value inside `startTransition`.
+Yes. Both indicators work inside shadcn's Radix-based Tabs: render the pill inside the active `TabsTrigger`. For Option 2, also change the value inside `startTransition`.
 
 ### Why does my tab indicator jump instead of slide?
 
-Usually the update isn't a Transition. Wrap the state change in `startTransition`. Also check that only one pill is mounted at a time and that its `name` is unique.
+With Option 2, usually the update isn't a Transition. Wrap the state change in `startTransition`. Also check that only one pill is mounted at a time and that its `name` is unique.
 
 ### Does this need Framer Motion?
 
-The ready-made Expandable Tabs use Motion. The version you build in Option 2 doesn't: it runs on the browser's View Transitions API, coordinated by React, with CSS you own.
+Only Option 1 does. Option 2 doesn't: it runs on the browser's View Transitions API, coordinated by React, with CSS you own.
 
 ### How do I change the animation speed?
 
-Change `animation-duration` on `::view-transition-group(.tab-pill)`. Expandable Tabs use a Motion spring, set at the top of the component's source.
+Change `animation-duration` on `::view-transition-group(.tab-pill)`. For Option 1, change `duration` on `MotionConfig`.
 
 ### Do animated tabs work on mobile?
 
-Yes, in any mobile browser with the View Transitions API, including Safari on iOS 18.2 and later.
+Yes. Option 1 works in every modern mobile browser. Option 2 needs the View Transitions API, which Safari has on iOS 18.2 and later.

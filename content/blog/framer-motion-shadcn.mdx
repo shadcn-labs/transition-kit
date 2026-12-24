@@ -203,7 +203,7 @@ const id = useId();
 </LayoutGroup>;
 ```
 
-`layoutId`s are global. Two tab bars on one page would both use `"pill"` and the indicator would jump between them. Wrapping each instance in `<LayoutGroup id={...}>` with a value from `useId()` namespaces its ids. That's exactly what transition-kit's [Expandable Tabs](/docs/motion/expandable-tabs), [Filter Grid](/docs/motion/filter-grid) and [Morphing Popover](/docs/motion/morphing-popover) do.
+`layoutId`s are global. Two tab bars on one page would both use `"pill"` and the indicator would jump between them. Wrapping each instance in `<LayoutGroup id={...}>` with a value from `useId()` namespaces its ids. That's exactly what transition-kit's [Filter Grid](/docs/motion/filter-grid) and [Morphing Popover](/docs/motion/morphing-popover) do.
 
 ## How transition-kit components use Motion
 

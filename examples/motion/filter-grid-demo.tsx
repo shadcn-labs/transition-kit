@@ -1,184 +1,249 @@
+"use client";
+
+import {
+  AudioLinesIcon,
+  DownloadIcon,
+  FileSpreadsheetIcon,
+  FileTextIcon,
+  PresentationIcon,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+import { cn } from "@/lib/utils";
 import {
   FILTER_ALL,
   FilterGrid,
   FilterGridFilter,
   FilterGridFilters,
+  FilterGridHeader,
   FilterGridItemPart,
   FilterGridItems,
   FilterGridLayoutToggle,
   FilterGridSearch,
+  FilterGridTitle,
 } from "@/registry/motion/filter-grid";
 
-interface Project {
+interface LibraryFile {
   id: string;
-  title: string;
+  name: string;
   tags: string[];
-  image: string;
+  size: string;
+  edited: string;
+  owner: string;
+  image?: string;
+  icon?: LucideIcon;
 }
 
-const projects: Project[] = [
+const FILES: LibraryFile[] = [
   {
-    id: "brand",
-    image: "/images/motion/cover-tide.webp",
-    tags: ["Design"],
-    title: "Brand refresh",
-  },
-  {
-    id: "api",
+    edited: "2 min ago",
+    id: "cliffs",
     image: "/images/motion/coast-aerial.webp",
-    tags: ["Engineering"],
-    title: "Public API v2",
+    name: "cliffs-from-above.jpg",
+    owner: "Mira",
+    size: "8.2 MB",
+    tags: ["Photos"],
   },
   {
-    id: "pricing",
-    image: "/images/motion/cover-orb.webp",
-    tags: ["Product"],
-    title: "Pricing page",
+    edited: "1 h ago",
+    icon: FileTextIcon,
+    id: "brief",
+    name: "spring-campaign.pdf",
+    owner: "Tom",
+    size: "1.4 MB",
+    tags: ["Docs"],
   },
   {
-    id: "icons",
-    image: "/images/motion/coast-harbour.webp",
-    tags: ["Design"],
-    title: "Icon set",
-  },
-  {
-    id: "sync",
-    image: "/images/motion/cover-bloom.webp",
-    tags: ["Engineering"],
-    title: "Offline sync",
-  },
-  {
-    id: "onboarding",
+    edited: "3 h ago",
+    id: "huts",
     image: "/images/motion/coast-huts.webp",
-    tags: ["Product", "Design"],
-    title: "Onboarding flow",
+    name: "beach-huts.jpg",
+    owner: "Ava",
+    size: "5.8 MB",
+    tags: ["Photos"],
   },
   {
-    id: "tokens",
-    image: "/images/motion/cover-dusk.webp",
-    tags: ["Design", "Engineering"],
-    title: "Design tokens",
+    edited: "Yesterday",
+    icon: AudioLinesIcon,
+    id: "interview",
+    name: "founder-interview.m4a",
+    owner: "Diego",
+    size: "24 MB",
+    tags: ["Audio"],
   },
   {
-    id: "search",
-    image: "/images/motion/coast-white.webp",
-    tags: ["Engineering"],
-    title: "Search index",
+    edited: "Yesterday",
+    id: "harbour",
+    image: "/images/motion/coast-harbour.webp",
+    name: "harbour-at-dusk.jpg",
+    owner: "Mira",
+    size: "6.1 MB",
+    tags: ["Photos"],
   },
   {
-    id: "roadmap",
-    image: "/images/motion/pass.webp",
-    tags: ["Product"],
-    title: "Q3 roadmap",
+    edited: "Mon",
+    icon: FileSpreadsheetIcon,
+    id: "budget",
+    name: "shoot-budget.xlsx",
+    owner: "Priya",
+    size: "320 KB",
+    tags: ["Docs"],
   },
   {
-    id: "motion",
+    edited: "Mon",
+    icon: PresentationIcon,
+    id: "deck",
+    name: "launch-deck.key",
+    owner: "Marcus",
+    size: "18 MB",
+    tags: ["Docs"],
+  },
+  {
+    edited: "12 Dec",
+    id: "sunset",
     image: "/images/motion/coast-sunset.webp",
-    tags: ["Design"],
-    title: "Motion guide",
+    name: "last-light.jpg",
+    owner: "Ava",
+    size: "7.4 MB",
+    tags: ["Photos"],
   },
   {
-    id: "ci",
-    image: "/images/motion/cover-tide.webp",
-    tags: ["Engineering"],
-    title: "Faster CI",
-  },
-  {
-    id: "interviews",
-    image: "/images/motion/coast-aerial.webp",
-    tags: ["Product"],
-    title: "User interviews",
+    edited: "9 Dec",
+    icon: AudioLinesIcon,
+    id: "voiceover",
+    name: "voiceover-take-3.wav",
+    owner: "Diego",
+    size: "41 MB",
+    tags: ["Audio"],
   },
 ];
 
-const tags = ["Design", "Engineering", "Product"];
+const KINDS = ["Photos", "Docs", "Audio"];
 
-const tones: Record<string, string> = {
-  Design:
-    "bg-violet-500/10 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300",
-  Engineering:
-    "bg-sky-500/10 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300",
-  Product:
-    "bg-amber-500/10 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
-};
+const RAISED =
+  "border-background bg-muted text-foreground/80 grid place-items-center overflow-hidden border-2 dark:shadow-none";
+
+const CardPreview = ({ file: { icon: Icon, image } }: { file: LibraryFile }) =>
+  image ? (
+    <img
+      src={image}
+      alt=""
+      draggable={false}
+      className="bg-muted ring-border/60 h-24 w-full rounded-[14px] object-cover ring-1"
+    />
+  ) : (
+    <div className="bg-muted/50 ring-border/60 grid h-24 w-full place-items-center rounded-[14px] ring-1 dark:bg-white/[0.03]">
+      {Icon && (
+        <span
+          className={cn(
+            RAISED,
+            "size-10 rounded-[11px] shadow-[0_1px_3px_rgb(0_0_0/0.14)] transition-transform duration-300 group-hover/card:-translate-y-0.5"
+          )}
+        >
+          <Icon aria-hidden className="size-4" />
+        </span>
+      )}
+    </div>
+  );
+
+const RowPreview = ({ file: { icon: Icon, image } }: { file: LibraryFile }) => (
+  <span
+    className={cn(
+      RAISED,
+      "size-9 rounded-[10px] shadow-[0_1px_3px_rgb(0_0_0/0.12)]"
+    )}
+  >
+    {image ? (
+      <img
+        src={image}
+        alt=""
+        draggable={false}
+        className="size-full object-cover"
+      />
+    ) : (
+      Icon && <Icon aria-hidden className="size-4" />
+    )}
+  </span>
+);
+
+const Owner = ({ name }: { name: string }) => (
+  <img
+    src={`/images/people/${name.toLowerCase()}.webp`}
+    alt={name}
+    draggable={false}
+    className="size-5 shrink-0 rounded-full object-cover"
+  />
+);
+
+const FileCard = ({ file }: { file: LibraryFile }) => (
+  <article className="group/card flex flex-col gap-2">
+    <FilterGridItemPart part="preview">
+      <CardPreview file={file} />
+    </FilterGridItemPart>
+    <div className="flex items-center gap-2 px-0.5">
+      <div className="min-w-0 flex-1">
+        <FilterGridItemPart part="name" text>
+          <h3 className="w-fit max-w-full truncate text-[13px] font-medium">
+            {file.name}
+          </h3>
+        </FilterGridItemPart>
+        <p className="text-muted-foreground truncate text-xs tabular-nums">
+          {file.size}
+        </p>
+      </div>
+      <Owner name={file.owner} />
+    </div>
+  </article>
+);
+
+const FileRow = ({ file }: { file: LibraryFile }) => (
+  <article className="group/row hover:bg-muted/40 flex min-h-14 items-center gap-3 py-2.5 pr-2 pl-2.5 transition-colors dark:hover:bg-white/[0.02]">
+    <div className="shrink-0 transition-[rotate] duration-300 group-hover/row:-rotate-6">
+      <FilterGridItemPart part="preview">
+        <RowPreview file={file} />
+      </FilterGridItemPart>
+    </div>
+    <div className="min-w-0 flex-1">
+      <FilterGridItemPart part="name" text>
+        <h3 className="w-fit max-w-full truncate text-sm font-medium">
+          {file.name}
+        </h3>
+      </FilterGridItemPart>
+      <p className="text-muted-foreground truncate text-xs tabular-nums">
+        {file.size} · {file.owner}
+      </p>
+    </div>
+    <span className="text-muted-foreground hidden text-xs tabular-nums @sm:block">
+      {file.edited}
+    </span>
+    <button
+      type="button"
+      aria-label={`Download ${file.name}`}
+      className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 grid size-7 shrink-0 cursor-pointer place-items-center rounded-md outline-none transition-colors focus-visible:ring-[3px] dark:hover:bg-white/[0.06]"
+    >
+      <DownloadIcon aria-hidden className="size-3.5" />
+    </button>
+  </article>
+);
 
 export const FilterGridDemo = () => (
-  <FilterGrid items={projects} className="max-w-xl">
-    <div className="flex flex-col gap-2 @xl:flex-row @xl:items-center @xl:justify-between">
-      <FilterGridFilters aria-label="Team">
-        <FilterGridFilter value={FILTER_ALL}>All</FilterGridFilter>
-        {tags.map((tag) => (
-          <FilterGridFilter key={tag} value={tag}>
-            {tag}
-          </FilterGridFilter>
-        ))}
-      </FilterGridFilters>
-      <div className="flex items-center gap-2">
-        <FilterGridSearch
-          placeholder="Search projects…"
-          className="flex-1 @lg:w-auto @xl:w-40 @xl:flex-none"
-        />
-        <FilterGridLayoutToggle />
-      </div>
-    </div>
-    <FilterGridItems<Project>
-      className="gap-2 data-[layout=list]:gap-0.5"
-      empty="No projects match. Try another team or search."
-    >
-      {(project, _index, layout) =>
-        layout === "grid" ? (
-          <article className="relative">
-            <FilterGridItemPart part="media">
-              <div className="relative h-20 overflow-hidden rounded-lg">
-                <img
-                  src={project.image}
-                  alt=""
-                  draggable={false}
-                  className="absolute inset-0 size-full object-cover"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/65 to-black/10" />
-              </div>
-            </FilterGridItemPart>
-            <div className="absolute inset-x-2.5 bottom-2 min-w-0 text-white">
-              <FilterGridItemPart part="title" text>
-                <h3 className="w-fit max-w-full truncate text-sm leading-tight font-semibold">
-                  {project.title}
-                </h3>
-              </FilterGridItemPart>
-              <p className="truncate text-[11px] text-white/80">
-                {project.tags.join(" · ")}
-              </p>
-            </div>
-          </article>
-        ) : (
-          <article className="hover:bg-muted/60 flex items-center gap-3 rounded-lg p-1.5 transition-colors dark:hover:bg-white/[0.04]">
-            <FilterGridItemPart part="media">
-              <div className="relative h-9 w-16 shrink-0 overflow-hidden rounded-md">
-                <img
-                  src={project.image}
-                  alt=""
-                  draggable={false}
-                  className="absolute inset-0 size-full object-cover"
-                />
-              </div>
-            </FilterGridItemPart>
-            <FilterGridItemPart part="title" text>
-              <h3 className="min-w-0 flex-1 truncate text-sm font-medium">
-                {project.title}
-              </h3>
-            </FilterGridItemPart>
-            <span className="ml-auto hidden shrink-0 gap-1 @sm:flex">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className={`inline-flex h-5 items-center rounded-full px-2 text-[11px] font-medium ${tones[tag]}`}
-                >
-                  {tag}
-                </span>
-              ))}
-            </span>
-          </article>
-        )
+  <FilterGrid items={FILES} defaultLayout="list" className="max-w-xl">
+    <FilterGridHeader>
+      <FilterGridTitle className="@max-sm:hidden">Library</FilterGridTitle>
+      <FilterGridSearch placeholder="Search files" />
+      <FilterGridLayoutToggle />
+    </FilterGridHeader>
+    <FilterGridFilters aria-label="File type">
+      <FilterGridFilter value={FILTER_ALL}>All</FilterGridFilter>
+      {KINDS.map((kind) => (
+        <FilterGridFilter key={kind} value={kind}>
+          {kind}
+        </FilterGridFilter>
+      ))}
+    </FilterGridFilters>
+    <FilterGridItems<LibraryFile> empty="No files match. Try another type or search.">
+      {(file, _index, layout) =>
+        layout === "grid" ? <FileCard file={file} /> : <FileRow file={file} />
       }
     </FilterGridItems>
   </FilterGrid>

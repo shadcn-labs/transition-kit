@@ -111,7 +111,7 @@ On 2026-12-17 every View Transition UI component was removed; Accordion, Filter 
 
 ### Motion
 
-The component library, built with `motion/react` (GSAP is allowed when it fits the effect better, e.g. timeline or scroll-driven work): free components now, with Pro components and blocks to follow. Every component belongs to the Interactions or Components section in `lib/sections.ts`: Interactions are driven by a gesture (hold, drag, scroll), everything else is a component. Motion components have no core: each file is self-contained, wraps itself in `<MotionConfig reducedMotion="user">` (and checks `useReducedMotion` for pointer-driven motion values), and follows the same shadcn conventions. The View Transition rules below (`startTransition`, no animation library) apply to `theme`, `page` and the theme controls only.
+The component library, built with `motion/react` (GSAP is allowed when it fits the effect better, e.g. timeline or scroll-driven work): free components now, with Pro components and blocks to follow. Every component belongs to the Interactions or Components section in `lib/sections.ts`: Interactions are driven by a gesture (drag, scroll), everything else is a component. Motion components have no core: each file is self-contained, wraps itself in `<MotionConfig reducedMotion="user">` (and checks `useReducedMotion` for pointer-driven motion values), and follows the same shadcn conventions. The View Transition rules below (`startTransition`, no animation library) apply to `theme`, `page` and the theme controls only.
 
 ## Rules
 
