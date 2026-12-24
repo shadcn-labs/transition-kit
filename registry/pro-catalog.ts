@@ -49,6 +49,18 @@ export const PRO_CATALOG: ProCatalogItem[] = [
   },
   {
     description:
+      "A photo archive you fly through, chapter by chapter. Giant titles drift out of the haze and past you, prints curl with your speed, a rail tracks where you are, and pressing a photo flies the camera in to open it.",
+    name: "motion/archive-flight",
+    title: "Archive Flight",
+  },
+  {
+    description:
+      "Illustrated feature cards deep in winter. Snow gathers on a bakery, a ski gondola and a mountain train, slides off in heaps, and falls wherever you brush it. A live number stands in the snow and rises again when it changes, by day or by night.",
+    name: "motion/snowed-in",
+    title: "Snowed In",
+  },
+  {
+    description:
       "An integrations dialog that grows out of its button. Two rows of apps drift past, spin to the category you pick and dim the rest, and each app you connect flies up into the Connected tab.",
     name: "motion/app-directory",
     title: "App Directory",

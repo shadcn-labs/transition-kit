@@ -279,6 +279,24 @@ export const items: ItemSource[] = [
     "A looping row of portrait cards that glides one card at a time. Each photo drifts slower than its card, and the progress bar fills while the front card waits."
   ),
   motionComponent(
+    "depth-field",
+    "Depth Field",
+    "Photos hang in an endless space around your headline. Scroll or drag to fly through them: far ones surface out of the haze, near ones slide past the edges, and the headline inverts over whatever passes behind it.",
+    true
+  ),
+  motionComponent(
+    "patch-bay",
+    "Patch Bay",
+    "Connect things with real cables. Loose cords dangle and swing, a plug snaps into the socket you drag it to, the socket stretches to fit more, and light runs down every live wire.",
+    true
+  ),
+  motionComponent(
+    "flurry-card",
+    "Flurry Card",
+    "Feature cards with a snow globe in each. Grab one and shake it: snow whirls up, the number inside changes behind it, then the flakes settle on the digits, roofs and trees.",
+    true
+  ),
+  motionComponent(
     "nightfall",
     "Nightfall",
     "A pinned section where night falls over the page as you scroll. A dark curve comes down through an amber dusk, stars come out, then it sinks away like a sunrise."

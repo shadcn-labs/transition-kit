@@ -1,0 +1,126 @@
+---
+title: "Patch Bay"
+seoTitle: "Patch Bay: Drag-to-Connect Cables for React"
+description: "Connect sources to destinations with cables that dangle, swing and snap into place. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { PatchBayDemo } from "@/examples/motion/patch-bay-demo";
+
+<ComponentPreview
+  name="motion/patch-bay"
+  src="examples/motion/patch-bay-demo.tsx"
+>
+  <PatchBayDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/patch-bay" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/patch-bay.tsx"
+  title="components/motion/patch-bay.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { PatchBay } from "@/components/motion/patch-bay";
+```
+
+```tsx
+<PatchBay
+  sources={[
+    { id: "order", label: "New order", color: "#f97316" },
+    { id: "refund", label: "Refund", color: "#3b82f6" },
+  ]}
+  targets={[
+    { id: "chat", label: "Team chat" },
+    { id: "email", label: "Email" },
+  ]}
+  defaultValue={{ order: "chat" }}
+/>
+```
+
+Use it for notification routing, integrations or field mapping. Each source has one cable, and a target takes as many as you plug in. Drag a plug, or any part of its cable, onto a target to connect it, or drop it anywhere else to unplug it. You can also tap a plug and then tap a target.
+
+Keep `sources` and `targets` in constants or memoise them. With reduced motion, cables go straight to where they hang and no light runs along them.
+
+### Controlled
+
+```tsx
+const [value, setValue] = useState<PatchBayValue>({ order: "chat" });
+
+<PatchBay
+  sources={sources}
+  targets={targets}
+  value={value}
+  onValueChange={setValue}
+/>;
+```
+
+## Keyboard
+
+| Key           | Action                                        |
+| ------------- | --------------------------------------------- |
+| `Tab`         | Moves between plugs.                          |
+| `Enter`       | Picks up the plug, then plugs it in.          |
+| `Up` / `Down` | Chooses a target while the plug is picked up. |
+| `Escape`      | Puts the plug back where it was.              |
+| `Delete`      | Unplugs it.                                   |
+
+## API Reference
+
+### PatchBay
+
+| Prop            | Type                             | Default | Description                                                        |
+| --------------- | -------------------------------- | ------- | ------------------------------------------------------------------ |
+| `sources`       | `PatchBaySource[]`               | -       | The left column. Each one has a cable.                             |
+| `targets`       | `PatchBayItem[]`                 | -       | The right column of sockets.                                       |
+| `value`         | `PatchBayValue`                  | -       | Target id by source id. A missing source is unplugged. Controlled. |
+| `defaultValue`  | `PatchBayValue`                  | `{}`    | Connections when uncontrolled.                                     |
+| `onValueChange` | `(value: PatchBayValue) => void` | -       | Called when a cable is plugged in, moved or unplugged.             |
+| `flow`          | `boolean`                        | `true`  | Runs light along the plugged cables.                               |
+
+All other props are passed to the root `div`. Give it an `aria-label`.
+
+### PatchBaySource and PatchBayItem
+
+| Field   | Type        | Default        | Description                       |
+| ------- | ----------- | -------------- | --------------------------------- |
+| `id`    | `string`    | -              | Stable identity.                  |
+| `label` | `string`    | -              | Name on the card.                 |
+| `note`  | `string`    | -              | Small line under the name.        |
+| `icon`  | `ReactNode` | -              | Icon, hidden when space is tight. |
+| `color` | `string`    | `currentColor` | Cable colour. Sources only.       |

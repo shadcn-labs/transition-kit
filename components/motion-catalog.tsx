@@ -24,6 +24,10 @@ const Button3DDemo = lazy(async () => {
   const module = await import("@/examples/motion/button-3d-demo");
   return { default: module.Button3DDemo };
 });
+const DepthFieldDemo = lazy(async () => {
+  const module = await import("@/examples/motion/depth-field-demo");
+  return { default: module.DepthFieldDemo };
+});
 const ElasticSliderDemo = lazy(async () => {
   const module = await import("@/examples/motion/elastic-slider-demo");
   return { default: module.ElasticSliderDemo };
@@ -35,6 +39,10 @@ const ExpandableTabsDemo = lazy(async () => {
 const FilterGridDemo = lazy(async () => {
   const module = await import("@/examples/motion/filter-grid-demo");
   return { default: module.FilterGridDemo };
+});
+const FlurryCardDemo = lazy(async () => {
+  const module = await import("@/examples/motion/flurry-card-demo");
+  return { default: module.FlurryCardDemo };
 });
 const HoldButtonDemo = lazy(async () => {
   const module = await import("@/examples/motion/hold-button-demo");
@@ -63,6 +71,10 @@ const NotificationCenterDemo = lazy(async () => {
 const ParallaxCarouselDemo = lazy(async () => {
   const module = await import("@/examples/motion/parallax-carousel-demo");
   return { default: module.ParallaxCarouselDemo };
+});
+const PatchBayDemo = lazy(async () => {
+  const module = await import("@/examples/motion/patch-bay-demo");
+  return { default: module.PatchBayDemo };
 });
 const PromptComposerDemo = lazy(async () => {
   const module = await import("@/examples/motion/prompt-composer-demo");
@@ -106,6 +118,12 @@ const SECTIONS = {
       name: "motion/traffic-globe",
       wide: true,
     },
+    {
+      Demo: FlurryCardDemo,
+      hint: "Grab a globe and shake it",
+      name: "motion/flurry-card",
+      wide: true,
+    },
   ],
   inputs: [
     {
@@ -131,6 +149,12 @@ const SECTIONS = {
       name: "motion/prompt-input",
     },
     {
+      Demo: PatchBayDemo,
+      hint: "Drag a plug into a socket",
+      name: "motion/patch-bay",
+      wide: true,
+    },
+    {
       Demo: ElasticSliderDemo,
       hint: "Drag past either end",
       name: "motion/elastic-slider",
@@ -151,6 +175,12 @@ const SECTIONS = {
       Demo: ParallaxCarouselDemo,
       hint: "Click a card, drag, or wait",
       name: "motion/parallax-carousel",
+      wide: true,
+    },
+    {
+      Demo: DepthFieldDemo,
+      hint: "Scroll or drag to fly through",
+      name: "motion/depth-field",
       wide: true,
     },
     {

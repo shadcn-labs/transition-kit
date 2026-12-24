@@ -1,0 +1,99 @@
+---
+title: "Archive Flight"
+seoTitle: "Archive Flight: 3D Scroll Photo Gallery for React"
+description: "A photo archive you fly through, chapter by chapter, with prints that curl with your speed and a rail to jump between years. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+<ProPreview fill name="motion/archive-flight" />
+
+## Installation
+
+<ProInstall name="motion/archive-flight" title="Archive Flight" />
+
+## Usage
+
+```tsx
+import { ArchiveFlight } from "@/components/motion/archive-flight";
+```
+
+```tsx
+const chapters = [
+  {
+    title: "2024",
+    note: "Mostly after dark",
+    photos: [
+      {
+        src: "/bay.webp",
+        alt: "Sunset over the bay",
+        title: "Last light",
+        note: "March",
+        ratio: 4 / 5,
+      },
+    ],
+  },
+];
+
+<ArchiveFlight chapters={chapters} />;
+```
+
+Use it for a portfolio, a studio archive or a year in review. Scroll or drag to fly. Each chapter opens with its title, which grows out of the haze until you pass through it. Press a photo and the camera flies in to open it. Scroll on, or press again, to pull back out.
+
+The rail on the right has a tick for every photo and a button for every chapter. Its marker follows the camera, and picking a chapter flies there.
+
+Keep `chapters` in a constant or memoise it, because a new array lays the flight out again. Chapter titles must be unique. The photos are drawn with WebGL and no extra library, and drawing stops while nothing moves. Without WebGL, the chapters show as plain grids. Images from another domain must be served with CORS headers.
+
+At either end, scrolling carries on down the page. On touch screens, drag sideways to fly, so the page can still scroll. Add `*:data-[slot=archive-flight-surface]:touch-none` to drag in any direction.
+
+With reduced motion the camera cuts straight to where it is going, and the photos stay flat.
+
+### Controlled
+
+```tsx
+const [photo, setPhoto] = useState<number | null>(null);
+
+<ArchiveFlight chapters={chapters} value={photo} onValueChange={setPhoto} />;
+```
+
+## Keyboard
+
+| Key      | Action                                                           |
+| -------- | ---------------------------------------------------------------- |
+| `Tab`    | Moves to the photos, then to the chapters.                       |
+| Arrows   | Fly to the next or previous photo, or open it while one is open. |
+| `Enter`  | Opens or closes the photo, or flies to the chapter.              |
+| `Escape` | Closes the photo.                                                |
+
+## API Reference
+
+### ArchiveFlight
+
+| Prop              | Type                              | Default | Description                                                       |
+| ----------------- | --------------------------------- | ------- | ----------------------------------------------------------------- |
+| `chapters`        | `ArchiveFlightChapter[]`          | -       | The chapters, in order.                                           |
+| `value`           | `number \| null`                  | -       | Index of the open photo, counted across all chapters. Controlled. |
+| `defaultValue`    | `number \| null`                  | `null`  | Open photo when uncontrolled.                                     |
+| `onValueChange`   | `(value: number \| null) => void` | -       | Called when a photo opens, changes or closes.                     |
+| `onChapterChange` | `(chapter: number) => void`       | -       | Called when the flight enters another chapter.                    |
+| `bend`            | `number`                          | `1`     | How strongly prints curl with speed. `0` keeps them flat.         |
+| `radius`          | `number`                          | `6`     | Corner radius of the photos, in pixels.                           |
+| `speed`           | `number`                          | `1`     | How far one scroll or drag flies.                                 |
+
+All other props are passed to the root `div`. It is 30rem tall by default; size it with `className`.
+
+### ArchiveFlightChapter
+
+| Field    | Type                   | Default | Description                               |
+| -------- | ---------------------- | ------- | ----------------------------------------- |
+| `title`  | `string`               | -       | Shown as the giant title and on the rail. |
+| `note`   | `string`               | -       | A short line under the giant title.       |
+| `photos` | `ArchiveFlightPhoto[]` | -       | The photos of this chapter.               |
+
+### ArchiveFlightPhoto
+
+| Field   | Type     | Default | Description                                           |
+| ------- | -------- | ------- | ----------------------------------------------------- |
+| `src`   | `string` | -       | Image URL.                                            |
+| `alt`   | `string` | -       | Image description.                                    |
+| `title` | `string` | -       | Shown on hover and in the caption.                    |
+| `note`  | `string` | -       | Small line in the caption, after the chapter title.   |
+| `ratio` | `number` | `1`     | Width divided by height. The photo is cropped to fit. |
