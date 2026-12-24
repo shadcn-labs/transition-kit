@@ -15,7 +15,9 @@ export interface SiteSectionItem {
 
 /** Driven by a gesture, such as a hold, a drag or a scroll. Everything else is a component. */
 const INTERACTION_CATEGORIES: Record<string, string> = {
+  "motion/archive-flight": "Scroll",
   "motion/cloth-trail": "Scroll",
+  "motion/depth-field": "Scroll",
   "motion/domino-run": "Scroll",
   "motion/elastic-slider": "Drag",
   "motion/hold-button": "Hold",
@@ -24,6 +26,7 @@ const INTERACTION_CATEGORIES: Record<string, string> = {
   "motion/nightfall": "Scroll",
   "motion/page-fold": "Drag",
   "motion/parallax-carousel": "Drag",
+  "motion/patch-bay": "Drag",
   "motion/warp-grid": "Drag",
 };
 
@@ -34,6 +37,7 @@ const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/button-3d": "Buttons",
   "motion/expandable-tabs": "Navigation",
   "motion/filter-grid": "Lists",
+  "motion/flurry-card": "Data",
   "motion/magnify-dock": "Navigation",
   "motion/melt-text": "Text",
   "motion/morphing-popover": "Overlays",
@@ -43,6 +47,7 @@ const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/rip-open": "Overlays",
   "motion/search-modal": "Overlays",
   "motion/select": "Inputs",
+  "motion/snowed-in": "Data",
   "motion/symbiote-text": "Text",
   "motion/traffic-globe": "Data",
   "theme-mode-switch": "Theme",

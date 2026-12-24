@@ -41,15 +41,15 @@
 
 Browse everything with a live preview: [components](https://transition-kit.space/components), [interactions](https://transition-kit.space/interactions) and [transitions](https://transition-kit.space/transitions).
 
-### Interactions (4 free)
+### Interactions (6 free)
 
 Built with `motion/react`, driven by a hold, a drag or a scroll. Each one is a single self-contained file.
 
 - **Hold:** Hold Button
-- **Drag:** Elastic Slider, Parallax Carousel
-- **Scroll:** Nightfall
+- **Drag:** Elastic Slider, Parallax Carousel, Patch Bay
+- **Scroll:** Depth Field, Nightfall
 
-### Components (12 free)
+### Components (13 free)
 
 Built with `motion/react`. Each one is a single self-contained file.
 
@@ -58,11 +58,11 @@ Built with `motion/react`. Each one is a single self-contained file.
 - **Lists:** Accordion, Filter Grid
 - **Buttons:** 3D Button
 - **Navigation:** Expandable Tabs
-- **Data:** Traffic Globe
+- **Data:** Flurry Card, Traffic Globe
 
-### Pro (8)
+### Pro (10)
 
-Larger pieces included with [transition-kit Pro](https://transition-kit.space/pricing): Map Fold, Page Fold, Domino Run, Cloth Trail, Rip Open, Light Table, Warp Grid and App Directory.
+Larger pieces included with [transition-kit Pro](https://transition-kit.space/pricing): Map Fold, Page Fold, Domino Run, Cloth Trail, Rip Open, Light Table, Warp Grid, Archive Flight, Snowed In and App Directory.
 
 ### Theme transitions (16 styles)
 

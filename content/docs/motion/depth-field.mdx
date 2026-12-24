@@ -1,0 +1,122 @@
+---
+title: "Depth Field"
+seoTitle: "Depth Field: Infinite 3D Image Scroll for React"
+description: "Photos hang in an endless space around your headline. Scroll or drag to fly through them, with far ones surfacing out of the haze and near ones sliding past the edges. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { DepthFieldDemo } from "@/examples/motion/depth-field-demo";
+
+<ComponentPreview
+  name="motion/depth-field"
+  src="examples/motion/depth-field-demo.tsx"
+>
+  <DepthFieldDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/depth-field" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/depth-field.tsx"
+  title="components/motion/depth-field.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { DepthField } from "@/components/motion/depth-field";
+```
+
+```tsx
+<DepthField
+  photos={[
+    { src: "/cliffs.webp", alt: "Cliffs dropping into the sea", ratio: 3 / 4 },
+    { src: "/huts.webp", alt: "A row of beach huts", ratio: 16 / 10 },
+    { src: "/harbour.webp", alt: "Boats resting in a harbour" },
+  ]}
+>
+  <h1 className="text-6xl font-medium">Everything we ever pinned up</h1>
+</DepthField>
+```
+
+Use it for a hero, a portfolio or an archive page. The photos repeat for as long as you fly, each time in a new place, and keep a clearing in the middle for your content. That content is white and inverts over whatever is behind it, so it reads in light and dark themes. Links and buttons inside it stay clickable.
+
+Scrolling flies only when the gesture starts over the field with a pointer that has moved there. Scrolling the page past it keeps scrolling the page.
+
+On touch screens, drag sideways to fly, so the page can still scroll. Add `touch-none` to fly with a drag in any direction, which suits a full-screen field.
+
+With reduced motion there is no opening flight, glide or pointer drift. The photos only move as far as you scroll.
+
+```tsx
+<DepthField
+  photos={photos}
+  density={60}
+  speed={1.4}
+  photoClassName="rounded-xl"
+  className="h-dvh touch-none"
+/>
+```
+
+## Keyboard
+
+| Key                   | Action                       |
+| --------------------- | ---------------------------- |
+| `Down` / `Up`         | Fly forward or back.         |
+| `PageDown` / `PageUp` | Fly further forward or back. |
+
+## API Reference
+
+### DepthField
+
+| Prop             | Type                | Default | Description                                                              |
+| ---------------- | ------------------- | ------- | ------------------------------------------------------------------------ |
+| `photos`         | `DepthFieldPhoto[]` | -       | The photos, repeated through the field.                                  |
+| `density`        | `number`            | `44`    | How many photos are in the air at once. Never fewer than `photos` holds. |
+| `speed`          | `number`            | `1`     | How far one scroll or drag flies.                                        |
+| `photoClassName` | `string`            | -       | Classes for every photo, such as a corner radius.                        |
+
+All other props are passed to the root `div`. It is 30rem tall by default; size it with `className`, and give it an `aria-label`.
+
+### DepthFieldPhoto
+
+| Field   | Type     | Default | Description                                           |
+| ------- | -------- | ------- | ----------------------------------------------------- |
+| `src`   | `string` | -       | Image URL.                                            |
+| `alt`   | `string` | -       | Image description.                                    |
+| `ratio` | `number` | `1`     | Width divided by height. The photo is cropped to fit. |
+
+## Credits
+
+Inspired by [shahstudios.xyz](https://shahstudios.xyz/Archive).

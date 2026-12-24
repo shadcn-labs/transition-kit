@@ -1,0 +1,106 @@
+---
+title: "Snowed In"
+seoTitle: "Snowed In: Illustrated Winter Feature Cards for React"
+description: "Illustrated feature cards where snow gathers on roofs, trees and a live number, then slides off or falls when you brush it. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+<ProPreview fill name="motion/snowed-in" />
+
+## Installation
+
+<ProInstall name="motion/snowed-in" title="Snowed In" />
+
+## Usage
+
+```tsx
+import {
+  SnowedIn,
+  SnowedInCard,
+  SnowedInText,
+  SnowedInTitle,
+} from "@/components/motion/snowed-in";
+```
+
+```tsx
+<SnowedIn>
+  <SnowedInCard scene="bakery" value="7am" nightValue="4am">
+    <SnowedInTitle>Warm at the corner</SnowedInTitle>
+    <SnowedInText>Bread out by seven.</SnowedInText>
+  </SnowedInCard>
+  <SnowedInCard scene="gondola" value="8min" nightValue="−8°C">
+    <SnowedInTitle>Up in no time</SnowedInTitle>
+    <SnowedInText>Step out above the clouds.</SnowedInText>
+  </SnowedInCard>
+  <SnowedInCard scene="train" value="98%" nightValue="23:40">
+    <SnowedInTitle>On time, even today</SnowedInTitle>
+    <SnowedInText>Heated seats and big windows.</SnowedInText>
+  </SnowedInCard>
+</SnowedIn>
+```
+
+Use it for the features section of a landing page, a winter campaign or a year in review. Each card grows in when it scrolls into view, one after the other, and then the snow starts to gather. Every few seconds a strip slides off a roof by itself. Move the pointer over anything to brush its snow off, or tap it on a phone. It builds up again.
+
+Change `value` at any time and the old number sinks into the snow while the new one rises. Up to six characters read best. Screen readers get the value as text.
+
+On narrow screens the cards sit in a row you can swipe. The drawings are SVG and the snow is drawn on canvas, with no images to load. Cards outside the screen stop drawing. With reduced motion the cards appear finished, and the snow lies still.
+
+### Day and night
+
+Without `night`, the scenes follow the `dark` class on the page. Set it to choose for yourself, for example by the visitor's clock.
+
+```tsx
+<SnowedIn night={hour < 6 || hour > 20}>{cards}</SnowedIn>
+```
+
+### Your own scene
+
+Pass an object instead of a name. `bands` paints the sky and ground from back to front, and each one starts at `from` on a 400 by 480 stage and fills everything below it. `roll` makes its top edge rise and fall like a hill. `art` is any SVG drawn on that stage, and `drifts` lists the surfaces that snow lies on. Keep the object in a constant.
+
+```tsx
+const cabin: SnowScene = {
+  art: <CabinDrawing />,
+  bands: [
+    { kind: "sky", from: -20 },
+    { kind: "hill", from: 200, roll: 20 },
+    { kind: "snow", from: 284, roll: 3 },
+  ],
+  drifts: [
+    {
+      d: "M90 160L200 90L310 160Z",
+      slope: [0, 1],
+      drop: 130,
+    },
+  ],
+};
+
+<SnowedInCard scene={cabin} value="312" />;
+```
+
+Colour the drawing with the built-in variables, such as `var(--si-wall)`, `var(--si-accent)`, `var(--si-window)` and `var(--si-ink)`, and it changes with day and night too.
+
+## API Reference
+
+### SnowedIn
+
+| Prop    | Type      | Default | Description                                               |
+| ------- | --------- | ------- | --------------------------------------------------------- |
+| `night` | `boolean` | -       | Sets day or night. Follows the page's dark mode if unset. |
+
+### SnowedInCard
+
+| Prop         | Type                                            | Default | Description                |
+| ------------ | ----------------------------------------------- | ------- | -------------------------- |
+| `scene`      | `"bakery" \| "gondola" \| "train" \| SnowScene` | -       | The world inside the card. |
+| `value`      | `string`                                        | -       | Stands in the snow.        |
+| `nightValue` | `string`                                        | `value` | Shown instead at night.    |
+
+### SnowDrift
+
+| Field   | Type                     | Default | Description                                   |
+| ------- | ------------------------ | ------- | --------------------------------------------- |
+| `d`     | `string`                 | -       | The surface the snow lies on, as an SVG path. |
+| `slope` | `[x: number, y: number]` | -       | Which way it slides.                          |
+| `drop`  | `number`                 | -       | How far below the surface the ground is.      |
+| `cover` | `number`                 | `1`     | Share of the surface that is covered.         |
+
+`GroundBand` takes a `kind` of `sky`, `hill`, `snow`, `ice` or `road`, a `from` and an optional `roll`. `SnowedInTitle` renders an `h3` and `SnowedInText` a `p`. All other props are passed to the root element of each part.
