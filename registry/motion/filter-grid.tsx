@@ -374,12 +374,15 @@ const FilterGridFilter = ({
       >
         {children}
         {count && (
-          <span
-            aria-hidden
-            className="text-muted-foreground text-xs font-normal"
-          >
-            <Roll value={countFor(value)} />
-          </span>
+          <>
+            <span className="sr-only">{countFor(value)}</span>
+            <span
+              aria-hidden
+              className="text-muted-foreground text-xs font-normal"
+            >
+              <Roll value={countFor(value)} />
+            </span>
+          </>
         )}
       </span>
     </button>

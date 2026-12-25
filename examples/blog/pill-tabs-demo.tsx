@@ -65,9 +65,10 @@ export const PillTabsDemo = () => {
         </div>
         <p
           role="tabpanel"
+          tabIndex={0}
           id={`${id}-panel`}
           aria-labelledby={`${id}-tab-${active}`}
-          className="text-muted-foreground text-center text-sm"
+          className="text-muted-foreground focus-visible:ring-ring/50 rounded-sm text-center text-sm outline-none focus-visible:ring-[3px]"
         >
           {TABS[active].text}
         </p>
