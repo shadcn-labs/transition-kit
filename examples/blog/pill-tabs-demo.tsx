@@ -10,19 +10,24 @@ const TABS = [
   { label: "Settings", text: "Names, members and notifications." },
 ];
 
-const STEPS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 };
+const targetFor = (key: string, active: number) =>
+  ({
+    ArrowLeft: (active - 1 + TABS.length) % TABS.length,
+    ArrowRight: (active + 1) % TABS.length,
+    End: TABS.length - 1,
+    Home: 0,
+  })[key];
 
 export const PillTabsDemo = () => {
   const id = useId();
   const [active, setActive] = useState(0);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const step = STEPS[event.key];
-    if (!step) {
+    const next = targetFor(event.key, active);
+    if (next === undefined) {
       return;
     }
     event.preventDefault();
-    const next = (active + step + TABS.length) % TABS.length;
     setActive(next);
     const tabs =
       event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]');

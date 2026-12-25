@@ -36,7 +36,7 @@ export const SelectDemo = () => {
         aria-label="Region"
         options={regions}
         placeholder="Choose a region"
-        className="w-full"
+        className="w-full in-data-[slot=item-card]:hidden"
       />
     </div>
   );

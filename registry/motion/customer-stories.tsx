@@ -201,8 +201,7 @@ const CustomerStories = ({
   const count = stories.length;
   const loop = count >= LOOP_FROM;
   const [uncontrolled, setUncontrolled] = React.useState(defaultIndex);
-  const requested = indexProp ?? uncontrolled;
-  const index = Math.max(0, Math.min(count - 1, requested));
+  const index = Math.max(0, Math.min(count - 1, indexProp ?? uncontrolled));
   const story = stories[index];
   const position = useMotionValue(index);
   const targetRef = React.useRef(index);
@@ -210,9 +209,11 @@ const CustomerStories = ({
   const countRef = React.useRef(count);
   const draggedRef = React.useRef(false);
   const [commits, setCommits] = React.useState(0);
-  const [initial] = React.useState(requested);
+  const [firstId, setFirstId] = React.useState(story?.id);
   const [announce, setAnnounce] = React.useState(false);
-  if (!announce && requested !== initial) {
+  if (story && firstId === undefined) {
+    setFirstId(story.id);
+  } else if (story && !announce && story.id !== firstId) {
     setAnnounce(true);
   }
 

@@ -254,11 +254,6 @@ export const items: ItemSource[] = [
     "A drop zone and attachment list for files, links, photos, voice notes and people. An outline marches while you drag, uploads show live progress, the waveform scrubs and removed items fold away."
   ),
   motionComponent(
-    "filter-grid",
-    "Filter Grid",
-    "A filterable library with live counts, search and a grid or list view. Matches reflow into place, the rest pop out, and cards glide into rows."
-  ),
-  motionComponent(
     "morphing-popover",
     "Morphing Popover",
     "A trigger that morphs into its popover surface and back, its label gliding into the title."

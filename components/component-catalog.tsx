@@ -31,7 +31,7 @@ export interface Entry {
 }
 
 /** Preview height shared by every card in the section galleries. */
-export const FIXED_PREVIEW = "h-[35rem] flex-none";
+export const FIXED_PREVIEW = "aspect-4/3 min-h-72 flex-none";
 const FIXED_STAGE = "min-h-0 items-center-safe overflow-y-auto";
 
 /** Sections of the components index. Each one is a heading in index.mdx. */
