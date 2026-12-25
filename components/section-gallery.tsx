@@ -8,8 +8,11 @@ import {
   MOTION_CATALOG_ENTRIES,
   ProDemoCard,
 } from "@/components/motion-catalog";
+import { PreviewCard } from "@/components/preview-card";
+import { hasPreview } from "@/lib/previews";
 import type { SiteSectionItem } from "@/lib/sections";
 import { cn } from "@/lib/utils";
+import { getItem } from "@/registry/items";
 import { PRO_CATALOG } from "@/registry/pro-catalog";
 
 const ENTRIES = new Map<string, Entry>(
@@ -77,13 +80,17 @@ export const SectionGallery = ({ items }: { items: SiteSectionItem[] }) => {
         </div>
       </div>
       {visible.length > 0 ? (
-        <div className="not-prose grid gap-4 sm:grid-cols-2">
+        <div className="not-prose grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((item) => {
+            const pro = PRO_CATALOG.find(({ name }) => name === item.name);
+            const source = pro ? { ...pro, pro: true } : getItem(item.name);
+            if (source && hasPreview(item.name)) {
+              return <PreviewCard key={item.name} item={source} />;
+            }
             const entry = ENTRIES.get(item.name);
             if (entry) {
               return <DemoCard key={item.name} {...entry} fixed />;
             }
-            const pro = PRO_CATALOG.find(({ name }) => name === item.name);
             return pro ? (
               <ProDemoCard key={item.name} item={pro} fixed />
             ) : null;

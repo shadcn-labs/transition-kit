@@ -2,7 +2,7 @@
 
 import { Link } from "@tanstack/react-router";
 import { ArrowRightIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { NewBadge, ProBadge } from "@/components/pro-badge";
 import { TransitionStylePreview } from "@/components/transition-preview";
@@ -26,17 +26,25 @@ export const ItemCard = ({
   item,
   preview,
   meta,
+  linked = false,
   className,
-}: {
+  ...props
+}: ComponentProps<"article"> & {
   item: CardItem;
   /** Interactive, so it is rendered outside the docs link. */
   preview?: ReactNode;
   meta?: string;
-  className?: string;
+  /** The preview is only a picture, so the whole card links to the docs. */
+  linked?: boolean;
 }) => (
   <article
     data-slot="item-card"
-    className={cn("preview-shell flex min-w-0 flex-col", className)}
+    className={cn(
+      "preview-shell flex min-w-0 flex-col",
+      linked && "relative",
+      className
+    )}
+    {...props}
   >
     {preview && (
       <div className="preview-panel flex flex-1 flex-col overflow-hidden">
@@ -52,7 +60,10 @@ export const ItemCard = ({
       <Link
         {...docsLink(item.name)}
         data-slot="item-card-link"
-        className="group/link focus-visible:ring-ring/50 flex items-center justify-between gap-4 rounded-[inherit] px-3 py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-inset"
+        className={cn(
+          "group/link focus-visible:ring-ring/50 flex items-center justify-between gap-4 rounded-[inherit] px-3 py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-inset",
+          linked && "after:absolute after:inset-0"
+        )}
       >
         <span className="flex min-w-0 flex-col gap-1">
           <span className="text-foreground flex items-center gap-2 text-sm font-medium">

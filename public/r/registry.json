@@ -1220,29 +1220,6 @@
       ]
     },
     {
-      "name": "motion/filter-grid",
-      "type": "registry:component",
-      "title": "Filter Grid",
-      "description": "Filter a grid with chips and search, and switch between grid and list. Matches reflow into place, the rest pop out, and cards glide into rows.",
-      "dependencies": [
-        "lucide-react",
-        "motion"
-      ],
-      "registryDependencies": [
-        "input"
-      ],
-      "files": [
-        {
-          "path": ".registry-build/registry/motion/filter-grid.tsx",
-          "target": "components/motion/filter-grid.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "categories": [
-        "motion"
-      ]
-    },
-    {
       "name": "motion/morphing-popover",
       "type": "registry:component",
       "title": "Morphing Popover",
@@ -1274,25 +1251,6 @@
         {
           "path": ".registry-build/registry/motion/select.tsx",
           "target": "components/motion/select.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "categories": [
-        "motion"
-      ]
-    },
-    {
-      "name": "motion/expandable-tabs",
-      "type": "registry:component",
-      "title": "Expandable Tabs",
-      "description": "Icon tabs where the active one stretches open to show its label while the highlight glides across.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": ".registry-build/registry/motion/expandable-tabs.tsx",
-          "target": "components/motion/expandable-tabs.tsx",
           "type": "registry:component"
         }
       ],
@@ -1359,17 +1317,18 @@
       ]
     },
     {
-      "name": "motion/flurry-card",
+      "name": "motion/customer-stories",
       "type": "registry:component",
-      "title": "Flurry Card",
-      "description": "Feature cards with a snow globe in each. Grab one and shake it: snow whirls up, the number inside changes behind it, then the flakes settle on the digits, roofs and trees.",
+      "title": "Customer Stories",
+      "description": "Testimonials led by large portraits. The one in front opens wide with its quote while its neighbours narrow to slices. Drag, press a slice or use the arrows, and the numbers underneath roll to the next customer's.",
       "dependencies": [
+        "lucide-react",
         "motion"
       ],
       "files": [
         {
-          "path": ".registry-build/registry/motion/flurry-card.tsx",
-          "target": "components/motion/flurry-card.tsx",
+          "path": ".registry-build/registry/motion/customer-stories.tsx",
+          "target": "components/motion/customer-stories.tsx",
           "type": "registry:component"
         }
       ],
@@ -1549,25 +1508,6 @@
         {
           "path": ".registry-build/registry/motion/prompt-input.tsx",
           "target": "components/motion/prompt-input.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "categories": [
-        "motion"
-      ]
-    },
-    {
-      "name": "motion/magnify-dock",
-      "type": "registry:component",
-      "title": "Magnifying Dock",
-      "description": "An app dock whose icons swell under the pointer while neighbours slide aside and the tray stretches, with tooltips, a launch hop and keyboard support.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": ".registry-build/registry/motion/magnify-dock.tsx",
-          "target": "components/motion/magnify-dock.tsx",
           "type": "registry:component"
         }
       ],

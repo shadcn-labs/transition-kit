@@ -61,6 +61,12 @@ export const PRO_CATALOG: ProCatalogItem[] = [
   },
   {
     description:
+      "Pricing plans whose prices peel away. Switch the billing period and each colour panel curls up from its corner and leaves like real paper, one plan after another, with the new price underneath. Or take a corner and peel it back yourself.",
+    name: "motion/peel-pricing",
+    title: "Peel Pricing",
+  },
+  {
+    description:
       "An integrations dialog that grows out of its button. Two rows of apps drift past, spin to the category you pick and dim the rest, and each app you connect flies up into the Connected tab.",
     name: "motion/app-directory",
     title: "App Directory",

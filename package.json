@@ -31,6 +31,7 @@
     "db:migrate:local": "wrangler d1 migrations apply transitionkit --local",
     "db:migrate:remote": "wrangler d1 migrations apply transitionkit --remote",
     "dodo:setup": "node scripts/setup-dodo.mjs",
+    "previews:record": "node scripts/record-previews.mjs",
     "pro:sync": "node scripts/sync-pro.mjs",
     "pro:catalog": "node scripts/sync-pro.mjs --catalog",
     "pro:build": "node scripts/build-pro.ts"

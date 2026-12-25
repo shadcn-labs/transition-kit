@@ -13,14 +13,12 @@ export interface SiteSectionItem {
   url: string;
 }
 
-/** Driven by a gesture, such as a hold, a drag or a scroll. Everything else is a component. */
+/** Driven by a gesture, such as a drag or a scroll. Everything else is a component. */
 const INTERACTION_CATEGORIES: Record<string, string> = {
   "motion/archive-flight": "Scroll",
   "motion/cloth-trail": "Scroll",
   "motion/depth-field": "Scroll",
   "motion/domino-run": "Scroll",
-  "motion/elastic-slider": "Drag",
-  "motion/hold-button": "Hold",
   "motion/light-table": "Drag",
   "motion/map-fold": "Drag",
   "motion/nightfall": "Scroll",
@@ -35,13 +33,13 @@ const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/app-directory": "Overlays",
   "motion/attachments": "Inputs",
   "motion/button-3d": "Buttons",
-  "motion/expandable-tabs": "Navigation",
-  "motion/filter-grid": "Lists",
-  "motion/flurry-card": "Data",
-  "motion/magnify-dock": "Navigation",
+  "motion/customer-stories": "Lists",
+  "motion/elastic-slider": "Inputs",
+  "motion/hold-button": "Buttons",
   "motion/melt-text": "Text",
   "motion/morphing-popover": "Overlays",
   "motion/notification-center": "Overlays",
+  "motion/peel-pricing": "Data",
   "motion/prompt-composer": "Inputs",
   "motion/prompt-input": "Inputs",
   "motion/rip-open": "Overlays",
@@ -112,7 +110,7 @@ export const TRANSITION_HUBS = [
 export const SITE_SECTIONS = [
   {
     description:
-      "Pieces you hold, drag and scroll: a hold-to-confirm button, a stretchy slider, a draggable carousel and a nightfall scene.",
+      "Pieces you drag and scroll: a parallax carousel, a patch bay, a photo flight and a nightfall scene.",
     docs: INTERACTIONS.map((item) => item.url),
     href: ROUTES.INTERACTIONS,
     id: "interactions",
@@ -120,7 +118,7 @@ export const SITE_SECTIONS = [
   },
   {
     description:
-      "Larger pieces for real products: selects, popovers, tabs, buttons, grids and prompt boxes.",
+      "Larger pieces for real products: selects, popovers, buttons, sliders, grids and prompt boxes.",
     docs: COMPONENTS.map((item) => item.url),
     href: ROUTES.COMPONENTS,
     id: "components",

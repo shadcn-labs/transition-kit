@@ -39,8 +39,12 @@ const REMOVED_DOCS = new Set(["browser-support", "edge-cases"]);
  */
 const REMOVED_MOTION = new Set([
   "bloom-menu",
+  "expandable-tabs",
+  "filter-grid",
+  "flurry-card",
   "kanban-board",
   "magnetic-button",
+  "magnify-dock",
   "pull-to-refresh",
   "snap-sheet",
   "sortable-list",

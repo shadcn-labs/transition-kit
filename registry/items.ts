@@ -254,11 +254,6 @@ export const items: ItemSource[] = [
     "A drop zone and attachment list for files, links, photos, voice notes and people. An outline marches while you drag, uploads show live progress, the waveform scrubs and removed items fold away."
   ),
   motionComponent(
-    "filter-grid",
-    "Filter Grid",
-    "Filter a grid with chips and search, and switch between grid and list. Matches reflow into place, the rest pop out, and cards glide into rows."
-  ),
-  motionComponent(
     "morphing-popover",
     "Morphing Popover",
     "A trigger that morphs into its popover surface and back, its label gliding into the title."
@@ -267,11 +262,6 @@ export const items: ItemSource[] = [
     "select",
     "Select",
     "A select whose trigger grows into the list, the chosen option gliding back into place as it folds shut."
-  ),
-  motionComponent(
-    "expandable-tabs",
-    "Expandable Tabs",
-    "Icon tabs where the active one stretches open to show its label while the highlight glides across."
   ),
   motionComponent(
     "parallax-carousel",
@@ -291,9 +281,9 @@ export const items: ItemSource[] = [
     true
   ),
   motionComponent(
-    "flurry-card",
-    "Flurry Card",
-    "Feature cards with a snow globe in each. Grab one and shake it: snow whirls up, the number inside changes behind it, then the flakes settle on the digits, roofs and trees.",
+    "customer-stories",
+    "Customer Stories",
+    "Testimonials led by large portraits. The one in front opens wide with its quote while its neighbours narrow to slices. Drag, press a slice or use the arrows, and the numbers underneath roll to the next customer's.",
     true
   ),
   motionComponent(
@@ -341,12 +331,6 @@ export const items: ItemSource[] = [
     "prompt-input",
     "Prompt Input",
     "An AI prompt box with attachment chips, a tool switcher, a model menu and a send button. Chips spring in and fold away, the textarea grows as you type and send turns into stop."
-  ),
-  motionComponent(
-    "magnify-dock",
-    "Magnifying Dock",
-    "An app dock whose icons swell under the pointer while neighbours slide aside and the tray stretches, with tooltips, a launch hop and keyboard support.",
-    true
   ),
   motionComponent(
     "melt-text",

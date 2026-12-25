@@ -24,6 +24,10 @@ const Button3DDemo = lazy(async () => {
   const module = await import("@/examples/motion/button-3d-demo");
   return { default: module.Button3DDemo };
 });
+const CustomerStoriesDemo = lazy(async () => {
+  const module = await import("@/examples/motion/customer-stories-demo");
+  return { default: module.CustomerStoriesDemo };
+});
 const DepthFieldDemo = lazy(async () => {
   const module = await import("@/examples/motion/depth-field-demo");
   return { default: module.DepthFieldDemo };
@@ -32,25 +36,9 @@ const ElasticSliderDemo = lazy(async () => {
   const module = await import("@/examples/motion/elastic-slider-demo");
   return { default: module.ElasticSliderDemo };
 });
-const ExpandableTabsDemo = lazy(async () => {
-  const module = await import("@/examples/motion/expandable-tabs-demo");
-  return { default: module.ExpandableTabsDemo };
-});
-const FilterGridDemo = lazy(async () => {
-  const module = await import("@/examples/motion/filter-grid-demo");
-  return { default: module.FilterGridDemo };
-});
-const FlurryCardDemo = lazy(async () => {
-  const module = await import("@/examples/motion/flurry-card-demo");
-  return { default: module.FlurryCardDemo };
-});
 const HoldButtonDemo = lazy(async () => {
   const module = await import("@/examples/motion/hold-button-demo");
   return { default: module.HoldButtonDemo };
-});
-const MagnifyDockDemo = lazy(async () => {
-  const module = await import("@/examples/motion/magnify-dock-demo");
-  return { default: module.MagnifyDockDemo };
 });
 const MeltTextDemo = lazy(async () => {
   const module = await import("@/examples/motion/melt-text-demo");
@@ -105,9 +93,9 @@ const TrafficGlobeDemo = lazy(async () => {
 const SECTIONS = {
   collections: [
     {
-      Demo: FilterGridDemo,
-      hint: "Filter, search or switch to list",
-      name: "motion/filter-grid",
+      Demo: CustomerStoriesDemo,
+      hint: "Drag, or press a portrait",
+      name: "motion/customer-stories",
       wide: true,
     },
   ],
@@ -116,12 +104,6 @@ const SECTIONS = {
       Demo: TrafficGlobeDemo,
       hint: "Drag the globe or pick a city",
       name: "motion/traffic-globe",
-      wide: true,
-    },
-    {
-      Demo: FlurryCardDemo,
-      hint: "Grab a globe and shake it",
-      name: "motion/flurry-card",
       wide: true,
     },
   ],
@@ -203,17 +185,6 @@ const SECTIONS = {
       Demo: NotificationCenterDemo,
       hint: "Send a test, then read or dismiss",
       name: "motion/notification-center",
-    },
-    {
-      Demo: ExpandableTabsDemo,
-      hint: "Pick a tab",
-      name: "motion/expandable-tabs",
-    },
-    {
-      Demo: MagnifyDockDemo,
-      hint: "Glide across the icons",
-      name: "motion/magnify-dock",
-      wide: true,
     },
     {
       Demo: SearchModalDemo,

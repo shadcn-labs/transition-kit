@@ -1,0 +1,117 @@
+---
+title: "Customer Stories"
+seoTitle: "Customer Stories: Animated Testimonial Carousel for React"
+description: "A testimonial carousel led by large portraits. The active card opens wide with its quote, and the numbers below roll to the next customer's. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { CustomerStoriesDemo } from "@/examples/motion/customer-stories-demo";
+
+<ComponentPreview
+  name="motion/customer-stories"
+  src="examples/motion/customer-stories-demo.tsx"
+>
+  <CustomerStoriesDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/customer-stories" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/customer-stories.tsx"
+  title="components/motion/customer-stories.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { CustomerStories } from "@/components/motion/customer-stories";
+```
+
+```tsx
+const stories = [
+  {
+    id: "lumen",
+    name: "Theo Marsh",
+    role: "Owner, Bar Lumen",
+    photo: "/stories/theo.webp",
+    quote: "Now I sit down and eat with my guests.",
+    stats: [
+      { value: "412", label: "tables a week" },
+      { value: "38%", label: "fewer no-shows" },
+      { value: "2.5h", label: "saved a day" },
+    ],
+  },
+  // …
+];
+
+<CustomerStories stories={stories} />;
+```
+
+With five stories or more the row loops. With fewer it stops at each end.
+
+### Photos and quotes
+
+Use square photos of at least 1000 pixels, taken from the waist or chest up, with the face near the centre and above the middle. Each photo is also shown as a narrow slice, so set `photoPosition` if someone is off to one side. Quotes of up to about 15 words fit at every width.
+
+Give every story the same number of stats, up to three. Digits roll, and other characters fade.
+
+### Accessibility
+
+The previous and next buttons are the keyboard controls, and each change is announced with the name and quote. Dragging and pressing a portrait are shortcuts. You can still scroll the page from the photos on a touch screen. With reduced motion the cards and numbers change at once.
+
+## API Reference
+
+### CustomerStories
+
+| Prop            | Type                      | Default | Description                                   |
+| --------------- | ------------------------- | ------- | --------------------------------------------- |
+| `stories`       | `CustomerStory[]`         | -       | The stories, in order.                        |
+| `index`         | `number`                  | -       | The story in front.                           |
+| `defaultIndex`  | `number`                  | `0`     | In front at first, when uncontrolled.         |
+| `onIndexChange` | `(index: number) => void` | -       | Called when another story comes to the front. |
+
+All other props are passed to the root `section`.
+
+### CustomerStory
+
+| Field           | Type                                 | Description                                |
+| --------------- | ------------------------------------ | ------------------------------------------ |
+| `id`            | `string`                             | Identifies the story.                      |
+| `name`          | `string`                             | Who said it.                               |
+| `role`          | `string`                             | Their job and company.                     |
+| `quote`         | `string`                             | What they said.                            |
+| `photo`         | `string`                             | Address of the portrait.                   |
+| `photoPosition` | `string`                             | CSS `object-position`. Defaults to centre. |
+| `stats`         | `{ value: string; label: string }[]` | Up to three numbers.                       |
