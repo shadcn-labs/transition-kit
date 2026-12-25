@@ -1220,29 +1220,6 @@
       ]
     },
     {
-      "name": "motion/filter-grid",
-      "type": "registry:component",
-      "title": "Filter Grid",
-      "description": "A filterable library with live counts, search and a grid or list view. Matches reflow into place, the rest pop out, and cards glide into rows.",
-      "dependencies": [
-        "lucide-react",
-        "motion"
-      ],
-      "registryDependencies": [
-        "input"
-      ],
-      "files": [
-        {
-          "path": ".registry-build/registry/motion/filter-grid.tsx",
-          "target": "components/motion/filter-grid.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "categories": [
-        "motion"
-      ]
-    },
-    {
       "name": "motion/morphing-popover",
       "type": "registry:component",
       "title": "Morphing Popover",

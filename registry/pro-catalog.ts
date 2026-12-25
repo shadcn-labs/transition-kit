@@ -61,7 +61,7 @@ export const PRO_CATALOG: ProCatalogItem[] = [
   },
   {
     description:
-      "A price that peels away. Switch the billing period and the colour panel curls up from its corner and leaves like real paper, with the new price underneath. Or take the corner and peel it back yourself.",
+      "Pricing plans whose prices peel away. Switch the billing period and each colour panel curls up from its corner and leaves like real paper, one plan after another, with the new price underneath. Or take a corner and peel it back yourself.",
     name: "motion/peel-pricing",
     title: "Peel Pricing",
   },

@@ -201,13 +201,21 @@ const CustomerStories = ({
   const count = stories.length;
   const loop = count >= LOOP_FROM;
   const [uncontrolled, setUncontrolled] = React.useState(defaultIndex);
-  const index = indexProp ?? uncontrolled;
+  const index = Math.max(0, Math.min(count - 1, indexProp ?? uncontrolled));
   const story = stories[index];
   const position = useMotionValue(index);
   const targetRef = React.useRef(index);
   const dragRef = React.useRef<{ from: number; step: number } | null>(null);
+  const countRef = React.useRef(count);
   const draggedRef = React.useRef(false);
+  const [commits, setCommits] = React.useState(0);
+  const [firstId, setFirstId] = React.useState(story?.id);
   const [announce, setAnnounce] = React.useState(false);
+  if (story && firstId === undefined) {
+    setFirstId(story.id);
+  } else if (story && !announce && story.id !== firstId) {
+    setAnnounce(true);
+  }
 
   const glide = React.useCallback(
     (to: number, velocity?: number) => {
@@ -226,19 +234,29 @@ const CustomerStories = ({
     glide(target, velocity);
     const next = wrapIndex(target, count);
     if (next !== index) {
-      setAnnounce(true);
+      setCommits((made) => made + 1);
       setUncontrolled(next);
       onIndexChange?.(next);
     }
   };
 
+  // Runs after every commit too, so a parent that keeps its index wins.
   React.useEffect(() => {
+    if (countRef.current !== count) {
+      countRef.current = count;
+      targetRef.current = index;
+      position.jump(index);
+      return;
+    }
+    if (count === 0) {
+      return;
+    }
     const at = wrapIndex(targetRef.current, count);
     if (at !== index) {
       const away = loop ? wrapOffset(index - at, count) : index - at;
       glide(targetRef.current + away);
     }
-  }, [index, count, loop, glide]);
+  }, [commits, index, count, loop, glide, position]);
 
   const handlePanStart = () => {
     const width = viewRef.current?.clientWidth ?? 0;

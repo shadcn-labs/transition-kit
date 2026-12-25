@@ -7,7 +7,7 @@ import { COMPONENTS } from "@/lib/sections";
 import { createPageMetadata } from "@/seo/metadata";
 
 const DESCRIPTION =
-  "Animated React components for real products: selects, popovers, buttons, sliders, accordions, filterable grids, notifications and prompt inputs, built with Motion and installed with the shadcn CLI.";
+  "Animated React components for real products: selects, popovers, buttons, sliders, accordions, customer stories, notifications and prompt inputs, built with Motion and installed with the shadcn CLI.";
 
 const ComponentsPage = () => (
   <SectionPage

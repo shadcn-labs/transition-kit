@@ -1,7 +1,7 @@
 ---
 title: "Peel Pricing"
 seoTitle: "Peel Pricing: Animated Monthly and Yearly Pricing for React"
-description: "A pricing panel that curls away like paper when the billing period changes, with the new price underneath. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+description: "Pricing plans whose prices curl away like paper when the billing period changes, with the new price underneath. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
 ---
 
 <ProPreview name="motion/peel-pricing" />
@@ -43,6 +43,29 @@ Give each option a panel with the same `value`, and each panel a solid backgroun
 
 Text and background colours are drawn onto the curl. Images, icons, borders and gradients are not, so keep those outside the panels. The sheet leaves up and to the left, so don't hide the overflow of the card around it.
 
+### Several plans
+
+Put one `PeelPricingPanels` in each plan, all inside the same `PeelPricing`. They share one switch, and peeling any corner changes every plan. Give each a slightly longer `delay` and they peel in turn. A plan whose price stays the same doesn't need panels.
+
+```tsx
+<PeelPricing defaultValue="monthly">
+  <PeelPricingOptions>…</PeelPricingOptions>
+  <div className="grid grid-cols-3 gap-3">
+    <FreePlan />
+    <div>
+      <PeelPricingPanels className="h-36">…</PeelPricingPanels>
+      <h3>Studio</h3>
+    </div>
+    <div>
+      <PeelPricingPanels className="h-36" delay={0.12}>
+        …
+      </PeelPricingPanels>
+      <h3>Team</h3>
+    </div>
+  </div>
+</PeelPricing>
+```
+
 ### Accessibility
 
 The options are a radio group: Tab reaches the chosen one and the arrow keys change it. Dragging the corner is a shortcut for the same thing. With reduced motion, or without WebGL, the price changes at once.
@@ -59,15 +82,11 @@ The options are a radio group: Tab reaches the chosen one and the arrow keys cha
 
 ### Parts
 
-| Part                 | Props   | Description                                                      |
-| -------------------- | ------- | ---------------------------------------------------------------- |
-| `PeelPricingOptions` | -       | The switch. Named "Billing period" unless you pass `aria-label`. |
-| `PeelPricingOption`  | `value` | One radio button.                                                |
-| `PeelPricingPanels`  | -       | The stack of panels. Set its height here.                        |
-| `PeelPricingPanel`   | `value` | The price for that option.                                       |
+| Part                 | Props   | Description                                                                                |
+| -------------------- | ------- | ------------------------------------------------------------------------------------------ |
+| `PeelPricingOptions` | -       | The switch. Named "Billing period" unless you pass `aria-label`.                           |
+| `PeelPricingOption`  | `value` | One radio button.                                                                          |
+| `PeelPricingPanels`  | `delay` | The stack of panels. Set its height here. `delay` is the wait before it peels, in seconds. |
+| `PeelPricingPanel`   | `value` | The price for that option.                                                                 |
 
 All other props are passed to the root element of each part.
-
-## Credits
-
-Inspired by the pricing section of [Loopsii](https://loopsii.com/).

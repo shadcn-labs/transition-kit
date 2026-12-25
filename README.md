@@ -48,13 +48,13 @@ Built with `motion/react`, driven by a drag or a scroll. Each one is a single se
 - **Drag:** Parallax Carousel, Patch Bay
 - **Scroll:** Depth Field, Nightfall
 
-### Components (14 free)
+### Components (13 free)
 
 Built with `motion/react`. Each one is a single self-contained file.
 
 - **Inputs:** Select, Prompt Input, Prompt Composer, Attachments, Elastic Slider
 - **Overlays:** Morphing Popover, Search Modal, Notification Center
-- **Lists:** Accordion, Customer Stories, Filter Grid
+- **Lists:** Accordion, Customer Stories
 - **Buttons:** 3D Button, Hold Button
 - **Data:** Traffic Globe
 

@@ -35,7 +35,6 @@ const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/button-3d": "Buttons",
   "motion/customer-stories": "Lists",
   "motion/elastic-slider": "Inputs",
-  "motion/filter-grid": "Lists",
   "motion/hold-button": "Buttons",
   "motion/melt-text": "Text",
   "motion/morphing-popover": "Overlays",

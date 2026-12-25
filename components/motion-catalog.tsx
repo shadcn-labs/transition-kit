@@ -36,10 +36,6 @@ const ElasticSliderDemo = lazy(async () => {
   const module = await import("@/examples/motion/elastic-slider-demo");
   return { default: module.ElasticSliderDemo };
 });
-const FilterGridDemo = lazy(async () => {
-  const module = await import("@/examples/motion/filter-grid-demo");
-  return { default: module.FilterGridDemo };
-});
 const HoldButtonDemo = lazy(async () => {
   const module = await import("@/examples/motion/hold-button-demo");
   return { default: module.HoldButtonDemo };
@@ -96,12 +92,6 @@ const TrafficGlobeDemo = lazy(async () => {
 /** Sections of the Motion components index. Each one is a heading in content/docs/motion/index.mdx. */
 const SECTIONS = {
   collections: [
-    {
-      Demo: FilterGridDemo,
-      hint: "Filter, search or switch to list",
-      name: "motion/filter-grid",
-      wide: true,
-    },
     {
       Demo: CustomerStoriesDemo,
       hint: "Drag, or press a portrait",
