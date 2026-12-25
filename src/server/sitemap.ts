@@ -3,7 +3,7 @@ import { SITE } from "@/constants/site";
 import { getBlogPosts } from "@/lib/blog";
 import { PRO_SALES_OPEN } from "@/lib/plans";
 import { source } from "@/lib/source";
-import { TEMPLATES } from "@/lib/templates";
+import { TEMPLATE_PATHS } from "@/lib/templates";
 
 /**
  * `lastModified` is set only where the real date is known (blog frontmatter).
@@ -23,7 +23,7 @@ export const sitemap = (): SitemapEntry[] => {
     ROUTES.COMPONENTS,
     ROUTES.TRANSITIONS,
     ROUTES.TEMPLATES,
-    ...TEMPLATES.map(({ href }) => href),
+    ...TEMPLATE_PATHS,
     ...(PRO_SALES_OPEN ? [ROUTES.PRICING] : []),
     ROUTES.LICENSE,
     ROUTES.TERMS,

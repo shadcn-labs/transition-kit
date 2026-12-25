@@ -11,6 +11,8 @@ interface ProSource {
   name: string;
   title: string;
   description: string;
+  /** Setup steps the shadcn CLI prints after installing the item. */
+  docs?: string;
   files: string[];
   css?: string;
 }
@@ -56,6 +58,10 @@ const dirForGroup = (group?: string) =>
     ? `components/${group}`
     : "components/transitions";
 
+/** Templates keep their folder: registry/templates/<slug>/x → components/templates/<slug>/x. */
+const inTemplates = (file: string) =>
+  path.posix.relative("registry/templates", file);
+
 const coreUrl = `${FALLBACK_SITE_ORIGIN}/r/ui-transition.json`;
 
 for (const item of sources) {
@@ -77,6 +83,17 @@ for (const item of sources) {
         }
         if (!specifier.startsWith("@/registry/")) {
           return match;
+        }
+        if (specifier.startsWith(`@/registry/${item.name}/`)) {
+          const source = specifier.slice("@/".length);
+          if (
+            !item.files.some((own) => own.replace(/\.tsx?$/u, "") === source)
+          ) {
+            throw new Error(
+              `build-pro: ${file} imports ${specifier}, which ${item.name} doesn't ship`
+            );
+          }
+          return `${prefix}${quote}@/${targetDir}/${inTemplates(source)}${quote}`;
         }
         const basename = path.basename(specifier);
         const group = specifier.split("/").at(2);
@@ -104,7 +121,7 @@ for (const item of sources) {
         ? content.replaceAll('"/images/', `"${FALLBACK_SITE_ORIGIN}/images/`)
         : content,
       path: file,
-      target: `${targetDir}/${path.basename(file)}`,
+      target: `${targetDir}/${template ? inTemplates(file) : path.basename(file)}`,
       type: "registry:component",
     };
   });
@@ -114,6 +131,7 @@ for (const item of sources) {
     ...(item.css && { css: toCssObject(parse(read(item.css)), item.css) }),
     ...(packages.size > 0 && { dependencies: [...packages].toSorted() }),
     description: item.description,
+    ...(item.docs && { docs: item.docs }),
     files,
     name: item.name,
     registryDependencies: [...registry],

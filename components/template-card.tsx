@@ -9,7 +9,7 @@ import type { Template } from "@/lib/templates";
 export const TemplateCard = ({ template }: { template: Template }) => (
   <article className="preview-shell flex min-w-0 flex-col">
     <Link
-      to="/templates/$slug"
+      to="/templates/$slug/$"
       params={{ slug: template.slug }}
       className="group focus-visible:ring-ring/50 rounded-[inherit] outline-none focus-visible:ring-[3px]"
     >

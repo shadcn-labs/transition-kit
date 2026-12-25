@@ -60,7 +60,7 @@ Built with `motion/react`. Each one is a single self-contained file.
 
 ### Templates (1 free, 1 paid)
 
-Complete one-page sites in a single file, with a [full-page preview](https://transition-kit.space/templates) of each: Portfolio (free) and Architecture Studio (paid). Paid templates are sold one at a time and aren't part of Pro.
+Complete sites with a live [preview](https://transition-kit.space/templates) of each: Portfolio (free) and Architecture Studio (paid). Paid templates are sold one at a time and aren't part of Pro. Each has a full set of pages, one component per page, so they work with Next.js, TanStack Router or React Router.
 
 ### Pro (11)
 

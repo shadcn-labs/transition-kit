@@ -57,12 +57,20 @@ const readSource = (file: string) => {
   return readFileSync(absolute, "utf-8").replaceAll("\r\n", "\n");
 };
 
+/** Templates keep their folder: registry/templates/<slug>/x.tsx → components/templates/<slug>/x.tsx. */
+const targetOf = (item: ItemSource, file: string) =>
+  `${TARGET_DIRS[item.group]}/${
+    item.group === "templates"
+      ? path.posix.relative("registry/templates", file)
+      : path.basename(file)
+  }`;
+
 /** Every shipped source file → the item shipping it and its install target, e.g. registry/theme/x.tsx → components/transitions/x.tsx, registry/motion/x.tsx → components/motion/x.tsx. */
 const shipped = new Map<string, { item: ItemSource; target: string }>(
   items.flatMap((item) =>
     item.files.map((file): [string, { item: ItemSource; target: string }] => [
       file,
-      { item, target: `${TARGET_DIRS[item.group]}/${path.basename(file)}` },
+      { item, target: targetOf(item, file) },
     ])
   )
 );
@@ -148,9 +156,7 @@ const buildFile = (
   writeFileSync(path.join(root, built), shippedContent);
   return {
     path: built.replaceAll(path.sep, "/"),
-    target:
-      shipped.get(file)?.target ??
-      `${TARGET_DIRS[owner.group]}/${path.basename(file)}`,
+    target: targetOf(owner, file),
     type: "registry:component" as const,
   };
 };
@@ -179,6 +185,7 @@ const toRegistryItem = (item: ItemSource): RegistryItem => {
     type: item.kind === "style" ? "registry:item" : "registry:component",
     title: item.title,
     description: item.description,
+    ...(item.docs && { docs: item.docs }),
     ...(dependencies.packages.size > 0 && {
       dependencies: [...dependencies.packages].toSorted(),
     }),

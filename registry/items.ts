@@ -11,12 +11,14 @@
  * - style: one CSS file (registry/<group>/styles/<slug>.css), merged into the
  *   user's global CSS by the shadcn CLI. Depends on the group's core.
  * - component: a Motion component, a theme control built on the theme core, or
- *   a full page (`templates/<slug>`, previewed at /templates/<slug>).
+ *   a multi-page site (`templates/<slug>`, previewed at /templates/<slug>).
  */
 export type ItemGroup = "theme" | "page" | "ui" | "motion" | "templates";
 export type ItemKind = "core" | "style" | "component";
 
 export interface ItemSource {
+  /** Setup steps the shadcn CLI prints after installing the item. */
+  docs?: string;
   /**
    * Public install name. Components use `motion/<slug>`, cores and theme
    * controls the bare slug (`theme-toggle-button`); styles keep their group (`theme/circle-reveal`).
@@ -106,10 +108,13 @@ const motionComponent = (
 const template = (
   slug: string,
   title: string,
-  description: string
+  description: string,
+  files: string[],
+  docs: string
 ): ItemSource => ({
   description,
-  files: [`registry/templates/${slug}.tsx`],
+  docs,
+  files: files.map((file) => `registry/templates/${slug}/${file}`),
   group: "templates",
   isNew: true,
   kind: "component",
@@ -121,7 +126,33 @@ export const items: ItemSource[] = [
   template(
     "portfolio",
     "Portfolio",
-    "A photographer's portfolio on one page. A live tide laps over the headline and ripples under the cursor, photos develop as they appear, a viewfinder locks onto each one, and the grid rearranges into a list."
+    "A photographer's portfolio with home, work, series, about and contact pages. A live tide swallows each series and washes over the screen between pages, work is pinned to a chart you drag across, and visitors book a morning from a tide calendar.",
+    [
+      "layout.tsx",
+      "home.tsx",
+      "work.tsx",
+      "series.tsx",
+      "about.tsx",
+      "contact.tsx",
+      "scene.tsx",
+      "chart.tsx",
+      "day.tsx",
+      "calendar.tsx",
+      "footer.tsx",
+      "photo.tsx",
+      "tide.tsx",
+      "data.ts",
+    ],
+    `Add a route for each page, all inside one layout:
+
+- layout: <PortfolioLayout link={Link}>{children}</PortfolioLayout> from layout.tsx
+- /: <PortfolioHome /> from home.tsx
+- /work: <PortfolioWork /> from work.tsx
+- /work/[slug]: <PortfolioSeries slug={slug} /> from series.tsx
+- /about: <PortfolioAbout /> from about.tsx
+- /contact: <PortfolioContact /> from contact.tsx
+
+Link is your router's link and receives href: pass next/link as it is, or wrap a router that uses "to". Set basePath when the site doesn't live at /. Your photos and copy go in data.ts.`
   ),
   {
     css: [

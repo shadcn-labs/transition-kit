@@ -39,7 +39,6 @@ import { Route as ApiStatusRouteImport } from './routes/api.status'
 import { Route as ApiSubscribeRouteImport } from './routes/api.subscribe'
 import { Route as LlmsDotmdContentDotmdRouteImport } from './routes/llms[.]md.content[.]md'
 import { Route as RNameRouteImport } from './routes/r.$name'
-import { Route as TemplatesSlugRouteImport } from './routes/templates.$slug'
 import { Route as DotwellKnownAgentSkillsIndexDotjsonRouteImport } from './routes/[.]well-known.agent-skills.index[.]json'
 import { Route as DotwellKnownAgentSkillsSiteSkillDotmdRouteImport } from './routes/[.]well-known.agent-skills.site-skill[.]md'
 import { Route as SiteBlogIndexRouteImport } from './routes/_site.blog.index'
@@ -51,6 +50,7 @@ import { Route as ApiWebhooksDodoRouteImport } from './routes/api.webhooks.dodo'
 import { Route as LlmsDotmdDocsSplatRouteImport } from './routes/llms[.]md.docs.$'
 import { Route as RMotionNameRouteImport } from './routes/r.motion.$name'
 import { Route as RTemplatesNameRouteImport } from './routes/r.templates.$name'
+import { Route as TemplatesSlugSplatRouteImport } from './routes/templates.$slug.$'
 
 const SiteRoute = SiteRouteImport.update({
   id: '/_site',
@@ -201,11 +201,6 @@ const RNameRoute = RNameRouteImport.update({
   path: '/r/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TemplatesSlugRoute = TemplatesSlugRouteImport.update({
-  id: '/templates/$slug',
-  path: '/templates/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DotwellKnownAgentSkillsIndexDotjsonRoute =
   DotwellKnownAgentSkillsIndexDotjsonRouteImport.update({
     id: '/.well-known/agent-skills/index.json',
@@ -263,6 +258,11 @@ const RTemplatesNameRoute = RTemplatesNameRouteImport.update({
   path: '/r/templates/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TemplatesSlugSplatRoute = TemplatesSlugSplatRouteImport.update({
+  id: '/templates/$slug/$',
+  path: '/templates/$slug/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
@@ -294,7 +294,6 @@ export interface FileRoutesByFullPath {
   '/api/subscribe': typeof ApiSubscribeRoute
   '/llms.md/content.md': typeof LlmsDotmdContentDotmdRoute
   '/r/$name': typeof RNameRoute
-  '/templates/$slug': typeof TemplatesSlugRoute
   '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   '/.well-known/agent-skills/site-skill.md': typeof DotwellKnownAgentSkillsSiteSkillDotmdRoute
   '/blog/$slug': typeof SiteBlogSlugRoute
@@ -305,6 +304,7 @@ export interface FileRoutesByFullPath {
   '/llms.md/docs/$': typeof LlmsDotmdDocsSplatRoute
   '/r/motion/$name': typeof RMotionNameRoute
   '/r/templates/$name': typeof RTemplatesNameRoute
+  '/templates/$slug/$': typeof TemplatesSlugSplatRoute
   '/blog/': typeof SiteBlogIndexRoute
 }
 export interface FileRoutesByTo {
@@ -336,7 +336,6 @@ export interface FileRoutesByTo {
   '/api/subscribe': typeof ApiSubscribeRoute
   '/llms.md/content.md': typeof LlmsDotmdContentDotmdRoute
   '/r/$name': typeof RNameRoute
-  '/templates/$slug': typeof TemplatesSlugRoute
   '/': typeof SiteIndexRoute
   '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   '/.well-known/agent-skills/site-skill.md': typeof DotwellKnownAgentSkillsSiteSkillDotmdRoute
@@ -348,6 +347,7 @@ export interface FileRoutesByTo {
   '/llms.md/docs/$': typeof LlmsDotmdDocsSplatRoute
   '/r/motion/$name': typeof RMotionNameRoute
   '/r/templates/$name': typeof RTemplatesNameRoute
+  '/templates/$slug/$': typeof TemplatesSlugSplatRoute
   '/blog': typeof SiteBlogIndexRoute
 }
 export interface FileRoutesById {
@@ -381,7 +381,6 @@ export interface FileRoutesById {
   '/api/subscribe': typeof ApiSubscribeRoute
   '/llms.md/content.md': typeof LlmsDotmdContentDotmdRoute
   '/r/$name': typeof RNameRoute
-  '/templates/$slug': typeof TemplatesSlugRoute
   '/_site/': typeof SiteIndexRoute
   '/.well-known/agent-skills/index.json': typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   '/.well-known/agent-skills/site-skill.md': typeof DotwellKnownAgentSkillsSiteSkillDotmdRoute
@@ -393,6 +392,7 @@ export interface FileRoutesById {
   '/llms.md/docs/$': typeof LlmsDotmdDocsSplatRoute
   '/r/motion/$name': typeof RMotionNameRoute
   '/r/templates/$name': typeof RTemplatesNameRoute
+  '/templates/$slug/$': typeof TemplatesSlugSplatRoute
   '/_site/blog/': typeof SiteBlogIndexRoute
 }
 export interface FileRouteTypes {
@@ -427,7 +427,6 @@ export interface FileRouteTypes {
     | '/api/subscribe'
     | '/llms.md/content.md'
     | '/r/$name'
-    | '/templates/$slug'
     | '/.well-known/agent-skills/index.json'
     | '/.well-known/agent-skills/site-skill.md'
     | '/blog/$slug'
@@ -438,6 +437,7 @@ export interface FileRouteTypes {
     | '/llms.md/docs/$'
     | '/r/motion/$name'
     | '/r/templates/$name'
+    | '/templates/$slug/$'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -469,7 +469,6 @@ export interface FileRouteTypes {
     | '/api/subscribe'
     | '/llms.md/content.md'
     | '/r/$name'
-    | '/templates/$slug'
     | '/'
     | '/.well-known/agent-skills/index.json'
     | '/.well-known/agent-skills/site-skill.md'
@@ -481,6 +480,7 @@ export interface FileRouteTypes {
     | '/llms.md/docs/$'
     | '/r/motion/$name'
     | '/r/templates/$name'
+    | '/templates/$slug/$'
     | '/blog'
   id:
     | '__root__'
@@ -513,7 +513,6 @@ export interface FileRouteTypes {
     | '/api/subscribe'
     | '/llms.md/content.md'
     | '/r/$name'
-    | '/templates/$slug'
     | '/_site/'
     | '/.well-known/agent-skills/index.json'
     | '/.well-known/agent-skills/site-skill.md'
@@ -525,6 +524,7 @@ export interface FileRouteTypes {
     | '/llms.md/docs/$'
     | '/r/motion/$name'
     | '/r/templates/$name'
+    | '/templates/$slug/$'
     | '/_site/blog/'
   fileRoutesById: FileRoutesById
 }
@@ -546,7 +546,6 @@ export interface RootRouteChildren {
   ApiSubscribeRoute: typeof ApiSubscribeRoute
   LlmsDotmdContentDotmdRoute: typeof LlmsDotmdContentDotmdRoute
   RNameRoute: typeof RNameRoute
-  TemplatesSlugRoute: typeof TemplatesSlugRoute
   DotwellKnownAgentSkillsIndexDotjsonRoute: typeof DotwellKnownAgentSkillsIndexDotjsonRoute
   DotwellKnownAgentSkillsSiteSkillDotmdRoute: typeof DotwellKnownAgentSkillsSiteSkillDotmdRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -554,6 +553,7 @@ export interface RootRouteChildren {
   LlmsDotmdDocsSplatRoute: typeof LlmsDotmdDocsSplatRoute
   RMotionNameRoute: typeof RMotionNameRoute
   RTemplatesNameRoute: typeof RTemplatesNameRoute
+  TemplatesSlugSplatRoute: typeof TemplatesSlugSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -768,13 +768,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RNameRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/templates/$slug': {
-      id: '/templates/$slug'
-      path: '/templates/$slug'
-      fullPath: '/templates/$slug'
-      preLoaderRoute: typeof TemplatesSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/.well-known/agent-skills/index.json': {
       id: '/.well-known/agent-skills/index.json'
       path: '/.well-known/agent-skills/index.json'
@@ -852,6 +845,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RTemplatesNameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/templates/$slug/$': {
+      id: '/templates/$slug/$'
+      path: '/templates/$slug/$'
+      fullPath: '/templates/$slug/$'
+      preLoaderRoute: typeof TemplatesSlugSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -915,7 +915,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSubscribeRoute: ApiSubscribeRoute,
   LlmsDotmdContentDotmdRoute: LlmsDotmdContentDotmdRoute,
   RNameRoute: RNameRoute,
-  TemplatesSlugRoute: TemplatesSlugRoute,
   DotwellKnownAgentSkillsIndexDotjsonRoute:
     DotwellKnownAgentSkillsIndexDotjsonRoute,
   DotwellKnownAgentSkillsSiteSkillDotmdRoute:
@@ -925,6 +924,7 @@ const rootRouteChildren: RootRouteChildren = {
   LlmsDotmdDocsSplatRoute: LlmsDotmdDocsSplatRoute,
   RMotionNameRoute: RMotionNameRoute,
   RTemplatesNameRoute: RTemplatesNameRoute,
+  TemplatesSlugSplatRoute: TemplatesSlugSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

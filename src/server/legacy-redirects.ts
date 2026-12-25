@@ -154,7 +154,7 @@ export const legacyRedirectTarget = (
       : COMPONENTS;
   } else if (first === "templates" && segments.length) {
     const [slug] = segments;
-    target = LIVE_TEMPLATES.some(({ href }) => href === path)
+    target = LIVE_TEMPLATES.some((template) => template.slug === slug)
       ? undefined
       : (slug && TEMPLATES.get(slug)) || COMPONENTS;
   } else if (first === "docs" && segments.length && !exists(path)) {

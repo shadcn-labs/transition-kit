@@ -7,7 +7,7 @@ import { TEMPLATES } from "@/lib/templates";
 import { createPageMetadata } from "@/seo/metadata";
 
 const DESCRIPTION =
-  "Complete one-page sites for portfolios and agencies, animated with Motion and installed as a single file with the shadcn CLI.";
+  "Complete sites for portfolios and agencies, animated with Motion, installed with the shadcn CLI and ready for any React router.";
 
 const TemplatesPage = () => (
   <SectionPage
@@ -29,6 +29,6 @@ export const Route = createFileRoute("/_site/templates")({
     createPageMetadata({
       description: DESCRIPTION,
       path: ROUTES.TEMPLATES,
-      title: "React Landing Page Templates for shadcn/ui",
+      title: "React Website Templates for shadcn/ui",
     }),
 });
