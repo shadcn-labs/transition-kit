@@ -10,9 +10,10 @@
  * - core: the React 19.3 <ViewTransition> wrapper for theme or page transitions.
  * - style: one CSS file (registry/<group>/styles/<slug>.css), merged into the
  *   user's global CSS by the shadcn CLI. Depends on the group's core.
- * - component: a Motion component, or a theme control built on the theme core.
+ * - component: a Motion component, a theme control built on the theme core, or
+ *   a full page (`templates/<slug>`, previewed at /templates/<slug>).
  */
-export type ItemGroup = "theme" | "page" | "ui" | "motion";
+export type ItemGroup = "theme" | "page" | "ui" | "motion" | "templates";
 export type ItemKind = "core" | "style" | "component";
 
 export interface ItemSource {
@@ -102,7 +103,26 @@ const motionComponent = (
   title,
 });
 
+const template = (
+  slug: string,
+  title: string,
+  description: string
+): ItemSource => ({
+  description,
+  files: [`registry/templates/${slug}.tsx`],
+  group: "templates",
+  isNew: true,
+  kind: "component",
+  name: `templates/${slug}`,
+  title,
+});
+
 export const items: ItemSource[] = [
+  template(
+    "portfolio",
+    "Portfolio",
+    "A photographer's portfolio on one page. A live tide laps over the headline and ripples under the cursor, photos develop as they appear, a viewfinder locks onto each one, and the grid rearranges into a list."
+  ),
   {
     css: [
       "registry/theme/theme-transition.css",

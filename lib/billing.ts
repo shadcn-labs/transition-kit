@@ -9,6 +9,7 @@ import {
   gte,
   isNull,
   lte,
+  ne,
   notExists,
   or,
   sql,
@@ -25,9 +26,17 @@ import {
 } from "@/lib/db/schema";
 import { findPlan, isTeamSeatCount, PLANS, TEAM } from "@/lib/plans";
 import type { Plan, PlanSlug } from "@/lib/plans";
+import { findPaidTemplate, PAID_TEMPLATES } from "@/registry/paid-templates";
+import type { PaidTemplate } from "@/registry/paid-templates";
 
 const productIdsFor = (plans: readonly Plan[]) =>
   plans.flatMap((plan) => process.env[plan.env] || []);
+
+const templateFor = (productIds: readonly string[]) =>
+  PAID_TEMPLATES.find(({ env }) => {
+    const productId = process.env[env];
+    return Boolean(productId) && productIds.includes(productId as string);
+  });
 
 export const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
@@ -85,7 +94,52 @@ export const missingPlanProduct = (slug: PlanSlug) => {
   return env && !process.env[env] ? env : null;
 };
 
-export const createCheckout = async (
+const startCheckout = async (
+  buyer: Buyer | null,
+  {
+    cancelPath,
+    metadata,
+    productId,
+    quantity = 1,
+  }: {
+    cancelPath: string;
+    metadata: Record<string, string>;
+    productId: string;
+    quantity?: number;
+  }
+) => {
+  const session = await getDodo().checkoutSessions.create(
+    {
+      cancel_url: `${appOrigin()}${cancelPath}`,
+      customer: buyer ? { email: buyer.email } : undefined,
+      metadata: { ...metadata, ...(buyer ? { user_id: buyer.id } : {}) },
+      product_cart: [{ product_id: productId, quantity }],
+      return_url: `${appOrigin()}/checkout/return`,
+    },
+    { idempotencyKey: crypto.randomUUID() }
+  );
+  if (!session.checkout_url) {
+    throw new Error("The payment provider did not return a checkout URL.");
+  }
+  return session.checkout_url;
+};
+
+export const createTemplateCheckout = (
+  buyer: Buyer | null,
+  template: PaidTemplate
+) => {
+  const productId = process.env[template.env];
+  if (!productId) {
+    throw new Error(`Billing is not configured: ${template.env} is missing.`);
+  }
+  return startCheckout(buyer, {
+    cancelPath: `/${template.name}`,
+    metadata: { tk_template: template.name },
+    productId,
+  });
+};
+
+export const createCheckout = (
   buyer: Buyer | null,
   slug: PlanSlug,
   seats?: number
@@ -109,30 +163,22 @@ export const createCheckout = async (
   if (!productId) {
     throw new Error(`Billing is not configured: ${plan.env} is missing.`);
   }
-  const quantity = slug === "team" && seats ? seats : 1;
-  const session = await getDodo().checkoutSessions.create(
-    {
-      cancel_url: `${appOrigin()}/pricing`,
-      customer: buyer ? { email: buyer.email } : undefined,
-      metadata: {
-        tk_plan: slug,
-        ...(slug === "team" && seats ? { tk_seats: String(seats) } : {}),
-        ...(buyer ? { user_id: buyer.id } : {}),
-      },
-      product_cart: [{ product_id: productId, quantity }],
-      return_url: `${appOrigin()}/checkout/return`,
+  return startCheckout(buyer, {
+    cancelPath: "/pricing",
+    metadata: {
+      tk_plan: slug,
+      ...(slug === "team" && seats ? { tk_seats: String(seats) } : {}),
     },
-    { idempotencyKey: crypto.randomUUID() }
-  );
-  if (!session.checkout_url) {
-    throw new Error("The payment provider did not return a checkout URL.");
-  }
-  return session.checkout_url;
+    productId,
+    quantity: slug === "team" && seats ? seats : 1,
+  });
 };
 
 export interface CheckoutPayment {
   email: string;
   succeeded: boolean;
+  /** Title of the template bought, if it wasn't a Pro plan. */
+  template?: string;
 }
 
 export const getCheckoutPayment = async (
@@ -155,9 +201,9 @@ export const getCheckoutPayment = async (
     throw error;
   }
   const products = new Set(productIdsFor(PLANS));
-  let ours =
-    payment.product_cart?.some((item) => products.has(item.product_id)) ??
-    false;
+  const cart = payment.product_cart?.map((item) => item.product_id) ?? [];
+  const template = templateFor(cart);
+  let ours = Boolean(template) || cart.some((id) => products.has(id));
   if (!ours && payment.subscription_id) {
     const subscription = await getDodo().subscriptions.retrieve(
       payment.subscription_id
@@ -170,10 +216,11 @@ export const getCheckoutPayment = async (
   return {
     email: normalizeEmail(payment.customer.email),
     succeeded: payment.status === "succeeded",
+    template: template?.title,
   };
 };
 
-const grantsAccess = (email: string) =>
+const isActive = (email: string) =>
   and(
     eq(billingEntitlement.email, normalizeEmail(email)),
     eq(billingEntitlement.status, "active"),
@@ -184,18 +231,45 @@ const grantsAccess = (email: string) =>
     )
   );
 
+/** Templates are sold separately, so buying one never counts as Pro. */
+const grantsPro = (email: string) =>
+  and(isActive(email), ne(billingEntitlement.kind, "template"));
+
+const templatePurchases = (email: string) =>
+  getDb()
+    .select({ productId: billingEntitlement.productId })
+    .from(billingEntitlement)
+    .where(and(isActive(email), eq(billingEntitlement.kind, "template")));
+
+export const getOwnedTemplates = async (email: string): Promise<string[]> => {
+  const rows = await templatePurchases(email);
+  const owned = new Set(
+    rows.flatMap(({ productId }) => templateFor([productId])?.name ?? [])
+  );
+  return [...owned];
+};
+
+export const hasTemplateAccess = async (email: string, name: string) => {
+  const template = findPaidTemplate(name);
+  if (!template) {
+    return false;
+  }
+  const owned = await getOwnedTemplates(email);
+  return owned.includes(template.name);
+};
+
 export const hasProAccess = async (email: string) => {
   const [row] = await getDb()
     .select({ sourceId: billingEntitlement.sourceId })
     .from(billingEntitlement)
-    .where(grantsAccess(email))
+    .where(grantsPro(email))
     .limit(1);
   return Boolean(row);
 };
 
 export interface ActivePlan {
   slug: PlanSlug | null;
-  kind: "subscription" | "lifetime";
+  kind: "subscription" | "lifetime" | "template";
   expiresAt: number | null;
   seats: number | null;
   purchasedAt: number;
@@ -213,7 +287,7 @@ export const getActivePlan = async (
       seats: billingEntitlement.seats,
     })
     .from(billingEntitlement)
-    .where(grantsAccess(email))
+    .where(grantsPro(email))
     .orderBy(desc(billingEntitlement.eventAt));
   const row = rows.find((item) => item.kind === "lifetime") ?? rows[0];
   if (!row) {
@@ -395,7 +469,11 @@ const writePayment = async (db: Db, payment: Payment, eventAt: number) => {
   ).find((productId) =>
     payment.product_cart?.some((item) => item.product_id === productId)
   );
-  if (!lifetime) {
+  const template = templateFor(
+    payment.product_cart?.map((item) => item.product_id) ?? []
+  );
+  const productId = lifetime ?? (template && process.env[template.env]);
+  if (!productId) {
     return;
   }
   const [existing] = await db
@@ -430,8 +508,8 @@ const writePayment = async (db: Db, payment: Payment, eventAt: number) => {
       ...values,
       customerId: payment.customer.customer_id,
       expiresAt: null,
-      kind: "lifetime",
-      productId: lifetime,
+      kind: lifetime ? "lifetime" : "template",
+      productId,
       seats: teamSeats(payment),
       sourceId: payment.payment_id,
     })

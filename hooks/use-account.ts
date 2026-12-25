@@ -12,6 +12,8 @@ export interface Account {
   email?: string;
   plan?: ActivePlan | null;
   key?: ApiKeyInfo | null;
+  /** Registry names of the templates bought with this email. */
+  templates?: string[];
 }
 
 type State = { status: "loading" } | { status: "ready"; account: Account };

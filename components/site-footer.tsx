@@ -24,6 +24,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { href: ROUTES.INTERACTIONS, label: "Interactions" },
       { href: ROUTES.COMPONENTS, label: "Components" },
       { href: ROUTES.TRANSITIONS, label: "Transitions" },
+      { href: ROUTES.TEMPLATES, label: "Templates" },
     ],
   },
   {

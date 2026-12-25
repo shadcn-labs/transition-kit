@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import { PAID_TEMPLATES } from "../registry/paid-templates.ts";
 import { PRO_CATALOG } from "../registry/pro-catalog.ts";
 
 const productionBuild =
@@ -15,16 +16,17 @@ const indexFile = path.join(
   "../registry/pro/__index__.tsx"
 );
 const index = existsSync(indexFile) ? readFileSync(indexFile, "utf-8") : "";
-const missing = PRO_CATALOG.filter(
+const previews = [...PRO_CATALOG, ...PAID_TEMPLATES];
+const missing = previews.filter(
   ({ name }) => !index.includes(`${JSON.stringify(name)}: lazy(`)
 );
 
 if (missing.length > 0) {
   console.error(
     `[check-pro] No live preview for: ${missing.map(({ title }) => title).join(", ")}.\n` +
-      "Check that TRANSITION_KIT_PRO_GITHUB_TOKEN is set for the build and valid, and that these components are on the Pro repo's main branch."
+      "Check that TRANSITION_KIT_PRO_GITHUB_TOKEN is set for the build and valid, and that these items are on the Pro repo's main branch."
   );
   process.exit(1);
 }
 
-console.log(`[check-pro] ${PRO_CATALOG.length} Pro previews ready`);
+console.log(`[check-pro] ${previews.length} paid previews ready`);

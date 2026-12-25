@@ -41,6 +41,7 @@ const OUTPUT_DIR = "public/r";
 const TARGET_DIRS: Record<ItemGroup, string> = {
   motion: "components/motion",
   page: "components/transitions",
+  templates: "components/templates",
   theme: "components/transitions",
   ui: "components/transitions",
 };
@@ -87,6 +88,10 @@ const IMPORT_SPECIFIER =
 
 /** shadcn/ui primitives, installed from shadcn's registry by name (`button`). */
 const SHADCN_UI_IMPORT = "@/components/ui/";
+
+/** Template photos live on the docs site, so an installed page shows them right away. */
+const withHostedImages = (content: string) =>
+  content.replaceAll('"/images/', `"${FALLBACK_SITE_ORIGIN}/images/`);
 
 /** Bare package imports (minus React) become the item's npm dependencies. */
 const packageName = (specifier: string) => {
@@ -136,9 +141,11 @@ const buildFile = (
       return `${prefix}${quote}@/${target.replace(/\.tsx?$/, "")}${quote}`;
     }
   );
+  const shippedContent =
+    owner.group === "templates" ? withHostedImages(content) : content;
   const built = path.join(BUILD_DIR, file);
   mkdirSync(path.dirname(path.join(root, built)), { recursive: true });
-  writeFileSync(path.join(root, built), content);
+  writeFileSync(path.join(root, built), shippedContent);
   return {
     path: built.replaceAll(path.sep, "/"),
     target:

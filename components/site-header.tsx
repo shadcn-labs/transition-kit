@@ -27,6 +27,11 @@ const navItems = [
       match: [href, ...docs],
     })
   ),
+  {
+    href: ROUTES.TEMPLATES,
+    label: "Templates",
+    match: [ROUTES.TEMPLATES],
+  },
   { href: ROUTES.DOCS, label: "Docs", match: [ROUTES.DOCS] },
   ...(PRO_SALES_OPEN ? [{ href: ROUTES.PRICING, label: "Pricing" }] : []),
 ];

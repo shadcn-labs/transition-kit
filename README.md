@@ -58,6 +58,10 @@ Built with `motion/react`. Each one is a single self-contained file.
 - **Buttons:** 3D Button, Hold Button
 - **Data:** Traffic Globe
 
+### Templates (1 free, 1 paid)
+
+Complete one-page sites in a single file, with a [full-page preview](https://transition-kit.space/templates) of each: Portfolio (free) and Architecture Studio (paid). Paid templates are sold one at a time and aren't part of Pro.
+
 ### Pro (11)
 
 Larger pieces included with [transition-kit Pro](https://transition-kit.space/pricing): Map Fold, Page Fold, Domino Run, Cloth Trail, Rip Open, Light Table, Warp Grid, Archive Flight, Snowed In, Peel Pricing and App Directory.

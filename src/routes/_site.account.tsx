@@ -19,7 +19,12 @@ import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { authClient } from "@/lib/auth-client";
 import type { ActivePlan } from "@/lib/billing";
 import { PLANS, PRO_SALES_OPEN } from "@/lib/plans";
-import { PRO_API_KEY_ENV, proRegistryConfig } from "@/lib/pro-install";
+import {
+  PRO_API_KEY_ENV,
+  proInstallCommand,
+  proRegistryConfig,
+} from "@/lib/pro-install";
+import { TEMPLATES } from "@/lib/templates";
 import { createPageMetadata } from "@/seo/metadata";
 
 const metadata = createPageMetadata({
@@ -112,7 +117,7 @@ const ApiKeySection = () => {
   return (
     <Section title="API key">
       <p className="text-muted-foreground text-sm">
-        The shadcn CLI sends this key to install Pro components. Keep it in{" "}
+        The shadcn CLI sends this key to install what you bought. Keep it in{" "}
         <code className="font-mono text-xs">{PRO_API_KEY_ENV}</code>, never in
         your repo.
       </p>
@@ -177,7 +182,7 @@ const AccountPage = () => {
         <div className="container mx-auto grid w-full max-w-md justify-items-center gap-4 py-16 text-center">
           <h1 className="text-2xl font-semibold tracking-tight">Account</h1>
           <p className="text-muted-foreground text-sm">
-            Sign in with the email you paid with to get your Pro API key.
+            Sign in with the email you paid with to get your API key.
           </p>
           <Button asChild>
             <Link to={ROUTES.SIGN_IN} search={{ next: ROUTES.ACCOUNT }}>
@@ -190,6 +195,9 @@ const AccountPage = () => {
   }
 
   const { plan } = account;
+  const templates = TEMPLATES.filter(({ name }) =>
+    account.templates?.includes(name)
+  );
   const planName = PLANS.find((item) => item.slug === plan?.slug)?.name;
 
   return (
@@ -231,16 +239,27 @@ const AccountPage = () => {
                 </Button>
               </div>
             )}
-            {plan ? (
+            {plan || templates.length > 0 ? (
               <div className="w-full sm:w-48">
                 <BillingButton variant="outline">Manage billing</BillingButton>
               </div>
             ) : null}
           </Section>
-          {plan ? (
+          {templates.length > 0 ? (
+            <Section title="Templates">
+              {templates.map(({ name, title }) => (
+                <CopyBlock
+                  key={name}
+                  label={title}
+                  value={proInstallCommand(name)}
+                />
+              ))}
+            </Section>
+          ) : null}
+          {plan || templates.length > 0 ? (
             <>
               <ApiKeySection />
-              <Section title="Install Pro components">
+              <Section title="Set up installs">
                 <p className="text-muted-foreground text-sm">
                   Add the header to the{" "}
                   <code className="font-mono text-xs">@transition-kit</code>{" "}

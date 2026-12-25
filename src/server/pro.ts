@@ -15,10 +15,13 @@ import {
   appOrigin,
   billingCustomerId,
   createCheckout,
+  createTemplateCheckout,
   getActivePlan,
   getBillingConfigurationError,
   getDodo,
+  getOwnedTemplates,
   hasProAccess,
+  hasTemplateAccess,
   isSameOrigin,
   missingPlanProduct,
 } from "@/lib/billing";
@@ -26,6 +29,7 @@ import type { BillingEvent } from "@/lib/billing";
 import { findPlan, isTeamSeatCount, TEAM } from "@/lib/plans";
 import { PRO_API_KEY_ENV } from "@/lib/pro-install";
 import { getProRegistryItem, ProRegistryError } from "@/lib/pro-registry";
+import { findPaidTemplate } from "@/registry/paid-templates";
 import { isProItem } from "@/registry/pro-catalog";
 
 const privateHeaders = { "Cache-Control": "private, no-store", Vary: "Cookie" };
@@ -36,6 +40,43 @@ export const handleAuth = (request: Request) => {
     return Response.json({ error }, { status: 503 });
   }
   return getAuth().handler(request);
+};
+
+const startCheckout = async (create: () => Promise<string>) => {
+  try {
+    return Response.json(
+      { checkoutUrl: await create() },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  } catch {
+    return Response.json(
+      {
+        error:
+          "The payment provider could not start checkout. Please try again.",
+      },
+      { status: 502 }
+    );
+  }
+};
+
+const sessionBuyer = async (request: Request) => {
+  const session = await getSession(request.headers);
+  return session ? { email: session.user.email, id: session.user.id } : null;
+};
+
+const handleTemplateCheckout = async (request: Request, name: unknown) => {
+  const template = findPaidTemplate(name);
+  if (!template) {
+    return Response.json({ error: "Unknown template." }, { status: 400 });
+  }
+  if (getBillingConfigurationError() || !process.env[template.env]) {
+    return Response.json(
+      { error: "This template isn't on sale yet." },
+      { status: 503 }
+    );
+  }
+  const buyer = await sessionBuyer(request);
+  return startCheckout(() => createTemplateCheckout(buyer, template));
 };
 
 export const handleCheckout = async (request: Request) => {
@@ -50,6 +91,9 @@ export const handleCheckout = async (request: Request) => {
   }
   const fields =
     body && typeof body === "object" ? (body as Record<string, unknown>) : {};
+  if (fields.template !== undefined) {
+    return handleTemplateCheckout(request, fields.template);
+  }
   const plan = findPlan(fields.plan);
   if (!plan) {
     return Response.json(
@@ -77,26 +121,8 @@ export const handleCheckout = async (request: Request) => {
       { status: 503 }
     );
   }
-  const session = await getSession(request.headers);
-  try {
-    const checkoutUrl = await createCheckout(
-      session ? { email: session.user.email, id: session.user.id } : null,
-      plan.slug,
-      seats
-    );
-    return Response.json(
-      { checkoutUrl },
-      { headers: { "Cache-Control": "no-store" } }
-    );
-  } catch {
-    return Response.json(
-      {
-        error:
-          "The payment provider could not start checkout. Please try again.",
-      },
-      { status: 502 }
-    );
-  }
+  const buyer = await sessionBuyer(request);
+  return startCheckout(() => createCheckout(buyer, plan.slug, seats));
 };
 
 const webhookSigningKey = () =>
@@ -226,6 +252,8 @@ const registryHeaders = {
 };
 
 export const handleProRegistry = async (request: Request, file: string) => {
+  const name = file.endsWith(".json") ? file.slice(0, -".json".length) : "";
+  const template = findPaidTemplate(name);
   const token = request.headers
     .get("authorization")
     ?.match(/^Bearer\s+(?<token>\S+)$/iu)?.groups?.token;
@@ -233,20 +261,28 @@ export const handleProRegistry = async (request: Request, file: string) => {
   if (!owner) {
     return Response.json(
       {
-        error: `This is a transition-kit Pro component. Add your API key as ${PRO_API_KEY_ENV} and send it from the @transition-kit registry in components.json. See https://transition-kit.space/docs/registry#transition-kit-pro.`,
+        error: `${template ? `${template.title} is a paid template. Buy it at https://transition-kit.space/${template.name}, then add` : "This is a transition-kit Pro component. Add"} your API key as ${PRO_API_KEY_ENV} and send it from the @transition-kit registry in components.json. See https://transition-kit.space/docs/registry#transition-kit-pro.`,
       },
       { headers: registryHeaders, status: 401 }
     );
   }
-  if (!(owner.emailVerified && (await hasProAccess(owner.email)))) {
+  const allowed =
+    owner.emailVerified &&
+    (template
+      ? await hasTemplateAccess(owner.email, template.name)
+      : await hasProAccess(owner.email));
+  if (!allowed) {
     return Response.json(
-      { error: "An active transition-kit Pro plan is required." },
+      {
+        error: template
+          ? `${template.title} is sold separately from Pro. Buy it at https://transition-kit.space/${template.name}.`
+          : "An active transition-kit Pro plan is required.",
+      },
       { headers: registryHeaders, status: 403 }
     );
   }
-  const name = file.endsWith(".json") ? file.slice(0, -".json".length) : "";
   try {
-    if (!isProItem(name)) {
+    if (!(template || isProItem(name))) {
       throw new ProRegistryError("Component not found.", 404);
     }
     const item = await getProRegistryItem(name);
@@ -271,8 +307,9 @@ export const handleMe = async (request: Request) => {
     );
   }
   const verified = session.user.emailVerified;
-  const [plan, key] = await Promise.all([
+  const [plan, templates, key] = await Promise.all([
     verified ? getActivePlan(session.user.email) : null,
+    verified ? getOwnedTemplates(session.user.email) : [],
     getApiKeyInfo(session.user.id),
   ]);
   return Response.json(
@@ -282,6 +319,7 @@ export const handleMe = async (request: Request) => {
       plan,
       pro: Boolean(plan),
       signedIn: true,
+      templates,
     },
     { headers: privateHeaders }
   );

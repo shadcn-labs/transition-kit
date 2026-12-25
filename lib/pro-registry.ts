@@ -28,7 +28,7 @@ export class ProRegistryError extends Error {
 export type ProRegistryItem = z.infer<typeof itemSchema> &
   Record<string, unknown>;
 
-const NAME = /^(?:motion\/)?[a-z0-9][a-z0-9-]{0,63}$/u;
+const NAME = /^(?:(?:motion|templates)\/)?[a-z0-9][a-z0-9-]{0,63}$/u;
 
 export const getProRegistryItem = async (
   name: string

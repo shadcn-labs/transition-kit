@@ -41,12 +41,15 @@ export const docsPathForItem = (name: string) => {
   return name;
 };
 
+/** Templates have a full-page preview at `/templates/<slug>` instead of a docs page. */
+export const isTemplate = (name: string) => name.startsWith("templates/");
+
 /** Docs URL for a registry item, without the leading `/docs/`. */
 export const docsSplatForItem = (name: string) =>
   name.startsWith("motion/") ? name : `components/${docsPathForItem(name)}`;
 
 export const docsUrlForItem = (name: string) =>
-  `${ROUTES.DOCS}/${docsSplatForItem(name)}`;
+  isTemplate(name) ? `/${name}` : `${ROUTES.DOCS}/${docsSplatForItem(name)}`;
 
 export const formatTitleFromSlug = (slug: string): string =>
   TITLE_OVERRIDES[slug] ?? formatLabelFromSlug(slug);

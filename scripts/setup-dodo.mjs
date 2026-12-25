@@ -4,6 +4,8 @@ import { parseEnv } from "node:util";
 
 import DodoPayments, { APIError } from "dodopayments";
 
+import { PAID_TEMPLATES } from "../registry/paid-templates.ts";
+
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const ENV_FILE = `${ROOT}.dev.vars`;
 const sameName = (a, b) =>
@@ -55,6 +57,13 @@ const PRODUCTS = [
     name: "transition-kit Pro — Team seat",
     price: oneTimePrice(3000),
   },
+  ...PAID_TEMPLATES.map(({ env, name, price, title }) => ({
+    description: `The ${title} template for React and shadcn/ui, installed as copy-ready source. One-time payment; not part of transition-kit Pro.`,
+    key: env,
+    name: `transition-kit Template — ${title}`,
+    price: oneTimePrice(Math.round(price * 100)),
+    template: name,
+  })),
 ];
 const PRICE_DEFAULTS = { discount: 0, discount_bps: 0 };
 const samePrice = (product, spec) =>
@@ -216,7 +225,7 @@ const syncProducts = async (dodo, brand, live, values) => {
   );
   const reusable = new Map();
   for (const item of existing) {
-    if (!/^transition-kit pro\b/iu.test(item.name ?? "")) {
+    if (!/^transition-kit (?:pro|template)\b/iu.test(item.name ?? "")) {
       continue;
     }
     const spec = PRODUCTS.find((entry) => sameName(item.name, entry.name));
@@ -228,9 +237,11 @@ const syncProducts = async (dodo, brand, live, values) => {
       spec &&
       !reusable.has(spec.key) &&
       product.tax_category === "digital_products" &&
-      samePrice(product, spec);
+      (spec.template || samePrice(product, spec));
     if (keep) {
       reusable.set(spec.key, product);
+    } else if (/^transition-kit template\b/iu.test(product.name ?? "")) {
+      log(`${product.name} is not in the catalogue; left as it is.`);
     } else {
       await dodo.products.archive(product.product_id);
       log(`${product.name} archived.`);
@@ -244,12 +255,23 @@ const syncProducts = async (dodo, brand, live, values) => {
         description: spec.description,
         metadata: {
           application: "transition-kit",
-          plan: spec.key.replace("DODO_PRODUCT_PRO_", "").toLowerCase(),
+          ...(spec.template
+            ? { template: spec.template }
+            : {
+                plan: spec.key.replace("DODO_PRODUCT_PRO_", "").toLowerCase(),
+              }),
         },
         name: spec.name,
         price: spec.price,
         tax_category: "digital_products",
       });
+    } else if (spec.template && !samePrice(product, spec)) {
+      // Buyers are matched by product id, so a new price must keep the product.
+      await dodo.products.update(product.product_id, {
+        description: spec.description,
+        price: spec.price,
+      });
+      log(`${spec.name} price updated.`);
     } else if (product.description !== spec.description) {
       await dodo.products.update(product.product_id, {
         description: spec.description,

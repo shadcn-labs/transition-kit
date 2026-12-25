@@ -1,10 +1,12 @@
 import { ROUTES } from "@/constants/routes";
+import { TEMPLATES as LIVE_TEMPLATES } from "@/lib/templates";
 
 /**
  * Old docs URLs that Google still shows. Each one gets a 301 to the page that
  * replaced it, or to the closest index when the component was removed:
  *
  * - `/transition/<slug>` and `/templates/<slug>`: the site before the docs.
+ *   Slugs in `lib/templates.ts` are today's templates and stay put.
  * - `/docs/theme/<slug>`, `/docs/components/{theme,page,ui}/<slug>`: older docs folders.
  * - `/docs/components/<slug>`: View Transition UI components, rebuilt in
  *   Motion (`/docs/motion/<slug>`) or removed on 2026-12-17.
@@ -149,9 +151,11 @@ export const legacyRedirectTarget = (
           COMPONENTS
         ))
       : COMPONENTS;
-  } else if (first === "templates") {
+  } else if (first === "templates" && segments.length) {
     const [slug] = segments;
-    target = (slug && TEMPLATES.get(slug)) || COMPONENTS;
+    target = LIVE_TEMPLATES.some(({ href }) => href === path)
+      ? undefined
+      : (slug && TEMPLATES.get(slug)) || COMPONENTS;
   } else if (first === "docs" && segments.length && !exists(path)) {
     target = docsTarget(exists, segments);
   }

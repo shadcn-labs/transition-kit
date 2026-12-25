@@ -17,7 +17,7 @@ const TermsPage = () => (
   <LegalPage
     path={ROUTES.TERMS}
     title="Terms of Service"
-    updated={PRO_SALES_OPEN ? "Dec 19, 2026" : "Dec 17, 2026"}
+    updated={PRO_SALES_OPEN ? "Dec 25, 2026" : "Dec 17, 2026"}
     intro={
       <p>
         {SITE.NAME} is operated by {SITE.AUTHOR.NAME} (&ldquo;we&rdquo;,
@@ -64,14 +64,24 @@ const TermsPage = () => (
             refunded or charged back.
           </p>
         </LegalSection>
+        <LegalSection title="Paid templates">
+          <p>
+            Some templates are sold separately with a one-time payment. A
+            purchase covers that template only: it doesn&apos;t include
+            transition-kit Pro, and Pro plans don&apos;t include paid templates.
+            It belongs to the email you pay with, and access ends if the payment
+            is refunded or charged back.
+          </p>
+        </LegalSection>
         <LegalSection title="Payments">
           <p>
             Purchases are processed by Dodo Payments, which acts as our merchant
             of record. Dodo handles checkout, invoices, taxes, and payment
             methods, and its own terms apply to the transaction. Prices are
-            shown on the <Link to={ROUTES.PRICING}>pricing page</Link> and may
-            change for future purchases; changes never affect a period
-            you&apos;ve already paid for. All sales are final, as set out in our{" "}
+            shown on the <Link to={ROUTES.PRICING}>pricing page</Link> and on
+            each paid template, and may change for future purchases; changes
+            never affect a period you&apos;ve already paid for. All sales are
+            final, as set out in our{" "}
             <Link to={ROUTES.REFUNDS}>refund policy</Link>.
           </p>
         </LegalSection>
