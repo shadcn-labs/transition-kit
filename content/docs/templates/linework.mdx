@@ -1,0 +1,120 @@
+---
+title: "Linework Template"
+seoTitle: "Minimal Developer Portfolio Template for React"
+description: "A free, minimal developer portfolio template for React and Next.js, laid out on thin lines, with case studies, a contribution graph and notes. Built with Tailwind CSS, Motion and shadcn/ui."
+---
+
+A quiet, black-and-white portfolio on a grid of thin lines. Motion is kept to small details, so the writing and the work come first. It suits developers and design engineers who want a simple site with real case studies.
+
+<TemplatePreview name="templates/linework" />
+
+## Installation
+
+<InstallCommand name="templates/linework" />
+
+The files go to `components/templates/linework/`, and the packages they need are installed with them. You need a React project with Tailwind CSS and [shadcn/ui](/docs/installation).
+
+The theme button needs `ThemeTransitionProvider` around your app. Follow the [theme transition setup](/docs/components/theme-transition), which is installed with the template.
+
+## Pages
+
+Each page is one component. Add a route for each and put them all inside `LineLayout`.
+
+| Route          | Component     | File          | What's on it                                                                   |
+| -------------- | ------------- | ------------- | ------------------------------------------------------------------------------ |
+| `/`            | `LineHome`    | `home.tsx`    | Photo and introduction, contribution graph, experience, recent work and tools. |
+| `/work`        | `LineWork`    | `work.tsx`    | Every project, with a clip that plays on hover.                                |
+| `/work/[slug]` | `LineProject` | `project.tsx` | A case study with numbers from before and after.                               |
+| `/notes`       | `LineNotes`   | `notes.tsx`   | Short notes that open in place.                                                |
+
+## Next.js
+
+Wrap the layout in a client component, so it can hand `next/link` to the template:
+
+```tsx title="components/linework-site.tsx"
+"use client";
+
+import Link from "next/link";
+
+import { LineLayout } from "@/components/templates/linework/layout";
+
+export const LineSite = ({ children }: { children: React.ReactNode }) => (
+  <LineLayout link={Link}>{children}</LineLayout>
+);
+```
+
+Use `LineSite` around `children` in `app/layout.tsx`, then add the pages:
+
+```tsx title="app/page.tsx"
+import { LineHome } from "@/components/templates/linework/home";
+
+export default function Page() {
+  return <LineHome />;
+}
+```
+
+```tsx title="app/work/[slug]/page.tsx"
+import { notFound } from "next/navigation";
+
+import { PROJECTS } from "@/components/templates/linework/data";
+import { LineProject } from "@/components/templates/linework/project";
+
+export const generateStaticParams = () =>
+  PROJECTS.map(({ slug }) => ({ slug }));
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  if (!PROJECTS.some((entry) => entry.slug === slug)) {
+    notFound();
+  }
+  return <LineProject slug={slug} />;
+}
+```
+
+The other pages work like the first one. For TanStack Router and React Router, see [using a template with your router](/docs/templates#use-a-template-with-your-router).
+
+## Make it yours
+
+Everything you read on the page comes from `data.ts`:
+
+| Export            | What it holds                                                   |
+| ----------------- | --------------------------------------------------------------- |
+| `PERSON`, `LINKS` | Name, role, city, photo, introduction, email and social links.  |
+| `STACK`           | The tools on the home page.                                     |
+| `JOBS`            | Work history.                                                   |
+| `PROJECTS`        | Each case study: `slug`, story, role, stack, links and results. |
+| `NOTES`           | Each note: title, date and paragraphs.                          |
+| `CONTRIBUTIONS`   | One entry per day: `date` and `count`.                          |
+
+The photos in the demo load from transition-kit.space. Replace them with your own before you publish.
+
+### Case studies
+
+Each project has a `story` of titled paragraphs and a list of `results`, each with a `before`, an `after` and a `unit`. Use numbers you can stand behind. Two or three are enough.
+
+### Your GitHub contributions
+
+The graph ships with made-up days. Replace `CONTRIBUTIONS` with 52 weeks of your own, oldest first and starting on a Sunday, for example from GitHub's GraphQL API.
+
+### Project covers
+
+Each cover has four files in the `PREVIEWS` folder: `<name>-light.webp` and `<name>-dark.webp` for the stills, and `<name>-light.mp4` and `<name>-dark.mp4` for the clips.
+
+## Layout props
+
+| Prop       | Type            | Default | Description                                                              |
+| ---------- | --------------- | ------- | ------------------------------------------------------------------------ |
+| `link`     | `ComponentType` | `<a>`   | Your router's link. It receives `href`.                                  |
+| `basePath` | `string`        | `""`    | Where the site lives, such as `/portfolio`. Leave it empty for the root. |
+
+All other props are passed to the root `div`. Keep the layout mounted between pages.
+
+With reduced motion turned on, smooth scrolling is off.
+
+## More templates
+
+See also [Dev Portfolio](/docs/templates/dev-portfolio) and [Portfolio](/docs/templates/portfolio), or browse [every template](/templates).

@@ -93,7 +93,7 @@ export const Route = createFileRoute("/templates/$slug/$")({
       path: templatePageHref(template, page.path),
       title: page.path
         ? `${page.title} Page, ${template.title} Template`
-        : `${template.title} Template for React and shadcn/ui`,
+        : `${template.title} Template: Live Preview`,
     });
   },
   loader: ({ params }) => {

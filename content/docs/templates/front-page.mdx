@@ -1,0 +1,118 @@
+---
+title: "Front Page Template"
+seoTitle: "Newspaper Portfolio Template for React and Next.js"
+description: "A free newspaper-style portfolio template for React and Next.js, with work, story, about and contact pages, halftone photos and a crossword. Built with Tailwind CSS, Motion and shadcn/ui."
+---
+
+A designer's portfolio printed as a newspaper. A press rolls across the page and prints it, and photos turn from black dots to colour under the pointer. It suits designers, writers and small studios with a sense of humour.
+
+<TemplatePreview name="templates/front-page" />
+
+## Installation
+
+<InstallCommand name="templates/front-page" />
+
+The files go to `components/templates/front-page/`, and the packages they need are installed with them. You need a React project with Tailwind CSS and [shadcn/ui](/docs/installation).
+
+## Pages
+
+Each page is one component. Add a route for each and put them all inside `PaperLayout`.
+
+| Route        | Component      | File          | What's on it                                               |
+| ------------ | -------------- | ------------- | ---------------------------------------------------------- |
+| `/`          | `PaperHome`    | `home.tsx`    | The front page: lead story, briefs, results and small ads. |
+| `/work`      | `PaperWork`    | `work.tsx`    | Every project laid out as a newspaper story.               |
+| `/work/[id]` | `PaperStory`   | `story.tsx`   | One project, on a folded paper that opens as you scroll.   |
+| `/about`     | `PaperAbout`   | `about.tsx`   | About the designer, with a crossword visitors can solve.   |
+| `/contact`   | `PaperContact` | `contact.tsx` | A small ad visitors write and send by email.               |
+
+## Next.js
+
+Wrap the layout in a client component, so it can hand `next/link` to the template:
+
+```tsx title="components/front-page-site.tsx"
+"use client";
+
+import Link from "next/link";
+
+import { PaperLayout } from "@/components/templates/front-page/layout";
+
+export const PaperSite = ({ children }: { children: React.ReactNode }) => (
+  <PaperLayout link={Link}>{children}</PaperLayout>
+);
+```
+
+Use `PaperSite` around `children` in `app/layout.tsx`, then add the pages:
+
+```tsx title="app/page.tsx"
+import { PaperHome } from "@/components/templates/front-page/home";
+
+export default function Page() {
+  return <PaperHome />;
+}
+```
+
+```tsx title="app/work/[id]/page.tsx"
+import { notFound } from "next/navigation";
+
+import { STORIES } from "@/components/templates/front-page/data";
+import { PaperStory } from "@/components/templates/front-page/story";
+
+export const generateStaticParams = () => STORIES.map(({ id }) => ({ id }));
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  if (!STORIES.some((entry) => entry.id === id)) {
+    notFound();
+  }
+  return <PaperStory id={id} />;
+}
+```
+
+The other pages work like the first one. For TanStack Router and React Router, see [using a template with your router](/docs/templates#use-a-template-with-your-router).
+
+## Make it yours
+
+Everything you read on the page comes from `data.ts`:
+
+| Export               | What it holds                                                 |
+| -------------------- | ------------------------------------------------------------- |
+| `PAPER`              | The paper's name, edition, designer, city, email and phone.   |
+| `LEAD`, `BRIEFS`     | The lead story and the short news on the front page.          |
+| `STORIES`            | Each project: `id`, headline, photo, body, quote and results. |
+| `WORDS`              | The crossword.                                                |
+| `NOTICES`, `RESULTS` | Small ads and awards.                                         |
+| `WANTED`             | What a new client can ask for.                                |
+
+The photos in the demo load from transition-kit.space. Replace them with your own before you publish.
+
+### The crossword
+
+Each entry in `WORDS` has an `answer`, a `clue`, a `direction` and the `row` and `column` of its first letter, counted from zero. Words that cross must share the letter where they meet.
+
+### Photos
+
+Use ordinary colour photos. The template turns them into newspaper dots in the browser with WebGL, and shows them in black and white where WebGL isn't available.
+
+### Colours and type
+
+The paper brings its own palette, set as `PALETTE` at the top of `layout.tsx`. It looks the same in light and dark mode. Newsreader and UnifrakturMaguntia are installed with the template from Fontsource.
+
+## Layout props
+
+| Prop       | Type            | Default | Description                                                              |
+| ---------- | --------------- | ------- | ------------------------------------------------------------------------ |
+| `link`     | `ComponentType` | `<a>`   | Your router's link. It receives `href`.                                  |
+| `basePath` | `string`        | `""`    | Where the site lives, such as `/portfolio`. Leave it empty for the root. |
+
+All other props are passed to the root `div`. Keep the layout mounted between pages, so its page transitions can play.
+
+With reduced motion turned on, smooth scrolling and the sweep between pages are off.
+
+## More templates
+
+See also [Portfolio](/docs/templates/portfolio) and [Dev Portfolio](/docs/templates/dev-portfolio), or browse [every template](/templates).

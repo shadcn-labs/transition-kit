@@ -1,0 +1,119 @@
+---
+title: "Architecture Studio Template"
+seoTitle: "Architecture Website Template for React and Next.js"
+description: "A free architecture website template for React and Next.js, with projects, studio, services and contact pages, 3D building models and a cost estimator. Built with Tailwind CSS, Motion and shadcn/ui."
+---
+
+An architecture studio's site built around the drawing. Photos begin as ink sketches, and floor plans tilt up into models that come apart as you scroll. It suits architects, interior designers and builders.
+
+<TemplatePreview name="templates/architecture-studio" />
+
+## Installation
+
+<InstallCommand name="templates/architecture-studio" />
+
+The files go to `components/templates/architecture-studio/`, and the packages they need are installed with them. You need a React project with Tailwind CSS and [shadcn/ui](/docs/installation).
+
+## Pages
+
+Each page is one component. Add a route for each and put them all inside `StudioLayout`.
+
+| Route            | Component              | File           | What's on it                                                                                    |
+| ---------------- | ---------------------- | -------------- | ----------------------------------------------------------------------------------------------- |
+| `/`              | `ArchitectureHome`     | `home.tsx`     | A photo that builds itself out of an ink drawing, the studio's statement and selected projects. |
+| `/projects`      | `ArchitectureProjects` | `projects.tsx` | Every building at one scale, as plan, model or photo.                                           |
+| `/projects/[id]` | `ArchitectureProject`  | `project.tsx`  | Drawing and photo compared, then the model taken apart.                                         |
+| `/studio`        | `ArchitectureOffice`   | `studio.tsx`   | A sun you drag to move the shadows, and the team around their table.                            |
+| `/services`      | `ArchitectureServices` | `services.tsx` | Services, and an estimate of cost and schedule.                                                 |
+| `/contact`       | `ArchitectureContact`  | `contact.tsx`  | Squared paper where visitors sketch rooms and email them to you.                                |
+
+## Next.js
+
+Wrap the layout in a client component, so it can hand `next/link` to the template:
+
+```tsx title="components/architecture-studio-site.tsx"
+"use client";
+
+import Link from "next/link";
+
+import { StudioLayout } from "@/components/templates/architecture-studio/layout";
+
+export const StudioSite = ({ children }: { children: React.ReactNode }) => (
+  <StudioLayout link={Link}>{children}</StudioLayout>
+);
+```
+
+Use `StudioSite` around `children` in `app/layout.tsx`, then add the pages:
+
+```tsx title="app/page.tsx"
+import { ArchitectureHome } from "@/components/templates/architecture-studio/home";
+
+export default function Page() {
+  return <ArchitectureHome />;
+}
+```
+
+```tsx title="app/projects/[id]/page.tsx"
+import { notFound } from "next/navigation";
+
+import { PROJECTS } from "@/components/templates/architecture-studio/data";
+import { ArchitectureProject } from "@/components/templates/architecture-studio/project";
+
+export const generateStaticParams = () => PROJECTS.map(({ id }) => ({ id }));
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  if (!PROJECTS.some((entry) => entry.id === id)) {
+    notFound();
+  }
+  return <ArchitectureProject id={id} />;
+}
+```
+
+The other pages work like the first one. For TanStack Router and React Router, see [using a template with your router](/docs/templates#use-a-template-with-your-router).
+
+## Make it yours
+
+Everything you read on the page comes from `data.ts`:
+
+| Export               | What it holds                                            |
+| -------------------- | -------------------------------------------------------- |
+| `STUDIO`             | Name, address, email, phone and hours.                   |
+| `STATEMENT`, `FACTS` | The text and numbers about the studio.                   |
+| `PROJECTS`           | Each building: `id`, photo, story, `blocks` and `trees`. |
+| `TEAM`               | Names, roles and portraits.                              |
+| `SERVICES`           | The services and their photos.                           |
+| `RATES`              | Price per square metre and the weeks each phase takes.   |
+
+The photos in the demo load from transition-kit.space. Replace them with your own before you publish.
+
+### Building models
+
+You don't need 3D files. A model is a list of `blocks`, each a box in metres with `x`, `y`, `width`, `depth`, `height` and `base`, its height above the ground. List them from back to front. `apart` says where a box moves when the building is pulled apart: right, front and up.
+
+### Estimates
+
+The services page works out its estimate from `RATES`. The numbers in the template are made up, so replace them with yours before you publish.
+
+### Colours
+
+The site brings its own light palette, set as `PALETTE` at the top of `layout.tsx`. It looks the same in light and dark mode.
+
+## Layout props
+
+| Prop       | Type            | Default | Description                                                           |
+| ---------- | --------------- | ------- | --------------------------------------------------------------------- |
+| `link`     | `ComponentType` | `<a>`   | Your router's link. It receives `href`.                               |
+| `basePath` | `string`        | `""`    | Where the site lives, such as `/studio`. Leave it empty for the root. |
+
+All other props are passed to the root `div`. Keep the layout mounted between pages, so its page transitions can play.
+
+With reduced motion turned on, smooth scrolling and the sweep between pages are off.
+
+## More templates
+
+See also [Portfolio](/docs/templates/portfolio) and [Front Page](/docs/templates/front-page), or browse [every template](/templates).

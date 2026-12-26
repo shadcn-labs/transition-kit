@@ -74,6 +74,7 @@ ${itemList}
 - Installation: ${SITE.URL}${ROUTES.DOCS_INSTALLATION}
 - CLI: ${SITE.URL}${ROUTES.DOCS_CLI}
 - Components: ${SITE.URL}${ROUTES.DOCS_MOTION}
+- Templates: ${SITE.URL}${ROUTES.DOCS_TEMPLATES}
 - Theme and page transitions, theme controls: ${SITE.URL}${ROUTES.DOCS_COMPONENTS}
 - LLM index: ${SITE.URL}${ROUTES.LLMS}
 

@@ -9,11 +9,12 @@ import { ROUTES } from "@/constants/routes";
 import { useAccount } from "@/hooks/use-account";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { installCommand } from "@/lib/agent-discovery/registry-items";
+import { docsSplatForItem } from "@/lib/docs";
 import { formatUsd } from "@/lib/plans";
 import type { Template } from "@/lib/templates";
 
 const ACTION =
-  "bg-foreground text-background focus-visible:ring-ring/50 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 font-medium whitespace-nowrap transition-opacity outline-none hover:opacity-85 disabled:pointer-events-none disabled:opacity-60 focus-visible:ring-[3px]";
+  "bg-foreground text-background focus-visible:ring-ring/50 inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 font-medium whitespace-nowrap transition-opacity outline-none hover:opacity-85 disabled:pointer-events-none disabled:opacity-60 focus-visible:ring-[3px]";
 
 const CopyCommand = ({ name }: { name: string }) => {
   const { copyToClipboard, isCopied } = useCopyToClipboard({ timeout: 1500 });
@@ -78,18 +79,27 @@ const BuyTemplate = ({ name, price }: { name: string; price: number }) => {
 export const TemplateBar = ({ template }: { template: Template }) => (
   <aside
     aria-label="Template"
-    className="bg-background text-foreground border-border fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-xl border p-1 text-sm shadow-[0_8px_30px_rgb(0_0_0/0.16)]"
+    className="bg-background text-foreground border-border fixed bottom-4 left-1/2 z-40 flex w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-1 rounded-xl border p-1 text-sm shadow-[0_8px_30px_rgb(0_0_0/0.16)]"
   >
     <Link
       to={ROUTES.TEMPLATES}
       aria-label="All templates"
-      className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 grid size-8 place-items-center rounded-lg transition-colors outline-none focus-visible:ring-[3px]"
+      className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 grid size-8 shrink-0 place-items-center rounded-lg transition-colors outline-none focus-visible:ring-[3px]"
     >
       <ArrowLeftIcon aria-hidden className="size-4" />
     </Link>
-    <span className="pr-3 pl-1 whitespace-nowrap">{template.title}</span>
+    <span className="min-w-0 truncate pr-3 pl-1">{template.title}</span>
     {template.price === null ? (
-      <CopyCommand name={template.name} />
+      <>
+        <Link
+          to="/docs/$"
+          params={{ _splat: docsSplatForItem(template.name) }}
+          className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 inline-flex h-8 shrink-0 items-center rounded-lg px-2 transition-colors outline-none focus-visible:ring-[3px]"
+        >
+          Docs
+        </Link>
+        <CopyCommand name={template.name} />
+      </>
     ) : (
       <BuyTemplate name={template.name} price={template.price} />
     )}

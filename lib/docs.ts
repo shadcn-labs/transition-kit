@@ -15,7 +15,7 @@ export const isComponentsFolder = (folder: PageTreeFolder) =>
 export const isMotionFolder = (folder: PageTreeFolder) =>
   folder.$id === "motion";
 
-/** The docs folders: Motion components, and transitions with their theme controls. */
+/** The docs folders: Motion components, and everything else (transitions, theme controls, templates). */
 export type DocsLibrary = "transitions" | "motion";
 
 const TITLE_OVERRIDES: Record<string, string> = {
@@ -26,7 +26,7 @@ const TITLE_OVERRIDES: Record<string, string> = {
 /**
  * Docs URL path (under `/docs/components`) for a registry item: UI items live
  * directly under components, theme and page items nest under their core page.
- * Motion items live under `/docs/motion` instead; use `docsSplatForItem`.
+ * Motion components and templates have their own folders; use `docsSplatForItem`.
  */
 export const docsPathForItem = (name: string) => {
   if (name.startsWith("ui/")) {
@@ -41,15 +41,16 @@ export const docsPathForItem = (name: string) => {
   return name;
 };
 
-/** Templates have a full-page preview at `/templates/<slug>` instead of a docs page. */
 export const isTemplate = (name: string) => name.startsWith("templates/");
 
 /** Docs URL for a registry item, without the leading `/docs/`. */
 export const docsSplatForItem = (name: string) =>
-  name.startsWith("motion/") ? name : `components/${docsPathForItem(name)}`;
+  name.startsWith("motion/") || isTemplate(name)
+    ? name
+    : `components/${docsPathForItem(name)}`;
 
 export const docsUrlForItem = (name: string) =>
-  isTemplate(name) ? `/${name}` : `${ROUTES.DOCS}/${docsSplatForItem(name)}`;
+  `${ROUTES.DOCS}/${docsSplatForItem(name)}`;
 
 export const formatTitleFromSlug = (slug: string): string =>
   TITLE_OVERRIDES[slug] ?? formatLabelFromSlug(slug);

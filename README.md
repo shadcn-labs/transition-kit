@@ -60,7 +60,7 @@ Built with `motion/react`. Each one is a single self-contained file.
 
 ### Templates (5 free)
 
-Complete sites with a live [preview](https://transition-kit.space/templates) of each: Portfolio, Dev Portfolio, Linework, Architecture Studio and Front Page. Each has a full set of pages, one component per page, so they work with Next.js, TanStack Router or React Router.
+Complete sites with a live [preview](https://transition-kit.space/templates) and [docs](https://transition-kit.space/docs/templates) of each: Portfolio, Dev Portfolio, Linework, Architecture Studio and Front Page. Each has a full set of pages, one component per page, so they work with Next.js, TanStack Router or React Router.
 
 ### Pro (11)
 

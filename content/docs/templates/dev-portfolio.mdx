@@ -1,0 +1,120 @@
+---
+title: "Dev Portfolio Template"
+seoTitle: "Developer Portfolio Template for React and Next.js"
+description: "A free developer portfolio template for React and Next.js, with projects, case studies told as git histories and a 3D contribution graph. Built with Tailwind CSS, Motion and shadcn/ui."
+---
+
+A developer portfolio made from commits. Your contribution graph stands up into a city you can turn, and each project is told as a git history that draws itself as you scroll. It suits developers and open source maintainers with projects to explain.
+
+<TemplatePreview name="templates/dev-portfolio" />
+
+## Installation
+
+<InstallCommand name="templates/dev-portfolio" />
+
+The files go to `components/templates/dev-portfolio/`, and the packages they need are installed with them. You need a React project with Tailwind CSS and [shadcn/ui](/docs/installation).
+
+The theme button needs `ThemeTransitionProvider` around your app. Follow the [theme transition setup](/docs/components/theme-transition), which is installed with the template.
+
+## Pages
+
+Each page is one component. Add a route for each and put them all inside `DevLayout`.
+
+| Route              | Component     | File           | What's on it                                                               |
+| ------------------ | ------------- | -------------- | -------------------------------------------------------------------------- |
+| `/`                | `DevHome`     | `home.tsx`     | Introduction, the contribution city, skills, experience and selected work. |
+| `/projects`        | `DevProjects` | `projects.tsx` | Every project, with a clip that plays on hover.                            |
+| `/projects/[slug]` | `DevProject`  | `project.tsx`  | One project, told commit by commit.                                        |
+| `/gallery`         | `DevGallery`  | `gallery.tsx`  | Small experiments that open into a larger view.                            |
+
+## Next.js
+
+Wrap the layout in a client component, so it can hand `next/link` to the template:
+
+```tsx title="components/dev-portfolio-site.tsx"
+"use client";
+
+import Link from "next/link";
+
+import { DevLayout } from "@/components/templates/dev-portfolio/layout";
+
+export const DevSite = ({ children }: { children: React.ReactNode }) => (
+  <DevLayout link={Link}>{children}</DevLayout>
+);
+```
+
+Use `DevSite` around `children` in `app/layout.tsx`, then add the pages:
+
+```tsx title="app/page.tsx"
+import { DevHome } from "@/components/templates/dev-portfolio/home";
+
+export default function Page() {
+  return <DevHome />;
+}
+```
+
+```tsx title="app/projects/[slug]/page.tsx"
+import { notFound } from "next/navigation";
+
+import { PROJECTS } from "@/components/templates/dev-portfolio/data";
+import { DevProject } from "@/components/templates/dev-portfolio/project";
+
+export const generateStaticParams = () =>
+  PROJECTS.map(({ slug }) => ({ slug }));
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  if (!PROJECTS.some((entry) => entry.slug === slug)) {
+    notFound();
+  }
+  return <DevProject slug={slug} />;
+}
+```
+
+The other pages work like the first one. For TanStack Router and React Router, see [using a template with your router](/docs/templates#use-a-template-with-your-router).
+
+## Make it yours
+
+Everything you read on the page comes from `data.ts`:
+
+| Export                  | What it holds                                                |
+| ----------------------- | ------------------------------------------------------------ |
+| `PERSON`, `LINKS`       | Name, roles, introduction, email and social links.           |
+| `SKILLS`, `SKILL_ORDER` | Your tools and the order they appear in.                     |
+| `JOBS`                  | Work history. The dates light up those weeks in the graph.   |
+| `PROJECTS`              | Each project: `slug`, description, stack, links and commits. |
+| `EXPERIMENTS`           | The gallery.                                                 |
+| `CONTRIBUTIONS`         | One entry per day: `date` and `count`.                       |
+
+The photos in the demo load from transition-kit.space. Replace them with your own before you publish.
+
+### Your GitHub contributions
+
+The graph ships with made-up days. Replace `CONTRIBUTIONS` with 52 weeks of your own, oldest first and starting on a Sunday, for example from GitHub's GraphQL API. Set `START` to that first Sunday, so your jobs line up with the right weeks.
+
+### Project covers
+
+Each cover has four files in the `PREVIEWS` folder: `<name>-light.webp` and `<name>-dark.webp` for the stills, and `<name>-light.mp4` and `<name>-dark.mp4` for the clips.
+
+### Colours
+
+The page uses your shadcn theme tokens. The commit greens are set for light and dark at the top of `layout.tsx`.
+
+## Layout props
+
+| Prop       | Type            | Default | Description                                                              |
+| ---------- | --------------- | ------- | ------------------------------------------------------------------------ |
+| `link`     | `ComponentType` | `<a>`   | Your router's link. It receives `href`.                                  |
+| `basePath` | `string`        | `""`    | Where the site lives, such as `/portfolio`. Leave it empty for the root. |
+
+All other props are passed to the root `div`. Keep the layout mounted between pages, so its page transitions can play.
+
+With reduced motion turned on, smooth scrolling and the sweep between pages are off.
+
+## More templates
+
+See also [Linework](/docs/templates/linework) and [Portfolio](/docs/templates/portfolio), or browse [every template](/templates).

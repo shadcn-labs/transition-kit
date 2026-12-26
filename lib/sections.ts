@@ -1,7 +1,7 @@
 import { ROUTES } from "../constants/routes";
 import { getItem, items } from "../registry/items";
 import { PRO_CATALOG } from "../registry/pro-catalog";
-import { docsUrlForItem } from "./docs";
+import { docsUrlForItem, isTemplate } from "./docs";
 import { PRO_SALES_OPEN } from "./plans";
 
 export type SiteSectionId = "interactions" | "components" | "transitions";
@@ -107,6 +107,12 @@ export const TRANSITION_HUBS = [
   { title: "Page Transitions", url: ROUTES.DOCS_PAGE },
 ];
 
+/** Docs pages of the free templates. */
+export const TEMPLATE_DOCS = items
+  .filter(({ name }) => isTemplate(name))
+  .map(({ name, title }) => ({ name: title, url: docsUrlForItem(name) }))
+  .toSorted((a, b) => a.name.localeCompare(b.name));
+
 export const SITE_SECTIONS = [
   {
     description:
@@ -153,5 +159,9 @@ export const DOCS_NAV_GROUPS = [
   {
     label: "Transitions",
     pages: TRANSITION_HUBS.map(({ title, url }) => ({ name: title, url })),
+  },
+  {
+    label: "Templates",
+    pages: [{ name: "Overview", url: ROUTES.DOCS_TEMPLATES }, ...TEMPLATE_DOCS],
   },
 ];

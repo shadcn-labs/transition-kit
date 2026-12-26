@@ -1,0 +1,118 @@
+---
+title: "Portfolio Template"
+seoTitle: "React Photography Portfolio Template for Next.js"
+description: "A free photography portfolio template for React and Next.js, with home, work, series, about and contact pages. Built with Tailwind CSS, Motion and shadcn/ui, and installed with the shadcn CLI."
+---
+
+A photographer's site built around the sea. A live tide swallows each series as you scroll and washes over the screen between pages. It suits photographers, filmmakers and anyone whose work is mostly pictures.
+
+<TemplatePreview name="templates/portfolio" />
+
+## Installation
+
+<InstallCommand name="templates/portfolio" />
+
+The files go to `components/templates/portfolio/`, and the packages they need are installed with them. You need a React project with Tailwind CSS and [shadcn/ui](/docs/installation).
+
+## Pages
+
+Each page is one component. Add a route for each and put them all inside `PortfolioLayout`.
+
+| Route          | Component          | File          | What's on it                                                             |
+| -------------- | ------------------ | ------------- | ------------------------------------------------------------------------ |
+| `/`            | `PortfolioHome`    | `home.tsx`    | A headline above the tide, then one pinned scene per series.             |
+| `/work`        | `PortfolioWork`    | `work.tsx`    | Every photo pinned to a sea chart you drag across.                       |
+| `/work/[slug]` | `PortfolioSeries`  | `series.tsx`  | One series: its story and its photos.                                    |
+| `/about`       | `PortfolioAbout`   | `about.tsx`   | A day at the coast you move through by the hour, clients and past shows. |
+| `/contact`     | `PortfolioContact` | `contact.tsx` | A calendar of low tides. Picking a morning starts an email.              |
+
+## Next.js
+
+Wrap the layout in a client component, so it can hand `next/link` to the template:
+
+```tsx title="components/portfolio-site.tsx"
+"use client";
+
+import Link from "next/link";
+
+import { PortfolioLayout } from "@/components/templates/portfolio/layout";
+
+export const PortfolioSite = ({ children }: { children: React.ReactNode }) => (
+  <PortfolioLayout link={Link}>{children}</PortfolioLayout>
+);
+```
+
+Use `PortfolioSite` around `children` in `app/layout.tsx`, then add the pages:
+
+```tsx title="app/page.tsx"
+import { PortfolioHome } from "@/components/templates/portfolio/home";
+
+export default function Page() {
+  return <PortfolioHome />;
+}
+```
+
+```tsx title="app/work/[slug]/page.tsx"
+import { notFound } from "next/navigation";
+
+import { SERIES } from "@/components/templates/portfolio/data";
+import { PortfolioSeries } from "@/components/templates/portfolio/series";
+
+export const generateStaticParams = () => SERIES.map(({ slug }) => ({ slug }));
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  if (!SERIES.some((entry) => entry.slug === slug)) {
+    notFound();
+  }
+  return <PortfolioSeries slug={slug} />;
+}
+```
+
+The other pages work like the first one. For TanStack Router and React Router, see [using a template with your router](/docs/templates#use-a-template-with-your-router).
+
+## Make it yours
+
+Everything you read on the page comes from `data.ts`:
+
+| Export                           | What it holds                                                                                |
+| -------------------------------- | -------------------------------------------------------------------------------------------- |
+| `PERSON`                         | Name, city, time zone, email and introduction.                                               |
+| `HEADLINE`                       | The two lines on the home page.                                                              |
+| `SERIES`                         | Each series: `slug`, title, years, summary and story.                                        |
+| `PHOTOS`                         | Each photo: the series it belongs to, `src`, `alt`, `ratio`, colours and place on the chart. |
+| `DAY`                            | What you do at each hour, for the about page.                                                |
+| `WORK_WITH`, `RECORD`, `SOCIALS` | Services, shows and links.                                                                   |
+
+The photos in the demo load from transition-kit.space. Replace them with your own before you publish.
+
+### Photos
+
+Set `ratio` to the photo's width divided by its height, so the page keeps its shape while photos load. `palette` holds a photo's main colours from dark to light, and `chart` places it on the work page, in percent.
+
+### Colours
+
+The template uses your shadcn theme tokens, so it follows your own light and dark colours.
+
+### Tide times
+
+The calendar works out low water from the moon. It's close enough for a booking page, but not for navigation. Use a tide service if visitors need real times.
+
+## Layout props
+
+| Prop       | Type            | Default | Description                                                              |
+| ---------- | --------------- | ------- | ------------------------------------------------------------------------ |
+| `link`     | `ComponentType` | `<a>`   | Your router's link. It receives `href`.                                  |
+| `basePath` | `string`        | `""`    | Where the site lives, such as `/portfolio`. Leave it empty for the root. |
+
+All other props are passed to the root `div`. Keep the layout mounted between pages, so its page transitions can play.
+
+With reduced motion turned on, smooth scrolling and the sweep between pages are off.
+
+## More templates
+
+See also [Architecture Studio](/docs/templates/architecture-studio) and [Front Page](/docs/templates/front-page), or browse [every template](/templates).

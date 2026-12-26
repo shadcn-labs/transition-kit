@@ -16,6 +16,7 @@ export const ROUTES = {
   DOCS_MOTION: "/docs/motion",
   DOCS_PAGE: "/docs/components/page-transition",
   DOCS_REGISTRY: "/docs/registry",
+  DOCS_TEMPLATES: "/docs/templates",
   DOCS_THEME: "/docs/components/theme-transition",
   HOME: "/",
   INTERACTIONS: "/interactions",

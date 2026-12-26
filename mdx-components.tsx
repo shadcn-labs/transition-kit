@@ -12,6 +12,7 @@ import { InstallCommand } from "@/components/install-command";
 import { ItemGrid } from "@/components/item-grid";
 import { ProInstall } from "@/components/pro/pro-install";
 import { ProPreview } from "@/components/pro/pro-preview";
+import { TemplateGrid, TemplatePreview } from "@/components/template-docs";
 import {
   Accordion,
   AccordionContent,
@@ -166,6 +167,8 @@ export const mdxComponents = {
       {...props}
     />
   ),
+  TemplateGrid,
+  TemplatePreview,
   a: ({ className, children, ...props }: React.ComponentProps<"a">) => (
     <a
       className={cn("font-medium underline underline-offset-4", className)}
@@ -377,7 +380,7 @@ export const mdxComponents = {
   td: ({ className, ...props }: React.ComponentProps<"td">) => (
     <td
       className={cn(
-        "px-4 py-2.5 text-left whitespace-nowrap [[align=center]]:text-center [[align=right]]:text-right",
+        "px-4 py-2.5 text-left whitespace-nowrap last:min-w-40 last:whitespace-normal [[align=center]]:text-center [[align=right]]:text-right",
         className
       )}
       {...props}

@@ -53,6 +53,10 @@ const parseDocPageUrl = (url: string): DocUrlKind => {
     const kind = match[1] as ItemGroup;
     return { kind, name: `${kind}/${match[2]}` };
   }
+  const template = url.match(/^\/docs\/(templates\/[^/]+)$/);
+  if (template) {
+    return { kind: "templates", name: template[1] };
+  }
   const motion = url.match(/^\/docs\/motion\/([^/]+)$/);
   if (motion) {
     return { kind: "motion", name: `motion/${motion[1]}` };

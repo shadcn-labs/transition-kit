@@ -1,0 +1,108 @@
+---
+title: Templates
+seoTitle: "Use a React Template with Next.js, TanStack or React Router"
+description: "How to install a multi-page React template with the shadcn CLI, connect it to Next.js, TanStack Router or React Router, and replace the demo content with your own."
+---
+
+Templates are complete sites with several pages, built with Tailwind CSS, [Motion](https://motion.dev) and shadcn/ui. They're free, and the code goes into your project, so you can change anything.
+
+<TemplateGrid />
+
+## Installation
+
+You need a React project with Tailwind CSS and shadcn/ui. If you don't have one yet, start with the [installation guide](/docs/installation). Then add a template:
+
+<InstallCommand name="templates/portfolio" />
+
+It installs to `components/templates/<name>/`, along with the packages it uses.
+
+## What you get
+
+- **A layout** that wraps every page and holds the palette, navigation and page transitions.
+- **One component per page**, such as `home.tsx` and `about.tsx`, plus one for a single project.
+- **A `data.ts` file** with all the text, links and photos.
+
+There are no route files, because every router has its own. You add those yourself, and each is a few lines long.
+
+## Use a template with your router
+
+Pass your router's link to the layout, so moving between pages doesn't reload the site. The examples use [Portfolio](/docs/templates/portfolio), and the other templates work the same way with their own names.
+
+### Next.js
+
+`next/link` needs to be passed from a client component:
+
+```tsx title="components/portfolio-site.tsx"
+"use client";
+
+import Link from "next/link";
+
+import { PortfolioLayout } from "@/components/templates/portfolio/layout";
+
+export const PortfolioSite = ({ children }: { children: React.ReactNode }) => (
+  <PortfolioLayout link={Link}>{children}</PortfolioLayout>
+);
+```
+
+Put `PortfolioSite` around `children` in `app/layout.tsx` and add a `page.tsx` for each page. Each template's own docs show the dynamic route too.
+
+### TanStack Router
+
+The router's `Link` uses `to`, so wrap it. Do this outside the component, so it isn't created again on every render:
+
+```tsx title="src/routes/__root.tsx"
+import { Link, Outlet, createRootRoute } from "@tanstack/react-router";
+
+import { PortfolioLayout } from "@/components/templates/portfolio/layout";
+import type { PortfolioLinkProps } from "@/components/templates/portfolio/layout";
+
+const SiteLink = ({ href, ...props }: PortfolioLinkProps) => (
+  <Link to={href} {...props} />
+);
+
+const Root = () => (
+  <PortfolioLayout link={SiteLink}>
+    <Outlet />
+  </PortfolioLayout>
+);
+
+export const Route = createRootRoute({ component: Root });
+```
+
+### React Router
+
+The same wrapper works with React Router's `Link`:
+
+```tsx title="app/site.tsx"
+import { Link, Outlet } from "react-router";
+
+import { PortfolioLayout } from "@/components/templates/portfolio/layout";
+import type { PortfolioLinkProps } from "@/components/templates/portfolio/layout";
+
+const SiteLink = ({ href, ...props }: PortfolioLinkProps) => (
+  <Link to={href} {...props} />
+);
+
+export const Site = () => (
+  <PortfolioLayout link={SiteLink}>
+    <Outlet />
+  </PortfolioLayout>
+);
+```
+
+## Put it under a path
+
+If the template isn't at the root of your site, set `basePath` and add your routes under the same path. Its links then point to the right place:
+
+```tsx
+<PortfolioLayout basePath="/portfolio" link={Link}>
+  {children}
+</PortfolioLayout>
+```
+
+## Before you publish
+
+- Replace the names, text and links in `data.ts`. The people and projects in the demos are made up.
+- Replace the photos. The demo ones load from transition-kit.space.
+- Set your email address. Contact pages open the visitor's email app, so there is no form to connect.
+- Give each route its own title and description. Templates don't set any metadata.
