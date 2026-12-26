@@ -15,7 +15,7 @@ const TemplatesPage = () => (
     description={DESCRIPTION}
     path={ROUTES.TEMPLATES}
   >
-    <div className="grid gap-4 px-4 py-8 md:grid-cols-2 md:px-8">
+    <div className="grid gap-4 px-4 py-8 sm:grid-cols-2 md:px-8 lg:grid-cols-3">
       {TEMPLATES.map((template) => (
         <TemplateCard key={template.name} template={template} />
       ))}
