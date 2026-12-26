@@ -7,10 +7,22 @@ import {
 import type { ComponentType } from "react";
 
 import { TemplateBar } from "@/components/template-bar";
+import { ArchitectureStudioDemo } from "@/examples/templates/architecture-studio-demo";
+import { DevPortfolioDemo } from "@/examples/templates/dev-portfolio-demo";
+import { FrontPageDemo } from "@/examples/templates/front-page-demo";
+import { LineworkDemo } from "@/examples/templates/linework-demo";
 import { PortfolioDemo } from "@/examples/templates/portfolio-demo";
 import { TEMPLATES, templatePageHref } from "@/lib/templates";
 import type { TemplatePreviewProps } from "@/lib/templates";
 import { createPageMetadata } from "@/seo/metadata";
+
+const PREVIEWS: Partial<Record<string, ComponentType<TemplatePreviewProps>>> = {
+  "architecture-studio": ArchitectureStudioDemo,
+  "dev-portfolio": DevPortfolioDemo,
+  "front-page": FrontPageDemo,
+  linework: LineworkDemo,
+  portfolio: PortfolioDemo,
+};
 
 /**
  * Bundled with this route instead of `lazy`, which drops the server-rendered
@@ -23,8 +35,9 @@ const PRO_PREVIEWS = import.meta.glob<
 const findPreview = (
   slug: string
 ): ComponentType<TemplatePreviewProps> | undefined => {
-  if (slug === "portfolio") {
-    return PortfolioDemo;
+  const preview = PREVIEWS[slug];
+  if (preview) {
+    return preview;
   }
   const module =
     PRO_PREVIEWS[`/registry/pro/examples/templates/${slug}-demo.tsx`];

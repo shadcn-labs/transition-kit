@@ -108,7 +108,7 @@ export const SeriesStage = () => {
     <section
       ref={ref}
       aria-label="Series"
-      style={{ height: `${SERIES.length * 115}svh` }}
+      style={{ height: `${SERIES.length * 200}svh` }}
     >
       <div className="sticky top-0 flex h-svh min-h-[34rem] flex-col overflow-hidden">
         <div className="flex justify-between gap-6 px-4 pt-5 text-sm md:px-6">

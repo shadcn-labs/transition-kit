@@ -1,5 +1,6 @@
 "use client";
 
+import Lenis from "lenis";
 import {
   MotionConfig,
   animate,
@@ -50,6 +51,36 @@ export const PortfolioLink = ({
   return React.createElement(link ?? "a", { ...props, href }, children);
 };
 
+const useSmoothScroll = () => {
+  const reduced = useReducedMotion();
+  const lenis = React.useRef<Lenis | null>(null);
+
+  React.useEffect(() => {
+    if (reduced) {
+      return;
+    }
+    const scroller = new Lenis({
+      allowNestedScroll: true,
+      autoRaf: true,
+      // The lightbox locks the page this way, which Lenis would scroll past.
+      virtualScroll: () => document.documentElement.style.overflow !== "hidden",
+    });
+    lenis.current = scroller;
+    return () => {
+      scroller.destroy();
+      lenis.current = null;
+    };
+  }, [reduced]);
+
+  const halt = React.useCallback(() => {
+    lenis.current?.stop();
+    lenis.current?.start();
+  }, []);
+  const hold = React.useCallback(() => lenis.current?.stop(), []);
+
+  return { halt, hold };
+};
+
 /**
  * Wraps every page. Keep it mounted between pages (a root layout), so the tide
  * can cover the old page and drain off the new one.
@@ -67,6 +98,7 @@ export const PortfolioLayout = ({
   link?: React.ComponentType<PortfolioLinkProps>;
 }) => {
   const reduced = useReducedMotion();
+  const { halt, hold } = useSmoothScroll();
   const rise = useMotionValue(0);
   const [washing, setWashing] = React.useState(false);
   const raised = React.useRef(false);
@@ -74,6 +106,7 @@ export const PortfolioLayout = ({
   const giveUp = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const arrive = React.useCallback(async () => {
+    halt();
     if (!raised.current) {
       return;
     }
@@ -85,7 +118,7 @@ export const PortfolioLayout = ({
     });
     raised.current = false;
     setWashing(false);
-  }, [rise]);
+  }, [halt, rise]);
 
   React.useEffect(() => {
     const onShow = (event: PageTransitionEvent) => {
@@ -104,6 +137,9 @@ export const PortfolioLayout = ({
   const onClickCapture = async (event: React.MouseEvent<HTMLDivElement>) => {
     if (passing.current || reduced) {
       return;
+    }
+    if (!raised.current) {
+      halt();
     }
     const anchor = event.target instanceof Element && event.target.closest("a");
     if (
@@ -126,6 +162,7 @@ export const PortfolioLayout = ({
       return;
     }
     raised.current = true;
+    hold();
     setWashing(true);
     await animate(rise, 1, { duration: 0.6, ease: [0.5, 0, 0.3, 1] });
     giveUp.current = setTimeout(arrive, 4000);

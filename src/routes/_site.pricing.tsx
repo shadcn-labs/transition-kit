@@ -71,7 +71,7 @@ const FAQ = [
   },
   {
     answer:
-      "No. Paid templates are full sites sold one at a time, each with its own one-time price on the Templates page. No plan includes them, and you don't need a plan to buy one.",
+      "You don't need a plan for them. Every template on the Templates page is free to install.",
     question: "Are templates included?",
   },
   {

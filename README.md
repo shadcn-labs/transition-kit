@@ -58,9 +58,9 @@ Built with `motion/react`. Each one is a single self-contained file.
 - **Buttons:** 3D Button, Hold Button
 - **Data:** Traffic Globe
 
-### Templates (1 free, 1 paid)
+### Templates (5 free)
 
-Complete sites with a live [preview](https://transition-kit.space/templates) of each: Portfolio (free) and Architecture Studio (paid). Paid templates are sold one at a time and aren't part of Pro. Each has a full set of pages, one component per page, so they work with Next.js, TanStack Router or React Router.
+Complete sites with a live [preview](https://transition-kit.space/templates) of each: Portfolio, Dev Portfolio, Linework, Architecture Studio and Front Page. Each has a full set of pages, one component per page, so they work with Next.js, TanStack Router or React Router.
 
 ### Pro (11)
 
