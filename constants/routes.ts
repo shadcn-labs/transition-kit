@@ -36,6 +36,7 @@ export const ROUTES = {
   SITEMAP: "/sitemap.xml",
   SPONSOR: "/sponsor",
   SUBSCRIBE: "/api/subscribe",
+  TEMPLATES: "/templates",
   TERMS: "/terms",
   TRANSITIONS: "/transitions",
 } as const;

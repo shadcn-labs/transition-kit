@@ -6,9 +6,11 @@ import { Button } from "@/components/ui/button";
 import type { PlanSlug } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
-const openBillingDestination = async (plan?: PlanSlug, seats?: number) => {
-  const response = await fetch(plan ? "/api/checkout" : "/api/portal", {
-    body: JSON.stringify(plan ? { plan, seats } : {}),
+export const openBillingDestination = async (
+  purchase?: { plan: PlanSlug; seats?: number } | { template: string }
+) => {
+  const response = await fetch(purchase ? "/api/checkout" : "/api/portal", {
+    body: JSON.stringify(purchase ?? {}),
     headers: { "Content-Type": "application/json" },
     method: "POST",
   });
@@ -55,7 +57,7 @@ export const BillingButton = ({
           setBusy(true);
           setErrorMessage(null);
           try {
-            await openBillingDestination(plan, seats);
+            await openBillingDestination(plan && { plan, seats });
           } catch (error) {
             setErrorMessage(
               error instanceof Error ? error.message : "Billing is unavailable."

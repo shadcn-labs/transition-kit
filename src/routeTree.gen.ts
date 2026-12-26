@@ -28,6 +28,7 @@ import { Route as SitePrivacyRouteImport } from './routes/_site.privacy'
 import { Route as SiteRefundsRouteImport } from './routes/_site.refunds'
 import { Route as SiteSignInRouteImport } from './routes/_site.sign-in'
 import { Route as SiteSponsorRouteImport } from './routes/_site.sponsor'
+import { Route as SiteTemplatesRouteImport } from './routes/_site.templates'
 import { Route as SiteTermsRouteImport } from './routes/_site.terms'
 import { Route as SiteTransitionsRouteImport } from './routes/_site.transitions'
 import { Route as ApiApiKeyRouteImport } from './routes/api.api-key'
@@ -48,6 +49,8 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
 import { Route as ApiWebhooksDodoRouteImport } from './routes/api.webhooks.dodo'
 import { Route as LlmsDotmdDocsSplatRouteImport } from './routes/llms[.]md.docs.$'
 import { Route as RMotionNameRouteImport } from './routes/r.motion.$name'
+import { Route as RTemplatesNameRouteImport } from './routes/r.templates.$name'
+import { Route as TemplatesSlugSplatRouteImport } from './routes/templates.$slug.$'
 
 const SiteRoute = SiteRouteImport.update({
   id: '/_site',
@@ -141,6 +144,11 @@ const SiteSignInRoute = SiteSignInRouteImport.update({
 const SiteSponsorRoute = SiteSponsorRouteImport.update({
   id: '/sponsor',
   path: '/sponsor',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteTemplatesRoute = SiteTemplatesRouteImport.update({
+  id: '/templates',
+  path: '/templates',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteTermsRoute = SiteTermsRouteImport.update({
@@ -245,6 +253,16 @@ const RMotionNameRoute = RMotionNameRouteImport.update({
   path: '/r/motion/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RTemplatesNameRoute = RTemplatesNameRouteImport.update({
+  id: '/r/templates/$name',
+  path: '/r/templates/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TemplatesSlugSplatRoute = TemplatesSlugSplatRouteImport.update({
+  id: '/templates/$slug/$',
+  path: '/templates/$slug/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
@@ -265,6 +283,7 @@ export interface FileRoutesByFullPath {
   '/refunds': typeof SiteRefundsRoute
   '/sign-in': typeof SiteSignInRoute
   '/sponsor': typeof SiteSponsorRoute
+  '/templates': typeof SiteTemplatesRoute
   '/terms': typeof SiteTermsRoute
   '/transitions': typeof SiteTransitionsRoute
   '/api/api-key': typeof ApiApiKeyRoute
@@ -284,6 +303,8 @@ export interface FileRoutesByFullPath {
   '/api/webhooks/dodo': typeof ApiWebhooksDodoRoute
   '/llms.md/docs/$': typeof LlmsDotmdDocsSplatRoute
   '/r/motion/$name': typeof RMotionNameRoute
+  '/r/templates/$name': typeof RTemplatesNameRoute
+  '/templates/$slug/$': typeof TemplatesSlugSplatRoute
   '/blog/': typeof SiteBlogIndexRoute
 }
 export interface FileRoutesByTo {
@@ -304,6 +325,7 @@ export interface FileRoutesByTo {
   '/refunds': typeof SiteRefundsRoute
   '/sign-in': typeof SiteSignInRoute
   '/sponsor': typeof SiteSponsorRoute
+  '/templates': typeof SiteTemplatesRoute
   '/terms': typeof SiteTermsRoute
   '/transitions': typeof SiteTransitionsRoute
   '/api/api-key': typeof ApiApiKeyRoute
@@ -324,6 +346,8 @@ export interface FileRoutesByTo {
   '/api/webhooks/dodo': typeof ApiWebhooksDodoRoute
   '/llms.md/docs/$': typeof LlmsDotmdDocsSplatRoute
   '/r/motion/$name': typeof RMotionNameRoute
+  '/r/templates/$name': typeof RTemplatesNameRoute
+  '/templates/$slug/$': typeof TemplatesSlugSplatRoute
   '/blog': typeof SiteBlogIndexRoute
 }
 export interface FileRoutesById {
@@ -346,6 +370,7 @@ export interface FileRoutesById {
   '/_site/refunds': typeof SiteRefundsRoute
   '/_site/sign-in': typeof SiteSignInRoute
   '/_site/sponsor': typeof SiteSponsorRoute
+  '/_site/templates': typeof SiteTemplatesRoute
   '/_site/terms': typeof SiteTermsRoute
   '/_site/transitions': typeof SiteTransitionsRoute
   '/api/api-key': typeof ApiApiKeyRoute
@@ -366,6 +391,8 @@ export interface FileRoutesById {
   '/api/webhooks/dodo': typeof ApiWebhooksDodoRoute
   '/llms.md/docs/$': typeof LlmsDotmdDocsSplatRoute
   '/r/motion/$name': typeof RMotionNameRoute
+  '/r/templates/$name': typeof RTemplatesNameRoute
+  '/templates/$slug/$': typeof TemplatesSlugSplatRoute
   '/_site/blog/': typeof SiteBlogIndexRoute
 }
 export interface FileRouteTypes {
@@ -389,6 +416,7 @@ export interface FileRouteTypes {
     | '/refunds'
     | '/sign-in'
     | '/sponsor'
+    | '/templates'
     | '/terms'
     | '/transitions'
     | '/api/api-key'
@@ -408,6 +436,8 @@ export interface FileRouteTypes {
     | '/api/webhooks/dodo'
     | '/llms.md/docs/$'
     | '/r/motion/$name'
+    | '/r/templates/$name'
+    | '/templates/$slug/$'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -428,6 +458,7 @@ export interface FileRouteTypes {
     | '/refunds'
     | '/sign-in'
     | '/sponsor'
+    | '/templates'
     | '/terms'
     | '/transitions'
     | '/api/api-key'
@@ -448,6 +479,8 @@ export interface FileRouteTypes {
     | '/api/webhooks/dodo'
     | '/llms.md/docs/$'
     | '/r/motion/$name'
+    | '/r/templates/$name'
+    | '/templates/$slug/$'
     | '/blog'
   id:
     | '__root__'
@@ -469,6 +502,7 @@ export interface FileRouteTypes {
     | '/_site/refunds'
     | '/_site/sign-in'
     | '/_site/sponsor'
+    | '/_site/templates'
     | '/_site/terms'
     | '/_site/transitions'
     | '/api/api-key'
@@ -489,6 +523,8 @@ export interface FileRouteTypes {
     | '/api/webhooks/dodo'
     | '/llms.md/docs/$'
     | '/r/motion/$name'
+    | '/r/templates/$name'
+    | '/templates/$slug/$'
     | '/_site/blog/'
   fileRoutesById: FileRoutesById
 }
@@ -516,6 +552,8 @@ export interface RootRouteChildren {
   ApiWebhooksDodoRoute: typeof ApiWebhooksDodoRoute
   LlmsDotmdDocsSplatRoute: typeof LlmsDotmdDocsSplatRoute
   RMotionNameRoute: typeof RMotionNameRoute
+  RTemplatesNameRoute: typeof RTemplatesNameRoute
+  TemplatesSlugSplatRoute: typeof TemplatesSlugSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -651,6 +689,13 @@ declare module '@tanstack/react-router' {
       path: '/sponsor'
       fullPath: '/sponsor'
       preLoaderRoute: typeof SiteSponsorRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/templates': {
+      id: '/_site/templates'
+      path: '/templates'
+      fullPath: '/templates'
+      preLoaderRoute: typeof SiteTemplatesRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/terms': {
@@ -793,6 +838,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RMotionNameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/r/templates/$name': {
+      id: '/r/templates/$name'
+      path: '/r/templates/$name'
+      fullPath: '/r/templates/$name'
+      preLoaderRoute: typeof RTemplatesNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/templates/$slug/$': {
+      id: '/templates/$slug/$'
+      path: '/templates/$slug/$'
+      fullPath: '/templates/$slug/$'
+      preLoaderRoute: typeof TemplatesSlugSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -806,6 +865,7 @@ interface SiteRouteChildren {
   SiteRefundsRoute: typeof SiteRefundsRoute
   SiteSignInRoute: typeof SiteSignInRoute
   SiteSponsorRoute: typeof SiteSponsorRoute
+  SiteTemplatesRoute: typeof SiteTemplatesRoute
   SiteTermsRoute: typeof SiteTermsRoute
   SiteTransitionsRoute: typeof SiteTransitionsRoute
   SiteIndexRoute: typeof SiteIndexRoute
@@ -825,6 +885,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteRefundsRoute: SiteRefundsRoute,
   SiteSignInRoute: SiteSignInRoute,
   SiteSponsorRoute: SiteSponsorRoute,
+  SiteTemplatesRoute: SiteTemplatesRoute,
   SiteTermsRoute: SiteTermsRoute,
   SiteTransitionsRoute: SiteTransitionsRoute,
   SiteIndexRoute: SiteIndexRoute,
@@ -862,6 +923,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiWebhooksDodoRoute: ApiWebhooksDodoRoute,
   LlmsDotmdDocsSplatRoute: LlmsDotmdDocsSplatRoute,
   RMotionNameRoute: RMotionNameRoute,
+  RTemplatesNameRoute: RTemplatesNameRoute,
+  TemplatesSlugSplatRoute: TemplatesSlugSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

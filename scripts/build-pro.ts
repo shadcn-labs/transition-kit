@@ -11,6 +11,8 @@ interface ProSource {
   name: string;
   title: string;
   description: string;
+  /** Setup steps the shadcn CLI prints after installing the item. */
+  docs?: string;
   files: string[];
   css?: string;
 }
@@ -51,13 +53,23 @@ const packageName = (specifier: string) => {
   return PEER_PACKAGES.has(name) ? undefined : name;
 };
 
+const dirForGroup = (group?: string) =>
+  group === "motion" || group === "templates"
+    ? `components/${group}`
+    : "components/transitions";
+
+/** Templates keep their folder: registry/templates/<slug>/x → components/templates/<slug>/x. */
+const inTemplates = (file: string) =>
+  path.posix.relative("registry/templates", file);
+
 const coreUrl = `${FALLBACK_SITE_ORIGIN}/r/ui-transition.json`;
 
 for (const item of sources) {
   const motion = item.name.startsWith("motion/");
-  const targetDir = motion ? "components/motion" : "components/transitions";
+  const template = item.name.startsWith("templates/");
+  const targetDir = dirForGroup(item.name.split("/")[0]);
   const packages = new Set<string>();
-  const registry = new Set<string>(motion ? [] : [coreUrl]);
+  const registry = new Set<string>(motion || template ? [] : [coreUrl]);
   const files = item.files.map((file) => {
     const content = read(file).replace(
       IMPORT_SPECIFIER,
@@ -72,9 +84,23 @@ for (const item of sources) {
         if (!specifier.startsWith("@/registry/")) {
           return match;
         }
+        if (specifier.startsWith(`@/registry/${item.name}/`)) {
+          const source = specifier.slice("@/".length);
+          if (
+            !item.files.some((own) => own.replace(/\.tsx?$/u, "") === source)
+          ) {
+            throw new Error(
+              `build-pro: ${file} imports ${specifier}, which ${item.name} doesn't ship`
+            );
+          }
+          return `${prefix}${quote}@/${targetDir}/${inTemplates(source)}${quote}`;
+        }
         const basename = path.basename(specifier);
         const group = specifier.split("/").at(2);
-        const proName = group === "motion" ? `motion/${basename}` : basename;
+        const proName =
+          group === "motion" || group === "templates"
+            ? `${group}/${basename}`
+            : basename;
         if (proNames.has(proName) && proName !== item.name) {
           registry.add(`@transition-kit/${proName}`);
         } else if (!proNames.has(proName)) {
@@ -86,24 +112,26 @@ for (const item of sources) {
           }
           registry.add(`${FALLBACK_SITE_ORIGIN}/r/${owner.name}.json`);
         }
-        const dir =
-          group === "motion" ? "components/motion" : "components/transitions";
-        return `${prefix}${quote}@/${dir}/${basename}${quote}`;
+        return `${prefix}${quote}@/${dirForGroup(group)}/${basename}${quote}`;
       }
     );
     return {
-      content,
+      // Template photos live on the docs site, so an installed page shows them right away.
+      content: template
+        ? content.replaceAll('"/images/', `"${FALLBACK_SITE_ORIGIN}/images/`)
+        : content,
       path: file,
-      target: `${targetDir}/${path.basename(file)}`,
+      target: `${targetDir}/${template ? inTemplates(file) : path.basename(file)}`,
       type: "registry:component",
     };
   });
   const built = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
-    categories: [motion ? "motion" : "ui"],
+    categories: [motion || template ? item.name.split("/")[0] : "ui"],
     ...(item.css && { css: toCssObject(parse(read(item.css)), item.css) }),
     ...(packages.size > 0 && { dependencies: [...packages].toSorted() }),
     description: item.description,
+    ...(item.docs && { docs: item.docs }),
     files,
     name: item.name,
     registryDependencies: [...registry],

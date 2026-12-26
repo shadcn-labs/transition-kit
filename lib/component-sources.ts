@@ -60,7 +60,8 @@ export const toInstalledImports = (code: string) =>
       /@\/registry\/(?:theme|page|ui)\//g,
       "@/components/transitions/"
     )
-    .replaceAll("@/registry/motion/", "@/components/motion/");
+    .replaceAll("@/registry/motion/", "@/components/motion/")
+    .replaceAll("@/registry/templates/", "@/components/templates/");
 
 export const componentSourceKey = ({
   name,

@@ -29,6 +29,7 @@ const lookUpPayment = createServerFn({ method: "GET" })
     }): Promise<{
       state: PaymentState;
       email?: string;
+      template?: string;
     }> => {
       if (!paymentId) {
         return { state: "none" };
@@ -41,9 +42,10 @@ const lookUpPayment = createServerFn({ method: "GET" })
         if (!payment) {
           return { state: "unknown" };
         }
-        return payment.succeeded
-          ? { email: payment.email, state: "paid" }
-          : { state: "pending" };
+        const { email, succeeded, template } = payment;
+        return succeeded
+          ? { email, state: "paid", template }
+          : { state: "pending", template };
       } catch {
         return { state: "unavailable" };
       }
@@ -74,15 +76,24 @@ const MESSAGES: Record<PaymentState, { title: string; body: string }> = {
 };
 
 const CheckoutReturnPage = () => {
-  const { state, email } = useLoaderData({ from: "/_site/checkout/return" });
+  const { state, email, template } = useLoaderData({
+    from: "/_site/checkout/return",
+  });
   const { account } = useAccount();
-  const pro = Boolean(account?.pro);
+  const pro = Boolean(account?.pro) && !template;
+  const paidMessage =
+    template && state === "paid"
+      ? {
+          body: "Payment received. Sign in with the email you paid with to get your API key and install command.",
+          title: `${template} is yours.`,
+        }
+      : MESSAGES[state];
   const message = pro
     ? {
         body: "Your account has active Pro access. Create your API key to start installing.",
         title: "You're in. Let's make it move.",
       }
-    : MESSAGES[state];
+    : paidMessage;
   const retry = state === "pending" || state === "unavailable";
 
   return (

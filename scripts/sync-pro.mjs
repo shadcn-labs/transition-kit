@@ -45,7 +45,10 @@ const writeIndex = async (demos) => {
 };
 
 const writeCatalog = async (items) => {
-  const entries = items.map((item) => ({
+  const components = items.filter(
+    (item) => !item.name.startsWith("templates/")
+  );
+  const entries = components.map((item) => ({
     description: item.description ?? "",
     name: item.name,
     title: item.title ?? item.name,
@@ -115,7 +118,7 @@ const download = async () => {
   const proNames = new Set(items.map((item) => item.name));
   const toLocalImports = (source) =>
     source.replaceAll(
-      /@\/registry\/(?<group>ui|motion)\/(?<slug>[\w-]+)/gu,
+      /@\/registry\/(?<group>ui|motion|templates)\/(?<slug>[\w-]+)/gu,
       (match, group, slug) =>
         proNames.has(group === "ui" ? slug : `${group}/${slug}`)
           ? `@/registry/pro/${group}/${slug}`

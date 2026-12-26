@@ -19,7 +19,7 @@ const LicensePage = () => (
   <LegalPage
     path={ROUTES.LICENSE}
     title="License"
-    updated={PRO_SALES_OPEN ? "Dec 19, 2026" : "Dec 17, 2026"}
+    updated={PRO_SALES_OPEN ? "Dec 25, 2026" : "Dec 17, 2026"}
     intro={
       <p>
         The {SITE.NAME} component library is open source under the MIT License.
@@ -67,6 +67,14 @@ const LicensePage = () => (
               key outside your license.
             </li>
           </ul>
+        </LegalSection>
+        <LegalSection title="Paid templates (commercial)">
+          <p>
+            Paid templates are sold one at a time and aren&apos;t part of any
+            Pro plan. Each purchase is for one person, who can use and modify
+            the template in personal, commercial and client projects, with the
+            same limits on resharing the source as Pro.
+          </p>
         </LegalSection>
         <LegalSection title="Seats and access">
           <ul>

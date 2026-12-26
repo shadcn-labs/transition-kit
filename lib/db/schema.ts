@@ -116,7 +116,9 @@ export const billingEntitlement = sqliteTable(
     email: text("email").notNull(),
     eventAt: integer("event_at").notNull(),
     expiresAt: integer("expires_at"),
-    kind: text("kind", { enum: ["subscription", "lifetime"] }).notNull(),
+    kind: text("kind", {
+      enum: ["subscription", "lifetime", "template"],
+    }).notNull(),
     productId: text("product_id").notNull(),
     refundedAt: integer("refunded_at"),
     seats: integer("seats"),

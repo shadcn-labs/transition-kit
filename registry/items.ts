@@ -10,12 +10,15 @@
  * - core: the React 19.3 <ViewTransition> wrapper for theme or page transitions.
  * - style: one CSS file (registry/<group>/styles/<slug>.css), merged into the
  *   user's global CSS by the shadcn CLI. Depends on the group's core.
- * - component: a Motion component, or a theme control built on the theme core.
+ * - component: a Motion component, a theme control built on the theme core, or
+ *   a multi-page site (`templates/<slug>`, previewed at /templates/<slug>).
  */
-export type ItemGroup = "theme" | "page" | "ui" | "motion";
+export type ItemGroup = "theme" | "page" | "ui" | "motion" | "templates";
 export type ItemKind = "core" | "style" | "component";
 
 export interface ItemSource {
+  /** Setup steps the shadcn CLI prints after installing the item. */
+  docs?: string;
   /**
    * Public install name. Components use `motion/<slug>`, cores and theme
    * controls the bare slug (`theme-toggle-button`); styles keep their group (`theme/circle-reveal`).
@@ -102,7 +105,169 @@ const motionComponent = (
   title,
 });
 
+const template = (
+  slug: string,
+  title: string,
+  description: string,
+  files: string[],
+  docs: string
+): ItemSource => ({
+  description,
+  docs,
+  files: files.map((file) => `registry/templates/${slug}/${file}`),
+  group: "templates",
+  isNew: true,
+  kind: "component",
+  name: `templates/${slug}`,
+  title,
+});
+
 export const items: ItemSource[] = [
+  template(
+    "portfolio",
+    "Portfolio",
+    "A photographer's portfolio with home, work, series, about and contact pages. A live tide swallows each series and washes over the screen between pages, work is pinned to a chart you drag across, and visitors book a morning from a tide calendar.",
+    [
+      "layout.tsx",
+      "home.tsx",
+      "work.tsx",
+      "series.tsx",
+      "about.tsx",
+      "contact.tsx",
+      "scene.tsx",
+      "chart.tsx",
+      "day.tsx",
+      "calendar.tsx",
+      "footer.tsx",
+      "photo.tsx",
+      "tide.tsx",
+      "data.ts",
+    ],
+    `Add a route for each page, all inside one layout:
+
+- layout: <PortfolioLayout link={Link}>{children}</PortfolioLayout> from layout.tsx
+- /: <PortfolioHome /> from home.tsx
+- /work: <PortfolioWork /> from work.tsx
+- /work/[slug]: <PortfolioSeries slug={slug} /> from series.tsx
+- /about: <PortfolioAbout /> from about.tsx
+- /contact: <PortfolioContact /> from contact.tsx
+
+Link is your router's link and receives href: pass next/link as it is, or wrap a router that uses "to". Set basePath when the site doesn't live at /. Your photos and copy go in data.ts.`
+  ),
+  template(
+    "dev-portfolio",
+    "Dev Portfolio",
+    "A developer's portfolio with home, projects, project and gallery pages. A year of commits stands up into a city you can turn, each project is told as a git history that draws itself as you scroll, and visitors write over the last line of the page.",
+    [
+      "layout.tsx",
+      "home.tsx",
+      "projects.tsx",
+      "project.tsx",
+      "gallery.tsx",
+      "city.tsx",
+      "history.tsx",
+      "wall.tsx",
+      "sweep.tsx",
+      "card.tsx",
+      "cover.tsx",
+      "icons.tsx",
+      "data.ts",
+    ],
+    `Add a route for each page, all inside one layout:
+
+- layout: <DevLayout link={Link}>{children}</DevLayout> from layout.tsx
+- /: <DevHome /> from home.tsx
+- /projects: <DevProjects /> from projects.tsx
+- /projects/[slug]: <DevProject slug={slug} /> from project.tsx
+- /gallery: <DevGallery /> from gallery.tsx
+
+Wrap your app in <ThemeTransitionProvider> for the theme button. Link is your router's link and receives href: pass next/link as it is, or wrap a router that uses "to". Set basePath when the site doesn't live at /. Your projects, jobs and contributions go in data.ts.`
+  ),
+  template(
+    "linework",
+    "Linework",
+    "A quiet developer portfolio laid out on thin lines, with home, work, project and notes pages. A contribution graph you can read day by day, projects that play on hover, case studies with before and after numbers, and notes that open in place.",
+    [
+      "layout.tsx",
+      "home.tsx",
+      "work.tsx",
+      "project.tsx",
+      "notes.tsx",
+      "graph.tsx",
+      "card.tsx",
+      "cover.tsx",
+      "icons.tsx",
+      "data.ts",
+    ],
+    `Add a route for each page, all inside one layout:
+
+- layout: <LineLayout link={Link}>{children}</LineLayout> from layout.tsx
+- /: <LineHome /> from home.tsx
+- /work: <LineWork /> from work.tsx
+- /work/[slug]: <LineProject slug={slug} /> from project.tsx
+- /notes: <LineNotes /> from notes.tsx
+
+Wrap your app in <ThemeTransitionProvider> for the theme button. Link is your router's link and receives href: pass next/link as it is, or wrap a router that uses "to". Set basePath when the site doesn't live at /. Your projects, jobs and notes go in data.ts.`
+  ),
+  template(
+    "architecture-studio",
+    "Architecture Studio",
+    "An architecture studio's site with home, projects, project, studio, services and contact pages. Photos begin as ink drawings, plans tilt up into models and come apart as you scroll, and visitors move the sun, estimate a build and sketch their own rooms.",
+    [
+      "layout.tsx",
+      "home.tsx",
+      "projects.tsx",
+      "project.tsx",
+      "studio.tsx",
+      "services.tsx",
+      "contact.tsx",
+      "service-list.tsx",
+      "sun.tsx",
+      "model.tsx",
+      "drawing.tsx",
+      "data.ts",
+    ],
+    `Add a route for each page, all inside one layout:
+
+- layout: <StudioLayout link={Link}>{children}</StudioLayout> from layout.tsx
+- /: <ArchitectureHome /> from home.tsx
+- /projects: <ArchitectureProjects /> from projects.tsx
+- /projects/[id]: <ArchitectureProject id={id} /> from project.tsx
+- /studio: <ArchitectureOffice /> from studio.tsx
+- /services: <ArchitectureServices /> from services.tsx
+- /contact: <ArchitectureContact /> from contact.tsx
+
+Link is your router's link and receives href: pass next/link as it is, or wrap a router that uses "to". Set basePath when the site doesn't live at /. Your projects, team and rates go in data.ts.`
+  ),
+  template(
+    "front-page",
+    "Front Page",
+    "A designer's portfolio printed as a newspaper, with home, work, story, about and contact pages. A press rolls across the page and prints it, photos turn from dots to colour, and visitors cut out stories, unfold them, solve a crossword and write a small ad.",
+    [
+      "layout.tsx",
+      "home.tsx",
+      "work.tsx",
+      "story.tsx",
+      "about.tsx",
+      "contact.tsx",
+      "type.tsx",
+      "halftone.tsx",
+      "leaf.tsx",
+      "crossword.tsx",
+      "fold.tsx",
+      "data.ts",
+    ],
+    `Add a route for each page, all inside one layout:
+
+- layout: <PaperLayout link={Link}>{children}</PaperLayout> from layout.tsx
+- /: <PaperHome /> from home.tsx
+- /work: <PaperWork /> from work.tsx
+- /work/[id]: <PaperStory id={id} /> from story.tsx
+- /about: <PaperAbout /> from about.tsx
+- /contact: <PaperContact /> from contact.tsx
+
+Link is your router's link and receives href: pass next/link as it is, or wrap a router that uses "to". Set basePath when the site doesn't live at /. Your name, stories, crossword and notices go in data.ts.`
+  ),
   {
     css: [
       "registry/theme/theme-transition.css",

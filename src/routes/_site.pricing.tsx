@@ -42,7 +42,7 @@ import { createPageMetadata } from "@/seo/metadata";
 const [ANNUAL, LIFETIME] = PLANS;
 
 const FREE_COMPONENTS = items.filter(
-  (item) => item.kind === "component"
+  (item) => item.kind === "component" && item.group !== "templates"
 ).length;
 const countStyles = (group: "theme" | "page") =>
   items.filter((item) => item.kind === "style" && item.group === group).length;
@@ -68,6 +68,11 @@ const FAQ = [
     answer:
       "Pro if you have one project in sight. Lifetime if you'll build more than one. Lifetime costs less than two years of Pro and includes every Pro component we add, with nothing to renew. If you cancel Pro, you keep what you installed but can't install anything new.",
     question: "Pro or Lifetime?",
+  },
+  {
+    answer:
+      "You don't need a plan for them. Every template on the Templates page is free to install.",
+    question: "Are templates included?",
   },
   {
     answer: `A seat is a person. Team is ${formatUsd(TEAM.seatPrice)} a seat, ${TEAM.minSeats} to ${TEAM.maxSeats} seats, paid once. Everyone shares one team API key, usually stored in CI or your env. Over ${TEAM.maxSeats} people? Email us and we'll quote it.`,

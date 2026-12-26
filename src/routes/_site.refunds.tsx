@@ -21,7 +21,7 @@ const RefundsPage = () => (
   <LegalPage
     path={ROUTES.REFUNDS}
     title="Refund Policy"
-    updated="Dec 19, 2026"
+    updated="Dec 25, 2026"
     intro={
       <p>
         transition-kit Pro is sold by {SITE.AUTHOR.NAME}, with Dodo Payments as
@@ -59,6 +59,12 @@ const RefundsPage = () => (
       <p>
         One-time purchases are final, whether or not you&apos;ve installed any
         Pro source. This includes unused Team seats.
+      </p>
+    </LegalSection>
+    <LegalSection title="Paid templates (one-time)">
+      <p>
+        Template purchases are final too. Every template has a full live
+        preview, so try it before you buy.
       </p>
     </LegalSection>
     <LegalSection title="Billing mistakes">

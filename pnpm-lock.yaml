@@ -11,12 +11,21 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/doto':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/geist':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource-variable/newsreader':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/geist-mono':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/unifrakturmaguntia':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@mdx-js/mdx':
         specifier: ^3.1.1
         version: 3.1.1
@@ -56,6 +65,9 @@ importers:
       jotai:
         specifier: ^2.19.1
         version: 2.20.3(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.3.0)(react@19.3.0)
+      lenis:
+        specifier: ^1.3.32
+        version: 1.3.32(react@19.3.0)
       lru-cache:
         specifier: ^11.3.5
         version: 11.5.3
@@ -915,11 +927,20 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
+  '@fontsource-variable/doto@6.0.0':
+    resolution: {integrity: sha512-6cYKfO/441DDS3zZAAXf97EJNVHLmF4cep2quULeszYANFgg0OWgZ4j4QFO1x4AI6bxNT4SowFIYXO0NYlgCTg==}
+
   '@fontsource-variable/geist@5.3.0':
     resolution: {integrity: sha512-j0m+vLQuG5XAYoHtGCVu0spvlGreR3EzpECUVzkFmI1mTVnAO38l/NEPDCFgZ177JxzYJCLSmTQibIiYPilGrA==}
 
+  '@fontsource-variable/newsreader@6.0.0':
+    resolution: {integrity: sha512-53a46pzbL3PY1V5Rnt/XktWfhitOuTCPwz/4nK8LOdGt5F+D1ttG3a9mA77YkqdTWnjiG6sYWvDFhYzJQTkVYw==}
+
   '@fontsource/geist-mono@5.3.0':
     resolution: {integrity: sha512-UtJ1BBBCVpMYdIcW7nEB45UAoAw5M53ZXs2t0ciPW+IokuAAIc56M8+kW5tXbRJCTpDw4XTtU7proT6NdQAHTg==}
+
+  '@fontsource/unifrakturmaguntia@6.0.0':
+    resolution: {integrity: sha512-YL06pWoKLsjr/WVX/JuGfh4JpTxkVWLwDHt38tiHQD96AG/q5k+sycuR3Udwhi+iWkcPKD8w8i7o3ObVk33yKw==}
 
   '@fumari/image-size@0.1.1':
     resolution: {integrity: sha512-iaiV2wyzJ4mW358NX4CX3yGit+WjKYzpaQ+rldK9BjL/5jFpeV6ruWnZVq7MEyMn3Gd0DLi8g/79NZAAQaGscw==}
@@ -4032,6 +4053,20 @@ packages:
     resolution: {integrity: sha512-aKEwhQzGbLMkZu5vrFYKJzLvLVblWATYITmN7Ak4qRCDPCoFJhmeJZFuYf3nTXuqG9xTBE+J8xaAEPL2tpuWyw==}
     hasBin: true
 
+  lenis@1.3.32:
+    resolution: {integrity: sha512-tDXuM5pj4RvZ3XIqp112ysB0k81Kzbv6I99vfk8QuDTTp2PEZ/3nZRRmYPPHCdvsTo4sgeU9O2gk2xazlTjDig==}
+    peerDependencies:
+      '@nuxt/kit': '>=3.0.0'
+      react: '>=17.0.0'
+      vue: '>=3.0.0'
+    peerDependenciesMeta:
+      '@nuxt/kit':
+        optional: true
+      react:
+        optional: true
+      vue:
+        optional: true
+
   lightningcss-android-arm64@1.32.0:
     resolution: {integrity: sha512-YK7/ClTt4kAK0vo6w3X+Pnm0D2cf2vPHbhOXdoNti1Ga0al1P4TBZhwjATvjNwLEBCnKvjJc2jQgHXH0NEwlAg==}
     engines: {node: '>= 12.0.0'}
@@ -6097,9 +6132,15 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
+  '@fontsource-variable/doto@6.0.0': {}
+
   '@fontsource-variable/geist@5.3.0': {}
 
+  '@fontsource-variable/newsreader@6.0.0': {}
+
   '@fontsource/geist-mono@5.3.0': {}
+
+  '@fontsource/unifrakturmaguntia@6.0.0': {}
 
   '@fumari/image-size@0.1.1': {}
 
@@ -8938,6 +8979,10 @@ snapshots:
       lefthook-openbsd-x64: 2.2.1
       lefthook-windows-arm64: 2.2.1
       lefthook-windows-x64: 2.2.1
+
+  lenis@1.3.32(react@19.3.0):
+    optionalDependencies:
+      react: 19.3.0
 
   lightningcss-android-arm64@1.32.0:
     optional: true

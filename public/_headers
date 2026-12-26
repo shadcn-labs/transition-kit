@@ -2,4 +2,5 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /images/*
+  Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
