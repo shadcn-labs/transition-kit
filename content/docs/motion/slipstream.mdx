@@ -1,0 +1,105 @@
+---
+title: "Slipstream"
+seoTitle: "Slipstream: Horizontal Scroll Section for React"
+description: "A horizontal scroll section where photos and text bend like cloth with the speed of the scroll, with a plucked thread that shows progress and jumps between stops. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+<ProPreview fill name="motion/slipstream" />
+
+## Installation
+
+<ProInstall name="motion/slipstream" title="Slipstream" />
+
+## Usage
+
+```tsx
+import {
+  Slipstream,
+  SlipstreamBlock,
+  SlipstreamImage,
+  SlipstreamPanel,
+  SlipstreamTitle,
+} from "@/components/motion/slipstream";
+```
+
+```tsx
+<Slipstream aria-label="A year with our customers">
+  <SlipstreamPanel label="2026" className="w-[60cqw]">
+    <SlipstreamTitle lines={["Four teams,", "one very", "full year"]} />
+  </SlipstreamPanel>
+  <SlipstreamPanel label="Bar Lumen">
+    <div className="flex items-center gap-14">
+      <SlipstreamImage src="/theo.webp" alt="Theo Marsh of Bar Lumen" />
+      <SlipstreamBlock className="w-80 text-2xl">
+        Now I sit down and eat with my guests.
+      </SlipstreamBlock>
+    </div>
+  </SlipstreamPanel>
+</Slipstream>
+```
+
+Use it for customer stories, a year in review, a timeline or selected work. Panels are as wide as their content, so give one a width like `w-[60cqw]` when it should fill part of the screen. `cqw` and `cqh` are measured from the section.
+
+Lay out each panel however you like. Anything inside a `SlipstreamBlock`, `SlipstreamTitle` or `SlipstreamImage` bends, and everything else stays flat. Keep blocks small: a block bends as one flat piece, so several short ones follow the curve better than a tall one. Don't put one inside another.
+
+Visitors can scroll, swipe or drag sideways, or use the thread. The text stays real text, so links and buttons work as usual.
+
+The section pins with `position: sticky`, so none of its parents can have `overflow: hidden`; use `overflow: clip` instead. The background is your `background` colour, so it works in light and dark themes.
+
+Photos are drawn with a small WebGL shader and no extra library. Without WebGL, or when an image's server sends no CORS headers, the plain image is shown and bends like a block. With reduced motion nothing pins or bends: the strip scrolls sideways on its own.
+
+### Inside a scrolling element
+
+Pass the scrolling element as `container`, give it `position: relative`, and set `--slipstream-height` to its height.
+
+```tsx
+const scroller = useRef<HTMLDivElement>(null);
+
+<div ref={scroller} className="relative h-136 overflow-y-auto">
+  <Slipstream container={scroller} className="[--slipstream-height:34rem]">
+    ...
+  </Slipstream>
+</div>;
+```
+
+## API Reference
+
+### Slipstream
+
+| Prop        | Type                             | Default | Description                                         |
+| ----------- | -------------------------------- | ------- | --------------------------------------------------- |
+| `bend`      | `number`                         | `1`     | How strongly speed bends the strip. `0` is flat.    |
+| `pace`      | `number`                         | `1`     | Pixels of scrolling for each pixel the strip moves. |
+| `container` | `RefObject<HTMLElement \| null>` | -       | The scrolling element, when it isn't the page.      |
+
+All other props are passed to the root `section`. Give it an `aria-label`.
+
+### SlipstreamPanel
+
+| Prop    | Type     | Default | Description                                                         |
+| ------- | -------- | ------- | ------------------------------------------------------------------- |
+| `label` | `string` | -       | Adds a stop to the thread. Panels must be direct children for this. |
+
+### SlipstreamTitle
+
+| Prop    | Type                          | Default | Description                                      |
+| ------- | ----------------------------- | ------- | ------------------------------------------------ |
+| `lines` | `ReactNode[]`                 | -       | Heading lines, each bent on its own.             |
+| `as`    | `"h1" \| "h2" \| "h3" \| "p"` | `"h2"`  | The element to render.                           |
+| `drift` | `number`                      | `0`     | Slides ahead of the strip, or behind it below 0. |
+
+### SlipstreamBlock
+
+| Prop    | Type     | Default | Description                                                 |
+| ------- | -------- | ------- | ----------------------------------------------------------- |
+| `drift` | `number` | `0`     | Slides ahead of the strip, or behind it below 0. Try `0.1`. |
+
+### SlipstreamImage
+
+| Prop    | Type     | Default | Description                                      |
+| ------- | -------- | ------- | ------------------------------------------------ |
+| `src`   | `string` | -       | The image URL.                                   |
+| `alt`   | `string` | -       | Describes the image for screen readers.          |
+| `drift` | `number` | `0`     | Slides ahead of the strip, or behind it below 0. |
+
+Size it with `className`; the default is `aspect-4/5 h-[56cqh]`.

@@ -47,6 +47,19 @@ export const SCENES = {
     width: 420,
   },
   "cloth-trail": scrolled(0, 0.62, 1.2, 6),
+  "courier-route": {
+    css: "#stage > * { width: 560px; }",
+    fade: true,
+    poster: 1.6,
+    rest: [0.5, 0.97],
+    seconds: 5.5,
+    steps: [
+      ...press(0.2, 'button[role="radio"]:has-text("Express")'),
+      { at: 1.2, for: 0.5, to: "rest" },
+    ],
+    warmUp: 5,
+    width: 620,
+  },
   "customer-stories": {
     css: `${top} #stage > * { padding: 20px 24px 0; }`,
     poster: 0,
@@ -68,6 +81,7 @@ export const SCENES = {
   },
   "domino-run": { ...scrolled(0, 1, 1.25, 6), quality: 30 },
   "light-table": { orbit: [0.2, 0.13], poster: 0, width: 600 },
+  "logo-stamps": scrolled(0, 1, 1.7, 6),
   "map-fold": {
     poster: 1,
     rest: [0.88, 0.5],
@@ -203,6 +217,7 @@ export const SCENES = {
     warmUp: 7.5,
     width: 600,
   },
+  slipstream: { ...scrolled(0, 1, 1.4, 6), quality: 30 },
   "snowed-in": {
     css: "#stage > * { width: 540px; }",
     poster: 0,
@@ -214,6 +229,19 @@ export const SCENES = {
     ],
     warmUpClick: 'button:has-text("Day")',
     width: 720,
+  },
+  "spec-scan": {
+    css: "#stage > * { width: 772px; max-width: none; }",
+    fade: true,
+    poster: 1.7,
+    rest: [0.5, 0.97],
+    seconds: 6,
+    steps: [
+      { at: 2.9, for: 0.4, to: '[data-slot="spec-scan-item"] >> nth=1' },
+      { at: 4.3, for: 0.4, to: '[data-slot="spec-scan-item"] >> nth=3' },
+    ],
+    warmUp: 0.1,
+    width: 820,
   },
   "traffic-globe": {
     css: "#stage > * { width: 590px; }",
@@ -229,4 +257,5 @@ export const SCENES = {
     width: 640,
   },
   "warp-grid": { held: true, orbit: [0.28, 0.24], poster: 0, width: 640 },
+  "work-spiral": { ...scrolled(0, 1, 0, 6), quality: 30 },
 };

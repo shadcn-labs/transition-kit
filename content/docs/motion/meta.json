@@ -8,12 +8,14 @@
     "attachments",
     "button-3d",
     "cloth-trail",
+    "courier-route",
     "customer-stories",
     "depth-field",
     "domino-run",
     "elastic-slider",
     "hold-button",
     "light-table",
+    "logo-stamps",
     "map-fold",
     "melt-text",
     "morphing-popover",
@@ -28,9 +30,12 @@
     "rip-open",
     "search-modal",
     "select",
+    "slipstream",
     "snowed-in",
+    "spec-scan",
     "symbiote-text",
     "traffic-globe",
-    "warp-grid"
+    "warp-grid",
+    "work-spiral"
   ]
 }
