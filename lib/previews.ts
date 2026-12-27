@@ -7,10 +7,12 @@ const RECORDED = new Set([
   "archive-flight",
   "attachments",
   "cloth-trail",
+  "courier-route",
   "customer-stories",
   "depth-field",
   "domino-run",
   "light-table",
+  "logo-stamps",
   "map-fold",
   "morphing-popover",
   "nightfall",
@@ -22,9 +24,12 @@ const RECORDED = new Set([
   "prompt-composer",
   "prompt-input",
   "rip-open",
+  "slipstream",
   "snowed-in",
+  "spec-scan",
   "traffic-globe",
   "warp-grid",
+  "work-spiral",
 ]);
 
 export const hasPreview = (name: string) =>

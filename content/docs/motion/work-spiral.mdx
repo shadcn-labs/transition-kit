@@ -1,0 +1,99 @@
+---
+title: "Work Spiral"
+seoTitle: "Work Spiral: 3D Scroll Services Section for React"
+description: "A pinned services section where curved photos of your work climb a 3D spiral around a giant inverting title, with copy, tags and an index that follow the scroll. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+<ProPreview fill name="motion/work-spiral" />
+
+## Installation
+
+<ProInstall name="motion/work-spiral" title="Work Spiral" />
+
+## Usage
+
+```tsx
+import { WorkSpiral } from "@/components/motion/work-spiral";
+```
+
+```tsx
+const services = [
+  {
+    title: "Houses",
+    description: "One-off homes, from first sketch to moving in.",
+    tags: ["New builds", "Extensions"],
+    images: [
+      {
+        src: "/work/casa-alba.webp",
+        alt: "White cubic house behind a lawn",
+        title: "Casa Alba",
+        href: "/work/casa-alba",
+      },
+    ],
+  },
+];
+
+<WorkSpiral items={services} aria-label="What we design" />;
+```
+
+Use it for the services or selected work on a studio, agency or portfolio site. Three to six services with two or three images each work best. Short titles of one or two words read best over the photos.
+
+Visitors can scroll, drag sideways, or use the index. Pressing a photo at the side brings it to the front, and pressing the front one follows its `href`.
+
+The section pins with `position: sticky`, so none of its parents can have `overflow: hidden`; use `overflow: clip` instead. The background is your `background` colour, so it works in light and dark themes.
+
+The photos are drawn with a small WebGL shader and no extra library. Images from another domain must be served with CORS headers, or their photos stay blank.
+
+Screen readers get every service with its copy and images. Focusing an image's link turns the spiral to it. With reduced motion, or in browsers without WebGL, the section becomes a plain list of services with a photo grid.
+
+### Inside a scrolling element
+
+Pass the scrolling element as `container`, give it `position: relative`, and set `--work-spiral-height` to its height.
+
+```tsx
+const scroller = useRef<HTMLDivElement>(null);
+
+<div ref={scroller} className="relative h-136 overflow-y-auto">
+  <WorkSpiral
+    items={services}
+    container={scroller}
+    className="[--work-spiral-height:34rem]"
+  />
+</div>;
+```
+
+## API Reference
+
+### WorkSpiral
+
+| Prop        | Type                             | Default | Description                                    |
+| ----------- | -------------------------------- | ------- | ---------------------------------------------- |
+| `items`     | `WorkSpiralItem[]`               | -       | The services, in order.                        |
+| `pace`      | `number`                         | `0.6`   | Screens of scrolling for each photo.           |
+| `ratio`     | `number`                         | `1.25`  | Width divided by height of every photo.        |
+| `radius`    | `number`                         | `10`    | Corner radius of the photos, in px.            |
+| `container` | `RefObject<HTMLElement \| null>` | -       | The scrolling element, when it isn't the page. |
+
+All other props are passed to the root `section`. Give it an `aria-label`.
+
+### WorkSpiralItem
+
+| Field         | Type                | Default | Description                          |
+| ------------- | ------------------- | ------- | ------------------------------------ |
+| `title`       | `string`            | -       | The giant title. Must be unique.     |
+| `description` | `ReactNode`         | -       | A sentence or two about the service. |
+| `tags`        | `string[]`          | -       | Small labels under the description.  |
+| `images`      | `WorkSpiralImage[]` | -       | Photos of the work, one or more.     |
+
+### WorkSpiralImage
+
+| Field   | Type     | Default | Description                                              |
+| ------- | -------- | ------- | -------------------------------------------------------- |
+| `src`   | `string` | -       | The image URL. Must be unique within a service.          |
+| `alt`   | `string` | -       | Describes the image for screen readers.                  |
+| `title` | `string` | -       | Shown beside the count while the photo is in front.      |
+| `href`  | `string` | -       | Where pressing the front photo leads, such as a project. |
+
+## Credits
+
+Inspired by [lainagency.com](https://lainagency.com/).

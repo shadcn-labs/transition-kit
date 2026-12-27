@@ -1,0 +1,136 @@
+---
+title: "Spec Scan"
+seoTitle: "Spec Scan: Halftone Product Specs with Callouts for React"
+description: "A product picture that prints itself in halftone dots behind a scan line, with spec callouts that lock on and a loupe that brings back the real photo. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { SpecScanDemo } from "@/examples/motion/spec-scan-demo";
+
+<ComponentPreview
+  name="motion/spec-scan"
+  src="examples/motion/spec-scan-demo.tsx"
+>
+  <SpecScanDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/spec-scan" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/spec-scan.tsx"
+  title="components/motion/spec-scan.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { SpecScan } from "@/components/motion/spec-scan";
+```
+
+```tsx
+const specs = [
+  { id: "roof", label: "Roof pitch", value: "24°", x: 0.55, y: 0.27 },
+  { id: "wall", label: "Garden wall", value: "9.6 m", x: 0.8, y: 0.72 },
+];
+
+<SpecScan
+  src="/house.webp"
+  alt="A timber house with a tilted roof"
+  aspect={3 / 2}
+  items={specs}
+/>;
+```
+
+`x` and `y` say where a spec sits on the picture, from 0 to 1. The picture is cropped to `aspect`, so set it to your photo's own shape to keep those positions exact.
+
+Pointing at a spec, or focusing it, opens the loupe. Pressing it keeps the loupe open; press again or hit Escape to close it. In a wide space the specs sit either side of the picture. In a narrow one they become a numbered list below it.
+
+Dots follow your `foreground` colour. On a dark theme they print the light parts of the photo, so it never looks like a negative. Photos with a clear subject work best, and transparent cutouts work too. Images from another domain must be served with CORS headers.
+
+With reduced motion the finished print is there from the start. Without WebGL 2 the photo is shown in greyscale, and the specs and loupe still work.
+
+### Accent colour
+
+Falling dots, the scan line and the loupe share one colour. Set `--spec-scan-accent` to change it.
+
+```tsx
+<SpecScan className="[--spec-scan-accent:var(--primary)]" {...props} />
+```
+
+### Driven by scroll
+
+Pass a motion value as `progress` and the scan follows it instead of playing by itself.
+
+```tsx
+const section = useRef<HTMLDivElement>(null);
+const { scrollYProgress } = useScroll({
+  target: section,
+  offset: ["start end", "center center"],
+});
+
+<div ref={section}>
+  <SpecScan progress={scrollYProgress} {...props} />
+</div>;
+```
+
+## API Reference
+
+### SpecScan
+
+| Prop            | Type                              | Default | Description                                                          |
+| --------------- | --------------------------------- | ------- | -------------------------------------------------------------------- |
+| `src`           | `string`                          | -       | The picture's URL.                                                   |
+| `alt`           | `string`                          | -       | Describes the picture for screen readers.                            |
+| `items`         | `SpecScanItem[]`                  | -       | The specs. Three to six work best.                                   |
+| `aspect`        | `number`                          | `0.8`   | The picture's shape, width over height.                              |
+| `progress`      | `MotionValue<number> \| number`   | -       | Drives the scan from 0 to 1. Without it, it plays once when in view. |
+| `duration`      | `number`                          | `2.8`   | Seconds the scan takes when it plays by itself.                      |
+| `dot`           | `number`                          | `4`     | Space between dots, in px.                                           |
+| `value`         | `string \| null`                  | -       | The id of the spec kept open, when controlled.                       |
+| `defaultValue`  | `string \| null`                  | `null`  | The spec kept open at first.                                         |
+| `onValueChange` | `(value: string \| null) => void` | -       | Called when a spec is pressed open or closed.                        |
+
+All other props are passed to the root `div`.
+
+### SpecScanItem
+
+| Field    | Type     | Default | Description                                           |
+| -------- | -------- | ------- | ----------------------------------------------------- |
+| `id`     | `string` | -       | A unique id.                                          |
+| `x`      | `number` | -       | 0 to 1 across the picture.                            |
+| `y`      | `number` | -       | 0 to 1 down the picture.                              |
+| `label`  | `string` | -       | What the spec is.                                     |
+| `value`  | `string` | -       | The spec itself. Its digits spin into place.          |
+| `radius` | `number` | `0.14`  | Size of the loupe, as a share of the picture's width. |

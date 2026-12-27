@@ -20,12 +20,15 @@ const INTERACTION_CATEGORIES: Record<string, string> = {
   "motion/depth-field": "Scroll",
   "motion/domino-run": "Scroll",
   "motion/light-table": "Drag",
+  "motion/logo-stamps": "Scroll",
   "motion/map-fold": "Drag",
   "motion/nightfall": "Scroll",
   "motion/page-fold": "Drag",
   "motion/parallax-carousel": "Drag",
   "motion/patch-bay": "Drag",
+  "motion/slipstream": "Scroll",
   "motion/warp-grid": "Drag",
+  "motion/work-spiral": "Scroll",
 };
 
 const COMPONENT_CATEGORIES: Record<string, string> = {
@@ -33,6 +36,7 @@ const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/app-directory": "Overlays",
   "motion/attachments": "Inputs",
   "motion/button-3d": "Buttons",
+  "motion/courier-route": "Inputs",
   "motion/customer-stories": "Lists",
   "motion/elastic-slider": "Inputs",
   "motion/hold-button": "Buttons",
@@ -46,6 +50,7 @@ const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/search-modal": "Overlays",
   "motion/select": "Inputs",
   "motion/snowed-in": "Data",
+  "motion/spec-scan": "Data",
   "motion/symbiote-text": "Text",
   "motion/traffic-globe": "Data",
   "theme-mode-switch": "Theme",

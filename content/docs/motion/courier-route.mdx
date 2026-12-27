@@ -1,0 +1,139 @@
+---
+title: "Courier Route"
+seoTitle: "Courier Route: Animated Delivery Option Picker for React"
+description: "A delivery picker for checkouts where each option sends the parcel by truck, plane or ship while the arrival date counts up and the price rolls. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { CourierRouteDemo } from "@/examples/motion/courier-route-demo";
+
+<ComponentPreview
+  name="motion/courier-route"
+  src="examples/motion/courier-route-demo.tsx"
+>
+  <CourierRouteDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/courier-route" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/courier-route.tsx"
+  title="components/motion/courier-route.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { CourierRoute } from "@/components/motion/courier-route";
+```
+
+```tsx
+const options = [
+  { id: "standard", label: "Standard", mode: "road", days: 4, price: 9 },
+  { id: "express", label: "Express", mode: "air", days: 2, price: 24 },
+  { id: "slow", label: "Slow boat", mode: "sea", days: 12, price: 0 },
+];
+
+<CourierRoute
+  options={options}
+  from="Halden Pottery"
+  to="Your door"
+  onValueChange={setShipping}
+/>;
+```
+
+`mode` picks the trip: `road` drives a truck past farms, `air` flies a plane over the hills and `sea` sails a container ship from port to port. You can use the same mode more than once, or leave modes out.
+
+The first trip starts when the picker comes into view, and picking another option sends the parcel off again. It is day in a light theme and night in a dark one. With reduced motion the parcel has already arrived.
+
+It is a radio group: arrow keys, Home and End move between options. Screen readers hear the option, its arrival date and its price, without waiting for the trip.
+
+### Dates and prices
+
+The parcel leaves today unless you pass `start`. Days are calendar days, so work out weekends and holidays before you set `days`. Dates and prices follow `locale` and `currency`.
+
+```tsx
+<CourierRoute
+  options={options}
+  start={new Date(2027, 0, 4)}
+  locale="de-DE"
+  currency="EUR"
+/>
+```
+
+### In a form
+
+Give it a `name` and the chosen `id` is submitted with the form.
+
+### Accent colour
+
+The truck, the tail of the plane, the front door and the chosen icon share one colour. Set `--courier-route-accent` to your brand's.
+
+```tsx
+<CourierRoute
+  className="[--courier-route-accent:var(--color-indigo-600)]"
+  options={options}
+/>
+```
+
+## API Reference
+
+### CourierRoute
+
+| Prop            | Type                      | Default        | Description                                  |
+| --------------- | ------------------------- | -------------- | -------------------------------------------- |
+| `options`       | `CourierOption[]`         | -              | The delivery options. Pass at least one.     |
+| `value`         | `string`                  | -              | The chosen option's id, when controlled.     |
+| `defaultValue`  | `string`                  | first option   | The option chosen at first.                  |
+| `onValueChange` | `(value: string) => void` | -              | Called when another option is chosen.        |
+| `from`          | `string`                  | `"Our studio"` | Written over the building the parcel leaves. |
+| `to`            | `string`                  | `"Your door"`  | Written over the house it arrives at.        |
+| `start`         | `Date`                    | today          | The day the parcel leaves.                   |
+| `locale`        | `string`                  | `"en-US"`      | Formats dates and prices.                    |
+| `currency`      | `string`                  | `"USD"`        | The currency of every price.                 |
+| `name`          | `string`                  | -              | Submits the chosen id with a form.           |
+
+All other props are passed to the root `div`. `aria-label` names the group of options and defaults to "Delivery".
+
+### CourierOption
+
+| Field   | Type                       | Default | Description                        |
+| ------- | -------------------------- | ------- | ---------------------------------- |
+| `id`    | `string`                   | -       | A unique id.                       |
+| `label` | `string`                   | -       | The option's name.                 |
+| `mode`  | `"road" \| "air" \| "sea"` | -       | How the parcel travels.            |
+| `days`  | `number`                   | -       | Days in transit.                   |
+| `price` | `number`                   | -       | The price. `0` is shown as "Free". |
+| `note`  | `string`                   | -       | One short line above the price.    |

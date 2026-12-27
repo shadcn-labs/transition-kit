@@ -71,6 +71,18 @@ export const PRO_CATALOG: ProCatalogItem[] = [
     name: "motion/app-directory",
     title: "App Directory",
   },
+  {
+    description:
+      "A pinned services section wound around a spiral of your work. Curved photos climb past a giant title that inverts over them, and the copy, tags and index follow whichever one is in front. Scroll it, drag it, or press a photo to bring it round.",
+    name: "motion/work-spiral",
+    title: "Work Spiral",
+  },
+  {
+    description:
+      "A sideways strip of photos, numbers and quotes that behaves like cloth between two rails. Scroll or drag and its middle falls behind, bowing everything on it, then springs flat when you stop. A plucked thread underneath shows where you are and jumps to any stop.",
+    name: "motion/slipstream",
+    title: "Slipstream",
+  },
 ];
 
 export const isProItem = (name: string) =>

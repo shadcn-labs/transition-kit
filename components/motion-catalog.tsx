@@ -36,6 +36,18 @@ const ElasticSliderDemo = lazy(async () => {
   const module = await import("@/examples/motion/elastic-slider-demo");
   return { default: module.ElasticSliderDemo };
 });
+const SpecScanDemo = lazy(async () => {
+  const module = await import("@/examples/motion/spec-scan-demo");
+  return { default: module.SpecScanDemo };
+});
+const CourierRouteDemo = lazy(async () => {
+  const module = await import("@/examples/motion/courier-route-demo");
+  return { default: module.CourierRouteDemo };
+});
+const LogoStampsDemo = lazy(async () => {
+  const module = await import("@/examples/motion/logo-stamps-demo");
+  return { default: module.LogoStampsDemo };
+});
 const HoldButtonDemo = lazy(async () => {
   const module = await import("@/examples/motion/hold-button-demo");
   return { default: module.HoldButtonDemo };
@@ -106,8 +118,20 @@ const SECTIONS = {
       name: "motion/traffic-globe",
       wide: true,
     },
+    {
+      Demo: SpecScanDemo,
+      hint: "Point at a spec",
+      name: "motion/spec-scan",
+      wide: true,
+    },
   ],
   inputs: [
+    {
+      Demo: CourierRouteDemo,
+      hint: "Pick a delivery option",
+      name: "motion/courier-route",
+      wide: true,
+    },
     {
       Demo: PromptComposerDemo,
       hint: "Drop a file, type @ or /",
@@ -163,6 +187,12 @@ const SECTIONS = {
       Demo: DepthFieldDemo,
       hint: "Scroll or drag to fly through",
       name: "motion/depth-field",
+      wide: true,
+    },
+    {
+      Demo: LogoStampsDemo,
+      hint: "Scroll inside the frame",
+      name: "motion/logo-stamps",
       wide: true,
     },
     {

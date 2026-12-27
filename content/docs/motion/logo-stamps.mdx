@@ -1,0 +1,147 @@
+---
+title: "Logo Stamps"
+seoTitle: "Logo Stamps: Scroll-Animated Logo Wall for React"
+description: "A customer logo section where each logo is stamped in ink around a pinned headline as you scroll, then they all gather into a tidy logo wall. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { LogoStampsDemo } from "@/examples/motion/logo-stamps-demo";
+
+<ComponentPreview
+  fill
+  name="motion/logo-stamps"
+  src="examples/motion/logo-stamps-demo.tsx"
+>
+  <LogoStampsDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/logo-stamps" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/logo-stamps.tsx"
+  title="components/motion/logo-stamps.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { LogoStamps } from "@/components/motion/logo-stamps";
+```
+
+```tsx
+const customers = [
+  {
+    name: "Northpeak",
+    logo: "/logos/northpeak.svg",
+    result: "Northpeak sets a new wall in a morning.",
+    href: "/customers/northpeak",
+  },
+  { name: "Vela Clinic", logo: <VelaLogo /> },
+];
+
+<LogoStamps
+  items={customers}
+  statement="Bakeries, clinics and climbing gyms plan their week with us."
+  caption="And 900 more small teams."
+>
+  <a href="/signup">Start free</a>
+</LogoStamps>;
+```
+
+Use it where a "trusted by" row would go. Six to ten logos work best. They find their own places around the headline at any screen size, so there are no positions to set.
+
+`logo` takes an image URL or your own SVG component. Every logo is printed in one ink: images are used as masks, so they need a transparent background, and SVGs should use `currentColor`. Images from another domain must be served with CORS headers. Each URL is drawn `1.6em` tall; size an SVG in `em` too, so it scales with the section.
+
+The section pins with `position: sticky`, so none of its parents can have `overflow: hidden`; use `overflow: clip` instead.
+
+Screen readers get a list of names and results. Focusing a logo or button before the wall is built scrolls to the finished wall. With reduced motion nothing pins or moves: the section is a plain logo wall.
+
+### Ink colour
+
+The ink is your `foreground` colour. Set `--logo-stamps-ink` to change it.
+
+```tsx
+<LogoStamps
+  className="[--logo-stamps-ink:var(--primary)]"
+  items={customers}
+  statement="..."
+/>
+```
+
+### Inside a scrolling element
+
+Pass the scrolling element as `container`, give it `position: relative`, and set `--logo-stamps-height` to its height.
+
+```tsx
+const scroller = useRef<HTMLDivElement>(null);
+
+<div ref={scroller} className="relative h-120 overflow-y-auto">
+  <LogoStamps
+    items={customers}
+    statement="..."
+    container={scroller}
+    className="[--logo-stamps-height:30rem]"
+  />
+</div>;
+```
+
+## API Reference
+
+### LogoStamps
+
+| Prop        | Type                             | Default | Description                                                     |
+| ----------- | -------------------------------- | ------- | --------------------------------------------------------------- |
+| `items`     | `LogoStampsItem[]`               | -       | The customers, in the order they are stamped.                   |
+| `statement` | `ReactNode`                      | -       | The headline, rendered as an `h2`.                              |
+| `caption`   | `ReactNode`                      | -       | The line under the wall while no logo is hovered.               |
+| `children`  | `ReactNode`                      | -       | Shown under the finished wall, such as a button.                |
+| `length`    | `number`                         | `3`     | Screens of scrolling from the first stamp to the finished wall. |
+| `container` | `RefObject<HTMLElement \| null>` | -       | The scrolling element, when it isn't the page.                  |
+
+All other props are passed to the root `section`. Give it an `aria-label`.
+
+### LogoStampsItem
+
+| Field    | Type                                    | Default | Description                                               |
+| -------- | --------------------------------------- | ------- | --------------------------------------------------------- |
+| `name`   | `string`                                | -       | The company's name. Must be unique.                       |
+| `logo`   | `ReactNode`                             | -       | An image URL, or an SVG or text that uses `currentColor`. |
+| `result` | `string`                                | -       | One short line, shown under the wall on hover or focus.   |
+| `href`   | `string`                                | -       | Makes the logo a link, such as to a case study.           |
+| `shape`  | `"box" \| "double" \| "oval" \| "pill"` | varies  | The outline of the stamp.                                 |
+
+## Credits
+
+Inspired by [tucciostudio.com](https://tucciostudio.com/).

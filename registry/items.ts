@@ -440,6 +440,24 @@ Link is your router's link and receives href: pass next/link as it is, or wrap a
     true
   ),
   motionComponent(
+    "courier-route",
+    "Courier Route",
+    "A delivery picker where each option sends the parcel on its own trip: a truck past farms, a plane over the hills or a container ship from port to port. The arrival date counts up a day at a time and the price rolls to match.",
+    true
+  ),
+  motionComponent(
+    "spec-scan",
+    "Spec Scan",
+    "A product picture that prints itself in halftone dots behind a scan line. Each spec locks on as the line passes it, and pointing at one opens a loupe where the print turns back into the real photo.",
+    true
+  ),
+  motionComponent(
+    "logo-stamps",
+    "Logo Stamps",
+    "A scroll section for your customer logos. Each one is stamped in ink around a pinned headline, never over the words, then they all straighten and gather into a tidy logo wall with a result for every customer and your call to action.",
+    true
+  ),
+  motionComponent(
     "patch-bay",
     "Patch Bay",
     "Connect things with real cables. Loose cords dangle and swing, a plug snaps into the socket you drag it to, the socket stretches to fit more, and light runs down every live wire.",
