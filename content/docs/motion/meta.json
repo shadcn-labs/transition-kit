@@ -27,6 +27,7 @@
     "peel-pricing",
     "prompt-composer",
     "prompt-input",
+    "range-caliper",
     "rip-open",
     "search-modal",
     "select",
@@ -34,7 +35,9 @@
     "snowed-in",
     "spec-scan",
     "symbiote-text",
+    "token-tiles",
     "traffic-globe",
+    "trust-line",
     "warp-grid",
     "work-spiral"
   ]

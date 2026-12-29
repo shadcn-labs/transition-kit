@@ -1,0 +1,111 @@
+---
+title: "Trust Line"
+seoTitle: "AI Agent Permissions Slider Component for React"
+description: "A list of agent actions, sorted from safe to risky, with a line you drag between what the agent does on its own and what it asks about first. Rows part around the line, and locked actions stop it. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { TrustLineDemo } from "@/examples/motion/trust-line-demo";
+
+<ComponentPreview
+  name="motion/trust-line"
+  src="examples/motion/trust-line-demo.tsx"
+>
+  <TrustLineDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/trust-line" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/trust-line.tsx"
+  title="components/motion/trust-line.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { TrustLine } from "@/components/motion/trust-line";
+```
+
+```tsx
+<TrustLine
+  title="Support agent"
+  actions={[
+    { id: "read", label: "Read support tickets" },
+    { id: "draft", label: "Draft a reply" },
+    { id: "send", label: "Send a reply" },
+    { id: "close", label: "Close an account", locked: true },
+  ]}
+  defaultValue={2}
+  onValueChange={setAutonomy}
+/>
+```
+
+Use it to let people decide how much an agent does alone, with one control instead of a switch per action. Sort `actions` from the safest to the riskiest. Everything above the line runs without asking, and everything below waits for a yes.
+
+The value is the number of actions above the line, so `actions.slice(0, value)` is what the agent may do. The component only shows the choice: check it again on your server before running anything.
+
+Mark an action `locked` when it must always ask. The line stops above the first locked action and stretches a little if you pull past it, so put locked actions last.
+
+Drag the line, or click a row to move it to the other side. With the keyboard, the arrow keys move the line one action at a time, Home lets the agent do everything it can, and End makes every action ask.
+
+The blue accent is two CSS variables on the root, `--tone` for fills and `--tone-text` for text. Change them with `className`:
+
+```tsx
+<TrustLine className="[--tone-text:#6d28d9] [--tone:#7c3aed]" />
+```
+
+## API Reference
+
+### TrustLine
+
+| Prop            | Type                      | Default                   | Description                                         |
+| --------------- | ------------------------- | ------------------------- | --------------------------------------------------- |
+| `actions`       | `TrustLineAction[]`       | -                         | Actions, sorted from the safest to the riskiest.    |
+| `title`         | `ReactNode`               | `"What the agent can do"` | Heading above the list.                             |
+| `value`         | `number`                  | -                         | How many actions, from the top, run without asking. |
+| `defaultValue`  | `number`                  | `0`                       | Starting value when uncontrolled.                   |
+| `onValueChange` | `(value: number) => void` | -                         | Called each time the line passes an action.         |
+
+### TrustLineAction
+
+| Field    | Type        | Description              |
+| -------- | ----------- | ------------------------ |
+| `id`     | `string`    | Unique id.               |
+| `label`  | `string`    | What the agent does.     |
+| `detail` | `ReactNode` | Short note on the right. |
+| `locked` | `boolean`   | Always asks first.       |
+
+All other props are passed to the root `div`.

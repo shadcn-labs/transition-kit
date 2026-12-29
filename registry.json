@@ -3,6 +3,405 @@
   "homepage": "https://transition-kit.space",
   "items": [
     {
+      "name": "templates/portfolio",
+      "type": "registry:component",
+      "title": "Portfolio",
+      "description": "A photographer's portfolio with home, work, series, about and contact pages. A live tide swallows each series and washes over the screen between pages, work is pinned to a chart you drag across, and visitors book a morning from a tide calendar.",
+      "docs": "Add a route for each page, all inside one layout:\n\n- layout: <PortfolioLayout link={Link}>{children}</PortfolioLayout> from layout.tsx\n- /: <PortfolioHome /> from home.tsx\n- /work: <PortfolioWork /> from work.tsx\n- /work/[slug]: <PortfolioSeries slug={slug} /> from series.tsx\n- /about: <PortfolioAbout /> from about.tsx\n- /contact: <PortfolioContact /> from contact.tsx\n\nLink is your router's link and receives href: pass next/link as it is, or wrap a router that uses \"to\". Set basePath when the site doesn't live at /. Your photos and copy go in data.ts.",
+      "dependencies": [
+        "lenis",
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/templates/portfolio/layout.tsx",
+          "target": "components/templates/portfolio/layout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/portfolio/home.tsx",
+          "target": "components/templates/portfolio/home.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/portfolio/work.tsx",
+          "target": "components/templates/portfolio/work.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/portfolio/series.tsx",
+          "target": "components/templates/portfolio/series.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/portfolio/about.tsx",
+          "target": "components/templates/portfolio/about.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/portfolio/contact.tsx",
+          "target": "components/templates/portfolio/contact.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/portfolio/scene.tsx",
+          "target": "components/templates/portfolio/scene.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/portfolio/chart.tsx",
+          "target": "components/templates/portfolio/chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/portfolio/day.tsx",
+          "target": "components/templates/portfolio/day.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/portfolio/calendar.tsx",
+          "target": "components/templates/portfolio/calendar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/portfolio/footer.tsx",
+          "target": "components/templates/portfolio/footer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/portfolio/photo.tsx",
+          "target": "components/templates/portfolio/photo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/portfolio/tide.tsx",
+          "target": "components/templates/portfolio/tide.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/portfolio/data.ts",
+          "target": "components/templates/portfolio/data.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "templates"
+      ]
+    },
+    {
+      "name": "templates/dev-portfolio",
+      "type": "registry:component",
+      "title": "Dev Portfolio",
+      "description": "A developer's portfolio with home, projects, project and gallery pages. A year of commits stands up into a city you can turn, each project is told as a git history that draws itself as you scroll, and visitors write over the last line of the page.",
+      "docs": "Add a route for each page, all inside one layout:\n\n- layout: <DevLayout link={Link}>{children}</DevLayout> from layout.tsx\n- /: <DevHome /> from home.tsx\n- /projects: <DevProjects /> from projects.tsx\n- /projects/[slug]: <DevProject slug={slug} /> from project.tsx\n- /gallery: <DevGallery /> from gallery.tsx\n\nWrap your app in <ThemeTransitionProvider> for the theme button. Link is your router's link and receives href: pass next/link as it is, or wrap a router that uses \"to\". Set basePath when the site doesn't live at /. Your projects, jobs and contributions go in data.ts.",
+      "dependencies": [
+        "@fontsource-variable/doto",
+        "lenis",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://transition-kit.space/r/theme-toggle-button.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/templates/dev-portfolio/layout.tsx",
+          "target": "components/templates/dev-portfolio/layout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/dev-portfolio/home.tsx",
+          "target": "components/templates/dev-portfolio/home.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/dev-portfolio/projects.tsx",
+          "target": "components/templates/dev-portfolio/projects.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/dev-portfolio/project.tsx",
+          "target": "components/templates/dev-portfolio/project.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/dev-portfolio/gallery.tsx",
+          "target": "components/templates/dev-portfolio/gallery.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/dev-portfolio/city.tsx",
+          "target": "components/templates/dev-portfolio/city.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/dev-portfolio/history.tsx",
+          "target": "components/templates/dev-portfolio/history.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/dev-portfolio/wall.tsx",
+          "target": "components/templates/dev-portfolio/wall.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/dev-portfolio/sweep.tsx",
+          "target": "components/templates/dev-portfolio/sweep.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/dev-portfolio/card.tsx",
+          "target": "components/templates/dev-portfolio/card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/dev-portfolio/cover.tsx",
+          "target": "components/templates/dev-portfolio/cover.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/dev-portfolio/icons.tsx",
+          "target": "components/templates/dev-portfolio/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/dev-portfolio/data.ts",
+          "target": "components/templates/dev-portfolio/data.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "templates"
+      ]
+    },
+    {
+      "name": "templates/linework",
+      "type": "registry:component",
+      "title": "Linework",
+      "description": "A quiet developer portfolio laid out on thin lines, with home, work, project and notes pages. A contribution graph you can read day by day, projects that play on hover, case studies with before and after numbers, and notes that open in place.",
+      "docs": "Add a route for each page, all inside one layout:\n\n- layout: <LineLayout link={Link}>{children}</LineLayout> from layout.tsx\n- /: <LineHome /> from home.tsx\n- /work: <LineWork /> from work.tsx\n- /work/[slug]: <LineProject slug={slug} /> from project.tsx\n- /notes: <LineNotes /> from notes.tsx\n\nWrap your app in <ThemeTransitionProvider> for the theme button. Link is your router's link and receives href: pass next/link as it is, or wrap a router that uses \"to\". Set basePath when the site doesn't live at /. Your projects, jobs and notes go in data.ts.",
+      "dependencies": [
+        "lenis",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://transition-kit.space/r/theme-toggle-button.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/templates/linework/layout.tsx",
+          "target": "components/templates/linework/layout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/linework/home.tsx",
+          "target": "components/templates/linework/home.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/linework/work.tsx",
+          "target": "components/templates/linework/work.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/linework/project.tsx",
+          "target": "components/templates/linework/project.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/linework/notes.tsx",
+          "target": "components/templates/linework/notes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/linework/graph.tsx",
+          "target": "components/templates/linework/graph.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/linework/card.tsx",
+          "target": "components/templates/linework/card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/linework/cover.tsx",
+          "target": "components/templates/linework/cover.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/linework/icons.tsx",
+          "target": "components/templates/linework/icons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/linework/data.ts",
+          "target": "components/templates/linework/data.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "templates"
+      ]
+    },
+    {
+      "name": "templates/architecture-studio",
+      "type": "registry:component",
+      "title": "Architecture Studio",
+      "description": "An architecture studio's site with home, projects, project, studio, services and contact pages. Photos begin as ink drawings, plans tilt up into models and come apart as you scroll, and visitors move the sun, estimate a build and sketch their own rooms.",
+      "docs": "Add a route for each page, all inside one layout:\n\n- layout: <StudioLayout link={Link}>{children}</StudioLayout> from layout.tsx\n- /: <ArchitectureHome /> from home.tsx\n- /projects: <ArchitectureProjects /> from projects.tsx\n- /projects/[id]: <ArchitectureProject id={id} /> from project.tsx\n- /studio: <ArchitectureOffice /> from studio.tsx\n- /services: <ArchitectureServices /> from services.tsx\n- /contact: <ArchitectureContact /> from contact.tsx\n\nLink is your router's link and receives href: pass next/link as it is, or wrap a router that uses \"to\". Set basePath when the site doesn't live at /. Your projects, team and rates go in data.ts.",
+      "dependencies": [
+        "lenis",
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/templates/architecture-studio/layout.tsx",
+          "target": "components/templates/architecture-studio/layout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/architecture-studio/home.tsx",
+          "target": "components/templates/architecture-studio/home.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/architecture-studio/projects.tsx",
+          "target": "components/templates/architecture-studio/projects.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/architecture-studio/project.tsx",
+          "target": "components/templates/architecture-studio/project.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/architecture-studio/studio.tsx",
+          "target": "components/templates/architecture-studio/studio.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/architecture-studio/services.tsx",
+          "target": "components/templates/architecture-studio/services.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/architecture-studio/contact.tsx",
+          "target": "components/templates/architecture-studio/contact.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/architecture-studio/service-list.tsx",
+          "target": "components/templates/architecture-studio/service-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/architecture-studio/sun.tsx",
+          "target": "components/templates/architecture-studio/sun.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/architecture-studio/model.tsx",
+          "target": "components/templates/architecture-studio/model.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/architecture-studio/drawing.tsx",
+          "target": "components/templates/architecture-studio/drawing.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/architecture-studio/data.ts",
+          "target": "components/templates/architecture-studio/data.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "templates"
+      ]
+    },
+    {
+      "name": "templates/front-page",
+      "type": "registry:component",
+      "title": "Front Page",
+      "description": "A designer's portfolio printed as a newspaper, with home, work, story, about and contact pages. A press rolls across the page and prints it, photos turn from dots to colour, and visitors cut out stories, unfold them, solve a crossword and write a small ad.",
+      "docs": "Add a route for each page, all inside one layout:\n\n- layout: <PaperLayout link={Link}>{children}</PaperLayout> from layout.tsx\n- /: <PaperHome /> from home.tsx\n- /work: <PaperWork /> from work.tsx\n- /work/[id]: <PaperStory id={id} /> from story.tsx\n- /about: <PaperAbout /> from about.tsx\n- /contact: <PaperContact /> from contact.tsx\n\nLink is your router's link and receives href: pass next/link as it is, or wrap a router that uses \"to\". Set basePath when the site doesn't live at /. Your name, stories, crossword and notices go in data.ts.",
+      "dependencies": [
+        "), start.x, start.y);\n      gl.uniform1f(press.at(",
+        "@fontsource-variable/newsreader",
+        "@fontsource/unifrakturmaguntia",
+        "lenis",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/templates/front-page/layout.tsx",
+          "target": "components/templates/front-page/layout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/front-page/home.tsx",
+          "target": "components/templates/front-page/home.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/front-page/work.tsx",
+          "target": "components/templates/front-page/work.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/front-page/story.tsx",
+          "target": "components/templates/front-page/story.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/front-page/about.tsx",
+          "target": "components/templates/front-page/about.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/front-page/contact.tsx",
+          "target": "components/templates/front-page/contact.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/front-page/type.tsx",
+          "target": "components/templates/front-page/type.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/front-page/halftone.tsx",
+          "target": "components/templates/front-page/halftone.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/front-page/leaf.tsx",
+          "target": "components/templates/front-page/leaf.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/front-page/crossword.tsx",
+          "target": "components/templates/front-page/crossword.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/front-page/fold.tsx",
+          "target": "components/templates/front-page/fold.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": ".registry-build/registry/templates/front-page/data.ts",
+          "target": "components/templates/front-page/data.ts",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "templates"
+      ]
+    },
+    {
       "name": "theme-transition",
       "type": "registry:component",
       "title": "Theme Transition",
@@ -1290,6 +1689,124 @@
         {
           "path": ".registry-build/registry/motion/depth-field.tsx",
           "target": "components/motion/depth-field.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/trust-line",
+      "type": "registry:component",
+      "title": "Trust Line",
+      "description": "A list of agent actions, sorted from safe to risky, with a line you drag between what the agent does on its own and what it asks about first. Rows part around the line, and locked actions stop it.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/trust-line.tsx",
+          "target": "components/motion/trust-line.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/token-tiles",
+      "type": "registry:component",
+      "title": "Token Tiles",
+      "description": "A token usage chart built from small tiles, stacked by day and coloured by agent or model. Turn one off and its tiles pop out while the rest fall into place, with a budget line that marks the days that went over.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/token-tiles.tsx",
+          "target": "components/motion/token-tiles.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/range-caliper",
+      "type": "registry:component",
+      "title": "Range Caliper",
+      "description": "A line chart you measure by dragging across it. Calipers clamp the stretch you pick, show the change, the percentage and the days, and can hand that range to an agent to explain.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/range-caliper.tsx",
+          "target": "components/motion/range-caliper.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/courier-route",
+      "type": "registry:component",
+      "title": "Courier Route",
+      "description": "A delivery picker where each option sends the parcel on its own trip: a truck past farms, a plane over the hills or a container ship from port to port. The arrival date counts up a day at a time and the price rolls to match.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/courier-route.tsx",
+          "target": "components/motion/courier-route.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/spec-scan",
+      "type": "registry:component",
+      "title": "Spec Scan",
+      "description": "A product picture that prints itself in halftone dots behind a scan line. Each spec locks on as the line passes it, and pointing at one opens a loupe where the print turns back into the real photo.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/spec-scan.tsx",
+          "target": "components/motion/spec-scan.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "motion/logo-stamps",
+      "type": "registry:component",
+      "title": "Logo Stamps",
+      "description": "A scroll section for your customer logos. Each one is stamped in ink around a pinned headline, never over the words, then they all straighten and gather into a tidy logo wall with a result for every customer and your call to action.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/logo-stamps.tsx",
+          "target": "components/motion/logo-stamps.tsx",
           "type": "registry:component"
         }
       ],

@@ -1,0 +1,115 @@
+---
+title: "Token Tiles"
+seoTitle: "AI Token Usage Chart Component for React"
+description: "A token usage chart built from small tiles, stacked by day and coloured by agent or model. Turn one off and its tiles pop out while the rest fall into place, with a budget line that marks the days that went over. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { TokenTilesDemo } from "@/examples/motion/token-tiles-demo";
+
+<ComponentPreview
+  name="motion/token-tiles"
+  src="examples/motion/token-tiles-demo.tsx"
+>
+  <TokenTilesDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/token-tiles" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/token-tiles.tsx"
+  title="components/motion/token-tiles.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { TokenTiles } from "@/components/motion/token-tiles";
+```
+
+```tsx
+<TokenTiles
+  title="Agent usage"
+  budget={1_000_000}
+  series={[
+    { id: "code", label: "Coding" },
+    { id: "research", label: "Research" },
+  ]}
+  data={[
+    { label: "14", values: { code: 310_000, research: 150_000 } },
+    { label: "15", values: { code: 420_000, research: 210_000 } },
+  ]}
+/>
+```
+
+Use it to show what agents or models use each day. Every tile stands for the same amount, shown at the bottom right, so a taller stack is always more. The amount is picked from the data, or set it with `tile`.
+
+Press a name to turn it off. Its tiles pop out, the ones above fall, and the total counts to its new value. The scale stays where it was, so days are still easy to compare. Colours belong to a series and don't change when others are hidden.
+
+Point at a day to read its total and what each series used. With the keyboard, focus the chart and use the arrow keys. With `budget`, days over the limit get a warning mark and the header says by how much.
+
+The three default colours were checked for colour blindness and contrast in both themes. For a fourth series, set `color` yourself, or group the small ones as "Other".
+
+## API Reference
+
+### TokenTiles
+
+| Prop     | Type                        | Default       | Description                                      |
+| -------- | --------------------------- | ------------- | ------------------------------------------------ |
+| `data`   | `TokenTilesDay[]`           | -             | One entry per column. Labels must be unique.     |
+| `series` | `TokenTilesSeries[]`        | -             | What the tiles are split by, from the bottom up. |
+| `title`  | `string`                    | `"Tokens"`    | Heading above the total.                         |
+| `budget` | `number`                    | -             | Daily limit, drawn across the columns.           |
+| `tile`   | `number`                    | from the data | What one tile stands for.                        |
+| `unit`   | `string`                    | `"tokens"`    | Word after the total.                            |
+| `format` | `(value: number) => string` | `1.2M` style  | Formats every amount.                            |
+
+### TokenTilesDay
+
+| Field    | Type                     | Description                   |
+| -------- | ------------------------ | ----------------------------- |
+| `label`  | `string`                 | Short label under the column. |
+| `title`  | `string`                 | Full label for the readout.   |
+| `values` | `Record<string, number>` | Amount per series id.         |
+
+### TokenTilesSeries
+
+| Field   | Type     | Description           |
+| ------- | -------- | --------------------- |
+| `id`    | `string` | Key used in `values`. |
+| `label` | `string` | Name on its button.   |
+| `color` | `string` | Tile colour.          |
+
+All other props are passed to the root `div`.
