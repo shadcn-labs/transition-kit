@@ -5,6 +5,7 @@ import {
   AnimatePresence,
   MotionConfig,
   motion,
+  useReducedMotion,
   useSpring,
   useTransform,
 } from "motion/react";
@@ -16,12 +17,12 @@ const FALL = { bounce: 0.22, duration: 0.55, type: "spring" } as const;
 const GAP = 2;
 const ACROSS = 2;
 const TARGET_TILES = 30;
-const COLORS = ["#0077ff", "#12a594", "#8e4ec6"];
+const COLORS = ["var(--chart-3)", "var(--chart-1)", "var(--chart-5)"];
 
 interface TokenTilesSeries {
   id: string;
   label: string;
-  /** Defaults to blue, teal and violet, in that order. */
+  /** Defaults to the theme's chart colors. */
   color?: string;
 }
 
@@ -84,7 +85,14 @@ const Count = ({
 }) => {
   const spring = useSpring(value, { bounce: 0, duration: 350 });
   const text = useTransform(spring, format);
-  React.useEffect(() => spring.set(value), [spring, value]);
+  const reducedMotion = useReducedMotion();
+  React.useEffect(() => {
+    if (reducedMotion) {
+      spring.jump(value);
+    } else {
+      spring.set(value);
+    }
+  }, [reducedMotion, spring, value]);
   return <motion.span aria-hidden="true">{text}</motion.span>;
 };
 
@@ -231,7 +239,7 @@ const TokenTiles = ({
   const toggle = (id: string) => {
     setSettled(true);
     if (!hidden.includes(id)) {
-      setHidden(ids.length === 1 ? [] : [...hidden, id]);
+      setHidden([...hidden, id]);
       return;
     }
     setHidden(hidden.filter((entry) => entry !== id));
@@ -301,7 +309,7 @@ const TokenTiles = ({
             aria-valuenow={(active ?? data.length - 1) + 1}
             aria-valuetext={describe(data[active ?? data.length - 1])}
             data-slot="token-tiles-plot"
-            className="relative touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#0077ff]/40 focus-visible:ring-offset-4 focus-visible:ring-offset-(--card)"
+            className="relative touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-4 focus-visible:ring-offset-(--card)"
             onKeyDown={onKeyDown}
             onBlur={() => setActive(null)}
             onPointerLeave={() => setActive(null)}
@@ -407,7 +415,7 @@ const TokenTiles = ({
                 aria-pressed={shown}
                 data-slot="token-tiles-toggle"
                 className={cn(
-                  "flex h-7 items-center gap-1.5 rounded-lg px-2 text-xs transition-[background-color,box-shadow,color] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-[#0077ff]/40",
+                  "flex h-7 items-center gap-1.5 rounded-lg px-2 text-xs transition-[background-color,box-shadow,color] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
                   shown
                     ? "bg-card shadow-[0_0_0_1px_rgb(0_0_0/0.07),0_1px_2px_-1px_rgb(0_0_0/0.08)] dark:bg-white/[0.08] dark:shadow-none"
                     : "text-muted-foreground"
@@ -438,29 +446,31 @@ const TokenTiles = ({
             {format(tile)}
           </span>
         </div>
-        <table className="sr-only">
-          <caption>{title}</caption>
-          <thead>
-            <tr>
-              <th scope="col">Day</th>
-              {series.map(({ id, label }) => (
-                <th key={id} scope="col">
-                  {label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((entry) => (
-              <tr key={entry.label}>
-                <th scope="row">{entry.title ?? entry.label}</th>
-                {series.map(({ id }) => (
-                  <td key={id}>{format(entry.values[id] ?? 0)}</td>
+        <div className="sr-only">
+          <table>
+            <caption>{title}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                {series.map(({ id, label }) => (
+                  <th key={id} scope="col">
+                    {label}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data.map((entry) => (
+                <tr key={entry.label}>
+                  <th scope="row">{entry.title ?? entry.label}</th>
+                  {series.map(({ id }) => (
+                    <td key={id}>{format(entry.values[id] ?? 0)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </MotionConfig>
   );

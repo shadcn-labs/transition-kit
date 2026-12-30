@@ -81,10 +81,10 @@ Mark an action `locked` when it must always ask. The line stops above the first 
 
 Drag the line, or click a row to move it to the other side. With the keyboard, the arrow keys move the line one action at a time, Home lets the agent do everything it can, and End makes every action ask.
 
-The blue accent is two CSS variables on the root, `--tone` for fills and `--tone-text` for text. Change them with `className`:
+The accent follows your theme's primary colour. It is three CSS variables on the root: `--tone` for fills, `--tone-foreground` for the tick on them and `--tone-text` for text. Change them with `className`:
 
 ```tsx
-<TrustLine className="[--tone-text:#6d28d9] [--tone:#7c3aed]" />
+<TrustLine className="[--tone-foreground:#fff] [--tone-text:#6d28d9] [--tone:#7c3aed]" />
 ```
 
 ## API Reference

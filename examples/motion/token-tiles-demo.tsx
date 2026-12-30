@@ -3,9 +3,9 @@
 import { TokenTiles } from "@/registry/motion/token-tiles";
 
 const SERIES = [
-  { id: "code", label: "Coding" },
-  { id: "research", label: "Research" },
-  { id: "support", label: "Support" },
+  { color: "#0077ff", id: "code", label: "Coding" },
+  { color: "#12a594", id: "research", label: "Research" },
+  { color: "#8e4ec6", id: "support", label: "Support" },
 ];
 
 const USAGE = [

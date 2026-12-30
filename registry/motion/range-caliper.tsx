@@ -266,9 +266,7 @@ const Trend = ({ rising }: { rising: boolean }) => {
       aria-hidden="true"
       className={cn(
         "size-6 stroke-[1.75]",
-        rising
-          ? "text-emerald-600 dark:text-emerald-400"
-          : "text-rose-600 dark:text-rose-400"
+        rising ? "text-(--tone)" : "text-destructive"
       )}
     />
   );
@@ -498,7 +496,7 @@ const Readout = ({
         <motion.button
           type="button"
           data-slot="range-caliper-ask"
-          className="pointer-events-auto flex h-6 items-center gap-1 rounded-[7px] bg-[#0077ff] px-2 text-white shadow-[inset_0_1px_1px_rgb(255_255_255/0.35),inset_0_-8px_12px_-8px_rgb(0_0_0/0.25)] outline-none focus-visible:ring-2 focus-visible:ring-(--tone)/40"
+          className="pointer-events-auto flex h-6 items-center gap-1 rounded-[7px] bg-primary px-2 text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
           whileTap={{ scale: 0.95 }}
           onClick={() => onAsk(measure)}
         >
@@ -655,7 +653,7 @@ const RangeCaliper = ({
       <div
         data-slot="range-caliper"
         className={cn(
-          "bg-card text-foreground w-full rounded-[14px] p-1 font-normal shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_1px_2px_-1px_rgb(0_0_0/0.08)] [--tone:#0077ff] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.07)] dark:[--tone:#3d95ff]",
+          "bg-card text-foreground w-full rounded-[14px] p-1 font-normal shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_1px_2px_-1px_rgb(0_0_0/0.08)] [--tone:var(--chart-2)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.07)]",
           className
         )}
         {...props}
@@ -714,17 +712,19 @@ const RangeCaliper = ({
             )}
           </AnimatePresence>
         </div>
-        <table className="sr-only">
-          <caption>{title}</caption>
-          <tbody>
-            {data.map((point) => (
-              <tr key={point.label}>
-                <th scope="row">{point.label}</th>
-                <td>{format(point.value)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="sr-only">
+          <table>
+            <caption>{title}</caption>
+            <tbody>
+              {data.map((point) => (
+                <tr key={point.label}>
+                  <th scope="row">{point.label}</th>
+                  <td>{format(point.value)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </MotionConfig>
   );

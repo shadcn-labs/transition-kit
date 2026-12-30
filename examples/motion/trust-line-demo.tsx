@@ -13,7 +13,7 @@ const ACTIONS = [
 
 export const TrustLineDemo = () => (
   <TrustLine
-    className="max-w-sm"
+    className="max-w-sm [--tone-foreground:#fff] [--tone-text:#0062db] [--tone:#0077ff] dark:[--tone-text:#3d95ff]"
     title="Support agent"
     actions={ACTIONS}
     defaultValue={3}

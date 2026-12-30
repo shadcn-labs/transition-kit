@@ -75,7 +75,7 @@ const Mark = ({ state, rattle }: { state: MarkState; rattle: boolean }) => (
         className={cn(
           "absolute inset-0 flex items-center justify-center rounded-full",
           state === "alone"
-            ? "bg-(--tone) text-white [&_svg]:size-2.5 [&_svg]:stroke-3"
+            ? "bg-(--tone) text-(--tone-foreground) [&_svg]:size-2.5 [&_svg]:stroke-3"
             : "text-muted-foreground [&_svg]:size-3.5"
         )}
         initial={{ opacity: 0, scale: 0.5 }}
@@ -213,7 +213,7 @@ const TrustLine = ({
       <div
         data-slot="trust-line"
         className={cn(
-          "bg-card text-foreground w-full rounded-[14px] p-1 text-sm font-normal shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_1px_2px_-1px_rgb(0_0_0/0.08)] [--tone-text:#0062db] [--tone:#0077ff] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.07)] dark:[--tone-text:#3d95ff]",
+          "bg-card text-foreground w-full rounded-[14px] p-1 text-sm font-normal shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_1px_2px_-1px_rgb(0_0_0/0.08)] [--tone-foreground:var(--primary-foreground)] [--tone-text:var(--primary)] [--tone:var(--primary)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.07)]",
           className
         )}
         {...props}
