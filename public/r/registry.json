@@ -1737,6 +1737,25 @@
       ]
     },
     {
+      "name": "motion/zipper-loader",
+      "type": "registry:component",
+      "title": "Zipper Loader",
+      "description": "A progress bar that zips shut. A metal slider locks the teeth as it goes, the pull tab swings with the speed, and the last one percent takes a couple of tugs. Lower the value and it unzips.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": ".registry-build/registry/motion/zipper-loader.tsx",
+          "target": "components/motion/zipper-loader.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "motion/range-caliper",
       "type": "registry:component",
       "title": "Range Caliper",
@@ -1760,7 +1779,7 @@
       "name": "motion/courier-route",
       "type": "registry:component",
       "title": "Courier Route",
-      "description": "A delivery picker where each option sends the parcel on its own trip: a truck past farms, a plane over the hills or a container ship from port to port. The arrival date counts up a day at a time and the price rolls to match.",
+      "description": "A delivery picker with a small 3D scene where each option sends the parcel on its own trip: a truck past farms, a plane that drops it by parachute or a container ship from port to port. It ends up on the doorstep while the arrival date counts up a day at a time and the price rolls to match.",
       "dependencies": [
         "lucide-react",
         "motion"

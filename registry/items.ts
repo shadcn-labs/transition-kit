@@ -452,6 +452,12 @@ Link is your router's link and receives href: pass next/link as it is, or wrap a
     true
   ),
   motionComponent(
+    "zipper-loader",
+    "Zipper Loader",
+    "A progress bar that zips shut. A metal slider locks the teeth as it goes, the pull tab swings with the speed, and the last one percent takes a couple of tugs. Lower the value and it unzips.",
+    true
+  ),
+  motionComponent(
     "range-caliper",
     "Range Caliper",
     "A line chart you measure by dragging across it. Calipers clamp the stretch you pick, show the change, the percentage and the days, and can hand that range to an agent to explain.",
@@ -460,7 +466,7 @@ Link is your router's link and receives href: pass next/link as it is, or wrap a
   motionComponent(
     "courier-route",
     "Courier Route",
-    "A delivery picker where each option sends the parcel on its own trip: a truck past farms, a plane over the hills or a container ship from port to port. The arrival date counts up a day at a time and the price rolls to match.",
+    "A delivery picker with a small 3D scene where each option sends the parcel on its own trip: a truck past farms, a plane that drops it by parachute or a container ship from port to port. It ends up on the doorstep while the arrival date counts up a day at a time and the price rolls to match.",
     true
   ),
   motionComponent(

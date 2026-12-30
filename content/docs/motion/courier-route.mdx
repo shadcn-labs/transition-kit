@@ -74,9 +74,11 @@ const options = [
 />;
 ```
 
-`mode` picks the trip: `road` drives a truck past farms, `air` flies a plane over the hills and `sea` sails a container ship from port to port. You can use the same mode more than once, or leave modes out.
+`mode` picks the trip: `road` drives a truck past farms, `air` flies a plane over the hills and drops the parcel by parachute, and `sea` sails a container ship from port to port. You can use the same mode more than once, or leave modes out.
 
-The first trip starts when the picker comes into view, and picking another option sends the parcel off again. It is day in a light theme and night in a dark one. With reduced motion the parcel has already arrived.
+The first trip starts when the picker comes into view, and picking another option sends the parcel off again. The parcel drops into the vehicle, rides along and ends up on the doorstep, where the door opens and the lights come on. It is day in a light theme and night in a dark one, with headlights and lit windows. Move the pointer across the scene to look around it.
+
+The scene is drawn with WebGL 2 from shapes made in code, so there are no models or images to load. It lowers its resolution on slow devices and stops drawing shortly after the parcel is delivered. With reduced motion the parcel has already arrived, and browsers without WebGL 2 show a plain route instead.
 
 It is a radio group: arrow keys, Home and End move between options. Screen readers hear the option, its arrival date and its price, without waiting for the trip.
 
@@ -112,18 +114,18 @@ The truck, the tail of the plane, the front door and the chosen icon share one c
 
 ### CourierRoute
 
-| Prop            | Type                      | Default        | Description                                  |
-| --------------- | ------------------------- | -------------- | -------------------------------------------- |
-| `options`       | `CourierOption[]`         | -              | The delivery options. Pass at least one.     |
-| `value`         | `string`                  | -              | The chosen option's id, when controlled.     |
-| `defaultValue`  | `string`                  | first option   | The option chosen at first.                  |
-| `onValueChange` | `(value: string) => void` | -              | Called when another option is chosen.        |
-| `from`          | `string`                  | `"Our studio"` | Written over the building the parcel leaves. |
-| `to`            | `string`                  | `"Your door"`  | Written over the house it arrives at.        |
-| `start`         | `Date`                    | today          | The day the parcel leaves.                   |
-| `locale`        | `string`                  | `"en-US"`      | Formats dates and prices.                    |
-| `currency`      | `string`                  | `"USD"`        | The currency of every price.                 |
-| `name`          | `string`                  | -              | Submits the chosen id with a form.           |
+| Prop            | Type                      | Default        | Description                                            |
+| --------------- | ------------------------- | -------------- | ------------------------------------------------------ |
+| `options`       | `CourierOption[]`         | -              | The delivery options. Pass at least one.               |
+| `value`         | `string`                  | -              | The chosen option's id, when controlled.               |
+| `defaultValue`  | `string`                  | first option   | The option chosen at first.                            |
+| `onValueChange` | `(value: string) => void` | -              | Called when another option is chosen.                  |
+| `from`          | `string`                  | `"Our studio"` | Written on the sign of the building the parcel leaves. |
+| `to`            | `string`                  | `"Your door"`  | Written on the sign by the house it reaches.           |
+| `start`         | `Date`                    | today          | The day the parcel leaves.                             |
+| `locale`        | `string`                  | `"en-US"`      | Formats dates and prices.                              |
+| `currency`      | `string`                  | `"USD"`        | The currency of every price.                           |
+| `name`          | `string`                  | -              | Submits the chosen id with a form.                     |
 
 All other props are passed to the root `div`. `aria-label` names the group of options and defaults to "Delivery".
 

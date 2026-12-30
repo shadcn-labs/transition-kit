@@ -1,0 +1,104 @@
+---
+title: "Zipper Loader"
+seoTitle: "Animated Zipper Progress Bar Component for React"
+description: "A progress bar that zips shut tooth by tooth, snags at 99% and unzips when the value drops. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { ZipperLoaderDemo } from "@/examples/motion/zipper-loader-demo";
+
+<ComponentPreview
+  name="motion/zipper-loader"
+  src="examples/motion/zipper-loader-demo.tsx"
+>
+  <ZipperLoaderDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/zipper-loader" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/zipper-loader.tsx"
+  title="components/motion/zipper-loader.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ZipperLoader } from "@/components/motion/zipper-loader";
+```
+
+```tsx
+const [ready, setReady] = useState(false);
+
+return ready ? (
+  <DownloadButton />
+) : (
+  <ZipperLoader
+    value={progress}
+    label="Zipping 248 photos"
+    onComplete={() => setReady(true)}
+  />
+);
+```
+
+Pass your real progress. The slider follows it at its own pace, so a jump is zipped quickly instead of skipped, and a lower value unzips it. Every few teeth it catches: the cloth bunches up, the pull tab goes tight, and then it gives. If progress stalls, the pull tab gives a small tug every few seconds.
+
+At 100 the slider catches on the fabric first, and the number stays at 99% until the zip is shut. That takes about two seconds, so wait for `onComplete` before you swap the loader for the result.
+
+The tape uses `--primary` by default. Pass any CSS colour, and pick the metal to go with it:
+
+```tsx
+<ZipperLoader value={progress} color="#c8371d" metal="nickel" />
+```
+
+The zip has no background. It only casts a shadow, so it sits on any surface, light or dark. It scales with its container and stops drawing when nothing moves.
+
+Screen readers get a normal progress bar with your value. With reduced motion, the slider goes straight to your progress and `onComplete` runs at 100 without the snag. The zip is drawn with WebGL 2, and browsers without it show a plain bar.
+
+## API Reference
+
+### ZipperLoader
+
+| Prop            | Type                            | Default            | Description                                               |
+| --------------- | ------------------------------- | ------------------ | --------------------------------------------------------- |
+| `value`         | `number`                        | -                  | Progress, 0 to 100.                                       |
+| `label`         | `string`                        | `"Loading"`        | Text under the zip, and its name for screen readers.      |
+| `completeLabel` | `string`                        | `"Done"`           | Replaces the label once the zip is shut.                  |
+| `showLabel`     | `boolean`                       | `true`             | Show the label and the percentage.                        |
+| `color`         | `string`                        | `"var(--primary)"` | Any CSS colour for the tape.                              |
+| `metal`         | `"brass" \| "nickel" \| "onyx"` | `"brass"`          | Finish of the teeth, slider and pull tab.                 |
+| `onComplete`    | `() => void`                    | -                  | Called once the zip is shut, about two seconds after 100. |
+
+All other props are passed to the root `div`.
