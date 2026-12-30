@@ -440,6 +440,24 @@ Link is your router's link and receives href: pass next/link as it is, or wrap a
     true
   ),
   motionComponent(
+    "trust-line",
+    "Trust Line",
+    "A list of agent actions, sorted from safe to risky, with a line you drag between what the agent does on its own and what it asks about first. Rows part around the line, and locked actions stop it.",
+    true
+  ),
+  motionComponent(
+    "token-tiles",
+    "Token Tiles",
+    "A token usage chart built from small tiles, stacked by day and coloured by agent or model. Turn one off and its tiles pop out while the rest fall into place, with a budget line that marks the days that went over.",
+    true
+  ),
+  motionComponent(
+    "range-caliper",
+    "Range Caliper",
+    "A line chart you measure by dragging across it. Calipers clamp the stretch you pick, show the change, the percentage and the days, and can hand that range to an agent to explain.",
+    true
+  ),
+  motionComponent(
     "courier-route",
     "Courier Route",
     "A delivery picker where each option sends the parcel on its own trip: a truck past farms, a plane over the hills or a container ship from port to port. The arrival date counts up a day at a time and the price rolls to match.",

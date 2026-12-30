@@ -36,6 +36,18 @@ const ElasticSliderDemo = lazy(async () => {
   const module = await import("@/examples/motion/elastic-slider-demo");
   return { default: module.ElasticSliderDemo };
 });
+const TrustLineDemo = lazy(async () => {
+  const module = await import("@/examples/motion/trust-line-demo");
+  return { default: module.TrustLineDemo };
+});
+const TokenTilesDemo = lazy(async () => {
+  const module = await import("@/examples/motion/token-tiles-demo");
+  return { default: module.TokenTilesDemo };
+});
+const RangeCaliperDemo = lazy(async () => {
+  const module = await import("@/examples/motion/range-caliper-demo");
+  return { default: module.RangeCaliperDemo };
+});
 const SpecScanDemo = lazy(async () => {
   const module = await import("@/examples/motion/spec-scan-demo");
   return { default: module.SpecScanDemo };
@@ -113,6 +125,18 @@ const SECTIONS = {
   ],
   data: [
     {
+      Demo: TokenTilesDemo,
+      hint: "Turn an agent off, or hover a day",
+      name: "motion/token-tiles",
+      wide: true,
+    },
+    {
+      Demo: RangeCaliperDemo,
+      hint: "Drag across the chart",
+      name: "motion/range-caliper",
+      wide: true,
+    },
+    {
       Demo: TrafficGlobeDemo,
       hint: "Drag the globe or pick a city",
       name: "motion/traffic-globe",
@@ -126,6 +150,12 @@ const SECTIONS = {
     },
   ],
   inputs: [
+    {
+      Demo: TrustLineDemo,
+      hint: "Drag the line up or down",
+      name: "motion/trust-line",
+      wide: true,
+    },
     {
       Demo: CourierRouteDemo,
       hint: "Pick a delivery option",

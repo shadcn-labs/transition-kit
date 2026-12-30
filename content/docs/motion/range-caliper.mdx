@@ -1,0 +1,113 @@
+---
+title: "Range Caliper"
+seoTitle: "Drag-to-Measure Line Chart Component for React"
+description: "A line chart you measure by dragging across it. Calipers clamp the stretch you pick, show the change, the percentage and the days, and can hand that range to an agent to explain. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { RangeCaliperDemo } from "@/examples/motion/range-caliper-demo";
+
+<ComponentPreview
+  name="motion/range-caliper"
+  src="examples/motion/range-caliper-demo.tsx"
+>
+  <RangeCaliperDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/range-caliper" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/range-caliper.tsx"
+  title="components/motion/range-caliper.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { RangeCaliper } from "@/components/motion/range-caliper";
+```
+
+```tsx
+<RangeCaliper
+  title="Daily revenue"
+  data={[
+    { label: "Nov 1", value: 6200 },
+    { label: "Nov 2", value: 6480 },
+  ]}
+  format={(value) => `$${value.toLocaleString()}`}
+  onAsk={({ from, to, change }) =>
+    askAgent(`Revenue moved ${change} from ${from.label} to ${to.label}. Why?`)
+  }
+/>
+```
+
+Point at the chart to read a day. Drag to measure: the colour closes in on the stretch you picked, and the header changes from a value to the difference between its two ends. Drag either edge to adjust it, and click anywhere to clear it.
+
+With `onAsk`, the measured range gets a button that passes both ends and the change to your code, ready to go into a prompt. Without it, the chart only measures.
+
+With the keyboard, the arrow keys move from point to point and Page Up and Page Down move by seven. Hold Shift to measure, the way you select text, and press Escape to clear.
+
+The line and calipers use the `--tone` variable on the root, which is `--chart-2` from your theme by default. Change it with `className`:
+
+```tsx
+<RangeCaliper className="[--tone:#0f766e] dark:[--tone:#2dd4bf]" />
+```
+
+## API Reference
+
+### RangeCaliper
+
+| Prop            | Type                                     | Default         | Description                                                                |
+| --------------- | ---------------------------------------- | --------------- | -------------------------------------------------------------------------- |
+| `data`          | `RangeCaliperPoint[]`                    | -               | Points in order, each with a unique `label` and a `value` of zero or more. |
+| `title`         | `string`                                 | `"Revenue"`     | Heading above the value.                                                   |
+| `value`         | `[number, number] \| null`               | -               | Measured range as indexes into `data`, when controlled.                    |
+| `defaultValue`  | `[number, number] \| null`               | `null`          | Starting range when uncontrolled.                                          |
+| `onValueChange` | `(value) => void`                        | -               | Called as the range changes.                                               |
+| `onAsk`         | `(measure: RangeCaliperMeasure) => void` | -               | Adds a button to the measured range.                                       |
+| `askLabel`      | `string`                                 | `"Ask why"`     | Label of that button.                                                      |
+| `format`        | `(value: number) => string`              | `1,234` style   | Formats values and changes.                                                |
+| `formatAxis`    | `(value: number) => string`              | `1.2K` style    | Formats the scale on the left.                                             |
+| `formatSpan`    | `(steps: number) => string`              | `20 days` style | Names the length of the range.                                             |
+
+### RangeCaliperMeasure
+
+| Field        | Type                | Description                           |
+| ------------ | ------------------- | ------------------------------------- |
+| `from`, `to` | `RangeCaliperPoint` | The two ends.                         |
+| `change`     | `number`            | Last value minus the first.           |
+| `ratio`      | `number \| null`    | Change as a share of the first value. |
+
+All other props are passed to the root `div`.
