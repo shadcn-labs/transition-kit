@@ -466,7 +466,7 @@ Link is your router's link and receives href: pass next/link as it is, or wrap a
   motionComponent(
     "courier-route",
     "Courier Route",
-    "A delivery picker where each option sends the parcel on its own trip: a truck past farms, a plane over the hills or a container ship from port to port. The arrival date counts up a day at a time and the price rolls to match.",
+    "A delivery picker with a small 3D scene where each option sends the parcel on its own trip: a truck past farms, a plane that drops it by parachute or a container ship from port to port. It ends up on the doorstep while the arrival date counts up a day at a time and the price rolls to match.",
     true
   ),
   motionComponent(
