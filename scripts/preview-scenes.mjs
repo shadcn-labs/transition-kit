@@ -50,14 +50,14 @@ export const SCENES = {
   "courier-route": {
     css: "#stage > * { width: 560px; }",
     fade: true,
-    poster: 1.6,
+    poster: 4.07,
     rest: [0.5, 0.97],
-    seconds: 5.5,
+    seconds: 8,
     steps: [
       ...press(0.2, 'button[role="radio"]:has-text("Express")'),
       { at: 1.2, for: 0.5, to: "rest" },
     ],
-    warmUp: 5,
+    warmUp: 7,
     width: 620,
   },
   "customer-stories": {
@@ -168,11 +168,11 @@ export const SCENES = {
   "peel-pricing": {
     css: `
       #stage > * { width: 340px; }
-      #stage h3, #stage ul > li:nth-child(odd), #stage li ul, #stage li button, #stage li h4 + p { display: none !important; }
-      #stage [data-slot="peel-pricing-panels"] { height: 196px; }
+      #stage h3, #stage ul > li:nth-child(odd), #stage li > div:last-child { display: none !important; }
+      #stage [data-slot="peel-pricing-panels"] { height: 224px; }
       #stage [data-slot="peel-pricing"] > div { margin-bottom: 18px; }
     `,
-    poster: 1,
+    poster: 0.87,
     rest: [0.92, 0.2],
     steps: [
       ...press(0.1, '[role="radio"][value="yearly"]'),

@@ -60,6 +60,10 @@ const LogoStampsDemo = lazy(async () => {
   const module = await import("@/examples/motion/logo-stamps-demo");
   return { default: module.LogoStampsDemo };
 });
+const ZipperLoaderDemo = lazy(async () => {
+  const module = await import("@/examples/motion/zipper-loader-demo");
+  return { default: module.ZipperLoaderDemo };
+});
 const HoldButtonDemo = lazy(async () => {
   const module = await import("@/examples/motion/hold-button-demo");
   return { default: module.HoldButtonDemo };
@@ -134,6 +138,12 @@ const SECTIONS = {
       Demo: RangeCaliperDemo,
       hint: "Drag across the chart",
       name: "motion/range-caliper",
+      wide: true,
+    },
+    {
+      Demo: ZipperLoaderDemo,
+      hint: "Drag the progress both ways",
+      name: "motion/zipper-loader",
       wide: true,
     },
     {

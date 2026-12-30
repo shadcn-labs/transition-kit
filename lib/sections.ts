@@ -56,6 +56,7 @@ const COMPONENT_CATEGORIES: Record<string, string> = {
   "motion/token-tiles": "Agents",
   "motion/traffic-globe": "Data",
   "motion/trust-line": "Agents",
+  "motion/zipper-loader": "Data",
   "theme-mode-switch": "Theme",
   "theme-toggle-button": "Theme",
 };
