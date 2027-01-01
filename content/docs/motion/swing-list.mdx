@@ -1,0 +1,58 @@
+---
+title: "Swing List"
+seoTitle: "Swing List: Hover Image Preview List for React"
+description: "A list of links with a photo clipped to the pointer. It swings with your movement, and changes picture as you cross each row. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+<ProPreview name="motion/swing-list" />
+
+## Installation
+
+<ProInstall name="motion/swing-list" title="Swing List" />
+
+## Usage
+
+```tsx
+import { SwingList } from "@/components/motion/swing-list";
+```
+
+```tsx
+<SwingList
+  items={[
+    {
+      id: "quarry",
+      title: "Quarry House",
+      meta: "Leura",
+      href: "/work/quarry-house",
+      src: "/quarry.webp",
+      alt: "A timber house under a wide sky",
+    },
+  ]}
+/>
+```
+
+Use it for a work index, a team page or a list of articles. The photo never blocks the links under it. Tabbing through the rows hangs the photo beside the focused one, and touch screens show a small photo in each row instead.
+
+With reduced motion the photo follows the pointer without swinging.
+
+## API Reference
+
+### SwingList
+
+| Prop             | Type              | Default | Description                                                 |
+| ---------------- | ----------------- | ------- | ----------------------------------------------------------- |
+| `items`          | `SwingListItem[]` | -       | The rows.                                                   |
+| `photoClassName` | `string`          | -       | Classes for the hanging photo, such as its width and ratio. |
+
+All other props are passed to the root `div`.
+
+### SwingListItem
+
+| Field   | Type     | Default | Description                       |
+| ------- | -------- | ------- | --------------------------------- |
+| `id`    | `string` | -       | Unique id.                        |
+| `title` | `string` | -       | The link text.                    |
+| `src`   | `string` | -       | Photo URL.                        |
+| `alt`   | `string` | -       | Photo description.                |
+| `href`  | `string` | -       | Where the row links to.           |
+| `meta`  | `string` | -       | Muted text at the end of the row. |

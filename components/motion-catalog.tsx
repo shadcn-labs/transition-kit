@@ -117,6 +117,31 @@ const TrafficGlobeDemo = lazy(async () => {
   return { default: module.TrafficGlobeDemo };
 });
 
+const FoggedGlassDemo = lazy(async () => {
+  const module = await import("@/examples/motion/fogged-glass-demo");
+  return { default: module.FoggedGlassDemo };
+});
+const SheetPileDemo = lazy(async () => {
+  const module = await import("@/examples/motion/sheet-pile-demo");
+  return { default: module.SheetPileDemo };
+});
+const LiftDoorsDemo = lazy(async () => {
+  const module = await import("@/examples/motion/lift-doors-demo");
+  return { default: module.LiftDoorsDemo };
+});
+const SlideReelDemo = lazy(async () => {
+  const module = await import("@/examples/motion/slide-reel-demo");
+  return { default: module.SlideReelDemo };
+});
+const ConcertinaMenuDemo = lazy(async () => {
+  const module = await import("@/examples/motion/concertina-menu-demo");
+  return { default: module.ConcertinaMenuDemo };
+});
+const ElbowRoomDemo = lazy(async () => {
+  const module = await import("@/examples/motion/elbow-room-demo");
+  return { default: module.ElbowRoomDemo };
+});
+
 /** Sections of the Motion components index. Each one is a heading in content/docs/motion/index.mdx. */
 const SECTIONS = {
   collections: [
@@ -218,6 +243,30 @@ const SECTIONS = {
   ],
   media: [
     {
+      Demo: FoggedGlassDemo,
+      hint: "Wipe the glass",
+      name: "motion/fogged-glass",
+      wide: true,
+    },
+    {
+      Demo: SheetPileDemo,
+      hint: "Scroll inside the frame",
+      name: "motion/sheet-pile",
+      wide: true,
+    },
+    {
+      Demo: LiftDoorsDemo,
+      hint: "Scroll inside the frame",
+      name: "motion/lift-doors",
+      wide: true,
+    },
+    {
+      Demo: SlideReelDemo,
+      hint: "Turn the reel",
+      name: "motion/slide-reel",
+      wide: true,
+    },
+    {
       Demo: ParallaxCarouselDemo,
       hint: "Click a card, drag, or wait",
       name: "motion/parallax-carousel",
@@ -252,6 +301,12 @@ const SECTIONS = {
   ],
   navigation: [
     {
+      Demo: ConcertinaMenuDemo,
+      hint: "Open the menu",
+      name: "motion/concertina-menu",
+      wide: true,
+    },
+    {
       Demo: NotificationCenterDemo,
       hint: "Send a test, then read or dismiss",
       name: "motion/notification-center",
@@ -263,6 +318,12 @@ const SECTIONS = {
     },
   ],
   text: [
+    {
+      Demo: ElbowRoomDemo,
+      hint: "Move across the letters",
+      name: "motion/elbow-room",
+      wide: true,
+    },
     {
       Demo: MeltTextDemo,
       hint: "Sweep across the letters",

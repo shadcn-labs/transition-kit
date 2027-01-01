@@ -1,0 +1,93 @@
+---
+title: "Lift Doors"
+seoTitle: "Lift Doors: Split Headline Scroll Reveal for React"
+description: "A scroll scene in a lift. Floors tick past and light slips through the crack, then the doors part through your headline and open onto the next section. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { LiftDoorsDemo } from "@/examples/motion/lift-doors-demo";
+
+<ComponentPreview
+  name="motion/lift-doors"
+  src="examples/motion/lift-doors-demo.tsx"
+>
+  <LiftDoorsDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/lift-doors" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/lift-doors.tsx"
+  title="components/motion/lift-doors.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { LiftDoors } from "@/components/motion/lift-doors";
+```
+
+```tsx
+<LiftDoors
+  to={14}
+  door={<h2 className="text-8xl">Going all the way up</h2>}
+  scene={
+    <img src="/top-floor.webp" alt="" className="size-full object-cover" />
+  }
+>
+  <p className="p-8">The top floor is free</p>
+</LiftDoors>
+```
+
+Use it to move from a headline into a photo, a video or the next section. `scene` fills the frame behind the doors, and children fade in over it once the doors are open.
+
+The section pins itself while it plays, so don't place it inside an element with `overflow: hidden`. Tabbing to a link or button behind the doors scrolls them open. With reduced motion the doors still follow the scroll, without the zoom, the passing light or the rolling digits.
+
+To pin it inside a scrolling element, give that element `position: relative` and pass its ref as `container`. Then set `--lift-doors-height` to its height.
+
+## API Reference
+
+### LiftDoors
+
+| Prop        | Type                     | Default  | Description                                    |
+| ----------- | ------------------------ | -------- | ---------------------------------------------- |
+| `door`      | `ReactNode`              | -        | The headline across the closed doors.          |
+| `scene`     | `ReactNode`              | -        | What the doors open onto.                      |
+| `from`      | `number`                 | `1`      | The floor the ride starts on.                  |
+| `to`        | `number`                 | `12`     | The floor it stops at.                         |
+| `length`    | `number`                 | `3.4`    | Screens of scrolling the whole ride takes.     |
+| `container` | `RefObject<HTMLElement>` | the page | The scrolling element, when it isn't the page. |
+
+All other props are passed to the root `section`.

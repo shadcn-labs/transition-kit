@@ -1,0 +1,106 @@
+---
+title: "Concertina Menu"
+seoTitle: "Concertina Menu: Folding Navigation Menu for React"
+description: "A site menu that unfolds like a paper leaflet. Strips open crease by crease with real shading, then fold flat again. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { ConcertinaMenuDemo } from "@/examples/motion/concertina-menu-demo";
+
+<ComponentPreview
+  name="motion/concertina-menu"
+  src="examples/motion/concertina-menu-demo.tsx"
+>
+  <ConcertinaMenuDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/concertina-menu" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/concertina-menu.tsx"
+  title="components/motion/concertina-menu.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ConcertinaMenu } from "@/components/motion/concertina-menu";
+```
+
+```tsx
+<ConcertinaMenu
+  brand="Harbour Inn"
+  items={[
+    { href: "/rooms", label: "Rooms", note: "14", current: true },
+    { href: "/walks", label: "Walks" },
+  ]}
+  footer={<a href="/book">Book a room</a>}
+/>
+```
+
+Use it as the menu of a small site. It opens over the page, and closes when you follow a link, press outside it or tab away.
+
+With reduced motion it opens and closes at once.
+
+## Keyboard
+
+| Key               | Action                             |
+| ----------------- | ---------------------------------- |
+| `Enter` / `Space` | Open or close the menu.            |
+| `Escape`          | Close it and return to the button. |
+
+## API Reference
+
+### ConcertinaMenu
+
+| Prop           | Type                      | Default | Description                               |
+| -------------- | ------------------------- | ------- | ----------------------------------------- |
+| `items`        | `ConcertinaMenuItem[]`    | -       | The links.                                |
+| `brand`        | `ReactNode`               | -       | Shown at the start of the bar.            |
+| `footer`       | `ReactNode`               | -       | The last strip, such as a call to action. |
+| `open`         | `boolean`                 | -       | Whether it is open, when controlled.      |
+| `defaultOpen`  | `boolean`                 | `false` | Whether it starts open.                   |
+| `onOpenChange` | `(open: boolean) => void` | -       | Called when it opens or closes.           |
+
+All other props are passed to the root `nav`.
+
+### ConcertinaMenuItem
+
+| Field     | Type      | Default | Description                         |
+| --------- | --------- | ------- | ----------------------------------- |
+| `label`   | `string`  | -       | The link text.                      |
+| `href`    | `string`  | -       | Where it links to.                  |
+| `note`    | `string`  | -       | Muted text at the end of the strip. |
+| `current` | `boolean` | `false` | Marks the page you are on.          |

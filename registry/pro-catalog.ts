@@ -83,6 +83,24 @@ export const PRO_CATALOG: ProCatalogItem[] = [
     name: "motion/slipstream",
     title: "Slipstream",
   },
+  {
+    description:
+      "A roadside billboard made of three-sided slats. Drag across it and the slats turn in a wave from your pointer to show the next picture.",
+    name: "motion/flip-billboard",
+    title: "Flip Billboard",
+  },
+  {
+    description:
+      "A pine crate of records you flip through by hand. Worn sleeves bend and tip toward you, the ones behind sway, and the record in front slides out of its cover.",
+    name: "motion/record-crate",
+    title: "Record Crate",
+  },
+  {
+    description:
+      "A list of links with a photo clipped to the pointer. It swings with your movement, and changes picture as you cross each row.",
+    name: "motion/swing-list",
+    title: "Swing List",
+  },
 ];
 
 export const isProItem = (name: string) =>

@@ -116,7 +116,6 @@ const template = (
   docs,
   files: files.map((file) => `registry/templates/${slug}/${file}`),
   group: "templates",
-  isNew: true,
   kind: "component",
   name: `templates/${slug}`,
   title,
@@ -329,8 +328,7 @@ Link is your router's link and receives href: pass next/link as it is, or wrap a
   themeStyle(
     "ink-bleed",
     "Ink Bleed",
-    "Ink splashes out from the click point and soaks across the page.",
-    true
+    "Ink splashes out from the click point and soaks across the page."
   ),
   themeStyle(
     "gif-frog",
@@ -409,6 +407,42 @@ Link is your router's link and receives href: pass next/link as it is, or wrap a
     "A light, dark and system segmented control with any transition style."
   ),
   motionComponent(
+    "fogged-glass",
+    "Fogged Glass",
+    "A photo behind a fogged window. Wipe it clear with the pointer, watch drops run down the glass, and read the message someone left with a finger as the fog comes back.",
+    true
+  ),
+  motionComponent(
+    "sheet-pile",
+    "Sheet Pile",
+    "Sections that pile up like paper as you scroll. Each sheet tips in from below and lands at its own angle, and the pile beneath gives a little.",
+    true
+  ),
+  motionComponent(
+    "lift-doors",
+    "Lift Doors",
+    "A scroll scene in a lift. Floors tick past and light slips through the crack, then the doors part through your headline and open onto the next section.",
+    true
+  ),
+  motionComponent(
+    "slide-reel",
+    "Slide Reel",
+    "A slide viewer with a paper reel you turn by hand. A sprung catch rides over the notches, and each photo pulls across the frame, then clicks into focus as its film reaches the brass gate.",
+    true
+  ),
+  motionComponent(
+    "concertina-menu",
+    "Concertina Menu",
+    "A site menu that unfolds like a paper leaflet. Strips open crease by crease with real shading, then fold flat again.",
+    true
+  ),
+  motionComponent(
+    "elbow-room",
+    "Elbow Room",
+    "A headline that always fills its box. The letter under the pointer spreads out, and its neighbours squeeze up to make room.",
+    true
+  ),
+  motionComponent(
     "accordion",
     "Accordion",
     "Opening a panel springs it to its height while the text slides and sharpens in, and the chevron turns."
@@ -436,62 +470,52 @@ Link is your router's link and receives href: pass next/link as it is, or wrap a
   motionComponent(
     "depth-field",
     "Depth Field",
-    "Photos hang in an endless space around your headline. Scroll or drag to fly through them: far ones surface out of the haze, near ones slide past the edges, and the headline inverts over whatever passes behind it.",
-    true
+    "Photos hang in an endless space around your headline. Scroll or drag to fly through them: far ones surface out of the haze, near ones slide past the edges, and the headline inverts over whatever passes behind it."
   ),
   motionComponent(
     "trust-line",
     "Trust Line",
-    "A list of agent actions, sorted from safe to risky, with a line you drag between what the agent does on its own and what it asks about first. Rows part around the line, and locked actions stop it.",
-    true
+    "A list of agent actions, sorted from safe to risky, with a line you drag between what the agent does on its own and what it asks about first. Rows part around the line, and locked actions stop it."
   ),
   motionComponent(
     "token-tiles",
     "Token Tiles",
-    "A token usage chart built from small tiles, stacked by day and coloured by agent or model. Turn one off and its tiles pop out while the rest fall into place, with a budget line that marks the days that went over.",
-    true
+    "A token usage chart built from small tiles, stacked by day and coloured by agent or model. Turn one off and its tiles pop out while the rest fall into place, with a budget line that marks the days that went over."
   ),
   motionComponent(
     "zipper-loader",
     "Zipper Loader",
-    "A progress bar that zips shut. A metal slider locks the teeth as it goes, the pull tab swings with the speed, and the last one percent takes a couple of tugs. Lower the value and it unzips.",
-    true
+    "A progress bar that zips shut. A metal slider locks the teeth as it goes, the pull tab swings with the speed, and the last one percent takes a couple of tugs. Lower the value and it unzips."
   ),
   motionComponent(
     "range-caliper",
     "Range Caliper",
-    "A line chart you measure by dragging across it. Calipers clamp the stretch you pick, show the change, the percentage and the days, and can hand that range to an agent to explain.",
-    true
+    "A line chart you measure by dragging across it. Calipers clamp the stretch you pick, show the change, the percentage and the days, and can hand that range to an agent to explain."
   ),
   motionComponent(
     "courier-route",
     "Courier Route",
-    "A delivery picker with a small 3D scene where each option sends the parcel on its own trip: a truck past farms, a plane that drops it by parachute or a container ship from port to port. It ends up on the doorstep while the arrival date counts up a day at a time and the price rolls to match.",
-    true
+    "A delivery picker with a small 3D scene where each option sends the parcel on its own trip: a truck past farms, a plane that drops it by parachute or a container ship from port to port. It ends up on the doorstep while the arrival date counts up a day at a time and the price rolls to match."
   ),
   motionComponent(
     "spec-scan",
     "Spec Scan",
-    "A product picture that prints itself in halftone dots behind a scan line. Each spec locks on as the line passes it, and pointing at one opens a loupe where the print turns back into the real photo.",
-    true
+    "A product picture that prints itself in halftone dots behind a scan line. Each spec locks on as the line passes it, and pointing at one opens a loupe where the print turns back into the real photo."
   ),
   motionComponent(
     "logo-stamps",
     "Logo Stamps",
-    "A scroll section for your customer logos. Each one is stamped in ink around a pinned headline, never over the words, then they all straighten and gather into a tidy logo wall with a result for every customer and your call to action.",
-    true
+    "A scroll section for your customer logos. Each one is stamped in ink around a pinned headline, never over the words, then they all straighten and gather into a tidy logo wall with a result for every customer and your call to action."
   ),
   motionComponent(
     "patch-bay",
     "Patch Bay",
-    "Connect things with real cables. Loose cords dangle and swing, a plug snaps into the socket you drag it to, the socket stretches to fit more, and light runs down every live wire.",
-    true
+    "Connect things with real cables. Loose cords dangle and swing, a plug snaps into the socket you drag it to, the socket stretches to fit more, and light runs down every live wire."
   ),
   motionComponent(
     "customer-stories",
     "Customer Stories",
-    "Testimonials led by large portraits. The one in front opens wide with its quote while its neighbours narrow to slices. Drag, press a slice or use the arrows, and the numbers underneath roll to the next customer's.",
-    true
+    "Testimonials led by large portraits. The one in front opens wide with its quote while its neighbours narrow to slices. Drag, press a slice or use the arrows, and the numbers underneath roll to the next customer's."
   ),
   motionComponent(
     "nightfall",
@@ -531,8 +555,7 @@ Link is your router's link and receives href: pass next/link as it is, or wrap a
   motionComponent(
     "traffic-globe",
     "Traffic Globe",
-    "A dotted globe for analytics where the land is the chart. Dots swell and take colour around your busiest places, a ripple spreads out when a number goes up, and picking a place turns the globe to face it.",
-    true
+    "A dotted globe for analytics where the land is the chart. Dots swell and take colour around your busiest places, a ripple spreads out when a number goes up, and picking a place turns the globe to face it."
   ),
   motionComponent(
     "prompt-input",
@@ -542,14 +565,12 @@ Link is your router's link and receives href: pass next/link as it is, or wrap a
   motionComponent(
     "melt-text",
     "Melt Text",
-    "A headline that melts under the pointer. Letters swell and run into each other in a soft spot that trails the cursor, then set back into crisp type.",
-    true
+    "A headline that melts under the pointer. Letters swell and run into each other in a soft spot that trails the cursor, then set back into crisp type."
   ),
   motionComponent(
     "symbiote-text",
     "Symbiote Text",
-    "A headline with something living in it. Hover and black liquid metal creeps over the letters, then hair-thin tendrils strike at the cursor, hold, and let go.",
-    true
+    "A headline with something living in it. Hover and black liquid metal creeps over the letters, then hair-thin tendrils strike at the cursor, hold, and let go."
   ),
 ];
 

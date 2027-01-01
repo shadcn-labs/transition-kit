@@ -1,0 +1,110 @@
+---
+title: "Slide Reel"
+seoTitle: "Slide Reel: Rotary Image Carousel for React"
+description: "A slide viewer with a paper reel you turn by hand. A sprung catch rides over the notches, and each photo pulls across the frame, then clicks into focus as its film reaches the brass gate. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { SlideReelDemo } from "@/examples/motion/slide-reel-demo";
+
+<ComponentPreview
+  name="motion/slide-reel"
+  src="examples/motion/slide-reel-demo.tsx"
+>
+  <SlideReelDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/slide-reel" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/slide-reel.tsx"
+  title="components/motion/slide-reel.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { SlideReel } from "@/components/motion/slide-reel";
+```
+
+```tsx
+<SlideReel
+  slides={[
+    {
+      src: "/headland.webp",
+      alt: "Cliffs dropping into the sea",
+      title: "The long headland",
+      caption: "Four hours on foot from the car park.",
+    },
+  ]}
+  label="Coast road, summer"
+/>
+```
+
+Use it for a travel story, a portfolio or a product gallery. Turn the reel, flick it, or press a window to bring that slide to the gate. Short sets repeat around the reel so it is never half empty.
+
+With reduced motion the slides change without blur or spin.
+
+The reel is drawn with WebGL, with no libraries, models or texture files. Images from another domain need CORS headers. Without WebGL 2 a simpler version takes its place and works the same way. In dark mode the room goes dark and the film glows.
+
+## Keyboard
+
+| Key             | Action          |
+| --------------- | --------------- |
+| `Right` / `Up`  | Next slide.     |
+| `Left` / `Down` | Previous slide. |
+
+## API Reference
+
+### SlideReel
+
+| Prop            | Type                      | Default | Description                           |
+| --------------- | ------------------------- | ------- | ------------------------------------- |
+| `slides`        | `SlideReelSlide[]`        | -       | The slides, in order.                 |
+| `index`         | `number`                  | -       | The slide on show, when controlled.   |
+| `defaultIndex`  | `number`                  | `0`     | The slide on show at the start.       |
+| `onIndexChange` | `(index: number) => void` | -       | Called when the slide changes.        |
+| `label`         | `string`                  | -       | Printed round the middle of the reel. |
+
+All other props are passed to the root `div`. It is 30rem tall by default.
+
+### SlideReelSlide
+
+| Field     | Type     | Default | Description                                 |
+| --------- | -------- | ------- | ------------------------------------------- |
+| `src`     | `string` | -       | Image URL.                                  |
+| `alt`     | `string` | -       | Image description.                          |
+| `title`   | `string` | -       | Shown over the photo.                       |
+| `caption` | `string` | -       | A line under the title. Hidden when narrow. |
