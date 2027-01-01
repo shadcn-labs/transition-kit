@@ -134,6 +134,21 @@ const LiftDoors = ({
     setInside(value > 0.72);
   });
 
+  const reveal = () => {
+    const { current: root } = rootRef;
+    if (!root) {
+      return;
+    }
+    const scroller = container?.current ?? null;
+    const bottom = scroller
+      ? scroller.getBoundingClientRect().top + scroller.clientHeight
+      : window.innerHeight;
+    (scroller ?? window).scrollBy({
+      behavior: still ? "auto" : "smooth",
+      top: root.getBoundingClientRect().bottom - bottom,
+    });
+  };
+
   const open = useTransform(progress, openShare);
   const floor = useTransform(
     progress,
@@ -186,7 +201,12 @@ const LiftDoors = ({
           <div
             data-slot="lift-doors-content"
             data-inside={inside || undefined}
-            className="absolute inset-0 translate-y-4 text-white opacity-0 transition-[opacity,translate] duration-500 ease-out focus-within:translate-y-0 focus-within:opacity-100 data-inside:translate-y-0 data-inside:opacity-100 motion-reduce:translate-y-0"
+            onFocus={(event) => {
+              if (!inside && event.target.matches(":focus-visible")) {
+                reveal();
+              }
+            }}
+            className="absolute inset-0 translate-y-4 not-data-inside:pointer-events-none text-white opacity-0 transition-[opacity,translate] duration-500 ease-out focus-within:translate-y-0 focus-within:opacity-100 data-inside:translate-y-0 data-inside:opacity-100 motion-reduce:translate-y-0"
           >
             {children}
           </div>

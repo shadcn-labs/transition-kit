@@ -29,7 +29,8 @@ const placeSheet = (
   const buried = Math.max(travel - slot, 0);
   const next = clamp(buried);
   const { style } = node;
-  style.visibility = arrived === 0 ? "hidden" : "visible";
+  style.opacity = arrived === 0 ? "0" : "1";
+  style.pointerEvents = arrived === 0 ? "none" : "auto";
   style.setProperty("--dim", clamp(buried * 0.16, 0, 0.5).toFixed(3));
   if (still) {
     style.transform = "none";
@@ -138,7 +139,7 @@ const SheetPile = ({
               }
             }}
             className="relative col-start-1 row-start-1 grid size-full max-w-4xl grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] origin-bottom"
-            style={{ visibility: slot === 0 ? "visible" : "hidden" }}
+            style={{ opacity: slot === 0 ? 1 : 0 }}
           >
             <div
               aria-hidden

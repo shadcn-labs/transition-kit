@@ -1,6 +1,10 @@
 "use client";
 
-import { useAnimationFrame, useReducedMotion } from "motion/react";
+import {
+  MotionConfig,
+  useAnimationFrame,
+  useReducedMotion,
+} from "motion/react";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -11,6 +15,7 @@ const REACH_X = 0.17;
 const REACH_Y = 0.75;
 const PROBE = 100;
 const SPACE = 0.32;
+const MAX_GAPS = 0.3;
 
 const clamp = (value: number, low = 0, high = 1) =>
   Math.min(high, Math.max(low, value));
@@ -67,6 +72,10 @@ const measureRows = (lines: string[], root: Element): Row[] => {
   }));
 };
 
+/** Gaps never take more than a share of the room, or the letters would turn inside out. */
+const fitGap = (gap: number, count: number, room: number) =>
+  Math.min(gap, (room * MAX_GAPS) / Math.max(count - 1, 1));
+
 const pressAt = (distance: number, reach: number) =>
   Math.exp(-((distance / reach) ** 2));
 
@@ -107,8 +116,9 @@ const ElbowRoom = ({
   const paint = React.useCallback(() => {
     const { height, width } = sizeRef.current;
     const rows = rowsRef.current;
+    const between = fitGap(gap, rows.length, height);
     const share =
-      (height - gap * (rows.length - 1)) /
+      (height - between * (rows.length - 1)) /
       rows.reduce((sum, row) => sum + row.size.at, 0);
     let y = 0;
     for (const [line, row] of rows.entries()) {
@@ -117,7 +127,8 @@ const ElbowRoom = ({
         (sum, glyph) => sum + glyph.ink * glyph.size.at,
         0
       );
-      const unit = (width - gap * (row.glyphs.length - 1)) / total;
+      const space = fitGap(gap, row.glyphs.length, width);
+      const unit = (width - space * (row.glyphs.length - 1)) / total;
       let x = 0;
       for (const [slot, glyph] of row.glyphs.entries()) {
         const wide = unit * glyph.size.at;
@@ -127,9 +138,9 @@ const ElbowRoom = ({
             "transform",
             `matrix(${wide.toFixed(4)} 0 0 ${(tall / row.cap).toFixed(4)} ${(x + glyph.left * wide).toFixed(2)} ${(y + tall).toFixed(2)})`
           );
-        x += glyph.ink * wide + gap;
+        x += glyph.ink * wide + space;
       }
-      y += tall + gap;
+      y += tall + between;
     }
   }, [gap]);
 
@@ -146,6 +157,7 @@ const ElbowRoom = ({
       rowsRef.current = measureRows(lines, root);
       sizeRef.current = { height: root.clientHeight, width: root.clientWidth };
       paint();
+      awake.current = true;
       setReady(true);
     };
     measure();
@@ -164,6 +176,10 @@ const ElbowRoom = ({
       resize.disconnect();
     };
   }, [lines, paint]);
+
+  React.useEffect(() => {
+    awake.current = true;
+  }, [lift, push]);
 
   useAnimationFrame((_, delta) => {
     if (!awake.current || still) {
@@ -199,57 +215,59 @@ const ElbowRoom = ({
   };
 
   return (
-    <div
-      ref={rootRef}
-      data-slot="elbow-room"
-      {...props}
-      onPointerDown={(event) => {
-        onPointerDown?.(event);
-        lean(event);
-      }}
-      onPointerMove={(event) => {
-        onPointerMove?.(event);
-        lean(event);
-      }}
-      onPointerLeave={(event) => {
-        onPointerLeave?.(event);
-        pointer.current = null;
-        awake.current = true;
-      }}
-      className={cn(
-        "relative h-72 w-full touch-pan-y font-bold select-none",
-        className
-      )}
-    >
-      <span className="sr-only">{text}</span>
-      <svg
-        aria-hidden="true"
-        data-slot="elbow-room-letters"
+    <MotionConfig reducedMotion="user">
+      <div
+        ref={rootRef}
+        data-slot="elbow-room"
+        {...props}
+        onPointerDown={(event) => {
+          onPointerDown?.(event);
+          lean(event);
+        }}
+        onPointerMove={(event) => {
+          onPointerMove?.(event);
+          lean(event);
+        }}
+        onPointerLeave={(event) => {
+          onPointerLeave?.(event);
+          pointer.current = null;
+          awake.current = true;
+        }}
         className={cn(
-          "absolute inset-0 size-full overflow-visible fill-current",
-          !ready && "opacity-0"
+          "relative h-72 w-full touch-pan-y font-bold select-none",
+          className
         )}
       >
-        {lines.map((line, row) =>
-          [...line].map((letter, slot) => (
-            <text
-              key={`${row}-${slot}`}
-              ref={(node) => {
-                if (node) {
-                  letters.current.set(`${row}-${slot}`, node);
-                } else {
-                  letters.current.delete(`${row}-${slot}`);
-                }
-              }}
-              fontSize={PROBE}
-              style={{ letterSpacing: 0 }}
-            >
-              {letter}
-            </text>
-          ))
-        )}
-      </svg>
-    </div>
+        <span className="sr-only">{text}</span>
+        <svg
+          aria-hidden="true"
+          data-slot="elbow-room-letters"
+          className={cn(
+            "absolute inset-0 size-full overflow-visible fill-current",
+            !ready && "opacity-0"
+          )}
+        >
+          {lines.map((line, row) =>
+            [...line].map((letter, slot) => (
+              <text
+                key={`${row}-${slot}`}
+                ref={(node) => {
+                  if (node) {
+                    letters.current.set(`${row}-${slot}`, node);
+                  } else {
+                    letters.current.delete(`${row}-${slot}`);
+                  }
+                }}
+                fontSize={PROBE}
+                style={{ letterSpacing: 0 }}
+              >
+                {letter}
+              </text>
+            ))
+          )}
+        </svg>
+      </div>
+    </MotionConfig>
   );
 };
 

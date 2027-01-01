@@ -3,6 +3,7 @@
 import { ArrowUpRightIcon } from "lucide-react";
 import {
   animate,
+  MotionConfig,
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
@@ -77,6 +78,7 @@ const ConcertinaMenu = ({
   "aria-label": ariaLabel = "Main",
   onKeyDown,
   onBlur,
+  ref,
   ...props
 }: ConcertinaMenuProps) => {
   const still = useReducedMotion() ?? false;
@@ -85,6 +87,7 @@ const ConcertinaMenu = ({
   const open = controlled ?? own;
   const progress = useMotionValue(open ? 1 : 0);
   const rootRef = React.useRef<HTMLElement>(null);
+  React.useImperativeHandle(ref, () => rootRef.current as HTMLElement, []);
   const buttonRef = React.useRef<HTMLButtonElement>(null);
   const shadowRef = React.useRef<HTMLDivElement>(null);
   const iconRef = React.useRef<SVGPolylineElement>(null);
@@ -154,128 +157,137 @@ const ConcertinaMenu = ({
   );
 
   return (
-    <nav
-      ref={rootRef}
-      aria-label={ariaLabel}
-      data-slot="concertina-menu"
-      {...props}
-      onKeyDown={(event) => {
-        onKeyDown?.(event);
-        if (event.key === "Escape" && open) {
-          event.stopPropagation();
-          change(false);
-          buttonRef.current?.focus();
-        }
-      }}
-      onBlur={(event) => {
-        onBlur?.(event);
-        const { relatedTarget } = event;
-        if (
-          open &&
-          relatedTarget &&
-          !event.currentTarget.contains(relatedTarget)
-        ) {
-          change(false);
-        }
-      }}
-      className={cn("relative z-10 w-full max-w-sm", className)}
-    >
-      <div
-        data-slot="concertina-menu-bar"
-        className="bg-card dark:bg-popover border-border/60 relative z-10 flex h-14 items-center justify-between rounded-t-xl rounded-b-[3px] border pr-2 pl-4 shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:border-white/[0.08]"
-      >
-        <div className="min-w-0 truncate text-sm font-medium">{brand}</div>
-        <button
-          ref={buttonRef}
-          type="button"
-          aria-expanded={open}
-          aria-controls={`${id}-links`}
-          data-slot="concertina-menu-trigger"
-          onClick={() => change(!open)}
-          className="hover:bg-muted focus-visible:ring-ring/50 flex h-10 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors outline-none focus-visible:ring-[3px]"
-        >
-          Menu
-          <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
-            <polyline
-              ref={iconRef}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              points="2,15.5 6,4.5 10,15.5 14,4.5 18,15.5"
-            />
-          </svg>
-        </button>
-      </div>
-      <div
-        inert={!open}
-        className="absolute inset-x-0 top-[calc(100%+1px)] h-0 [perspective-origin:50%_120px] [perspective:900px]"
+    <MotionConfig reducedMotion="user">
+      <nav
+        ref={rootRef}
+        aria-label={ariaLabel}
+        data-slot="concertina-menu"
+        {...props}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          if (event.key === "Escape" && open) {
+            event.stopPropagation();
+            change(false);
+            buttonRef.current?.focus();
+          }
+        }}
+        onBlur={(event) => {
+          onBlur?.(event);
+          const { relatedTarget } = event;
+          if (
+            open &&
+            relatedTarget &&
+            !event.currentTarget.contains(relatedTarget)
+          ) {
+            change(false);
+          }
+        }}
+        className={cn("relative z-10 w-full max-w-sm", className)}
       >
         <div
-          ref={shadowRef}
-          aria-hidden
-          className="absolute inset-x-1 top-0 rounded-b-xl shadow-[0_24px_48px_-16px_rgb(0_0_0/0.35)]"
-          style={{ height: 0, opacity: 0 }}
-        />
-        <ul id={`${id}-links`} data-slot="concertina-menu-links">
-          {items.map((item, slot) => (
-            <li
-              key={item.href + item.label}
-              ref={(node) => {
-                strips.current[slot] = node;
-              }}
-              data-slot="concertina-menu-strip"
-              style={{ visibility: defaultOpen ? undefined : "hidden" }}
-              className={cn(
-                stripClass,
-                "border-border/60 border-x border-t border-t-black/[0.05] dark:border-white/[0.08]",
-                !footer && slot === items.length - 1 && "rounded-b-xl border-b"
-              )}
-            >
-              <a
-                href={item.href}
-                aria-current={item.current ? "page" : undefined}
-                onClick={() => change(false)}
-                className="group/link hover:bg-muted/60 focus-visible:ring-ring/50 flex h-full items-center gap-3 rounded-[inherit] px-4 transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-inset dark:hover:bg-white/[0.06]"
+          data-slot="concertina-menu-bar"
+          className="bg-card dark:bg-popover border-border/60 relative z-10 flex h-14 items-center justify-between rounded-t-xl rounded-b-[3px] border pr-2 pl-4 shadow-[0_1px_2px_rgb(0_0_0/0.06)] dark:border-white/[0.08]"
+        >
+          <div className="min-w-0 truncate text-sm font-medium">{brand}</div>
+          <button
+            ref={buttonRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls={`${id}-links`}
+            data-slot="concertina-menu-trigger"
+            onClick={() => change(!open)}
+            className="hover:bg-muted focus-visible:ring-ring/50 flex h-10 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors outline-none focus-visible:ring-[3px]"
+          >
+            Menu
+            <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5">
+              <polyline
+                ref={iconRef}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                points="2,15.5 6,4.5 10,15.5 14,4.5 18,15.5"
+              />
+            </svg>
+          </button>
+        </div>
+        <div
+          inert={!open}
+          className="absolute inset-x-0 top-[calc(100%+1px)] h-0 [perspective-origin:50%_120px] [perspective:900px]"
+        >
+          <div
+            ref={shadowRef}
+            aria-hidden
+            className="absolute inset-x-1 top-0 rounded-b-xl shadow-[0_24px_48px_-16px_rgb(0_0_0/0.35)]"
+            style={{ height: 0, opacity: 0 }}
+          />
+          <ul id={`${id}-links`} data-slot="concertina-menu-links">
+            {items.map((item, slot) => (
+              <li
+                key={item.href + item.label}
+                ref={(node) => {
+                  strips.current[slot] = node;
+                }}
+                data-slot="concertina-menu-strip"
+                style={{ visibility: defaultOpen ? undefined : "hidden" }}
+                className={cn(
+                  stripClass,
+                  "border-border/60 border-x border-t border-t-black/[0.05] dark:border-white/[0.08]",
+                  !footer &&
+                    slot === items.length - 1 &&
+                    "rounded-b-xl border-b"
+                )}
               >
-                <span className="flex-1 truncate text-lg font-medium tracking-tight">
-                  {item.label}
-                </span>
-                {item.note ? (
-                  <span className="text-muted-foreground text-sm tabular-nums">
-                    {item.note}
+                <a
+                  href={item.href}
+                  aria-current={item.current ? "page" : undefined}
+                  onClick={() => change(false)}
+                  className="group/link hover:bg-muted/60 focus-visible:ring-ring/50 flex h-full items-center gap-3 rounded-[inherit] px-4 transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-inset dark:hover:bg-white/[0.06]"
+                >
+                  <span className="flex-1 truncate text-lg font-medium tracking-tight">
+                    {item.label}
                   </span>
-                ) : null}
-                <ArrowUpRightIcon
-                  aria-hidden
-                  className="text-muted-foreground size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none"
-                />
-              </a>
-              {shade}
-            </li>
-          ))}
-          {footer ? (
-            <li
-              ref={(node) => {
-                strips.current[items.length] = node;
-              }}
-              data-slot="concertina-menu-footer"
-              style={{ visibility: defaultOpen ? undefined : "hidden" }}
-              className={cn(
-                stripClass,
-                "border-border/60 flex items-center rounded-b-xl border px-4 dark:border-white/[0.08]"
-              )}
-            >
-              <div className="flex w-full items-center justify-between gap-3 text-sm">
-                {footer}
-              </div>
-              {shade}
-            </li>
-          ) : null}
-        </ul>
-      </div>
-    </nav>
+                  {item.note ? (
+                    <span className="text-muted-foreground text-sm tabular-nums">
+                      {item.note}
+                    </span>
+                  ) : null}
+                  <ArrowUpRightIcon
+                    aria-hidden
+                    className="text-muted-foreground size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 motion-reduce:transition-none"
+                  />
+                </a>
+                {shade}
+              </li>
+            ))}
+            {footer ? (
+              <li
+                ref={(node) => {
+                  strips.current[items.length] = node;
+                }}
+                data-slot="concertina-menu-footer"
+                onClick={(event) => {
+                  if ((event.target as Element).closest("a")) {
+                    change(false);
+                  }
+                }}
+                style={{ visibility: defaultOpen ? undefined : "hidden" }}
+                className={cn(
+                  stripClass,
+                  "border-border/60 flex items-center rounded-b-xl border px-4 dark:border-white/[0.08]"
+                )}
+              >
+                <div className="flex w-full items-center justify-between gap-3 text-sm">
+                  {footer}
+                </div>
+                {shade}
+              </li>
+            ) : null}
+          </ul>
+        </div>
+      </nav>
+    </MotionConfig>
   );
 };
 

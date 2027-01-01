@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
+import { MotionConfig, useReducedMotion } from "motion/react";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -597,58 +597,60 @@ const FoggedGlass = ({
   }, [src, still]);
 
   return (
-    <div
-      ref={rootRef}
-      data-slot="fogged-glass"
-      {...props}
-      onPointerMove={(event) => {
-        onPointerMove?.(event);
-        const box = event.currentTarget.getBoundingClientRect();
-        const to = {
-          x: event.clientX - box.left,
-          y: event.clientY - box.top,
-        };
-        paneRef.current?.wipe(lastRef.current ?? to, to, brush);
-        lastRef.current = to;
-      }}
-      onPointerLeave={(event) => {
-        onPointerLeave?.(event);
-        lastRef.current = null;
-      }}
-      className={cn(
-        "bg-muted relative isolate h-120 w-full touch-pan-y overflow-hidden select-none",
-        className
-      )}
-    >
-      <img
-        ref={photoRef}
-        src={src}
-        alt={alt}
-        crossOrigin="anonymous"
-        draggable={false}
-        data-slot="fogged-glass-photo"
-        className="absolute inset-0 size-full object-cover"
-      />
-      <canvas
-        key={`${src}-${still}`}
-        ref={canvasRef}
-        aria-hidden
-        data-slot="fogged-glass-pane"
+    <MotionConfig reducedMotion="user">
+      <div
+        ref={rootRef}
+        data-slot="fogged-glass"
+        {...props}
+        onPointerMove={(event) => {
+          onPointerMove?.(event);
+          const box = event.currentTarget.getBoundingClientRect();
+          const to = {
+            x: event.clientX - box.left,
+            y: event.clientY - box.top,
+          };
+          paneRef.current?.wipe(lastRef.current ?? to, to, brush);
+          lastRef.current = to;
+        }}
+        onPointerLeave={(event) => {
+          onPointerLeave?.(event);
+          lastRef.current = null;
+        }}
         className={cn(
-          "pointer-events-none absolute inset-0 size-full transition-opacity duration-500",
-          live ? "opacity-100" : "opacity-0"
+          "bg-muted relative isolate h-120 w-full touch-pan-y overflow-hidden select-none",
+          className
         )}
-      />
-      {message ? <span className="sr-only">{message}</span> : null}
-      {children ? (
-        <div
-          data-slot="fogged-glass-content"
-          className="pointer-events-none absolute inset-0 text-white [&_:is(a,button)]:pointer-events-auto"
-        >
-          {children}
-        </div>
-      ) : null}
-    </div>
+      >
+        <img
+          ref={photoRef}
+          src={src}
+          alt={alt}
+          crossOrigin="anonymous"
+          draggable={false}
+          data-slot="fogged-glass-photo"
+          className="absolute inset-0 size-full object-cover"
+        />
+        <canvas
+          key={`${src}-${still}`}
+          ref={canvasRef}
+          aria-hidden
+          data-slot="fogged-glass-pane"
+          className={cn(
+            "pointer-events-none absolute inset-0 size-full transition-opacity duration-500",
+            live ? "opacity-100" : "opacity-0"
+          )}
+        />
+        {message ? <span className="sr-only">{message}</span> : null}
+        {children ? (
+          <div
+            data-slot="fogged-glass-content"
+            className="pointer-events-none absolute inset-0 text-white [&_:is(a,button)]:pointer-events-auto"
+          >
+            {children}
+          </div>
+        ) : null}
+      </div>
+    </MotionConfig>
   );
 };
 

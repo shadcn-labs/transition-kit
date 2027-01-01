@@ -35,7 +35,7 @@ import { LiftDoorsDemo } from "@/examples/motion/lift-doors-demo";
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install motion
+npm install motion lucide-react
 ```
 
 <Step>Copy and paste the following code into your project.</Step>
@@ -73,7 +73,7 @@ import { LiftDoors } from "@/components/motion/lift-doors";
 
 Use it to move from a headline into a photo, a video or the next section. `scene` fills the frame behind the doors, and children fade in over it once the doors are open.
 
-The section pins itself while it plays, so don't place it inside an element with `overflow: hidden`. With reduced motion the doors still follow the scroll, without the zoom, the passing light or the rolling digits.
+The section pins itself while it plays, so don't place it inside an element with `overflow: hidden`. Tabbing to a link or button behind the doors scrolls them open. With reduced motion the doors still follow the scroll, without the zoom, the passing light or the rolling digits.
 
 To pin it inside a scrolling element, give that element `position: relative` and pass its ref as `container`. Then set `--lift-doors-height` to its height.
 

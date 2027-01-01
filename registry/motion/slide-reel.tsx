@@ -767,10 +767,10 @@ const SlideReel = ({
     }
   }, [position, step, still, total]);
 
-  useMotionValueEvent(position, "change", place);
-  React.useLayoutEffect(place, [place]);
-
   const slidesKey = JSON.stringify(slides);
+  useMotionValueEvent(position, "change", place);
+  React.useLayoutEffect(place, [place, slidesKey]);
+
   React.useEffect(() => {
     const { current: scene } = sceneRef;
     const shown = JSON.parse(slidesKey) as SlideReelSlide[];
