@@ -1,0 +1,48 @@
+---
+title: "Flip Billboard"
+seoTitle: "Flip Billboard: Rotating Slat Image Slider for React"
+description: "A roadside billboard made of three-sided slats. Drag across it and the slats turn in a wave from your pointer to show the next picture. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+<ProPreview name="motion/flip-billboard" />
+
+## Installation
+
+<ProInstall name="motion/flip-billboard" title="Flip Billboard" />
+
+## Usage
+
+```tsx
+import { FlipBillboard } from "@/components/motion/flip-billboard";
+```
+
+```tsx
+<FlipBillboard
+  posters={[
+    { src: "/quarry.webp", alt: "A timber house under a wide sky" },
+    { src: "/calma.webp", alt: "A white villa in sunlight" },
+    { src: "/garden.webp", alt: "A bright living room" },
+  ]}
+>
+  <p>Finished houses</p>
+</FlipBillboard>
+```
+
+Use it for a hero, a project page or a product gallery. The slats nearest your pointer turn first, and letting go early turns them back. A press moves on to the next picture. Children go under the board, beside the arrows.
+
+With reduced motion the picture changes at once.
+
+## API Reference
+
+### FlipBillboard
+
+| Prop             | Type                      | Default | Description                                            |
+| ---------------- | ------------------------- | ------- | ------------------------------------------------------ |
+| `posters`        | `FlipBillboardPoster[]`   | -       | The pictures, each with `src` and `alt`.               |
+| `index`          | `number`                  | -       | The picture on show, when controlled.                  |
+| `defaultIndex`   | `number`                  | `0`     | The picture on show at the start.                      |
+| `onIndexChange`  | `(index: number) => void` | -       | Called when the picture changes.                       |
+| `slats`          | `number`                  | `14`    | How many three-sided slats the board is made of.       |
+| `boardClassName` | `string`                  | -       | Classes for the picture area, such as an aspect ratio. |
+
+All other props are passed to the root `div`.

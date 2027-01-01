@@ -1,0 +1,81 @@
+---
+title: "Elbow Room"
+seoTitle: "Elbow Room: Interactive Stretch Type for React"
+description: "A headline that always fills its box. The letter under the pointer spreads out, and its neighbours squeeze up to make room. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { ElbowRoomDemo } from "@/examples/motion/elbow-room-demo";
+
+<ComponentPreview
+  name="motion/elbow-room"
+  src="examples/motion/elbow-room-demo.tsx"
+>
+  <ElbowRoomDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/elbow-room" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/elbow-room.tsx"
+  title="components/motion/elbow-room.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { ElbowRoom } from "@/components/motion/elbow-room";
+```
+
+```tsx
+<ElbowRoom text={"Make\nroom"} className="h-96" />
+```
+
+Use it for a hero or a footer wordmark with short words. The text is set in capitals and stretched to fill the element, so its height decides how tall the letters are. It uses the font family and weight of the element, and takes `text-*` colours.
+
+With reduced motion the letters stay still.
+
+## API Reference
+
+### ElbowRoom
+
+| Prop   | Type     | Default | Description                                            |
+| ------ | -------- | ------- | ------------------------------------------------------ |
+| `text` | `string` | -       | The words. Use `\n` for a new line.                    |
+| `push` | `number` | `2.4`   | How much wider the letter under the pointer gets.      |
+| `lift` | `number` | `0.9`   | How much taller its line gets, with two or more lines. |
+| `gap`  | `number` | `6`     | Space between letters and lines, in pixels.            |
+
+All other props are passed to the root `div`.

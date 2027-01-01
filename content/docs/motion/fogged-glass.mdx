@@ -1,0 +1,92 @@
+---
+title: "Fogged Glass"
+seoTitle: "Fogged Glass: Wipeable Condensation Effect for React"
+description: "A photo behind a fogged window. Wipe it clear with the pointer, watch drops run down the glass, and read the message someone left with a finger as the fog comes back. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { FoggedGlassDemo } from "@/examples/motion/fogged-glass-demo";
+
+<ComponentPreview
+  name="motion/fogged-glass"
+  src="examples/motion/fogged-glass-demo.tsx"
+>
+  <FoggedGlassDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/fogged-glass" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/fogged-glass.tsx"
+  title="components/motion/fogged-glass.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { FoggedGlass } from "@/components/motion/fogged-glass";
+```
+
+```tsx
+<FoggedGlass
+  src="/house.webp"
+  alt="A timber house at dusk"
+  message={"back by\nsupper"}
+  className="h-dvh"
+>
+  <h1 className="p-8 text-4xl">Alder House</h1>
+</FoggedGlass>
+```
+
+Use it for a hero, a cover or a coming-soon page. Children sit on top of the glass in white, and links and buttons inside them stay clickable.
+
+The photo is drawn with WebGL, so an image from another domain needs CORS headers. Without WebGL 2 you see the plain photo. The message is written in the font of the element, and screen readers get it as text.
+
+On touch screens, wipe sideways, so the page can still scroll. With reduced motion no drops form or run, and the message is there from the start. Wiping still works.
+
+## API Reference
+
+### FoggedGlass
+
+| Prop      | Type     | Default | Description                                                |
+| --------- | -------- | ------- | ---------------------------------------------------------- |
+| `src`     | `string` | -       | The photo behind the glass.                                |
+| `alt`     | `string` | -       | Photo description.                                         |
+| `message` | `string` | -       | Written in the fog with a finger. Use `\n` for a new line. |
+| `brush`   | `number` | `64`    | Width of the wiped streak, in pixels.                      |
+| `refog`   | `number` | `9`     | Seconds until a wiped streak mists over again.             |
+| `density` | `number` | `1`     | How milky the fog is, from `0` (only blurred) to `2`.      |
+
+All other props are passed to the root `div`. It is 30rem tall by default.

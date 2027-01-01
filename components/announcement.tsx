@@ -6,7 +6,7 @@ import { getItem, items } from "@/registry/items";
 
 const announced =
   items.find((item) => item.isNew && item.kind === "style") ??
-  getItem("theme/clock-wipe");
+  getItem("theme/ink-bleed");
 
 export const Announcement = () =>
   announced ? (

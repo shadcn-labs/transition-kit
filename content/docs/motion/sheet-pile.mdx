@@ -1,0 +1,88 @@
+---
+title: "Sheet Pile"
+seoTitle: "Sheet Pile: Stacking Cards on Scroll for React"
+description: "Sections that pile up like paper as you scroll. Each sheet tips in from below and lands at its own angle, and the pile beneath gives a little. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+import { SheetPileDemo } from "@/examples/motion/sheet-pile-demo";
+
+<ComponentPreview
+  name="motion/sheet-pile"
+  src="examples/motion/sheet-pile-demo.tsx"
+>
+  <SheetPileDemo />
+</ComponentPreview>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+<InstallCommand name="motion/sheet-pile" />
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  src="registry/motion/sheet-pile.tsx"
+  title="components/motion/sheet-pile.tsx"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { SheetPile, SheetPileSheet } from "@/components/motion/sheet-pile";
+```
+
+```tsx
+<SheetPile>
+  <SheetPileSheet className="p-10">
+    <h2>Walk the site</h2>
+  </SheetPileSheet>
+  <SheetPileSheet className="p-10">
+    <h2>Draw it by hand</h2>
+  </SheetPileSheet>
+</SheetPile>
+```
+
+Use it for a process, a feature tour or a set of case studies. Put any content in a sheet. The section pins itself while the sheets land, so don't place it inside an element with `overflow: hidden`.
+
+Tabbing to a link in a sheet scrolls that sheet to the top of the pile. With reduced motion the sheets fade in place.
+
+To pin it inside a scrolling element, give that element `position: relative` and pass its ref as `container`. Then set `--sheet-pile-height` to its height.
+
+## API Reference
+
+### SheetPile
+
+| Prop        | Type                     | Default  | Description                                    |
+| ----------- | ------------------------ | -------- | ---------------------------------------------- |
+| `pace`      | `number`                 | `0.8`    | Screens of scrolling each sheet takes to land. |
+| `container` | `RefObject<HTMLElement>` | the page | The scrolling element, when it isn't the page. |
+
+All other props are passed to the root `section`. Set `--sheet-pile-radius` to change the corners. `SheetPileSheet` takes every `article` prop.

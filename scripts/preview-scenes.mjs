@@ -47,6 +47,17 @@ export const SCENES = {
     width: 420,
   },
   "cloth-trail": scrolled(0, 0.62, 1.2, 6),
+  "concertina-menu": {
+    poster: 1.8,
+    rest: [0.9, 0.95],
+    steps: [
+      ...press(0.3, '[data-slot="concertina-menu-trigger"]'),
+      { at: 1.4, for: 0.6, to: '[data-slot="concertina-menu-strip"] >> nth=2' },
+      ...press(2.4, '[data-slot="concertina-menu-trigger"]'),
+      { at: 3.2, for: 0.5, to: "rest" },
+    ],
+    width: 560,
+  },
   "courier-route": {
     css: "#stage > * { width: 560px; }",
     fade: true,
@@ -80,6 +91,34 @@ export const SCENES = {
     width: 640,
   },
   "domino-run": { ...scrolled(0, 1, 1.25, 6), quality: 30 },
+  "elbow-room": { orbit: [0.34, 0.2], poster: 0.4, width: 560 },
+  "flip-billboard": {
+    css: "#stage > * { width: 540px; }",
+    poster: 0,
+    rest: [0.6, 0.92],
+    steps: [
+      ...press(0.3, '[aria-label="Next poster"]'),
+      ...press(2.2, '[aria-label="Previous poster"]'),
+      { at: 3.2, for: 0.5, to: "rest" },
+    ],
+    width: 600,
+  },
+  "fogged-glass": {
+    fade: true,
+    poster: 0,
+    quality: 30,
+    rest: [0.16, 0.92],
+    seconds: 5,
+    steps: [
+      { at: 0.6, for: 0.7, to: [0.2, 0.42] },
+      { at: 1.4, for: 0.8, to: [0.75, 0.32] },
+      { at: 2.3, for: 0.8, to: [0.3, 0.62] },
+      { at: 3.2, for: 0.8, to: [0.9, 0.7] },
+    ],
+    warmUp: 4,
+    width: 600,
+  },
+  "lift-doors": scrolled(0, 1, 1.75, 6),
   "light-table": { orbit: [0.2, 0.13], poster: 0, width: 600 },
   "logo-stamps": scrolled(0, 1, 1.7, 6),
   "map-fold": {
@@ -226,6 +265,19 @@ export const SCENES = {
     ],
     width: 620,
   },
+  "record-crate": {
+    poster: 0,
+    rest: [0.92, 0.9],
+    seconds: 5,
+    steps: [
+      ...press(0.3, '[aria-label="Next record"]'),
+      { at: 1.6, click: true },
+      ...press(2.6, '[aria-label="Previous record"]'),
+      { at: 3.7, click: true },
+      { at: 4.1, for: 0.6, to: "rest" },
+    ],
+    width: 600,
+  },
   "rip-open": {
     poster: 5.7,
     rest: [0.5, 0.88],
@@ -236,6 +288,19 @@ export const SCENES = {
     ],
     warmUp: 7.5,
     width: 600,
+  },
+  "sheet-pile": scrolled(0, 1, 1.6, 6),
+  "slide-reel": {
+    fade: true,
+    poster: 1,
+    quality: 30,
+    rest: [0.739, 0.652],
+    steps: [
+      { at: 0.4, click: true },
+      { at: 1.6, click: true },
+      { at: 2.8, click: true },
+    ],
+    width: 640,
   },
   slipstream: { ...scrolled(0, 1, 1.4, 6), quality: 30 },
   "snowed-in": {
@@ -262,6 +327,23 @@ export const SCENES = {
     ],
     warmUp: 0.1,
     width: 820,
+  },
+  "swing-list": {
+    css: "#stage > * { width: 540px; }",
+    poster: 1.5,
+    rest: [0.6, 0.99],
+    steps: [
+      { at: 0.3, for: 0.6, to: '[data-slot="swing-list-row"] >> nth=2' },
+      {
+        at: 1.2,
+        for: 0.5,
+        to: '[data-slot="swing-list-row"] >> nth=0',
+        x: 0.4,
+      },
+      { at: 2, for: 0.5, to: '[data-slot="swing-list-row"] >> nth=1', x: 0.7 },
+      { at: 3, for: 0.5, to: "rest" },
+    ],
+    width: 600,
   },
   "token-tiles": {
     css: "#stage > * { width: 480px; }",

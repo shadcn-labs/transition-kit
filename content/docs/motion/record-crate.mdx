@@ -1,0 +1,71 @@
+---
+title: "Record Crate"
+seoTitle: "Record Crate: Vinyl Cover Flow Carousel for React"
+description: "A pine crate of records you flip through by hand. Worn sleeves bend and tip toward you, the ones behind sway, and the record in front slides out of its cover. A React component built with Motion, installed with the shadcn CLI or the transition-kit CLI."
+---
+
+<ProPreview name="motion/record-crate" />
+
+## Installation
+
+<ProInstall name="motion/record-crate" title="Record Crate" />
+
+## Usage
+
+```tsx
+import { RecordCrate } from "@/components/motion/record-crate";
+```
+
+```tsx
+<RecordCrate
+  records={[
+    {
+      id: "undertow",
+      title: "Undertow",
+      artist: "Halden Trio",
+      cover: "/undertow.webp",
+      label: "#2f9c95",
+    },
+  ]}
+  stamp="Pier Road Records"
+/>
+```
+
+Use it for albums, books, posters or anything with a square cover. Drag down to tip sleeves forward and up to stand them again, or press any sleeve you can see.
+
+With reduced motion the sleeves change without tipping.
+
+The crate is drawn with WebGL, with no libraries, models or texture files. Images from another domain need CORS headers. Without WebGL 2 a simpler version takes its place and works the same way. In dark mode it is lit by a warm lamp.
+
+## Keyboard
+
+| Key             | Action                |
+| --------------- | --------------------- |
+| `Right` / `Up`  | Next record.          |
+| `Left` / `Down` | Previous record.      |
+| `Home` / `End`  | First or last record. |
+
+## API Reference
+
+### RecordCrate
+
+| Prop            | Type                      | Default | Description                                    |
+| --------------- | ------------------------- | ------- | ---------------------------------------------- |
+| `records`       | `RecordCrateItem[]`       | -       | The records, front to back.                    |
+| `index`         | `number`                  | -       | The record in front, when controlled.          |
+| `defaultIndex`  | `number`                  | `0`     | The record in front at the start.              |
+| `onIndexChange` | `(index: number) => void` | -       | Called when another record comes to the front. |
+| `stamp`         | `string`                  | -       | Stencilled on the front of the crate.          |
+
+All other props are passed to the root `div`.
+
+### RecordCrateItem
+
+| Field    | Type     | Default | Description                                                  |
+| -------- | -------- | ------- | ------------------------------------------------------------ |
+| `id`     | `string` | -       | Unique id.                                                   |
+| `title`  | `string` | -       | Record title.                                                |
+| `artist` | `string` | -       | Artist name.                                                 |
+| `cover`  | `string` | -       | Square cover image URL.                                      |
+| `note`   | `string` | -       | Small print beside the artist, and the sticker on the cover. |
+| `label`  | `string` | amber   | Colour of the label on the disc.                             |
